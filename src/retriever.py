@@ -7,12 +7,13 @@ from langchain_openai import OpenAIEmbeddings
 from langchain_chroma import Chroma
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_core.documents import Document
-
+from langchain_classic.embeddings import CacheBackedEmbeddings
+from langchain_classic.storage import LocalFileStore
 load_dotenv() 
 
 DATA_DIR = "data"
 DB_DIR = "chroma_store"
-
+CACHE_DIR = "embedding_cache" 
 
 def load_transcripts():
 
@@ -35,7 +36,13 @@ def load_transcripts():
 
 def load_store():
     embeddings = OpenAIEmbeddings(model="text-embedding-3-large")
-
+    store = LocalFileStore(CACHE_DIR)
+    embeddings = CacheBackedEmbeddings.from_bytes_store(
+    embeddings,
+    store,
+    namespace=embeddings.model,
+    query_embedding_cache=True
+)
     if os.path.exists(DB_DIR):
         return Chroma(persist_directory=DB_DIR, embedding_function=embeddings)
 

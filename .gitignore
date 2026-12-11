@@ -12,7 +12,8 @@ wheels/
 
 .vscode/
 .DS_Store
-
+.embedding_cache/
 .deepeval/
 chroma_store/
 chunks_dump.json
+embedding_cache/

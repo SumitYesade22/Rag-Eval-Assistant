@@ -1,13 +1,13 @@
-# eval_application.py
 from dotenv import load_dotenv
-
+from deepeval.evaluate import CacheConfig
 from deepeval import evaluate
 from deepeval.test_case import LLMTestCase, LLMTestCaseParams
 from deepeval.metrics import GEval
 from deepeval.metrics.g_eval import Rubric
 
 from src.rag_pipeline import RagPipeline
-import json
+from evals.harness import load_goldens, summarize_by_metric, print_summary
+
 load_dotenv()
 
 GOLDEN_PATH = "goldens/correctness_goldens.json"
@@ -16,11 +16,11 @@ THRESHOLD = 0.7
 
 
 def run(rag):
-    with open(GOLDEN_PATH) as f:
-        goldens=json.load(f)
+    goldens = load_goldens(GOLDEN_PATH)
+
     test_cases = []
     for g in goldens:
-        result = rag.invoke(g["question"])         
+        result = rag.invoke(g["question"])
 
         test_cases.append(
             LLMTestCase(
@@ -30,7 +30,6 @@ def run(rag):
             )
         )
 
-  
     correctness = GEval(
         name="Correctness",
         evaluation_steps=[
@@ -93,15 +92,16 @@ def run(rag):
         strict_mode=False,
     )
 
-    # 4. EVALUATE --- all three together
-    evaluate(test_cases=test_cases, metrics=[correctness, completeness, style])
-    
+    result = evaluate(test_cases=test_cases, metrics=[correctness, completeness, style],cache_config=CacheConfig(
+    write_cache=False,
+    use_cache=False
+))
+    return summarize_by_metric(result)
 
 
 def run_local():
-    """Standalone convenience: build the pipeline, then run."""
     return run(RagPipeline())
 
 
 if __name__ == "__main__":
-    run_local()
+    print_summary("application", run_local())

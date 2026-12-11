@@ -78,5 +78,4 @@ scope = GEval(
 )
 
 
-# 4. EVALUATE
 evaluate(test_cases=test_cases, metrics=[scope], cache_config=CacheConfig(write_cache=False, use_cache=False))

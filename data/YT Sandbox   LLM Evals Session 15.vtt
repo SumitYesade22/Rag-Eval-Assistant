@@ -1,0 +1,5650 @@
+WEBVTT
+
+00:00:01.118 --> 00:00:02.977
+Before we start, let's quickly discuss
+
+00:00:02.977 --> 00:00:04.837
+where we are and what we will cover in
+
+00:00:04.837 --> 00:00:11.500
+today's session. So, two or three
+
+00:00:11.500 --> 00:00:13.629
+sessions ago, we started RAG evaluation
+
+00:00:13.629 --> 00:00:15.599
+and discussed a detailed plan, and I
+
+00:00:15.599 --> 00:00:17.568
+told you that our primary goal right
+
+00:00:17.568 --> 00:00:19.644
+now is preparing an offline eval suite
+
+00:00:19.644 --> 00:00:25.628
+for our RAG pipeline. Which will be
+
+00:00:25.628 --> 00:00:27.926
+prepared at three levels. First is the
+
+00:00:27.926 --> 00:00:31.568
+component level. Second is the pipeline
+
+00:00:31.568 --> 00:00:33.354
+level, and third is the application
+
+00:00:33.354 --> 00:00:38.709
+level. Okay? Now, we have already built
+
+00:00:38.709 --> 00:00:40.583
+the component-level pipelines and have
+
+00:00:40.583 --> 00:00:42.169
+also done the RAG pipeline-level
+
+00:00:42.169 --> 00:00:45.757
+evaluations in the last session. Now we
+
+00:00:45.757 --> 00:00:47.325
+are moving towards the application
+
+00:00:47.325 --> 00:00:50.969
+level. Okay? In the application level,
+
+00:00:50.969 --> 00:00:52.734
+we will build three types of eval
+
+00:00:52.734 --> 00:00:57.318
+suites. The first one will check the
+
+00:00:57.318 --> 00:01:03.028
+application's quality. The second will
+
+00:01:03.028 --> 00:01:04.429
+check the safety aspect of the
+
+00:01:04.429 --> 00:01:09.121
+application. And the third will check
+
+00:01:09.121 --> 00:01:10.419
+the operations aspect of our
+
+00:01:10.419 --> 00:01:15.073
+application. Okay? And in today's class
+
+00:01:15.073 --> 00:01:17.954
+, we are strictly going to cover this.
+
+00:01:19.030 --> 00:01:20.951
+Where we will evaluate the quality of a
+
+00:01:20.951 --> 00:01:24.763
+given RAG application. And for that, we
+
+00:01:24.763 --> 00:01:27.457
+are going to work on three metrics.
+
+00:01:29.214 --> 00:01:30.969
+First would be correctness—we will
+
+00:01:30.969 --> 00:01:32.866
+check if the answer coming from our RAG
+
+00:01:32.866 --> 00:01:38.331
+chatbot is correct or incorrect. Second
+
+00:01:38.331 --> 00:01:42.977
+, completeness. Basically, if I asked a
+
+00:01:42.977 --> 00:01:44.849
+question that contains two questions
+
+00:01:44.849 --> 00:01:47.399
+inside it. A question and another
+
+00:01:47.399 --> 00:01:50.196
+question along with it. So, does my
+
+00:01:50.196 --> 00:01:52.325
+answer cover both sub-questions, or is
+
+00:01:52.325 --> 00:01:55.198
+it a partial answer? We will check this
+
+00:01:55.198 --> 00:01:57.597
+as well. And third, we will check for
+
+00:01:57.597 --> 00:02:02.463
+style. We will ensure that the doubt
+
+00:02:02.463 --> 00:02:04.354
+solver's explanation style matches the
+
+00:02:04.354 --> 00:02:08.336
+campusX teaching style. We will
+
+00:02:08.336 --> 00:02:11.021
+evaluate this too. Okay? So, this will
+
+00:02:11.021 --> 00:02:13.442
+come under application quality. Once we
+
+00:02:13.442 --> 00:02:15.234
+are done with this, then we will move
+
+00:02:15.234 --> 00:02:16.926
+on to safety. We will cover two or
+
+00:02:16.926 --> 00:02:18.697
+three metrics there as well, and then
+
+00:02:18.697 --> 00:02:21.326
+we will move on to operations. So, we
+
+00:02:21.326 --> 00:02:23.239
+will most likely cover both of these in
+
+00:02:23.239 --> 00:02:25.103
+the next session along with regression
+
+00:02:25.103 --> 00:02:29.328
+testing. Okay? So, that's the plan.
+
+00:02:30.937 --> 00:02:32.960
+Today's plan is very simple: we are
+
+00:02:32.960 --> 00:02:35.096
+going to build an evaluation pipeline
+
+00:02:35.096 --> 00:02:37.232
+that will test application quality on
+
+00:02:37.232 --> 00:02:39.143
+three aspects—on three metrics:
+
+00:02:39.143 --> 00:02:42.223
+correctness, completeness, and style.
+
+00:02:43.950 --> 00:02:46.319
+Okay? So, is this clear? What are we
+
+00:02:46.319 --> 00:02:50.337
+doing today? Is this point clear? And
+
+00:02:50.337 --> 00:02:52.200
+in the process of learning all this, we
+
+00:02:52.200 --> 00:02:53.876
+are also going to learn a new thing
+
+00:02:53.876 --> 00:02:56.707
+today called G-Eval. It is a very
+
+00:02:56.707 --> 00:02:58.829
+important concept. It is kind of
+
+00:02:58.829 --> 00:03:00.577
+important for interviews. So we are
+
+00:03:00.577 --> 00:03:02.218
+going to learn this as well. That is
+
+00:03:02.218 --> 00:03:05.510
+the agenda for today's class. We will
+
+00:03:05.510 --> 00:03:07.475
+conduct the entire lecture in a very
+
+00:03:07.475 --> 00:03:11.288
+lucid style. Okay? So, at any point,
+
+00:03:11.288 --> 00:03:13.398
+you will know exactly what we are doing
+
+00:03:13.398 --> 00:03:15.223
+. So, let's start from the very
+
+00:03:15.223 --> 00:03:18.820
+beginning. So far, we have covered five
+
+00:03:18.820 --> 00:03:22.000
+metrics to evaluate this RAG pipeline.
+
+00:03:22.577 --> 00:03:24.750
+If you remember. Which five metrics
+
+00:03:24.750 --> 00:03:29.941
+have we covered? We have covered Recall
+
+00:03:29.941 --> 00:03:31.878
+, Precision, Faithfulness, Answer
+
+00:03:31.878 --> 00:03:34.099
+Relevance, and the last one is Context
+
+00:03:34.099 --> 00:03:40.996
+Relevance. These five metrics we have
+
+00:03:40.996 --> 00:03:42.989
+covered so far in order to evaluate our
+
+00:03:42.989 --> 00:03:47.031
+RAG application. Now, there is
+
+00:03:47.031 --> 00:03:48.787
+something common in all these five
+
+00:03:48.787 --> 00:03:51.552
+metrics. There is a pattern that you
+
+00:03:51.552 --> 00:03:53.517
+will see across all these metrics. What
+
+00:03:53.517 --> 00:03:56.810
+is the pattern? Let me tell you. The
+
+00:03:56.810 --> 00:03:58.539
+pattern is that all five of these are
+
+00:03:58.539 --> 00:04:01.646
+count-based metrics. What does
+
+00:04:01.646 --> 00:04:03.320
+count-based metrics mean? I will
+
+00:04:03.320 --> 00:04:05.002
+explain it to you. Let's take an
+
+00:04:05.002 --> 00:04:12.263
+example of faithfulness. Faithfulness
+
+00:04:12.263 --> 00:04:13.726
+tells us whether the answer our
+
+00:04:13.726 --> 00:04:15.233
+generator produced was generated
+
+00:04:15.233 --> 00:04:17.061
+completely from within your context, or
+
+00:04:17.061 --> 00:04:18.843
+if the generator invented something on
+
+00:04:18.843 --> 00:04:25.820
+its own. That is what faithfulness is,
+
+00:04:25.820 --> 00:04:28.816
+right? Now, if you go back to the
+
+00:04:28.816 --> 00:04:30.669
+previous session or the one before that
+
+00:04:30.669 --> 00:04:32.332
+, you will remember how we used to
+
+00:04:32.332 --> 00:04:35.215
+calculate faithfulness. It was very
+
+00:04:35.215 --> 00:04:38.067
+simple. We had a generated answer.
+
+00:04:38.067 --> 00:04:41.724
+Right? We used an LLM to break it down
+
+00:04:41.724 --> 00:04:45.323
+into claims. Claim one, claim two,
+
+00:04:45.323 --> 00:04:50.591
+claim three, claim four. And then we
+
+00:04:50.591 --> 00:04:52.330
+would take each claim and ask if that
+
+00:04:52.330 --> 00:04:55.116
+claim exists within our context or not.
+
+00:04:58.298 --> 00:05:01.390
+If it does, that's a good thing. If it
+
+00:05:01.390 --> 00:05:05.424
+doesn't, that's a bad thing. And then
+
+00:05:05.424 --> 00:05:07.152
+we would count how many claims out of
+
+00:05:07.152 --> 00:05:08.699
+the total claims exist within the
+
+00:05:08.699 --> 00:05:13.379
+context. Suppose three of these claims
+
+00:05:13.379 --> 00:05:15.184
+came from within the context and one
+
+00:05:15.184 --> 00:05:16.940
+claim was invented by the generator
+
+00:05:16.940 --> 00:05:20.117
+itself. Then our faithfulness score
+
+00:05:20.117 --> 00:05:22.950
+would be 3/4. I hope you remember this
+
+00:05:22.950 --> 00:05:25.979
+clearly. So here, look at what you are
+
+00:05:25.979 --> 00:05:29.274
+doing. You are counting in a way. Right
+
+00:05:29.274 --> 00:05:31.669
+? You are picking up this claim and
+
+00:05:31.669 --> 00:05:34.381
+asking if it is in the context or not.
+
+00:05:35.052 --> 00:05:36.703
+So you are literally counting out of
+
+00:05:36.703 --> 00:05:38.354
+the total claims how many claims are
+
+00:05:38.354 --> 00:05:41.105
+coming from the context. So all these
+
+00:05:41.105 --> 00:05:42.988
+methods we have looked at—Recall,
+
+00:05:42.988 --> 00:05:44.923
+Precision, Answer Relevance, Context
+
+00:05:44.923 --> 00:05:46.806
+Relevance—in all of them, we have
+
+00:05:46.806 --> 00:05:49.946
+more or less done the same thing. With
+
+00:05:49.946 --> 00:05:51.707
+the help of an LLM, we broke it down
+
+00:05:51.707 --> 00:05:53.514
+into claims and then counted how many
+
+00:05:53.514 --> 00:05:55.322
+of those claims were in our favor and
+
+00:05:55.322 --> 00:05:59.275
+how many were against. And based on
+
+00:05:59.275 --> 00:06:01.374
+that, using some formula, we calculated
+
+00:06:01.374 --> 00:06:04.124
+the score for our metric. Would you
+
+00:06:04.124 --> 00:06:05.769
+agree with this? The same pattern has
+
+00:06:05.769 --> 00:06:07.502
+been followed in all five of them. Can
+
+00:06:07.502 --> 00:06:09.745
+you say? Yes, if you agree? Let’s
+
+00:06:09.745 --> 00:06:11.620
+make this a bit more interactive, guys.
+
+00:06:11.620 --> 00:06:13.408
+I don't know, you guys are sounding a
+
+00:06:13.408 --> 00:06:15.720
+bit low today. But do you agree with
+
+00:06:15.720 --> 00:06:21.915
+this? Right? You agree, right? But what
+
+00:06:21.915 --> 00:06:23.742
+if we get stuck in a situation where we
+
+00:06:23.742 --> 00:06:25.294
+have metrics where the concept of
+
+00:06:25.294 --> 00:06:34.762
+counting doesn't even exist? For
+
+00:06:34.762 --> 00:06:36.643
+example, suppose we need to find out
+
+00:06:36.643 --> 00:06:38.677
+whether a generated answer is in Campus
+
+00:06:38.677 --> 00:06:45.343
+X's teaching style or not. Suppose we
+
+00:06:45.343 --> 00:06:47.374
+have to evaluate this. Basically, we
+
+00:06:47.374 --> 00:06:50.448
+are trying to evaluate the style. Then
+
+00:06:50.448 --> 00:06:52.125
+suddenly you will see that the method
+
+00:06:52.125 --> 00:06:53.891
+you learned of counting and calculating
+
+00:06:53.891 --> 00:06:56.681
+a ratio won't work. Because what will
+
+00:06:56.681 --> 00:06:59.467
+you do here? You have an answer.
+
+00:06:59.753 --> 00:07:01.430
+Suppose you break it down claim by
+
+00:07:01.430 --> 00:07:05.385
+claim or statement by statement. Now,
+
+00:07:05.385 --> 00:07:07.355
+will you test whether every statement
+
+00:07:07.355 --> 00:07:10.273
+is following Campus X's style or not?
+
+00:07:10.523 --> 00:07:12.156
+Suppose Campus X's style is
+
+00:07:12.156 --> 00:07:15.124
+Why-What-How. It's not like the
+
+00:07:15.124 --> 00:07:16.968
+Why-What-How will exist in every single
+
+00:07:16.968 --> 00:07:20.311
+sentence. That Why-What-How will exist
+
+00:07:20.311 --> 00:07:22.751
+at the answer level. It will not exist
+
+00:07:22.751 --> 00:07:26.576
+at the sentence level. So what I am
+
+00:07:26.576 --> 00:07:28.455
+trying to say is that suddenly there is
+
+00:07:28.455 --> 00:07:30.146
+a new class of metric called style,
+
+00:07:30.146 --> 00:07:31.977
+which you cannot handle by breaking it
+
+00:07:31.977 --> 00:07:37.264
+into claims and counting. Here, instead
+
+00:07:37.264 --> 00:07:39.025
+of counting, you need something else
+
+00:07:39.025 --> 00:07:48.006
+which we call judgment. So basically,
+
+00:07:48.006 --> 00:07:49.909
+you need someone who reads an answer
+
+00:07:49.909 --> 00:07:51.915
+and then simply assigns a score, saying
+
+00:07:51.915 --> 00:07:53.664
+, on a scale of one to five, this
+
+00:07:53.664 --> 00:07:55.721
+particular answer rates a four in terms
+
+00:07:55.721 --> 00:07:57.573
+of Campus X's style, or it scores a
+
+00:07:57.573 --> 00:07:59.374
+five, meaning the entire answering
+
+00:07:59.374 --> 00:08:01.380
+style matches Campus X. I hope you are
+
+00:08:01.380 --> 00:08:03.386
+able to understand what I am trying to
+
+00:08:03.386 --> 00:08:11.928
+say. The main idea is that if you go to
+
+00:08:11.928 --> 00:08:13.895
+evaluate style, you cannot do it using
+
+00:08:13.895 --> 00:08:16.777
+a count-based method. You will need
+
+00:08:16.777 --> 00:08:18.905
+judgment there. Let me give you another
+
+00:08:18.905 --> 00:08:22.180
+example. Suppose you have to measure
+
+00:08:22.180 --> 00:08:23.781
+the correctness of a given answer—
+
+00:08:23.781 --> 00:08:26.383
+whether that answer is right or not.
+
+00:08:28.244 --> 00:08:29.951
+Can we do this using a count-based
+
+00:08:29.951 --> 00:08:32.955
+method or not? Let’s take a look at
+
+00:08:32.955 --> 00:08:35.983
+that. So what did you do? Break down
+
+00:08:35.983 --> 00:08:37.792
+your answer into claims again, and you
+
+00:08:37.792 --> 00:08:42.236
+have a golden answer. Which is the
+
+00:08:42.236 --> 00:08:44.273
+correct answer. So what will you do now
+
+00:08:44.273 --> 00:08:48.332
+? You will take each claim and go and
+
+00:08:48.332 --> 00:08:50.001
+ask whether this claim is related to
+
+00:08:50.001 --> 00:08:54.284
+the golden answer or not. You will ask
+
+00:08:54.284 --> 00:08:56.638
+this. So this is how you can perform
+
+00:08:56.638 --> 00:08:59.878
+counting. But think, is it possible
+
+00:08:59.878 --> 00:09:01.848
+that every claim is directly related to
+
+00:09:01.848 --> 00:09:05.417
+your answer? The answer is no. I will
+
+00:09:05.417 --> 00:09:08.415
+give you one scenario. For example,
+
+00:09:08.415 --> 00:09:10.188
+let's say our chatbot is using an
+
+00:09:10.188 --> 00:09:15.334
+analogy to explain something. Now, if
+
+00:09:15.334 --> 00:09:17.533
+you analyze the analogy in isolation,
+
+00:09:17.533 --> 00:09:21.273
+it will make no sense. An analogy will
+
+00:09:21.273 --> 00:09:22.998
+make sense only when it is analyzed
+
+00:09:22.998 --> 00:09:25.701
+inside an answer. Do you understand
+
+00:09:25.701 --> 00:09:28.317
+what I am saying? If I am giving an
+
+00:09:28.317 --> 00:09:30.722
+analogy to prove my point. What is an
+
+00:09:30.722 --> 00:09:32.754
+analogy? Basically, a different example
+
+00:09:32.754 --> 00:09:37.292
+from the current scenario. So if I take
+
+00:09:37.292 --> 00:09:38.990
+that as an independent claim and
+
+00:09:38.990 --> 00:09:40.585
+compare it to a golden answer,
+
+00:09:40.585 --> 00:09:42.490
+obviously my judge LLM will say that
+
+00:09:42.490 --> 00:09:44.394
+this statement, this analogy, is not
+
+00:09:44.394 --> 00:09:46.247
+related to the golden answer, which
+
+00:09:46.247 --> 00:09:48.100
+means this is a false claim, and it
+
+00:09:48.100 --> 00:09:53.021
+will penalize it. So again, what I am
+
+00:09:53.021 --> 00:09:54.811
+trying to say is that you cannot check
+
+00:09:54.811 --> 00:09:56.600
+whether an answer is correct or not at
+
+00:09:56.600 --> 00:09:59.313
+the claim level. You will have to check
+
+00:09:59.313 --> 00:10:01.824
+it at the level of the entire answer.
+
+00:10:02.538 --> 00:10:04.244
+So again, a situation where this
+
+00:10:04.244 --> 00:10:06.210
+count-based method we have learned so
+
+00:10:06.210 --> 00:10:10.063
+far will not work. Instead, you need
+
+00:10:10.063 --> 00:10:13.759
+judgment. Now, that judgment could be
+
+00:10:13.759 --> 00:10:18.447
+from a human or from an LLM. But this
+
+00:10:18.447 --> 00:10:20.218
+counting method of yours, where you
+
+00:10:20.218 --> 00:10:21.940
+used to break it down into claims,
+
+00:10:21.940 --> 00:10:23.760
+count them, and calculate a ratio to
+
+00:10:23.760 --> 00:10:25.679
+give an answer, will not work on these
+
+00:10:25.679 --> 00:10:29.335
+metrics. So there are many such metrics
+
+00:10:29.335 --> 00:10:32.574
+. Completeness is one more metric.
+
+00:10:32.685 --> 00:10:34.694
+Besides that, helpfulness is another
+
+00:10:34.694 --> 00:10:37.688
+metric. All metrics related to safety
+
+00:10:37.688 --> 00:10:41.130
+fall under this category. So there are
+
+00:10:41.130 --> 00:10:42.666
+many such metrics for which you will
+
+00:10:42.666 --> 00:10:45.888
+need judgment. So, the metrics we are
+
+00:10:45.888 --> 00:10:49.272
+going to cover today. All three of them
+
+00:10:49.272 --> 00:10:52.980
+are judgment-based metrics. So what
+
+00:10:52.980 --> 00:10:54.624
+will we have to do for all the metrics
+
+00:10:54.624 --> 00:10:59.278
+today? It is very simple. We will have
+
+00:10:59.278 --> 00:11:02.035
+to use an LLM to find out the score.
+
+00:11:02.438 --> 00:11:04.594
+How will this whole thing work? I will
+
+00:11:04.594 --> 00:11:08.877
+tell you. So basically, what you will
+
+00:11:08.877 --> 00:11:13.336
+do is prepare a golden dataset. Just
+
+00:11:13.336 --> 00:11:16.460
+one second. Let's take an example of
+
+00:11:16.460 --> 00:11:22.428
+correctness. That we need to measure
+
+00:11:22.428 --> 00:11:23.869
+the correctness score of our RAG
+
+00:11:23.869 --> 00:11:29.547
+chatbot. Correctness means if we ask it
+
+00:11:29.547 --> 00:11:31.456
+10 questions, what percentage of those
+
+00:11:31.456 --> 00:11:35.227
+questions does it answer correctly? We
+
+00:11:35.227 --> 00:11:38.092
+need to measure this. Okay? So what do
+
+00:11:38.092 --> 00:11:40.499
+you need to do first? First, you will
+
+00:11:40.499 --> 00:11:43.235
+have to prepare a golden data set.
+
+00:11:43.837 --> 00:11:45.757
+Right? Because you have to specify what
+
+00:11:45.757 --> 00:11:47.559
+a correct answer looks like, right? So
+
+00:11:47.559 --> 00:11:48.940
+your golden data set will look
+
+00:11:48.940 --> 00:11:51.629
+something like this. There will be a
+
+00:11:51.629 --> 00:11:53.856
+question and its correct answer. Now,
+
+00:11:53.856 --> 00:11:55.883
+how will this data set be created? We
+
+00:11:55.883 --> 00:11:57.920
+will discuss that in a while. For now,
+
+00:11:57.920 --> 00:12:00.722
+assume we have a data set with 15 rows.
+
+00:12:00.722 --> 00:12:02.211
+Which basically means there are 15
+
+00:12:02.211 --> 00:12:03.742
+questions and their correct answers
+
+00:12:03.742 --> 00:12:05.335
+written. Correct answer means a
+
+00:12:05.335 --> 00:12:07.267
+universally accepted answer. You would
+
+00:12:07.267 --> 00:12:09.003
+find the same on Google. These are the
+
+00:12:09.003 --> 00:12:10.938
+correct answers. It doesn't have to be
+
+00:12:10.938 --> 00:12:12.915
+what I taught in class. These are the
+
+00:12:12.915 --> 00:12:15.273
+correct answers. Okay? Now, what will
+
+00:12:15.273 --> 00:12:18.539
+you do? You will bring in an LLM judge.
+
+00:12:18.539 --> 00:12:21.995
+Okay? And you will give it this prompt.
+
+00:12:22.873 --> 00:12:24.722
+You will say you are evaluating whether
+
+00:12:24.722 --> 00:12:30.067
+an AI's answer is correct. Okay? You
+
+00:12:30.067 --> 00:12:31.480
+will be given a question and an
+
+00:12:31.480 --> 00:12:34.109
+expected answer. The question is coming
+
+00:12:34.109 --> 00:12:35.706
+from here. The expected answer is
+
+00:12:35.706 --> 00:12:37.934
+coming from here. And the actual answer
+
+00:12:37.934 --> 00:12:39.995
+. The actual answer would have been
+
+00:12:39.995 --> 00:12:44.390
+generated. So basically, we feed this
+
+00:12:44.390 --> 00:12:46.256
+question to our RAG chatbot, and it
+
+00:12:46.256 --> 00:12:50.962
+gives us back a generated answer. We
+
+00:12:50.962 --> 00:12:52.887
+are giving this same generated answer
+
+00:12:52.887 --> 00:12:55.123
+to our LLM judge. After that, look at
+
+00:12:55.123 --> 00:12:58.291
+the prompt we have written. Compare the
+
+00:12:58.291 --> 00:13:00.105
+actual answer against the expected
+
+00:13:00.105 --> 00:13:02.178
+answer and decide how factually correct
+
+00:13:02.178 --> 00:13:06.714
+it is. Give a score from zero to 10,
+
+00:13:06.714 --> 00:13:10.704
+where 10 is fully correct. Zero means
+
+00:13:10.704 --> 00:13:13.031
+completely wrong. And here, we will
+
+00:13:13.031 --> 00:13:14.753
+fill in our question in the question
+
+00:13:14.753 --> 00:13:16.591
+field. Fill in our expected answer in
+
+00:13:16.591 --> 00:13:18.489
+the expected answer field. Fill in our
+
+00:13:18.489 --> 00:13:20.169
+actual answer in the actual answer
+
+00:13:20.169 --> 00:13:21.943
+field. And we will tell it to generate
+
+00:13:21.943 --> 00:13:24.557
+a score for us here. So basically, what
+
+00:13:24.557 --> 00:13:26.410
+we are trying to do is we are trying to
+
+00:13:26.410 --> 00:13:28.650
+measure the correctness. And how are we
+
+00:13:28.650 --> 00:13:30.694
+doing that? It's very simple. We are
+
+00:13:30.694 --> 00:13:32.748
+bringing in an LLM judge. We are
+
+00:13:32.748 --> 00:13:34.633
+bringing in a golden data set. Picked a
+
+00:13:34.633 --> 00:13:36.420
+question from the golden data set. Put
+
+00:13:36.420 --> 00:13:38.336
+it into the RAG application. We got an
+
+00:13:38.336 --> 00:13:40.688
+answer. Put the question, correct
+
+00:13:40.688 --> 00:13:42.788
+answer, and generated answer all into a
+
+00:13:42.788 --> 00:13:47.301
+prompt. Sent it to an LLM judge. The
+
+00:13:47.301 --> 00:13:49.048
+LLM judge looked at all three things
+
+00:13:49.048 --> 00:13:50.842
+and gave us back a score, which tells
+
+00:13:50.842 --> 00:13:52.683
+us how accurate our RAG application is
+
+00:13:52.683 --> 00:13:56.894
+on that particular question. Okay? And
+
+00:13:56.894 --> 00:13:59.586
+we will do this for 15 questions. And
+
+00:13:59.586 --> 00:14:01.254
+then we will take the average of the
+
+00:14:01.254 --> 00:14:05.870
+output scores for the 15 questions. So
+
+00:14:05.870 --> 00:14:07.582
+first of all, can you see there is a
+
+00:14:07.582 --> 00:14:09.155
+difference between how we used to
+
+00:14:09.155 --> 00:14:10.960
+calculate these metrics and how we are
+
+00:14:10.960 --> 00:14:14.707
+calculating the newer metrics. Is there
+
+00:14:14.707 --> 00:14:16.292
+a difference? First of all, are you
+
+00:14:16.292 --> 00:14:18.214
+able to spot the difference? It is very
+
+00:14:18.214 --> 00:14:20.783
+simple. Earlier, we used LLM as a judge
+
+00:14:20.783 --> 00:14:23.641
+for a small task. To break it down into
+
+00:14:23.641 --> 00:14:25.225
+claims and check if they are in the
+
+00:14:25.225 --> 00:14:27.873
+context or not. And then we would
+
+00:14:27.873 --> 00:14:30.584
+derive a score by calculating a ratio.
+
+00:14:30.584 --> 00:14:34.319
+Here, no such ratio exists. We are
+
+00:14:34.319 --> 00:14:36.368
+relying entirely on the LLM's judgment,
+
+00:14:36.368 --> 00:14:38.366
+asking it to look and simply give me a
+
+00:14:38.366 --> 00:14:41.656
+number out of 10. So, this is the main
+
+00:14:41.656 --> 00:14:43.621
+difference. It is simple. We haven't
+
+00:14:43.621 --> 00:14:46.237
+really studied anything special. It is
+
+00:14:46.237 --> 00:14:48.134
+actually easier in comparison to what
+
+00:14:48.134 --> 00:14:49.880
+we have studied so far, if you pay
+
+00:14:49.880 --> 00:14:53.787
+attention. So now you understand how
+
+00:14:53.787 --> 00:14:55.253
+LLM as a judge is used for
+
+00:14:55.253 --> 00:14:57.765
+judgment-based metrics. Now, in this
+
+00:14:57.765 --> 00:14:59.799
+same process, instead of correctness,
+
+00:14:59.799 --> 00:15:01.298
+you can very easily extract
+
+00:15:01.298 --> 00:15:05.038
+completeness too. Or you can very
+
+00:15:05.038 --> 00:15:09.608
+easily extract helpfulness as well. You
+
+00:15:09.608 --> 00:15:11.694
+understand? Right? The entire flow will
+
+00:15:11.694 --> 00:15:13.685
+remain the same. Just keep switching
+
+00:15:13.685 --> 00:15:16.302
+the metrics and your work will be done.
+
+00:15:17.658 --> 00:15:20.462
+I guess we are in agreement here. Now,
+
+00:15:20.462 --> 00:15:24.311
+a question for you. This method will
+
+00:15:24.311 --> 00:15:29.004
+work theoretically. But when you go to
+
+00:15:29.004 --> 00:15:30.793
+implement this practically, this method
+
+00:15:30.793 --> 00:15:33.404
+does not give you very good results.
+
+00:15:35.153 --> 00:15:36.851
+This is not considered a very good
+
+00:15:36.851 --> 00:15:39.770
+evaluation method. Can anyone tell what
+
+00:15:39.770 --> 00:15:43.599
+is the problem with this method? Think.
+
+00:15:43.754 --> 00:15:45.359
+I want you to think about what the flaw
+
+00:15:45.359 --> 00:15:47.919
+is in this straightforward method. I
+
+00:15:47.919 --> 00:15:49.619
+want you to think. Take one or two
+
+00:15:49.619 --> 00:15:52.966
+minutes. Take one minute. Think about
+
+00:15:52.966 --> 00:15:54.551
+it once and tell me what could be wrong
+
+00:15:54.551 --> 00:15:59.061
+with this? Harry is saying the judge
+
+00:15:59.061 --> 00:16:01.974
+itself makes mistakes. Yeah, that is
+
+00:16:01.974 --> 00:16:07.420
+true. But that is always true. For a
+
+00:16:07.420 --> 00:16:09.283
+moment, let's assume that our judge is
+
+00:16:09.283 --> 00:16:14.055
+a good model. A state-of-the-art model.
+
+00:16:14.184 --> 00:16:16.096
+So, we are assuming it won't make
+
+00:16:16.096 --> 00:16:19.195
+mistakes, or very few. Assume that for
+
+00:16:19.195 --> 00:16:21.686
+a while. But could there be any other
+
+00:16:21.686 --> 00:16:26.568
+problem besides this? Latency and cost?
+
+00:16:26.568 --> 00:16:28.672
+Yes, there will be latency because you
+
+00:16:28.672 --> 00:16:30.916
+are using an LLM. Cost will also be
+
+00:16:30.916 --> 00:16:33.272
+involved. But again, since we are doing
+
+00:16:33.272 --> 00:16:35.622
+this whole thing on just 15 questions.
+
+00:16:35.622 --> 00:16:37.251
+The cost won't be that high. You
+
+00:16:37.251 --> 00:16:39.139
+understand? Right? We have done it.
+
+00:16:39.139 --> 00:16:40.972
+This is also not the main reason. What
+
+00:16:40.972 --> 00:16:43.535
+is the main reason? Which is why this
+
+00:16:43.535 --> 00:16:47.795
+method is not reliable to evaluate. The
+
+00:16:47.795 --> 00:16:49.603
+system prompt might become large and
+
+00:16:49.603 --> 00:16:52.033
+start missing relevant details. Tushar,
+
+00:16:52.033 --> 00:16:54.466
+honestly, it won't be that big. Because
+
+00:16:54.466 --> 00:16:56.537
+honestly, this is the system prompt. It
+
+00:16:56.537 --> 00:16:58.246
+will just have the question filled in
+
+00:16:58.246 --> 00:16:59.954
+here, which might be one or two lines
+
+00:16:59.954 --> 00:17:01.717
+long. There will be an expected answer.
+
+00:17:01.717 --> 00:17:03.616
+How many lines could it be? It will be
+
+00:17:03.616 --> 00:17:05.777
+10 lines. The generated answer will be
+
+00:17:05.777 --> 00:17:07.783
+10 lines. So this isn't a very large
+
+00:17:07.783 --> 00:17:11.068
+system prompt. Criteria needs to be
+
+00:17:11.068 --> 00:17:14.316
+given through the prompt. We have only
+
+00:17:14.316 --> 00:17:16.289
+specified the criteria in this one line
+
+00:17:16.289 --> 00:17:19.695
+. This is our criteria, by the way, to
+
+00:17:19.695 --> 00:17:22.373
+measure correctness. This is the
+
+00:17:22.373 --> 00:17:24.317
+criteria. And we haven't specified any
+
+00:17:24.317 --> 00:17:26.314
+other criteria. And this is the prompt,
+
+00:17:26.314 --> 00:17:28.682
+by the way. Nidhi is mentioning LLM
+
+00:17:28.682 --> 00:17:30.987
+issues like bias and hallucination.
+
+00:17:30.987 --> 00:17:35.012
+Bias is an issue. Yes. Let me tell you
+
+00:17:35.012 --> 00:17:37.085
+what kind of answer I am seeking.
+
+00:17:37.085 --> 00:17:38.662
+Because it is possible that I am
+
+00:17:38.662 --> 00:17:41.957
+seeking something very specific. Let me
+
+00:17:41.957 --> 00:17:43.939
+tell you, what is a major flaw in this
+
+00:17:43.939 --> 00:17:50.697
+approach? A major flaw in this approach
+
+00:17:50.697 --> 00:17:52.707
+is—actually there are two flaws, but
+
+00:17:52.707 --> 00:17:58.319
+they share a common theme. The common
+
+00:17:58.319 --> 00:17:59.839
+theme is that the score that comes out
+
+00:17:59.839 --> 00:18:06.279
+......will have a very high variance.
+
+00:18:08.308 --> 00:18:10.360
+Having a very high variance means that
+
+00:18:10.360 --> 00:18:12.255
+when you evaluate once, you get one
+
+00:18:12.255 --> 00:18:16.471
+score. When you evaluate it a second
+
+00:18:16.471 --> 00:18:19.566
+time, you get a different score. This
+
+00:18:19.566 --> 00:18:23.394
+variation will be very high. In a way,
+
+00:18:23.394 --> 00:18:25.187
+what I am trying to say is that this
+
+00:18:25.187 --> 00:18:31.230
+technique is not very reliable. Don't
+
+00:18:31.230 --> 00:18:33.064
+you think if the entire setup is the
+
+00:18:33.064 --> 00:18:34.947
+same, then every time you re-run your
+
+00:18:34.947 --> 00:18:36.780
+evaluation, the score shouldn't vary
+
+00:18:36.780 --> 00:18:42.263
+too much? Do you agree with this?
+
+00:18:42.263 --> 00:18:44.430
+Everything is the same. Same question,
+
+00:18:44.430 --> 00:18:46.698
+same expected output, same generated
+
+00:18:46.698 --> 00:18:49.706
+output. So, the variance should be very
+
+00:18:49.706 --> 00:18:52.822
+low. But in this particular technique,
+
+00:18:52.822 --> 00:18:55.053
+the variance will be high. I will tell
+
+00:18:55.053 --> 00:18:58.119
+you why. There are two reasons. The
+
+00:18:58.119 --> 00:19:00.918
+first reason is, what are you doing?
+
+00:19:03.449 --> 00:19:05.299
+You are simply giving this criteria to
+
+00:19:05.299 --> 00:19:07.008
+your judge LLM and telling it to do
+
+00:19:07.008 --> 00:19:12.468
+what based on this? Measure how correct
+
+00:19:12.468 --> 00:19:15.032
+the answer is. But what did you write?
+
+00:19:15.032 --> 00:19:17.350
+You have only written this line.
+
+00:19:17.350 --> 00:19:19.318
+Compare the actual answer against the
+
+00:19:19.318 --> 00:19:20.924
+expected answer and decide how
+
+00:19:20.924 --> 00:19:26.229
+factually correct it is. The problem is
+
+00:19:26.229 --> 00:19:28.168
+that for every subsequent question, you
+
+00:19:28.168 --> 00:19:30.059
+are making independent calls to the LLM
+
+00:19:30.059 --> 00:19:31.998
+, and it is possible that in each call,
+
+00:19:31.998 --> 00:19:33.889
+it perceives this statement differently
+
+00:19:33.889 --> 00:19:38.307
+. Because currently, this is not a very
+
+00:19:38.307 --> 00:19:41.001
+tight statement. You haven't explained
+
+00:19:41.001 --> 00:19:42.760
+in much detail what the definition of
+
+00:19:42.760 --> 00:19:46.719
+correctness is. So it's possible that
+
+00:19:46.719 --> 00:19:48.591
+in one particular LLM call, your judge
+
+00:19:48.591 --> 00:19:50.319
+measures the correctness of answers
+
+00:19:50.319 --> 00:19:52.191
+from a certain aspect, and in the very
+
+00:19:52.191 --> 00:19:54.111
+next call, it measures that correctness
+
+00:19:54.111 --> 00:19:58.519
+from a different angle. Basically, what
+
+00:19:58.519 --> 00:20:00.332
+I'm trying to say is that you haven't
+
+00:20:00.332 --> 00:20:03.885
+provided a very tight constitution. You
+
+00:20:03.885 --> 00:20:05.505
+haven't provided a rulebook on how
+
+00:20:05.505 --> 00:20:09.381
+exactly to measure correctness. You
+
+00:20:09.381 --> 00:20:11.319
+just said one line and left it, which
+
+00:20:11.319 --> 00:20:13.206
+is why scores can vary significantly
+
+00:20:13.206 --> 00:20:17.321
+from one round to the next. Hence, this
+
+00:20:17.321 --> 00:20:21.400
+method is not that reliable. Second,
+
+00:20:21.400 --> 00:20:23.442
+another big problem is that I am simply
+
+00:20:23.442 --> 00:20:25.434
+telling it to generate a score between
+
+00:20:25.434 --> 00:20:30.164
+zero and 10. Right? Now, it might say
+
+00:20:30.164 --> 00:20:36.584
+eight one time. Because internally, its
+
+00:20:36.584 --> 00:20:39.170
+calculation was such that it gave seven
+
+00:20:39.170 --> 00:20:46.963
+40%and eight, let's say, 51%. And let's
+
+00:20:46.963 --> 00:20:50.744
+assume it gave six 9%. Everything is
+
+00:20:50.744 --> 00:20:54.230
+probabilistic, right? Every token is
+
+00:20:54.230 --> 00:20:56.318
+assigned a probability, so it had
+
+00:20:56.318 --> 00:20:58.651
+assigned 40 to the seven token, 51 to
+
+00:20:58.651 --> 00:21:01.045
+the eight token, and 9%to the six token
+
+00:21:01.045 --> 00:21:05.071
+. So, since eight had the highest, it
+
+00:21:05.071 --> 00:21:09.349
+simply outputted eight. But the next
+
+00:21:09.349 --> 00:21:11.023
+time, when you ran the same question
+
+00:21:11.023 --> 00:21:12.334
+again, there was a different
+
+00:21:12.334 --> 00:21:16.627
+interpretation in its mind. This time,
+
+00:21:16.627 --> 00:21:20.433
+it assigned 40 to eight. It assigned 51
+
+00:21:20.433 --> 00:21:23.298
+to seven and still kept 9%for six. So,
+
+00:21:23.298 --> 00:21:25.381
+since this time the ratio of seven is
+
+00:21:25.381 --> 00:21:27.327
+the highest. The probability is the
+
+00:21:27.327 --> 00:21:29.524
+highest. This time it's giving seven as
+
+00:21:29.524 --> 00:21:32.573
+the output. So basically, it had a bit
+
+00:21:32.573 --> 00:21:34.823
+of doubt between seven and eight. In
+
+00:21:34.823 --> 00:21:37.299
+one run, it says seven. In one run, it
+
+00:21:37.299 --> 00:21:39.888
+says eight. So it keeps fluctuating.
+
+00:21:39.888 --> 00:21:41.886
+Because again, we haven't established
+
+00:21:41.886 --> 00:21:44.868
+very strict criteria. Which is why,
+
+00:21:44.868 --> 00:21:46.810
+when you take multiple runs on the same
+
+00:21:46.810 --> 00:21:48.606
+question, your scores might start to
+
+00:21:48.606 --> 00:21:52.282
+vary. So because of these two reasons,
+
+00:21:52.282 --> 00:21:54.093
+this method won't give you reliable
+
+00:21:54.093 --> 00:21:56.729
+results. I'm not really sure if I
+
+00:21:56.729 --> 00:21:58.843
+convinced you or not. Is this point
+
+00:21:58.843 --> 00:22:02.089
+clear? Let's discuss the entire
+
+00:22:02.089 --> 00:22:05.964
+progression once. We are talking about
+
+00:22:05.964 --> 00:22:07.663
+metrics where we cannot calculate
+
+00:22:07.663 --> 00:22:10.563
+scores by counting and finding ratios.
+
+00:22:11.534 --> 00:22:13.576
+I logically explained to you, how will
+
+00:22:13.576 --> 00:22:16.064
+you calculate style? How will you
+
+00:22:16.064 --> 00:22:18.638
+calculate correctness? So, what is the
+
+00:22:18.638 --> 00:22:21.164
+second way? To bring an LLM into the
+
+00:22:21.164 --> 00:22:24.531
+picture. Give it our answer. give the
+
+00:22:24.531 --> 00:22:26.221
+correct answer and we say, look,
+
+00:22:26.221 --> 00:22:29.168
+compare these two and give me a score.
+
+00:22:30.633 --> 00:22:32.319
+The problem with this approach is that
+
+00:22:32.319 --> 00:22:35.005
+this approach has a lot of variability.
+
+00:22:35.606 --> 00:22:37.714
+This is not a reliable method. One time
+
+00:22:37.714 --> 00:22:39.825
+it will be six, one time seven, one
+
+00:22:39.825 --> 00:22:41.522
+time eight. Even though you haven't
+
+00:22:41.522 --> 00:22:43.653
+changed anything. Why? Because there
+
+00:22:43.653 --> 00:22:45.380
+are two reasons. The first reason is
+
+00:22:45.380 --> 00:22:46.941
+you haven't made your constitution
+
+00:22:46.941 --> 00:22:48.724
+rulebook strong enough. You just gave
+
+00:22:48.724 --> 00:22:50.424
+it a single sentence. And you are
+
+00:22:50.424 --> 00:22:52.740
+relying on the LLM to do its work. And
+
+00:22:52.740 --> 00:22:54.443
+the second reason is you are simply
+
+00:22:54.443 --> 00:22:56.240
+asking it to generate a score between
+
+00:22:56.240 --> 00:22:58.739
+zero and 10. Now, token probabilities
+
+00:22:58.739 --> 00:23:00.898
+can fluctuate depending on what it has
+
+00:23:00.898 --> 00:23:03.105
+perceived so far. So, one time it gets
+
+00:23:03.105 --> 00:23:05.091
+an eight. The next time it jumps and
+
+00:23:05.091 --> 00:23:07.115
+goes to a six. Sometimes it goes to a
+
+00:23:07.115 --> 00:23:09.738
+seven. So, because of this reason, your
+
+00:23:09.738 --> 00:23:11.818
+overall score can vary a lot when you
+
+00:23:11.818 --> 00:23:14.366
+average out 15 questions. One time it
+
+00:23:14.366 --> 00:23:16.892
+will be 60, one time 70, one time it
+
+00:23:16.892 --> 00:23:19.440
+will go to 75. Which is not good. We
+
+00:23:19.440 --> 00:23:21.229
+have seen so far that in the past,
+
+00:23:21.229 --> 00:23:23.273
+whenever we ran evaluations repeatedly,
+
+00:23:23.273 --> 00:23:25.758
+it didn't vary that much. If it was 85,
+
+00:23:25.758 --> 00:23:28.404
+it would become 86 or 84, but there
+
+00:23:28.404 --> 00:23:32.176
+isn't a jump from 75 to 85. So, this is
+
+00:23:32.176 --> 00:23:34.079
+the biggest reason why this method is
+
+00:23:34.079 --> 00:23:37.689
+not used directly in the industry. You
+
+00:23:37.689 --> 00:23:44.582
+don't use LLM as a judge directly. In
+
+00:23:44.582 --> 00:23:46.368
+fact, I would recommend that if you are
+
+00:23:46.368 --> 00:23:48.065
+running this project on your machine,
+
+00:23:48.065 --> 00:23:49.717
+generate or write some code yourself
+
+00:23:49.717 --> 00:23:51.145
+where you are trying to measure
+
+00:23:51.145 --> 00:23:52.842
+correctness this way, and try running
+
+00:23:52.842 --> 00:24:00.136
+it three to four times. And I guarantee
+
+00:24:00.136 --> 00:24:01.970
+you that your result will vary a lot;
+
+00:24:01.970 --> 00:24:07.213
+it will vary significantly. Okay? So,
+
+00:24:07.213 --> 00:24:09.523
+this technique is not good for reliable
+
+00:24:09.523 --> 00:24:13.791
+evaluations. To solve this very problem
+
+00:24:13.791 --> 00:24:18.059
+, who comes in? G-Eval, exactly to
+
+00:24:18.059 --> 00:24:21.483
+solve this problem, G-Eval comes in.
+
+00:24:21.483 --> 00:24:25.144
+Okay? What is G-Eval? Let me tell you.
+
+00:24:25.596 --> 00:24:28.603
+G-Eval is actually a research paper.
+
+00:24:30.736 --> 00:24:34.586
+Which came out in 2023. This is the
+
+00:24:34.586 --> 00:24:36.990
+paper. I would recommend that you read
+
+00:24:36.990 --> 00:24:39.334
+this paper once. Especially now that
+
+00:24:39.334 --> 00:24:41.059
+you have attended today's class, you
+
+00:24:41.059 --> 00:24:42.923
+will understand very well what has been
+
+00:24:42.923 --> 00:24:47.842
+proposed in this paper. Uh. This is
+
+00:24:47.842 --> 00:24:49.569
+basically a technique that solves this
+
+00:24:49.569 --> 00:24:53.648
+given problem. How? Let me tell you.
+
+00:24:53.648 --> 00:24:59.325
+Listen carefully. So in G-Eval, what
+
+00:24:59.325 --> 00:25:01.310
+you do in step one is first specify
+
+00:25:01.310 --> 00:25:08.968
+which metric you want to calculate. In
+
+00:25:08.968 --> 00:25:10.627
+our case, we want to calculate
+
+00:25:10.627 --> 00:25:16.098
+correctness. Okay? What do you do after
+
+00:25:16.098 --> 00:25:19.993
+that? You specify a second thing, which
+
+00:25:19.993 --> 00:25:25.023
+you call criteria. So this is your
+
+00:25:25.023 --> 00:25:28.768
+criteria, by the way. This is what we
+
+00:25:28.768 --> 00:25:32.794
+call criteria. This is your criteria to
+
+00:25:32.794 --> 00:25:36.431
+calculate correctness. You are
+
+00:25:36.431 --> 00:25:38.215
+basically saying compare the actual
+
+00:25:38.215 --> 00:25:40.148
+answer against the expected answer and
+
+00:25:40.148 --> 00:25:42.883
+decide how factually correct it is.
+
+00:25:43.198 --> 00:25:45.730
+Okay? So in step one, you provided two
+
+00:25:45.730 --> 00:25:48.942
+things. First, which metric you want to
+
+00:25:48.942 --> 00:25:50.767
+calculate, and second, what is the
+
+00:25:50.767 --> 00:25:53.645
+high-level criteria to calculate it?
+
+00:25:55.028 --> 00:25:57.177
+You said to calculate correctness based
+
+00:25:57.177 --> 00:26:00.527
+on factuality. Now, G-Eval starts its
+
+00:26:00.527 --> 00:26:04.203
+work from here. So what does G-Eval do?
+
+00:26:04.344 --> 00:26:08.200
+It brings in an LLM judge. Generally,
+
+00:26:08.200 --> 00:26:11.370
+this judge is your GPT-4 model. The
+
+00:26:11.370 --> 00:26:13.572
+paper states that G-Eval gives the best
+
+00:26:13.572 --> 00:26:20.934
+results with the GPT-4 model. Okay? So
+
+00:26:20.934 --> 00:26:23.258
+it brings in GPT-4 and first gives it a
+
+00:26:23.258 --> 00:26:25.466
+task to use CoT, or Chain of Thought,
+
+00:26:25.466 --> 00:26:27.210
+to convert this criteria into
+
+00:26:27.210 --> 00:26:35.865
+evaluation steps. Basically, this
+
+00:26:35.865 --> 00:26:42.566
+criteria...Convert it into four to five
+
+00:26:42.566 --> 00:26:44.457
+exact steps in a way that you could say
+
+00:26:44.457 --> 00:26:49.073
+we are now creating a rulebook. We are
+
+00:26:49.073 --> 00:26:50.882
+creating a constitution on how we will
+
+00:26:50.882 --> 00:26:57.348
+measure correctness. Okay? So as soon
+
+00:26:57.348 --> 00:26:59.276
+as you have this constitution, all the
+
+00:26:59.276 --> 00:27:01.253
+evaluation you do afterward is based on
+
+00:27:01.253 --> 00:27:08.181
+this constitution and this rulebook. So
+
+00:27:08.181 --> 00:27:09.674
+this is the first thing that is
+
+00:27:09.674 --> 00:27:11.495
+different here from a normal "LLM as a
+
+00:27:11.495 --> 00:27:13.082
+judge," that you get a high-level
+
+00:27:13.082 --> 00:27:14.902
+criteria from the programmer/evaluator
+
+00:27:14.902 --> 00:27:16.676
+and you are breaking it down with the
+
+00:27:16.676 --> 00:27:20.337
+help of CoT. What is CoT? Thinking
+
+00:27:20.337 --> 00:27:22.448
+step-by-step. I have taught you any
+
+00:27:22.448 --> 00:27:25.131
+given problem. I guess when I taught
+
+00:27:25.131 --> 00:27:26.478
+you a little bit about the ReAct
+
+00:27:26.478 --> 00:27:29.673
+pattern. I guess in the LangChain
+
+00:27:29.673 --> 00:27:31.428
+playlist, I told you there that Chain
+
+00:27:31.428 --> 00:27:33.044
+of Thought prompting breaks down a
+
+00:27:33.044 --> 00:27:36.511
+given problem into steps. So that is
+
+00:27:36.511 --> 00:27:38.519
+what we are doing here, breaking down a
+
+00:27:38.519 --> 00:27:40.226
+high-level criteria into multiple
+
+00:27:40.226 --> 00:27:43.602
+evaluation steps. And then we use those
+
+00:27:43.602 --> 00:27:45.531
+evaluation steps to actually calculate
+
+00:27:45.531 --> 00:27:48.155
+correctness. Okay? So that was the
+
+00:27:48.155 --> 00:27:51.162
+second step. What do we do after that?
+
+00:27:51.800 --> 00:27:53.916
+Once we have these evaluation steps, we
+
+00:27:53.916 --> 00:27:57.624
+then create a system prompt. Let's
+
+00:27:57.624 --> 00:27:59.422
+create a system prompt. That system
+
+00:27:59.422 --> 00:28:01.882
+prompt looks something like this. Uh,
+
+00:28:01.882 --> 00:28:05.753
+it's right here. Look, this is an
+
+00:28:05.753 --> 00:28:10.600
+example G-Eval system prompt. Okay? It
+
+00:28:10.600 --> 00:28:12.261
+says here, "You are an evaluator
+
+00:28:12.261 --> 00:28:13.771
+scoring the correctness of an
+
+00:28:13.771 --> 00:28:16.252
+AI-generated answer.""You will judge
+
+00:28:16.252 --> 00:28:18.029
+the actual output against the expected
+
+00:28:18.029 --> 00:28:20.127
+output." Now, we are providing both of
+
+00:28:20.127 --> 00:28:22.086
+these things using the evaluation steps
+
+00:28:22.086 --> 00:28:24.186
+below. Now, where did these evaluation
+
+00:28:24.186 --> 00:28:27.277
+steps come from? We broke down our
+
+00:28:27.277 --> 00:28:29.333
+criteria through CoT, and we got these
+
+00:28:29.333 --> 00:28:32.981
+evaluation steps. Okay? Look here, it
+
+00:28:32.981 --> 00:28:34.895
+says, "Compare only the factual claims
+
+00:28:34.895 --> 00:28:36.515
+in the actual output against the
+
+00:28:36.515 --> 00:28:38.873
+expected output.""A claim is wrong only
+
+00:28:38.873 --> 00:28:40.805
+if it contradicts the expected output
+
+00:28:40.805 --> 00:28:44.963
+or is factually false.""A factually
+
+00:28:44.963 --> 00:28:46.799
+accurate answer scores high even if
+
+00:28:46.799 --> 00:28:48.839
+it's shorter or covers fewer points; do
+
+00:28:48.839 --> 00:28:50.573
+not deduct for brevity or omitted
+
+00:28:50.573 --> 00:28:52.511
+points; only wrong statements count,"
+
+00:28:52.511 --> 00:28:54.449
+and point number five is, "additional
+
+00:28:54.449 --> 00:28:56.336
+correct information must never lower
+
+00:28:56.336 --> 00:29:00.818
+the score." So, basically, we defined a
+
+00:29:00.818 --> 00:29:03.032
+high-level criterion a bit more tightly
+
+00:29:03.032 --> 00:29:06.565
+. Don't you think this will solve our
+
+00:29:06.565 --> 00:29:09.510
+first problem? Remember what I told you
+
+00:29:09.510 --> 00:29:11.860
+the first problem was? Did I write it
+
+00:29:11.860 --> 00:29:13.922
+down anywhere? I said there is variance
+
+00:29:13.922 --> 00:29:16.645
+in the score, right? One reason for
+
+00:29:16.645 --> 00:29:18.476
+that is that in every subsequent LLM
+
+00:29:18.476 --> 00:29:20.307
+call, we are defining this criterion
+
+00:29:20.307 --> 00:29:21.742
+differently or perceiving it
+
+00:29:21.742 --> 00:29:24.319
+differently. Which is why there is
+
+00:29:24.319 --> 00:29:27.403
+variance in the score. So, as soon as
+
+00:29:27.403 --> 00:29:29.401
+you, rather than having a high-level
+
+00:29:29.401 --> 00:29:31.507
+criterion, convert it into a four-five
+
+00:29:31.507 --> 00:29:33.505
+set of bullet points, a constitution
+
+00:29:33.505 --> 00:29:36.969
+rule book. Then suddenly, it becomes
+
+00:29:36.969 --> 00:29:39.722
+more deterministic compared to before.
+
+00:29:39.722 --> 00:29:41.648
+Now we haven't left any scope for it to
+
+00:29:41.648 --> 00:29:43.941
+use its own brain. Just follow what we
+
+00:29:43.941 --> 00:29:45.539
+are saying. That is what we are telling
+
+00:29:45.539 --> 00:29:48.415
+it. Okay? After that, we also provided
+
+00:29:48.415 --> 00:29:50.476
+a scoring rubric below, saying if the
+
+00:29:50.476 --> 00:29:52.538
+answer is like this, score it nine to
+
+00:29:52.538 --> 00:29:55.077
+ten. If the answer is like this, score
+
+00:29:55.077 --> 00:29:57.198
+it five to eight. If the answer is like
+
+00:29:57.198 --> 00:29:59.303
+this, score it zero to four. Basically,
+
+00:29:59.303 --> 00:30:01.087
+I am guiding it even more on how the
+
+00:30:01.087 --> 00:30:02.983
+scoring should be done. And here, we
+
+00:30:02.983 --> 00:30:04.899
+provided our question. Provided the
+
+00:30:04.899 --> 00:30:06.852
+expected output. Provided the actual
+
+00:30:06.852 --> 00:30:08.585
+output. And we gave this statement
+
+00:30:08.585 --> 00:30:11.938
+separately. So, in step number three,
+
+00:30:11.938 --> 00:30:15.281
+we built a judge prompt. Is it clear up
+
+00:30:15.281 --> 00:30:18.143
+to here? Now comes the next innovation
+
+00:30:18.143 --> 00:30:21.021
+of G-Eval. If you remember, what were
+
+00:30:21.021 --> 00:30:23.786
+we saying earlier? Simply generate a
+
+00:30:23.786 --> 00:30:26.160
+score between zero and ten. It could be
+
+00:30:26.160 --> 00:30:28.183
+eight, it could be seven, it could be
+
+00:30:28.183 --> 00:30:30.169
+six. And because it was generating an
+
+00:30:30.169 --> 00:30:31.886
+integer, the chance of variance was
+
+00:30:31.886 --> 00:30:35.388
+very high. So what does G-Eval do? It
+
+00:30:35.388 --> 00:30:37.120
+solves this problem with the help of
+
+00:30:37.120 --> 00:30:40.478
+probability-weighted scores. Right? How
+
+00:30:40.478 --> 00:30:44.531
+does it work? Let me tell you. For this
+
+00:30:44.531 --> 00:30:46.345
+, you need to know how any LLM or
+
+00:30:46.345 --> 00:30:54.843
+transformer generates output. So, the
+
+00:30:54.843 --> 00:30:56.887
+final layer of your network has as many
+
+00:30:56.887 --> 00:31:05.077
+nodes as you have output tokens. Right?
+
+00:31:05.077 --> 00:31:07.599
+So, let's assume you have 10,000 output
+
+00:31:07.599 --> 00:31:11.557
+tokens. It will contain everything. All
+
+00:31:11.557 --> 00:31:14.369
+the words, all the digits, everything.
+
+00:31:14.369 --> 00:31:17.694
+And what will your model do? Based on
+
+00:31:17.694 --> 00:31:19.729
+the input, it will assign a probability
+
+00:31:19.729 --> 00:31:24.409
+to each token. Suppose this token is "
+
+00:31:24.409 --> 00:31:26.967
+is", this is "the", this is "zero",
+
+00:31:26.967 --> 00:31:31.432
+this is "hello". Basically, there are
+
+00:31:31.432 --> 00:31:33.571
+many such tokens, and your LLM assigns
+
+00:31:33.571 --> 00:31:38.474
+a probability to each one. Suppose it
+
+00:31:38.474 --> 00:31:41.537
+assigned a probability of 0.61 to this,
+
+00:31:41.537 --> 00:31:50.109
+0.31 to this...In this way, you assign
+
+00:31:50.109 --> 00:31:51.924
+probabilities to tokens, and the one
+
+00:31:51.924 --> 00:31:53.887
+with the highest probability is printed
+
+00:31:53.887 --> 00:31:59.017
+in that particular cell. Then it gets
+
+00:31:59.017 --> 00:32:00.826
+added to the input, and the entire
+
+00:32:00.826 --> 00:32:03.255
+process repeats. Then there are output
+
+00:32:03.255 --> 00:32:05.087
+probabilities for all tokens. The one
+
+00:32:05.087 --> 00:32:06.945
+with the maximum value is the word that
+
+00:32:06.945 --> 00:32:09.111
+comes out next. So this is
+
+00:32:09.111 --> 00:32:11.552
+auto-regressive, right? What do you
+
+00:32:11.552 --> 00:32:14.323
+call it? What's the term? It's called
+
+00:32:14.323 --> 00:32:17.516
+an auto-regressive manner, right? Your
+
+00:32:17.516 --> 00:32:18.748
+output gets printed in an
+
+00:32:18.748 --> 00:32:22.388
+auto-regressive manner. Now, just think
+
+00:32:22.388 --> 00:32:27.900
+, if my prompt tells me this. If my
+
+00:32:27.900 --> 00:32:30.143
+prompt tells me, "Give me a score from
+
+00:32:30.143 --> 00:32:39.347
+0 to 10, analyze this whole thing and
+
+00:32:39.347 --> 00:32:41.417
+then assign me a score between 0 and 10
+
+00:32:41.417 --> 00:32:43.486
+," then obviously, even though we have
+
+00:32:43.486 --> 00:32:45.449
+10,000 tokens, which tokens will get
+
+00:32:45.449 --> 00:32:52.821
+the highest probabilities? Just think
+
+00:32:52.821 --> 00:32:56.164
+about these tokens from 0, 1, 2, 3, up
+
+00:32:56.164 --> 00:33:00.942
+to 10. I have 10,000 tokens. We are
+
+00:33:00.942 --> 00:33:02.946
+assigning a probability to every output
+
+00:33:02.946 --> 00:33:05.117
+token. But since my prompt is
+
+00:33:05.117 --> 00:33:06.679
+explicitly telling me that I need to
+
+00:33:06.679 --> 00:33:09.036
+provide a number in the output. Between
+
+00:33:09.036 --> 00:33:13.290
+0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10. Then
+
+00:33:13.290 --> 00:33:15.067
+obviously, the larger probabilities
+
+00:33:15.067 --> 00:33:17.762
+will be assigned to these numbers. Is
+
+00:33:17.762 --> 00:33:20.424
+this point clear? And the other words
+
+00:33:20.424 --> 00:33:22.133
+like "is", "the", etc., will be
+
+00:33:22.133 --> 00:33:24.755
+assigned lower probabilities. Is the
+
+00:33:24.755 --> 00:33:28.236
+point clear up to here? Now, for a
+
+00:33:28.236 --> 00:33:30.894
+moment, let's assume 0 was assigned 0.3
+
+00:33:30.894 --> 00:33:33.552
+, 1 was assigned 0.4, 2 was assigned...
+
+00:33:33.552 --> 00:33:36.005
+well, that can't happen because the
+
+00:33:36.005 --> 00:33:41.073
+total must be one. Let's assume in this
+
+00:33:41.073 --> 00:33:42.826
+way we have assigned a probability to
+
+00:33:42.826 --> 00:33:45.505
+each digit. Somewhere below there will
+
+00:33:45.505 --> 00:33:47.184
+be the word 'with'. This is also a
+
+00:33:47.184 --> 00:33:48.971
+token. So it will be assigned a very
+
+00:33:48.971 --> 00:33:50.848
+low probability. Because this cannot be
+
+00:33:50.848 --> 00:33:53.224
+the output. For the prompt we have
+
+00:33:53.224 --> 00:33:56.001
+given, the output can never be 'with'.
+
+00:33:56.001 --> 00:33:59.780
+It will have to be some number. So now
+
+00:33:59.780 --> 00:34:04.765
+what we will do is extract the top-k
+
+00:34:04.765 --> 00:34:07.019
+tokens from this. Because we cannot
+
+00:34:07.019 --> 00:34:09.177
+extract 10,000 tokens. It would be too
+
+00:34:09.177 --> 00:34:11.999
+much compute. So ideally any LLM
+
+00:34:11.999 --> 00:34:13.926
+assigns or allows you to see the
+
+00:34:13.926 --> 00:34:17.935
+probabilities of top-k. Let's assume
+
+00:34:17.935 --> 00:34:19.596
+for a while that we are extracting
+
+00:34:19.596 --> 00:34:22.139
+probabilities for the top five tokens.
+
+00:34:22.139 --> 00:34:25.342
+Okay? And suppose those top five tokens
+
+00:34:25.342 --> 00:34:28.044
+for the current prompt are these. 8, 7,
+
+00:34:28.044 --> 00:34:30.679
+9, and by mistake 'the' also appeared
+
+00:34:30.679 --> 00:34:33.211
+and this colon also appeared. And
+
+00:34:33.211 --> 00:34:35.033
+against every token there is a token
+
+00:34:35.033 --> 00:34:37.880
+probability. So for eight it is 70. For
+
+00:34:37.880 --> 00:34:41.071
+seven it is 20. For nine it is 0.05.
+
+00:34:41.071 --> 00:34:44.037
+For 'the' it is 0.01. For the colon it
+
+00:34:44.037 --> 00:34:47.672
+is there. Okay? Now what will you do?
+
+00:34:47.847 --> 00:34:49.666
+First of all, you will ignore the
+
+00:34:49.666 --> 00:34:53.054
+non-numerical tokens. Because obviously
+
+00:34:53.054 --> 00:34:55.384
+it does not matter. Numerical tokens
+
+00:34:55.384 --> 00:34:58.540
+are what matter. So now you have left
+
+00:34:58.540 --> 00:35:00.564
+with eight and its score, seven and its
+
+00:35:00.564 --> 00:35:04.305
+score, nine and its score. Now if you
+
+00:35:04.305 --> 00:35:06.243
+add these three, obviously it will not
+
+00:35:06.243 --> 00:35:09.563
+be equal to one. Because we have left
+
+00:35:09.563 --> 00:35:12.475
+out many tokens. So we have only three
+
+00:35:12.475 --> 00:35:14.040
+tokens left and how much is their
+
+00:35:14.040 --> 00:35:17.110
+addition? 0.95, so first you will
+
+00:35:17.110 --> 00:35:19.731
+normalize this. Meaning it should be
+
+00:35:19.731 --> 00:35:21.510
+such that the sum of these three tokens
+
+00:35:21.510 --> 00:35:23.907
+'probabilities should be one. So what
+
+00:35:23.907 --> 00:35:26.493
+is the way to do this? We will divide
+
+00:35:26.493 --> 00:35:29.988
+all three probabilities by 0.95, so
+
+00:35:29.988 --> 00:35:33.678
+0.70 becomes 0.73, 0.20 becomes 0.21,
+
+00:35:33.678 --> 00:35:37.067
+and 0.05 becomes 0.0526. I guess it is
+
+00:35:37.067 --> 00:35:38.547
+clear up to here. So I have the
+
+00:35:38.547 --> 00:35:40.170
+probability for eight. I have the
+
+00:35:40.170 --> 00:35:41.777
+probability for nine. I have the
+
+00:35:41.777 --> 00:35:43.683
+probability for seven. Now what will I
+
+00:35:43.683 --> 00:35:46.363
+do? Rather than using these
+
+00:35:46.363 --> 00:35:47.871
+probabilities directly, I will
+
+00:35:47.871 --> 00:35:51.159
+calculate a weighted average. So what I
+
+00:35:51.159 --> 00:35:53.840
+will do is, I will multiply eight by
+
+00:35:53.840 --> 00:35:55.970
+0.73. I will multiply seven by its
+
+00:35:55.970 --> 00:35:58.009
+probability. I will multiply nine by
+
+00:35:58.009 --> 00:36:00.169
+its probability. I will get these
+
+00:36:00.169 --> 00:36:03.152
+numbers and I will add them up. And now
+
+00:36:03.152 --> 00:36:07.445
+my answer is 7.84. If we simply took
+
+00:36:07.445 --> 00:36:09.050
+the maximum token, which is what
+
+00:36:09.050 --> 00:36:10.849
+happens normally, then what would my
+
+00:36:10.849 --> 00:36:13.213
+output be? Tell me quickly guys. Look
+
+00:36:13.213 --> 00:36:15.980
+at this thing. If these were our output
+
+00:36:15.980 --> 00:36:18.675
+tokens, what would our output print?
+
+00:36:18.738 --> 00:36:22.573
+Think and tell me quickly. In a normal
+
+00:36:22.573 --> 00:36:24.265
+setup, if instead of taking log
+
+00:36:24.265 --> 00:36:26.274
+probabilities, we extracted an output
+
+00:36:26.274 --> 00:36:28.178
+and printed the actual token value,
+
+00:36:28.178 --> 00:36:33.357
+what would our output be? Eight.
+
+00:36:33.357 --> 00:36:36.332
+Obviously, eight. Why? Because out of
+
+00:36:36.332 --> 00:36:38.273
+all the 100 tokens, which one did my
+
+00:36:38.273 --> 00:36:40.320
+model assign the highest probability to
+
+00:36:40.320 --> 00:36:43.893
+? Eight. So we would directly say that
+
+00:36:43.893 --> 00:36:45.567
+the correctness score of this question
+
+00:36:45.567 --> 00:36:48.969
+is eight. But we said no, we are not
+
+00:36:48.969 --> 00:36:52.468
+going to take eight. We will also see
+
+00:36:52.468 --> 00:36:55.710
+how sure you were about seven. How sure
+
+00:36:55.710 --> 00:36:57.303
+you were about nine and how sure you
+
+00:36:57.303 --> 00:37:00.465
+were about eight. And we will factor in
+
+00:37:00.465 --> 00:37:03.216
+all three to calculate a score. That
+
+00:37:03.216 --> 00:37:08.539
+score is 7.84. And because we are using
+
+00:37:08.539 --> 00:37:12.554
+this weighted technique. In every next
+
+00:37:12.554 --> 00:37:14.425
+run, your number won't jump from six to
+
+00:37:14.425 --> 00:37:16.250
+eight like that, because we are taking
+
+00:37:16.250 --> 00:37:20.159
+a weighted average. So once it is 7.84,
+
+00:37:20.159 --> 00:37:23.189
+it won't vary too much the next time.
+
+00:37:23.189 --> 00:37:26.773
+It will go to 7.4 or 7.9. But it won't
+
+00:37:26.773 --> 00:37:29.060
+jump from six to eight. Are you getting
+
+00:37:29.060 --> 00:37:33.716
+my point? So, the problem we had with
+
+00:37:33.716 --> 00:37:35.452
+our LLM-as-a-judge setup is being
+
+00:37:35.452 --> 00:37:37.342
+solved here by simply not taking the
+
+00:37:37.342 --> 00:37:39.078
+output and instead taking the log
+
+00:37:39.078 --> 00:37:43.856
+probabilities. This is the main
+
+00:37:43.856 --> 00:37:47.360
+innovation of G-Eval. And once you have
+
+00:37:47.360 --> 00:37:48.896
+this number, you divide it by 10
+
+00:37:48.896 --> 00:37:50.572
+because you always want to keep the
+
+00:37:50.572 --> 00:37:54.291
+output between zero and one. Suppose it
+
+00:37:54.291 --> 00:37:56.800
+comes to 0.784, and then you have a
+
+00:37:56.800 --> 00:37:59.309
+threshold, as we have kept in every
+
+00:37:59.309 --> 00:38:03.384
+metric so far, 0.7. So, if it is more
+
+00:38:03.384 --> 00:38:05.466
+than 0.7, we consider it a pass,
+
+00:38:05.466 --> 00:38:07.989
+meaning yes, this answer is correct; if
+
+00:38:07.989 --> 00:38:10.450
+it is below 0.7, we consider it a fail
+
+00:38:10.450 --> 00:38:14.023
+and say the answer is incorrect. Let me
+
+00:38:14.023 --> 00:38:16.189
+revise this. Let me revise this. What
+
+00:38:16.189 --> 00:38:19.157
+are we doing in the whole thing? G-Eval
+
+00:38:19.157 --> 00:38:24.269
+has two main innovations. The first
+
+00:38:24.269 --> 00:38:25.781
+innovation is that it converts
+
+00:38:25.781 --> 00:38:27.537
+high-level criteria into evaluation
+
+00:38:27.537 --> 00:38:31.690
+steps with the help of CoT. So, where
+
+00:38:31.690 --> 00:38:33.647
+previously we were only sending one
+
+00:38:33.647 --> 00:38:36.525
+criterion in the system prompt. Instead
+
+00:38:36.525 --> 00:38:38.101
+of that, now we are creating and
+
+00:38:38.101 --> 00:38:41.753
+sending a whole rulebook. So, in every
+
+00:38:41.753 --> 00:38:44.182
+next API call, my LLM has more clarity
+
+00:38:44.182 --> 00:38:47.740
+on what it needs to do. We are giving
+
+00:38:47.740 --> 00:38:49.876
+it less scope to overthink. Due to
+
+00:38:49.876 --> 00:38:51.527
+which, there is more deterministic
+
+00:38:51.527 --> 00:38:53.904
+behavior in the system. If I leave it
+
+00:38:53.904 --> 00:38:55.725
+to the LLM to think too much, it might
+
+00:38:55.725 --> 00:38:58.177
+do something different every next time.
+
+00:38:58.177 --> 00:38:59.976
+I don't want that because it introduces
+
+00:38:59.976 --> 00:39:03.195
+variance. This is the first innovation.
+
+00:39:03.394 --> 00:39:05.684
+For the second innovation, when I need
+
+00:39:05.684 --> 00:39:08.033
+output, I don't just extract 7, 8, or 9
+
+00:39:08.033 --> 00:39:11.291
+based on what it says. I do not extract
+
+00:39:11.291 --> 00:39:13.577
+the token value. Instead, I calculate
+
+00:39:13.577 --> 00:39:16.099
+log probabilities. Friends, if I have
+
+00:39:16.099 --> 00:39:18.362
+10,000 tokens. I will take the top five
+
+00:39:18.362 --> 00:39:20.652
+tokens among them. I will capture their
+
+00:39:20.652 --> 00:39:22.867
+probabilities. I will calculate their
+
+00:39:22.867 --> 00:39:24.619
+weighted average after normalizing and
+
+00:39:24.619 --> 00:39:26.371
+take that score rather than taking the
+
+00:39:26.371 --> 00:39:28.370
+token directly. What does this result
+
+00:39:28.370 --> 00:39:30.786
+in? My scores remain stable in every
+
+00:39:30.786 --> 00:39:33.774
+subsequent evaluation run. Because we
+
+00:39:33.774 --> 00:39:35.616
+calculated it using the weighted
+
+00:39:35.616 --> 00:39:37.514
+average method rather than simply
+
+00:39:37.514 --> 00:39:41.712
+taking 8, 6, or 7 as output. So these
+
+00:39:41.712 --> 00:39:43.810
+are the two main innovations in G-Eval,
+
+00:39:43.810 --> 00:39:45.698
+which is why G-Eval beats all other
+
+00:39:45.698 --> 00:39:50.219
+metrics. Use LLM as a judge normally
+
+00:39:50.219 --> 00:39:53.535
+versus using G-Eval. You will see that
+
+00:39:53.535 --> 00:39:55.996
+G-Eval mostly gives you better results.
+
+00:39:55.996 --> 00:39:58.895
+It's a better evaluation technique. And
+
+00:39:58.895 --> 00:40:00.846
+exactly this point is explained in this
+
+00:40:00.846 --> 00:40:04.280
+paper. If you look here, exactly this
+
+00:40:04.280 --> 00:40:07.254
+point is described. What I just
+
+00:40:07.254 --> 00:40:09.053
+discussed is the same weighted sum
+
+00:40:09.053 --> 00:40:10.800
+score point: what probability was
+
+00:40:10.800 --> 00:40:13.245
+assigned to 1? How much was assigned to
+
+00:40:13.245 --> 00:40:15.333
+2? How much was assigned to 3? Now, if
+
+00:40:15.333 --> 00:40:17.309
+we used standard token usage, the
+
+00:40:17.309 --> 00:40:19.373
+output would be 3. But due to the
+
+00:40:19.373 --> 00:40:22.066
+weighting, the output is 2.59. So that
+
+00:40:22.066 --> 00:40:24.490
+jumping around will be reduced. So, is
+
+00:40:24.490 --> 00:40:27.437
+this discussion clear, guys? What
+
+00:40:27.437 --> 00:40:30.056
+G-Eval is and how it works. Let's come
+
+00:40:30.056 --> 00:40:33.550
+back to the structure. If we trace back
+
+00:40:33.550 --> 00:40:36.644
+the entire discussion. We started by
+
+00:40:36.644 --> 00:40:38.230
+noting that we had only studied
+
+00:40:38.230 --> 00:40:41.065
+count-based metrics so far. But some
+
+00:40:41.065 --> 00:40:43.536
+metrics do not depend on counts. They
+
+00:40:43.536 --> 00:40:45.935
+depend on judgment. So, for that, we
+
+00:40:45.935 --> 00:40:47.754
+need to use the LLM-as-a-judge
+
+00:40:47.754 --> 00:40:50.126
+technique. But what is the biggest flaw
+
+00:40:50.126 --> 00:40:52.529
+of the LLM-as-a-judge technique? That
+
+00:40:52.529 --> 00:40:54.522
+scores vary significantly from one run
+
+00:40:54.522 --> 00:40:56.208
+to another. And there are two reasons
+
+00:40:56.208 --> 00:40:57.780
+for that. First, you provide a
+
+00:40:57.780 --> 00:40:59.878
+high-level criterion. The LLM applies
+
+00:40:59.878 --> 00:41:01.722
+its own logic to it. One time it will
+
+00:41:01.722 --> 00:41:03.157
+think one way, the next time it will
+
+00:41:03.157 --> 00:41:04.833
+think differently. The output scores
+
+00:41:04.833 --> 00:41:06.718
+will vary a lot. The second reason is
+
+00:41:06.718 --> 00:41:08.487
+we take its word directly if it says
+
+00:41:08.487 --> 00:41:11.703
+the score is 8. We just accept it. We
+
+00:41:11.703 --> 00:41:13.622
+are solving both these problems through
+
+00:41:13.622 --> 00:41:16.025
+G-Eval. We are breaking it down with
+
+00:41:16.025 --> 00:41:18.906
+CoT. Your high-level criteria into
+
+00:41:18.906 --> 00:41:22.390
+proper reasoning steps. I am sorry.
+
+00:41:22.554 --> 00:41:24.454
+Sorry, in the evaluation steps, and
+
+00:41:24.454 --> 00:41:26.408
+second, rather than taking the token
+
+00:41:26.408 --> 00:41:28.098
+value directly, we are taking a
+
+00:41:28.098 --> 00:41:30.052
+weighted score of log probabilities,
+
+00:41:30.052 --> 00:41:32.111
+which is why we are getting stable and
+
+00:41:32.111 --> 00:41:33.853
+reliable results across multiple
+
+00:41:33.853 --> 00:41:35.701
+evaluation runs; that is the whole
+
+00:41:35.701 --> 00:41:38.965
+discussion we have had so far. In
+
+00:41:38.965 --> 00:41:40.804
+today's session, we will extract all
+
+00:41:40.804 --> 00:41:43.381
+three metrics using this technique. We
+
+00:41:43.381 --> 00:41:44.995
+will extract them with the help of
+
+00:41:44.995 --> 00:41:47.245
+G-Eval. G-Eval is actually a very
+
+00:41:47.245 --> 00:41:49.548
+simple thing. It only does two things
+
+00:41:49.548 --> 00:41:54.701
+differently. First, it breaks down your
+
+00:41:54.701 --> 00:41:56.712
+criteria into evaluation steps and a
+
+00:41:56.712 --> 00:41:58.832
+rubric, and second, rather than taking
+
+00:41:58.832 --> 00:42:00.898
+tokens as a score, we take a weighted
+
+00:42:00.898 --> 00:42:05.831
+score of log probabilities. That's it.
+
+00:42:05.831 --> 00:42:07.743
+These are the only two core innovations
+
+00:42:07.743 --> 00:42:10.419
+of G-Eval, there is nothing else in it.
+
+00:42:10.419 --> 00:42:12.091
+G-Eval is a way to improve
+
+00:42:12.091 --> 00:42:16.112
+LLM-as-a-judge. That is the answer. If
+
+00:42:16.112 --> 00:42:18.395
+someone asks you why G-Eval is special?
+
+00:42:18.395 --> 00:42:20.676
+Is there anything particularly new? No,
+
+00:42:20.676 --> 00:42:24.477
+this is also just LLM-as-a-judge. But
+
+00:42:24.477 --> 00:42:26.092
+there are two core innovations that I
+
+00:42:26.092 --> 00:42:31.095
+told you about. That's it, guys. Either
+
+00:42:31.095 --> 00:42:32.640
+give me assurance that you have
+
+00:42:32.640 --> 00:42:37.277
+understood, or ask questions. I really
+
+00:42:37.277 --> 00:42:38.961
+don't want you to be in class and be
+
+00:42:38.961 --> 00:42:42.202
+clueless. Let me quickly show you one
+
+00:42:42.202 --> 00:42:47.155
+more thing. This is your DeepEval
+
+00:42:47.155 --> 00:42:51.971
+library implementation for G-Eval. Okay
+
+00:42:51.971 --> 00:42:53.750
+? You could have done all this work
+
+00:42:53.750 --> 00:42:55.553
+manually as well. But the DeepEval
+
+00:42:55.553 --> 00:42:57.260
+library said that they are providing
+
+00:42:57.260 --> 00:42:59.236
+the G-Eval implementation for you. You
+
+00:42:59.236 --> 00:43:01.159
+can use it whenever you want. How to
+
+00:43:01.159 --> 00:43:03.606
+use it? Look, there's no need to
+
+00:43:03.606 --> 00:43:06.509
+discuss this part much here. We are
+
+00:43:06.509 --> 00:43:08.954
+importing the libraries. You have
+
+00:43:08.954 --> 00:43:10.769
+probably seen this part multiple times
+
+00:43:10.769 --> 00:43:13.019
+as well. Where we create an LLM test
+
+00:43:13.019 --> 00:43:15.698
+case. So, here we have provided our
+
+00:43:15.698 --> 00:43:17.693
+input, actual output, and expected
+
+00:43:17.693 --> 00:43:22.061
+output. The real thing is here. What we
+
+00:43:22.061 --> 00:43:24.016
+were doing until now was using built-in
+
+00:43:24.016 --> 00:43:28.878
+metrics. Like recall, precision; those
+
+00:43:28.878 --> 00:43:32.402
+were built-in metrics. But for
+
+00:43:32.402 --> 00:43:34.151
+correctness, there is no built-in
+
+00:43:34.151 --> 00:43:38.319
+metric in DeepEval. So, for this, we
+
+00:43:38.319 --> 00:43:41.524
+are using G-Eval. See, we created an
+
+00:43:41.524 --> 00:43:43.606
+object of the G-Eval class, and look at
+
+00:43:43.606 --> 00:43:46.663
+what we are providing there. We are
+
+00:43:46.663 --> 00:43:48.404
+providing a name, which lets us know
+
+00:43:48.404 --> 00:43:52.052
+what this metric is. It is correctness.
+
+00:43:52.052 --> 00:43:53.729
+After that, we are providing our
+
+00:43:53.729 --> 00:43:55.873
+high-level criteria. This is exactly
+
+00:43:55.873 --> 00:43:58.580
+step one that I told you about. You
+
+00:43:58.580 --> 00:44:00.528
+provide a name and you provide criteria
+
+00:44:00.528 --> 00:44:02.748
+. So, you have provided these two
+
+00:44:02.748 --> 00:44:07.332
+things here. Okay? Third, you are
+
+00:44:07.332 --> 00:44:09.279
+specifying which input question, its
+
+00:44:09.279 --> 00:44:11.172
+answer, and its expected answer you
+
+00:44:11.172 --> 00:44:15.451
+need to work on. And we are extracting
+
+00:44:15.451 --> 00:44:17.413
+those from here. We are extracting them
+
+00:44:17.413 --> 00:44:19.036
+from here. This same thing is being
+
+00:44:19.036 --> 00:44:21.273
+passed here. Okay? And besides that, we
+
+00:44:21.273 --> 00:44:24.004
+are specifying a model. GPT-4o mini.
+
+00:44:24.004 --> 00:44:26.230
+You can use any other GPT-4 model here
+
+00:44:26.230 --> 00:44:27.997
+as well. And we are specifying a
+
+00:44:27.997 --> 00:44:29.852
+threshold. Why are we specifying a
+
+00:44:29.852 --> 00:44:32.135
+threshold? Because finally, the answer
+
+00:44:32.135 --> 00:44:33.941
+we get here will be compared against
+
+00:44:33.941 --> 00:44:35.797
+this threshold, and based on that, we
+
+00:44:35.797 --> 00:44:38.206
+will label it as true or false. We will
+
+00:44:38.206 --> 00:44:40.956
+say it passed or failed. You just need
+
+00:44:40.956 --> 00:44:42.791
+to define this, and while calling'
+
+00:44:42.791 --> 00:44:44.627
+evaluate ', you just need to pass'
+
+00:44:44.627 --> 00:44:47.576
+correctness 'in the metrics. And this
+
+00:44:47.576 --> 00:44:49.067
+correctness is being picked up from
+
+00:44:49.067 --> 00:44:50.567
+here. That's it. This is the
+
+00:44:50.567 --> 00:44:52.215
+implementation. You don't have to do
+
+00:44:52.215 --> 00:44:54.051
+anything else. And as soon as you run
+
+00:44:54.051 --> 00:44:55.577
+this code, what will DeepEval
+
+00:44:55.577 --> 00:44:59.592
+automatically do first? It will break
+
+00:44:59.592 --> 00:45:01.460
+down these criteria into evaluation
+
+00:45:01.460 --> 00:45:10.455
+steps. Then it will create a prompt. It
+
+00:45:10.455 --> 00:45:12.417
+will create this prompt and send it to
+
+00:45:12.417 --> 00:45:14.227
+this model, and from this model, we
+
+00:45:14.227 --> 00:45:16.138
+will extract the log probabilities of
+
+00:45:16.138 --> 00:45:21.855
+the top tokens. We will normalize those
+
+00:45:21.855 --> 00:45:23.768
+probabilities. We will calculate their
+
+00:45:23.768 --> 00:45:25.750
+weighted average. We will divide it by
+
+00:45:25.750 --> 00:45:28.074
+10. A number will come out. We will
+
+00:45:28.074 --> 00:45:30.408
+compare that number with 7. We will
+
+00:45:30.408 --> 00:45:31.931
+state whether it is true or false
+
+00:45:31.931 --> 00:45:33.723
+regarding this question—whether it is
+
+00:45:33.723 --> 00:45:35.649
+the correct answer or not. This is the
+
+00:45:35.649 --> 00:45:38.397
+entire flow. Still confused about when
+
+00:45:38.397 --> 00:45:41.506
+the weighted average is calculated? Let
+
+00:45:41.506 --> 00:45:46.612
+me tell you. Look, what are you doing?
+
+00:45:46.953 --> 00:45:51.522
+You have a question. Your RAG chatbot
+
+00:45:51.522 --> 00:45:53.257
+generated an answer for it, and you
+
+00:45:53.257 --> 00:45:57.605
+also have its correct answer. Where did
+
+00:45:57.605 --> 00:45:59.370
+the correct answer come from? It came
+
+00:45:59.370 --> 00:46:01.566
+from the golden dataset. You have these
+
+00:46:01.566 --> 00:46:05.325
+three things. Right? Now what did you
+
+00:46:05.325 --> 00:46:11.207
+do? You took these three things and
+
+00:46:11.207 --> 00:46:12.919
+created a criteria: check if this
+
+00:46:12.919 --> 00:46:14.883
+answer is correct based on factuality,
+
+00:46:14.883 --> 00:46:21.963
+given the reference answer. You gave
+
+00:46:21.963 --> 00:46:23.878
+this high-level criteria to an LLM
+
+00:46:23.878 --> 00:46:28.798
+judge. Now, what will the LLM judge do?
+
+00:46:28.798 --> 00:46:30.789
+It will break down this criteria into
+
+00:46:30.789 --> 00:46:33.282
+evaluation steps. Just as I showed you
+
+00:46:33.282 --> 00:46:36.804
+a little while ago. Then, once those
+
+00:46:36.804 --> 00:46:38.692
+evaluation steps are ready, it will
+
+00:46:38.692 --> 00:46:42.013
+create a judge prompt. What will be
+
+00:46:42.013 --> 00:46:46.879
+written in the judge prompt? It will
+
+00:46:46.879 --> 00:46:48.856
+say: look at this question, this answer
+
+00:46:48.856 --> 00:46:50.731
+, and this correct answer, and score
+
+00:46:50.731 --> 00:46:52.759
+whether this answer is correct based on
+
+00:46:52.759 --> 00:47:00.828
+these evaluation steps. So now, as this
+
+00:47:00.828 --> 00:47:03.118
+entire thing goes to GPT-4o, what is
+
+00:47:03.118 --> 00:47:08.154
+its job at this point? Simply to
+
+00:47:08.154 --> 00:47:10.739
+generate a number. Because I have told
+
+00:47:10.739 --> 00:47:13.119
+it exactly this. Score it between zero
+
+00:47:13.119 --> 00:47:16.283
+and 10. So it will either output eight,
+
+00:47:16.283 --> 00:47:18.621
+or output nine, or output 10. Simply
+
+00:47:18.621 --> 00:47:20.705
+think like this: if you had taken this
+
+00:47:20.705 --> 00:47:22.836
+entire prompt and put it into ChatGPT.
+
+00:47:22.836 --> 00:47:25.636
+I will give you an example. But again,
+
+00:47:25.636 --> 00:47:29.085
+I cannot give it. I don't have any
+
+00:47:29.085 --> 00:47:31.765
+question or answer here in this prompt.
+
+00:47:32.824 --> 00:47:34.796
+But let's say, you can understand that
+
+00:47:34.796 --> 00:47:36.718
+if I had taken this entire prompt and
+
+00:47:36.718 --> 00:47:38.740
+put it into ChatGPT, it would give me a
+
+00:47:38.740 --> 00:47:42.151
+number. Right? 8, 9, or 10, depending
+
+00:47:42.151 --> 00:47:44.969
+on how correct the answer is. But I
+
+00:47:44.969 --> 00:47:46.536
+don't want this number because this
+
+00:47:46.536 --> 00:47:48.999
+number is unreliable. Now, if I open
+
+00:47:48.999 --> 00:47:52.043
+another tab of ChatGPT. If I paste the
+
+00:47:52.043 --> 00:47:54.005
+same prompt there, it is possible that
+
+00:47:54.005 --> 00:47:55.966
+instead of eight, it prints nine or it
+
+00:47:55.966 --> 00:47:58.844
+prints 10. So, because I am simply
+
+00:47:58.844 --> 00:48:01.176
+asking it to print an integer value. So
+
+00:48:01.176 --> 00:48:03.531
+it can be a bit unsure, right? It could
+
+00:48:03.531 --> 00:48:05.302
+get confused between eight or nine from
+
+00:48:05.302 --> 00:48:07.590
+turn to turn. So that is why I am
+
+00:48:07.590 --> 00:48:10.159
+completely eliminating this. I am
+
+00:48:10.159 --> 00:48:11.762
+telling it not to print the score for
+
+00:48:11.762 --> 00:48:16.112
+me. You tell me how much probability
+
+00:48:16.112 --> 00:48:17.706
+you assigned to each token when you
+
+00:48:17.706 --> 00:48:21.911
+were calculating internally. You tell
+
+00:48:21.911 --> 00:48:23.657
+me how much probability you assigned to
+
+00:48:23.657 --> 00:48:25.909
+eight. How much probability you
+
+00:48:25.909 --> 00:48:28.328
+assigned to nine. How much probability
+
+00:48:28.328 --> 00:48:31.268
+you assigned to 10. And I am pulling
+
+00:48:31.268 --> 00:48:35.416
+those top five tokens. And I am
+
+00:48:35.416 --> 00:48:37.307
+normalizing the probability of those
+
+00:48:37.307 --> 00:48:40.826
+five tokens. And I am calculating their
+
+00:48:40.826 --> 00:48:43.058
+weighted average. And that weighted
+
+00:48:43.058 --> 00:48:46.092
+average is becoming my output. And I am
+
+00:48:46.092 --> 00:48:49.480
+doing this for every question. Guys,
+
+00:48:49.480 --> 00:48:51.693
+you know, right, that when LLMs print
+
+00:48:51.693 --> 00:48:53.732
+an answer, print a word, how is it
+
+00:48:53.732 --> 00:48:57.933
+being printed? An LLM has the
+
+00:48:57.933 --> 00:49:01.339
+capability at any point. It can print
+
+00:49:01.339 --> 00:49:03.844
+any word. It can print any word in the
+
+00:49:03.844 --> 00:49:06.223
+world. But why is it printing one
+
+00:49:06.223 --> 00:49:09.395
+particular word? Because out of all the
+
+00:49:09.395 --> 00:49:10.841
+words, that particular word's
+
+00:49:10.841 --> 00:49:14.653
+probability was the highest. That is
+
+00:49:14.653 --> 00:49:18.714
+why it selected that word. Right? So we
+
+00:49:18.714 --> 00:49:20.884
+are just going one step back. We are
+
+00:49:20.884 --> 00:49:22.793
+not asking it to generate. We are
+
+00:49:22.793 --> 00:49:25.595
+asking it to generate probabilities.
+
+00:49:25.707 --> 00:49:27.564
+Log probabilities, and we are using
+
+00:49:27.564 --> 00:49:29.369
+those log probabilities to get the
+
+00:49:29.369 --> 00:49:32.180
+output. Uh, I don't know if you'll
+
+00:49:32.180 --> 00:49:34.190
+understand this right now. Because it's
+
+00:49:34.190 --> 00:49:36.676
+a bit about how transformers generate.
+
+00:49:36.676 --> 00:49:38.336
+It is based on the auto-regressive
+
+00:49:38.336 --> 00:49:41.373
+behavior. So I am not really sure. Sir,
+
+00:49:41.373 --> 00:49:43.181
+what if we want to evaluate an LLM
+
+00:49:43.181 --> 00:49:45.144
+response based on specific guidelines
+
+00:49:45.144 --> 00:49:47.259
+but we do not have the expected answer?
+
+00:49:47.259 --> 00:49:49.728
+But what do you want to measure, Harry?
+
+00:49:49.728 --> 00:49:52.528
+It depends on that. What do you want to
+
+00:49:52.528 --> 00:49:56.173
+measure? Jitender, so do we use only
+
+00:49:56.173 --> 00:49:58.168
+these eval methods like DeepEval and
+
+00:49:58.168 --> 00:50:01.200
+G-Eval, or are there others too? See,
+
+00:50:01.200 --> 00:50:03.964
+you can simply use LLM as a judge. That
+
+00:50:03.964 --> 00:50:06.236
+will also work. But what's the problem?
+
+00:50:06.236 --> 00:50:09.275
+The score will jump around a lot. Ran
+
+00:50:09.275 --> 00:50:12.099
+it once and got 85. Ran it a second
+
+00:50:12.099 --> 00:50:14.223
+time and got 95. That's how it will be.
+
+00:50:14.223 --> 00:50:16.694
+You can do it. LLM as a judge directly.
+
+00:50:16.694 --> 00:50:18.595
+Are there other metrics in G-Eval apart
+
+00:50:18.595 --> 00:50:20.626
+from correctness? Absolutely, Ankush,
+
+00:50:20.626 --> 00:50:22.648
+as I told you, any metrics that are
+
+00:50:22.648 --> 00:50:26.651
+somewhat judgment-based. Correctness,
+
+00:50:26.651 --> 00:50:29.051
+completeness, style, your helpfulness,
+
+00:50:29.051 --> 00:50:33.515
+safety-related metrics. For all of
+
+00:50:33.515 --> 00:50:36.153
+these, you use G-Eval. Let me explain
+
+00:50:36.153 --> 00:50:38.505
+step-by-step what we are going to do.
+
+00:50:38.505 --> 00:50:40.659
+We need to measure correctness. Okay?
+
+00:50:40.659 --> 00:50:43.999
+What is correctness? Whether the answer
+
+00:50:43.999 --> 00:50:45.619
+produced by your RAG application is
+
+00:50:45.619 --> 00:50:48.827
+correct or not. Being correct means, is
+
+00:50:48.827 --> 00:50:50.721
+it correct in the eyes of the world?
+
+00:50:50.721 --> 00:50:52.409
+There are two important things. In
+
+00:50:52.409 --> 00:50:54.507
+terms of being correct. One is
+
+00:50:54.507 --> 00:50:57.114
+correctness, the other is faithfulness.
+
+00:50:57.114 --> 00:50:58.675
+There is a difference between the two.
+
+00:50:58.675 --> 00:51:00.561
+Can anyone tell me what faithfulness is
+
+00:51:00.561 --> 00:51:06.288
+? Let me tell you myself. Faithfulness
+
+00:51:06.288 --> 00:51:08.142
+is when your answer is grounded in the
+
+00:51:08.142 --> 00:51:10.044
+context, which basically means that the
+
+00:51:10.044 --> 00:51:11.803
+answer is extracted from the context
+
+00:51:11.803 --> 00:51:13.514
+that I, Nitish, have taught in this
+
+00:51:13.514 --> 00:51:20.123
+course. Correctness does not mean this.
+
+00:51:20.123 --> 00:51:21.896
+Correctness means that on a Google
+
+00:51:21.896 --> 00:51:23.923
+level, on a world level, factually that
+
+00:51:23.923 --> 00:51:28.932
+answer is correct. Okay? Your RAG
+
+00:51:28.932 --> 00:51:30.592
+application's answer should be both
+
+00:51:30.592 --> 00:51:35.546
+faithful and correct. There could be a
+
+00:51:35.546 --> 00:51:37.179
+possibility where it is not faithful
+
+00:51:37.179 --> 00:51:40.284
+but is correct. That means I taught
+
+00:51:40.284 --> 00:51:44.017
+something wrong. So, what did the LLM
+
+00:51:44.017 --> 00:51:46.793
+generator do? Instead of answering from
+
+00:51:46.793 --> 00:51:48.475
+the context, it answered from its own
+
+00:51:48.475 --> 00:51:51.534
+training knowledge. There could also be
+
+00:51:51.534 --> 00:51:52.992
+a situation where the answer is
+
+00:51:52.992 --> 00:51:55.367
+factually incorrect but faithful. I
+
+00:51:55.367 --> 00:51:56.877
+taught something wrong, and the
+
+00:51:56.877 --> 00:51:58.723
+generator gave you that exact answer.
+
+00:51:58.723 --> 00:52:00.289
+But that answer is actually wrong
+
+00:52:00.289 --> 00:52:01.901
+because I taught it incorrectly in
+
+00:52:01.901 --> 00:52:03.496
+class. And there could be a fourth
+
+00:52:03.496 --> 00:52:05.556
+possibility where both are wrong. It
+
+00:52:05.556 --> 00:52:07.313
+didn't pick up the context either. It
+
+00:52:07.313 --> 00:52:09.073
+hallucinated something, and what it
+
+00:52:09.073 --> 00:52:10.933
+hallucinated is also wrong. So these
+
+00:52:10.933 --> 00:52:13.856
+are the four possibilities. The ideal
+
+00:52:13.856 --> 00:52:15.662
+possibility is that your answer should
+
+00:52:15.662 --> 00:52:18.856
+be both correct and faithful. Okay? So,
+
+00:52:18.856 --> 00:52:20.923
+what needs to be done? Let me tell you
+
+00:52:20.923 --> 00:52:23.273
+step by step. First of all, you need a
+
+00:52:23.273 --> 00:52:25.739
+golden dataset. Just like I told you a
+
+00:52:25.739 --> 00:52:29.215
+while ago. This will have questions on
+
+00:52:29.215 --> 00:52:30.826
+one side and their correct answers on
+
+00:52:30.826 --> 00:52:34.947
+the other. Correct answers, again,
+
+00:52:34.947 --> 00:52:36.702
+doesn't mean what I taught in this
+
+00:52:36.702 --> 00:52:39.090
+course. Correct answers mean what is
+
+00:52:39.090 --> 00:52:41.098
+considered correct by the world. Who
+
+00:52:41.098 --> 00:52:45.812
+will create this dataset? Most likely a
+
+00:52:45.812 --> 00:52:47.413
+human expert who has significant
+
+00:52:47.413 --> 00:52:51.951
+knowledge of the subject. So, what did
+
+00:52:51.951 --> 00:52:54.522
+they do? They created a dataset of 15
+
+00:52:54.522 --> 00:52:58.084
+questions. I have this dataset. I will
+
+00:52:58.084 --> 00:53:00.762
+share it with you as well. I guess it's
+
+00:53:00.762 --> 00:53:03.707
+right here. If you go to' goldens 'in
+
+00:53:03.707 --> 00:53:06.505
+this repo, here is that dataset. It has
+
+00:53:06.505 --> 00:53:08.777
+15 questions. Once again, the question
+
+00:53:08.777 --> 00:53:11.163
+is written here. The ideal answer is
+
+00:53:11.163 --> 00:53:13.103
+written here. The question is written.
+
+00:53:13.103 --> 00:53:14.950
+The ideal answer is written. Along with
+
+00:53:14.950 --> 00:53:16.588
+it, it's mentioned which session this
+
+00:53:16.588 --> 00:53:18.439
+discussion took place in. I have 15
+
+00:53:18.439 --> 00:53:21.885
+such questions. Okay? What will you do
+
+00:53:21.885 --> 00:53:25.665
+after that? You will build an eval
+
+00:53:25.665 --> 00:53:30.344
+pipeline using G-Eval. And inside that
+
+00:53:30.344 --> 00:53:32.298
+G-Eval, you will basically write this
+
+00:53:32.298 --> 00:53:35.369
+code. This code, and that's it. That's
+
+00:53:35.369 --> 00:53:37.071
+all you need to do. I will show you how
+
+00:53:37.071 --> 00:53:38.695
+to do it quickly. You will understand
+
+00:53:38.695 --> 00:53:41.985
+it. It's very easy. First, what will I
+
+00:53:41.985 --> 00:53:47.374
+do? I will copy this and go to my code.
+
+00:53:49.040 --> 00:53:51.490
+This is our code. I will go to the'
+
+00:53:51.490 --> 00:53:54.699
+goldens 'folder. And I will create a
+
+00:53:54.699 --> 00:53:57.901
+new file here. What is the name of this
+
+00:53:57.901 --> 00:54:02.484
+file? Correct_n_s_goldens.json, and I
+
+00:54:02.484 --> 00:54:06.439
+will paste it here. So we have the
+
+00:54:06.439 --> 00:54:08.746
+golden dataset. What do we need to do
+
+00:54:08.746 --> 00:54:10.974
+after that? We need to create an eval
+
+00:54:10.974 --> 00:54:17.143
+file. Let's name this eval file
+
+00:54:17.143 --> 00:54:19.533
+eval_application.py, and I have already
+
+00:54:19.533 --> 00:54:26.341
+written the code for it. I'll paste it
+
+00:54:26.341 --> 00:54:29.231
+first, then explain it to you. This is
+
+00:54:29.231 --> 00:54:31.398
+the code, a very simple code. I will
+
+00:54:31.398 --> 00:54:33.572
+explain it line by line. Don't worry. I
+
+00:54:33.572 --> 00:54:35.274
+guess there is nothing to explain up to
+
+00:54:35.274 --> 00:54:38.456
+this point. The libraries are imported.
+
+00:54:38.467 --> 00:54:40.251
+Here we imported our golden dataset
+
+00:54:40.251 --> 00:54:42.960
+that we just created. This is our judge
+
+00:54:42.960 --> 00:54:45.963
+model. GPT-4o mini, and we have set the
+
+00:54:45.963 --> 00:54:48.300
+threshold for correctness to 0.7; any
+
+00:54:48.300 --> 00:54:50.637
+score below that will be considered a
+
+00:54:50.637 --> 00:54:54.274
+fail. Here we are opening our golden
+
+00:54:54.274 --> 00:54:57.325
+dataset. Here we are creating our RAG
+
+00:54:57.325 --> 00:55:00.610
+pipeline. Because we need to send the
+
+00:55:00.610 --> 00:55:02.072
+question to the RAG pipeline to
+
+00:55:02.072 --> 00:55:05.135
+generate the actual answer. Here we are
+
+00:55:05.135 --> 00:55:07.237
+running a loop. This loop will run 15
+
+00:55:07.237 --> 00:55:09.378
+times. Because we have 15 questions in
+
+00:55:09.378 --> 00:55:11.323
+our golden data set. What are we doing
+
+00:55:11.323 --> 00:55:14.234
+each time? We are sending the current
+
+00:55:14.234 --> 00:55:17.782
+question to our RAG pipeline. From that
+
+00:55:17.782 --> 00:55:20.533
+, we are getting a generated answer.
+
+00:55:21.188 --> 00:55:23.471
+The actual answer, not the ideal answer
+
+00:55:23.471 --> 00:55:26.501
+. And we are creating a test case every
+
+00:55:26.501 --> 00:55:29.006
+single time. Okay? And we are putting
+
+00:55:29.006 --> 00:55:31.175
+three things in the test case. Question
+
+00:55:31.175 --> 00:55:34.142
+, actual output, expected output. This
+
+00:55:34.142 --> 00:55:35.883
+is the exact same code we have been
+
+00:55:35.883 --> 00:55:38.033
+using until now. The new thing is right
+
+00:55:38.033 --> 00:55:41.137
+here. Look at what we are doing here.
+
+00:55:41.665 --> 00:55:43.319
+We created a new metric called
+
+00:55:43.319 --> 00:55:45.240
+correctness, which is a G-Eval type
+
+00:55:45.240 --> 00:55:49.178
+metric. We have given it the name "
+
+00:55:49.178 --> 00:55:52.762
+correctness" here. Okay? And what did
+
+00:55:52.762 --> 00:55:56.768
+we do here? We provided the evaluation
+
+00:55:56.768 --> 00:55:59.656
+steps directly. I did one thing
+
+00:55:59.656 --> 00:56:02.700
+differently here. If you remember, a
+
+00:56:02.700 --> 00:56:08.569
+while ago I told you that you provide
+
+00:56:08.569 --> 00:56:12.665
+criteria. High-level criteria, and with
+
+00:56:12.665 --> 00:56:14.694
+the help of high-level criteria, what
+
+00:56:14.694 --> 00:56:18.612
+does G-Eval do? It generates reasoning
+
+00:56:18.612 --> 00:56:20.488
+steps using a technique called Chain of
+
+00:56:20.488 --> 00:56:23.781
+Thought. What am I doing here? I am not
+
+00:56:23.781 --> 00:56:26.691
+providing high-level criteria. I am
+
+00:56:26.691 --> 00:56:29.065
+providing the reasoning steps—sorry,
+
+00:56:29.065 --> 00:56:33.796
+the evaluation steps—myself. So
+
+00:56:33.796 --> 00:56:35.752
+basically, in this condition, the CoT
+
+00:56:35.752 --> 00:56:37.605
+step will not happen because we are
+
+00:56:37.605 --> 00:56:39.201
+providing the evaluation steps
+
+00:56:39.201 --> 00:56:44.857
+ourselves. Are you getting my point? In
+
+00:56:44.857 --> 00:56:46.859
+G-Eval, if you provide criteria, it
+
+00:56:46.859 --> 00:56:48.695
+will create its evaluation steps
+
+00:56:48.695 --> 00:56:52.522
+internally. But if you provide the
+
+00:56:52.522 --> 00:56:54.289
+evaluation steps directly, then that
+
+00:56:54.289 --> 00:56:56.656
+step is skipped. Can anyone tell me
+
+00:56:56.656 --> 00:56:59.156
+what the benefit is? If I provide the
+
+00:56:59.156 --> 00:57:01.550
+evaluation steps directly here. Is
+
+00:57:01.550 --> 00:57:03.879
+providing criteria more beneficial?
+
+00:57:03.879 --> 00:57:05.817
+Should I tell it to generate evaluation
+
+00:57:05.817 --> 00:57:07.707
+steps, or should I generate them myself
+
+00:57:07.707 --> 00:57:09.377
+? Which is the better scenario of the
+
+00:57:09.377 --> 00:57:11.233
+two? This is the question. Can you tell
+
+00:57:11.233 --> 00:57:14.715
+me? Should we generate and provide the
+
+00:57:14.715 --> 00:57:16.591
+evaluation steps ourselves, or provide
+
+00:57:16.591 --> 00:57:18.418
+a high-level criterion and tell it to
+
+00:57:18.418 --> 00:57:21.198
+generate based on that criterion? What
+
+00:57:21.198 --> 00:57:26.850
+is better between the two? I guess you
+
+00:57:26.850 --> 00:57:32.584
+guys are able to understand. If we
+
+00:57:32.584 --> 00:57:34.493
+provide these ourselves, it is better
+
+00:57:34.493 --> 00:57:36.453
+because every next time I call my judge
+
+00:57:36.453 --> 00:57:38.362
+, I am sending these exact same steps
+
+00:57:38.362 --> 00:57:45.744
+every time. If instead we sent criteria
+
+00:57:45.744 --> 00:57:47.508
+, some evaluation steps would be
+
+00:57:47.508 --> 00:57:50.315
+generated this time. In the next call,
+
+00:57:50.315 --> 00:57:51.726
+maybe some slightly different
+
+00:57:51.726 --> 00:57:53.655
+evaluation steps would be generated. So
+
+00:57:53.655 --> 00:57:55.318
+there would be some variation in our
+
+00:57:55.318 --> 00:57:59.208
+steps. Do you agree with this? If I
+
+00:57:59.208 --> 00:58:01.063
+tell the model to generate evaluation
+
+00:58:01.063 --> 00:58:02.966
+steps by looking at the criteria every
+
+00:58:02.966 --> 00:58:04.478
+time, then there might be some
+
+00:58:04.478 --> 00:58:06.138
+variation in the steps with every
+
+00:58:06.138 --> 00:58:09.979
+subsequent LLM call. Versus, if I am
+
+00:58:09.979 --> 00:58:11.805
+clear myself on what the evaluation
+
+00:58:11.805 --> 00:58:13.783
+steps are and I provide them beforehand
+
+00:58:13.783 --> 00:58:16.578
+, then there is no variability at all.
+
+00:58:16.578 --> 00:58:18.695
+Every single time I call the LLM, I am
+
+00:58:18.695 --> 00:58:20.812
+telling it exactly these same steps to
+
+00:58:20.812 --> 00:58:24.465
+evaluate based on them. So, I am
+
+00:58:24.465 --> 00:58:26.314
+reducing the variation problem a bit
+
+00:58:26.314 --> 00:58:31.017
+more with the help of this. Now,
+
+00:58:31.017 --> 00:58:32.764
+another thing to understand is when
+
+00:58:32.764 --> 00:58:34.608
+criteria should be sent and when your
+
+00:58:34.608 --> 00:58:36.500
+own created evaluation steps should be
+
+00:58:36.500 --> 00:58:40.468
+sent. So, generally, when you are at
+
+00:58:40.468 --> 00:58:42.221
+the start of the evaluation process,
+
+00:58:42.221 --> 00:58:44.068
+when you don't know very well yourself
+
+00:58:44.068 --> 00:58:45.773
+how your model is evaluating, which
+
+00:58:45.773 --> 00:58:47.526
+questions are going wrong, and which
+
+00:58:47.526 --> 00:58:49.997
+questions are going right. What do you
+
+00:58:49.997 --> 00:58:52.564
+do until then? You send criteria just
+
+00:58:52.564 --> 00:58:54.293
+to test the evaluation process, and
+
+00:58:54.293 --> 00:58:55.975
+once you have done it two or three
+
+00:58:55.975 --> 00:58:57.560
+times and you start getting some
+
+00:58:57.560 --> 00:58:59.385
+clarity on which models my evaluation
+
+00:58:59.385 --> 00:59:01.955
+is failing on. On which models it is
+
+00:59:01.955 --> 00:59:04.343
+passing. Then slowly, you start to
+
+00:59:04.343 --> 00:59:06.436
+understand what my evaluation steps are
+
+00:59:06.436 --> 00:59:09.133
+. And then you start sending your own
+
+00:59:09.133 --> 00:59:11.247
+evaluation steps. So basically, the
+
+00:59:11.247 --> 00:59:15.257
+answer is this. When you have just
+
+00:59:15.257 --> 00:59:16.920
+started to design the evaluation
+
+00:59:16.920 --> 00:59:18.935
+pipeline, then try sending criteria and
+
+00:59:18.935 --> 00:59:20.749
+trust the LLM that it will generate
+
+00:59:20.749 --> 00:59:25.239
+good evaluation steps. But as you run
+
+00:59:25.239 --> 00:59:27.139
+it two or three times and you start to
+
+00:59:27.139 --> 00:59:28.942
+understand what the picture is, then
+
+00:59:28.942 --> 00:59:30.892
+send your own evaluation steps; that is
+
+00:59:30.892 --> 00:59:33.642
+the best. Right? I guess you are
+
+00:59:33.642 --> 00:59:36.317
+understanding. So we sent this
+
+00:59:36.317 --> 00:59:38.408
+ourselves, we didn't leave it up to the
+
+00:59:38.408 --> 00:59:40.447
+LLM, and along with that, we also sent
+
+00:59:40.447 --> 00:59:43.277
+what the evaluation parameters are.
+
+00:59:43.626 --> 00:59:45.770
+Question, generated answer, ideal
+
+00:59:45.770 --> 00:59:48.224
+answer. We also sent these three things
+
+00:59:48.224 --> 00:59:51.471
+. Sent the threshold. Sent the model
+
+00:59:51.471 --> 00:59:54.260
+judge model. What is strict mode equals
+
+00:59:54.260 --> 00:59:58.624
+false? If you make it true here. If you
+
+00:59:58.624 --> 01:00:02.663
+make it true here. Then what will
+
+01:00:02.663 --> 01:00:04.244
+happen is that the entire weighted
+
+01:00:04.244 --> 01:00:06.215
+calculation won't happen. If it says
+
+01:00:06.215 --> 01:00:07.772
+eight directly, then eight will be
+
+01:00:07.772 --> 01:00:09.674
+printed. If it says seven, then seven
+
+01:00:09.674 --> 01:00:11.841
+will be printed. But if you set this to
+
+01:00:11.841 --> 01:00:13.454
+false, then that entire weighted
+
+01:00:13.454 --> 01:00:15.409
+calculation will happen, which I showed
+
+01:00:15.409 --> 01:00:17.961
+you step by step. So this is it, you
+
+01:00:17.961 --> 01:00:20.169
+have to keep it false. Because we want
+
+01:00:20.169 --> 01:00:22.649
+that. Right? So this completes your
+
+01:00:22.649 --> 01:00:24.982
+entire correctness parameter. And here,
+
+01:00:24.982 --> 01:00:27.154
+we have passed the test cases. And here
+
+01:00:27.154 --> 01:00:30.043
+in metrics, we have passed correctness.
+
+01:00:30.043 --> 01:00:31.673
+Because this was the name of the metric
+
+01:00:31.673 --> 01:00:35.087
+. And that’s it, guys. This is the
+
+01:00:35.087 --> 01:00:37.529
+code. This is the code. Let me show you
+
+01:00:37.529 --> 01:00:40.283
+by running it once. Let’s see what
+
+01:00:40.283 --> 01:00:41.821
+our correctness score is on 15
+
+01:00:41.821 --> 01:00:44.779
+questions. So, I am going to the
+
+01:00:44.779 --> 01:00:51.229
+terminal. And I am running this python
+
+01:00:51.229 --> 01:01:01.210
+3-m eels.eval_application. Okay? Let's
+
+01:01:01.210 --> 01:01:04.487
+see, yeah, this is the output, guys.
+
+01:01:04.949 --> 01:01:08.289
+This is our correctness score. It's 66%
+
+01:01:08.289 --> 01:01:12.130
+. Out of 15, eight questions have
+
+01:01:12.130 --> 01:01:16.246
+passed. Seven questions have failed.
+
+01:01:17.670 --> 01:01:19.480
+And for the ones that went wrong, the
+
+01:01:19.480 --> 01:01:21.386
+ones that failed, you will get complete
+
+01:01:21.386 --> 01:01:24.933
+details. Question, actual output,
+
+01:01:24.933 --> 01:01:27.248
+expected output, and the reason for its
+
+01:01:27.248 --> 01:01:31.207
+failure. Like in this particular
+
+01:01:31.207 --> 01:01:33.102
+question, our score, the weighted
+
+01:01:33.102 --> 01:01:36.593
+average, came out to be 58. The reason
+
+01:01:36.593 --> 01:01:39.475
+for it is also given. So whatever it is
+
+01:01:39.475 --> 01:01:41.951
+, live debugging is difficult. I will
+
+01:01:41.951 --> 01:01:44.696
+tell you what the problem is. Because I
+
+01:01:44.696 --> 01:01:46.502
+had tested all of this offline before
+
+01:01:46.502 --> 01:01:50.225
+the class. So the problem that came up
+
+01:01:50.225 --> 01:01:51.835
+was that in the golden dataset we
+
+01:01:51.835 --> 01:01:53.541
+created, we answered every question
+
+01:01:53.541 --> 01:01:57.180
+very thoroughly. Because as a human
+
+01:01:57.180 --> 01:01:58.992
+expert, I wanted to write the correct
+
+01:01:58.992 --> 01:02:04.987
+answer. Now, what is the problem? When
+
+01:02:04.987 --> 01:02:06.803
+you read these, uh, all these reasons
+
+01:02:06.803 --> 01:02:08.571
+why it is being marked as a failure,
+
+01:02:08.571 --> 01:02:10.435
+when you read them, the problem stated
+
+01:02:10.435 --> 01:02:12.250
+in all of them is that the answer you
+
+01:02:12.250 --> 01:02:14.162
+generated, the answer your RAG pipeline
+
+01:02:14.162 --> 01:02:15.691
+generated, is not providing the
+
+01:02:15.691 --> 01:02:17.506
+complete answer that is in the golden
+
+01:02:17.506 --> 01:02:23.119
+dataset. So basically, if my question
+
+01:02:23.119 --> 01:02:28.434
+is "What is an offline eval?" Then we
+
+01:02:28.434 --> 01:02:30.518
+have defined offline eval very well in
+
+01:02:30.518 --> 01:02:32.548
+our golden dataset, and our generated
+
+01:02:32.548 --> 01:02:35.632
+answer might only be covering 70%of it.
+
+01:02:39.950 --> 01:02:42.251
+So just because it is covering 70%, our
+
+01:02:42.251 --> 01:02:43.920
+evaluator, the LLM judge, is
+
+01:02:43.920 --> 01:02:46.049
+considering it incorrect because the
+
+01:02:46.049 --> 01:02:50.941
+coverage is not complete. So what did I
+
+01:02:50.941 --> 01:02:53.739
+do? I made a small change. I will tell
+
+01:02:53.739 --> 01:02:58.869
+you. If I go down here, I have changed
+
+01:02:58.869 --> 01:03:04.926
+these evaluation steps a little bit. Do
+
+01:03:04.926 --> 01:03:06.684
+one thing, if you wait a little and
+
+01:03:06.684 --> 01:03:08.539
+read the evaluation steps once, maybe
+
+01:03:08.539 --> 01:03:11.543
+you will understand better. What is our
+
+01:03:11.543 --> 01:03:13.742
+current evaluation step? Let's read it
+
+01:03:13.742 --> 01:03:16.925
+once. Compare the actual output against
+
+01:03:16.925 --> 01:03:19.761
+the key facts in the expected output.
+
+01:03:22.125 --> 01:03:23.806
+Heavily penalize statements in the
+
+01:03:23.806 --> 01:03:25.439
+actual output that contradict the
+
+01:03:25.439 --> 01:03:28.313
+expected output or are factually wrong.
+
+01:03:31.349 --> 01:03:32.963
+What we are saying is that if any
+
+01:03:32.963 --> 01:03:34.766
+statement in your generated answer is
+
+01:03:34.766 --> 01:03:36.333
+completely opposite to the ideal
+
+01:03:36.333 --> 01:03:39.090
+answer's statement, then penalize it.
+
+01:03:41.500 --> 01:03:43.409
+Third, reward statements that match the
+
+01:03:43.409 --> 01:03:45.223
+expected output in meaning regardless
+
+01:03:45.223 --> 01:03:48.416
+of the wording. If the semantic meaning
+
+01:03:48.416 --> 01:03:50.599
+is the same, then reward it. Do not
+
+01:03:50.599 --> 01:03:52.624
+penalize the actual output for omitting
+
+01:03:52.624 --> 01:03:54.397
+information; only wrong statements
+
+01:03:54.397 --> 01:03:57.018
+count here. Here we have stated that
+
+01:03:57.018 --> 01:03:58.797
+even if the entire coverage isn't there
+
+01:03:58.797 --> 01:04:01.736
+, you should not penalize it. But it is
+
+01:04:01.736 --> 01:04:03.459
+still being penalized on the panel here
+
+01:04:03.459 --> 01:04:06.168
+. I figured this out by reading the
+
+01:04:06.168 --> 01:04:08.907
+reasons for the incorrect test cases.
+
+01:04:08.931 --> 01:04:13.517
+So, what did I do? I created a second
+
+01:04:13.517 --> 01:04:19.499
+metric. I will show you by pasting it.
+
+01:04:20.594 --> 01:04:21.895
+What I will do is replace the
+
+01:04:21.895 --> 01:04:23.631
+correctness I defined here with the new
+
+01:04:23.631 --> 01:04:27.057
+one. In fact, I'll do one thing: I'll
+
+01:04:27.057 --> 01:04:29.730
+just paste it below this. And we will
+
+01:04:29.730 --> 01:04:32.900
+need to import a rubric. Just one
+
+01:04:32.900 --> 01:04:38.534
+second. This line needs to be imported.
+
+01:04:40.768 --> 01:04:42.637
+Now this error will go away. So, you
+
+01:04:42.637 --> 01:04:44.328
+will see there is a slight difference
+
+01:04:44.328 --> 01:04:47.663
+in the wording. First of all, I will
+
+01:04:47.663 --> 01:04:51.397
+show you; let's read this. Compare only
+
+01:04:51.397 --> 01:04:53.388
+the factual claims in the actual output
+
+01:04:53.388 --> 01:04:55.286
+against the expected output. This is
+
+01:04:55.286 --> 01:04:57.522
+the same. A claim is wrong only if it
+
+01:04:57.522 --> 01:04:59.501
+contradicts the expected output or is
+
+01:04:59.501 --> 01:05:03.201
+factually false. This is also the same.
+
+01:05:04.230 --> 01:05:06.152
+A factually accurate answer must score
+
+01:05:06.152 --> 01:05:08.928
+at least nine even if it is shorter.
+
+01:05:11.031 --> 01:05:12.933
+Less detailed or covers fewer points
+
+01:05:12.933 --> 01:05:14.990
+than the expected output; do not deduct
+
+01:05:14.990 --> 01:05:20.013
+for brevity. Basically, we are saying
+
+01:05:20.013 --> 01:05:21.757
+that if an answer is correct without
+
+01:05:21.757 --> 01:05:23.595
+being that long, then don't penalize it
+
+01:05:23.595 --> 01:05:27.781
+. If there is missing elaboration,
+
+01:05:27.781 --> 01:05:30.364
+don't penalize it. If there are fewer
+
+01:05:30.364 --> 01:05:33.060
+examples, don't penalize it. Or if some
+
+01:05:33.060 --> 01:05:34.974
+points are omitted, then don't penalize
+
+01:05:34.974 --> 01:05:37.369
+it. Okay? Okay? So, we are basically
+
+01:05:37.369 --> 01:05:39.288
+specifying our evaluation criteria a
+
+01:05:39.288 --> 01:05:42.244
+bit more strictly. And one new thing we
+
+01:05:42.244 --> 01:05:43.805
+have added is that we are now also
+
+01:05:43.805 --> 01:05:49.780
+giving it a scoring rubric. So what
+
+01:05:49.780 --> 01:05:51.737
+happens is, if you don't provide this
+
+01:05:51.737 --> 01:05:53.796
+scoring rubric yourself, G-Eval decides
+
+01:05:53.796 --> 01:05:55.804
+on its own how much to score an answer
+
+01:05:55.804 --> 01:06:04.040
+based on the evaluation steps. But now
+
+01:06:04.040 --> 01:06:05.891
+I am taking control of this point as
+
+01:06:05.891 --> 01:06:07.693
+well, and I am telling it that if a
+
+01:06:07.693 --> 01:06:09.495
+generated answer contains any clear
+
+01:06:09.495 --> 01:06:11.346
+factual error, score it between zero
+
+01:06:11.346 --> 01:06:19.581
+and four. If it is mostly correct with
+
+01:06:19.581 --> 01:06:21.439
+just a couple of minor inaccuracies,
+
+01:06:21.439 --> 01:06:23.448
+score it between five and eight, and if
+
+01:06:23.448 --> 01:06:25.407
+all claims are factually correct, then
+
+01:06:25.407 --> 01:06:31.105
+score it between nine and ten. So,
+
+01:06:31.105 --> 01:06:33.213
+basically, now I am explicitly telling
+
+01:06:33.213 --> 01:06:34.996
+the model how it needs to do the
+
+01:06:34.996 --> 01:06:38.076
+scoring. Earlier, I was just telling it
+
+01:06:38.076 --> 01:06:40.450
+what aspects to evaluate on. Now, I am
+
+01:06:40.450 --> 01:06:42.070
+also telling it how the scoring
+
+01:06:42.070 --> 01:06:45.033
+criteria will be decided. So, in a way,
+
+01:06:45.033 --> 01:06:47.178
+what I am trying to do is refine this a
+
+01:06:47.178 --> 01:06:50.960
+little bit more. So, what I will do is
+
+01:06:50.960 --> 01:06:52.757
+remove the previous one and keep the
+
+01:06:52.757 --> 01:06:58.700
+new one. And now, I will run this code.
+
+01:06:59.819 --> 01:07:01.760
+So, basically, what I will do is run
+
+01:07:01.760 --> 01:07:03.807
+this evaluation pipeline one more time
+
+01:07:03.807 --> 01:07:09.295
+and let's see what the output is. While
+
+01:07:09.295 --> 01:07:11.163
+the output is being generated, let me
+
+01:07:11.163 --> 01:07:13.079
+tell you again how I built this entire
+
+01:07:13.079 --> 01:07:17.308
+new correctness criterion. Where did
+
+01:07:17.308 --> 01:07:20.377
+this idea come from in my mind? What
+
+01:07:20.377 --> 01:07:22.738
+did I do? The seven test cases that I
+
+01:07:22.738 --> 01:07:25.154
+got wrong. I studied the reasons for
+
+01:07:25.154 --> 01:07:28.185
+those seven test cases. I read the
+
+01:07:28.185 --> 01:07:29.902
+reasons for all these incorrect ones to
+
+01:07:29.902 --> 01:07:35.227
+see why they were coming out wrong. And
+
+01:07:35.227 --> 01:07:37.183
+in all these seven questions, I noticed
+
+01:07:37.183 --> 01:07:39.139
+a common pattern that our correct ideal
+
+01:07:39.139 --> 01:07:40.948
+answer in the golden dataset......is
+
+01:07:40.948 --> 01:07:45.940
+created really well. It is written
+
+01:07:45.940 --> 01:07:49.487
+correctly from every angle. Now,
+
+01:07:49.487 --> 01:07:51.654
+unfortunately, the answers generated by
+
+01:07:51.654 --> 01:07:53.767
+our RAG chatbot are not of that quality
+
+01:07:53.767 --> 01:07:56.824
+. They are missing a few points but are
+
+01:07:56.824 --> 01:07:59.209
+correct in themselves. So, what am I
+
+01:07:59.209 --> 01:08:02.293
+just doing? I am making my evaluation
+
+01:08:02.293 --> 01:08:06.190
+criteria a little bit more lenient. And
+
+01:08:06.190 --> 01:08:07.897
+I am telling it not to seek absolute
+
+01:08:07.897 --> 01:08:12.916
+perfection in the generated answer. If
+
+01:08:12.916 --> 01:08:14.749
+it is correct despite being a shorter
+
+01:08:14.749 --> 01:08:16.581
+answer and missing a few points, then
+
+01:08:16.581 --> 01:08:20.719
+consider it correct. Score it
+
+01:08:20.719 --> 01:08:23.121
+accordingly. This is all I have changed
+
+01:08:23.121 --> 01:08:26.970
+. And let's see what the output is. And
+
+01:08:26.970 --> 01:08:28.765
+you can see that our score has improved
+
+01:08:28.765 --> 01:08:33.957
+. It has reached 84. Right? Now, this
+
+01:08:33.957 --> 01:08:37.612
+can be improved even further. Right?
+
+01:08:39.806 --> 01:08:41.388
+You can go back and analyze if we
+
+01:08:41.388 --> 01:08:43.250
+change our retriever slightly or change
+
+01:08:43.250 --> 01:08:44.786
+our generator slightly, it might
+
+01:08:44.786 --> 01:08:46.601
+potentially improve the correctness as
+
+01:08:46.601 --> 01:08:52.255
+well. We will discuss this. For now,
+
+01:08:52.255 --> 01:08:54.335
+let's not focus on that because then we
+
+01:08:54.335 --> 01:08:57.197
+will digress. Right now, I just want to
+
+01:08:57.197 --> 01:08:59.829
+teach you how correctness is evaluated.
+
+01:08:59.829 --> 01:09:01.857
+How is it improved? That is currently
+
+01:09:01.857 --> 01:09:04.031
+not our discussion. But did you
+
+01:09:04.031 --> 01:09:05.665
+understand how we achieved this whole
+
+01:09:05.665 --> 01:09:10.776
+thing? What did we just do? We
+
+01:09:10.776 --> 01:09:12.598
+calculated the correctness metric for
+
+01:09:12.598 --> 01:09:15.154
+our application. For our RAG
+
+01:09:15.154 --> 01:09:17.617
+application. So, is the process clear?
+
+01:09:17.617 --> 01:09:19.652
+How you do it? Someone asked a little
+
+01:09:19.652 --> 01:09:21.625
+while ago about this rubric parameter.
+
+01:09:21.625 --> 01:09:23.232
+Do you understand now why we are
+
+01:09:23.232 --> 01:09:27.503
+defining the rubric parameter? We don't
+
+01:09:27.503 --> 01:09:29.338
+even want to leave the responsibility
+
+01:09:29.338 --> 01:09:32.750
+of scoring to our judge LLM. I want to
+
+01:09:32.750 --> 01:09:34.830
+take control of that too. I want to
+
+01:09:34.830 --> 01:09:36.699
+tell it exactly that if this happens,
+
+01:09:36.699 --> 01:09:38.765
+give this many points. If that happens,
+
+01:09:38.765 --> 01:09:40.530
+give this many points. I don't even
+
+01:09:40.530 --> 01:09:42.163
+want to give that control to it. That
+
+01:09:42.163 --> 01:09:44.768
+is why I defined the rubric. If I
+
+01:09:44.768 --> 01:09:46.182
+didn't define it here, that
+
+01:09:46.182 --> 01:09:48.151
+independence would also be with the LLM
+
+01:09:48.151 --> 01:09:51.427
+. So, generally, it's a good idea that
+
+01:09:51.427 --> 01:09:53.298
+once you understand your evaluation
+
+01:09:53.298 --> 01:09:55.169
+pipeline, you provide both of these
+
+01:09:55.169 --> 01:09:59.509
+things. Provide evaluation steps as
+
+01:09:59.509 --> 01:10:01.195
+well as this rubric, so your RAG
+
+01:10:01.195 --> 01:10:03.137
+pipeline application quality pipeline
+
+01:10:03.137 --> 01:10:06.821
+will become more deterministic. Now, if
+
+01:10:06.821 --> 01:10:08.627
+I run this again, you will see the
+
+01:10:08.627 --> 01:10:10.456
+score won't vary much. How much is it
+
+01:10:10.456 --> 01:10:12.945
+coming to right now? It's coming to 84,
+
+01:10:12.945 --> 01:10:16.073
+84. Watch, if I run it again once, it
+
+01:10:16.073 --> 01:10:21.277
+won't vary much. It won't be that it
+
+01:10:21.277 --> 01:10:23.554
+goes from 84 to 80, or 90, or 75; that
+
+01:10:23.554 --> 01:10:25.832
+won't be a problem because I have kept
+
+01:10:25.832 --> 01:10:29.819
+a lot of control to myself. Let's wait.
+
+01:10:29.819 --> 01:10:32.400
+Let's take a look once. It will hardly
+
+01:10:32.400 --> 01:10:36.017
+move by one or two points. The whole
+
+01:10:36.017 --> 01:10:37.595
+point of G-Eval is to make the
+
+01:10:37.595 --> 01:10:40.529
+evaluation process more deterministic.
+
+01:10:40.903 --> 01:10:42.962
+Less probabilistic, let's wait a little
+
+01:10:42.962 --> 01:10:45.656
+. Let's just check once. Look at this,
+
+01:10:45.656 --> 01:10:48.266
+the score came to 83. The previous one
+
+01:10:48.266 --> 01:10:53.697
+was 84. I guess 84. And 14 passed. One
+
+01:10:53.697 --> 01:10:56.906
+failed. Now let's see, 14 have passed.
+
+01:10:56.906 --> 01:10:58.940
+One has failed. Most likely the same
+
+01:10:58.940 --> 01:11:01.065
+one must have failed. Which one failed?
+
+01:11:01.065 --> 01:11:03.310
+Test case seven failed this time. Which
+
+01:11:03.310 --> 01:11:06.117
+one failed last time? Test case seven
+
+01:11:06.117 --> 01:11:09.700
+failed. So, the same case is failing.
+
+01:11:09.700 --> 01:11:11.899
+So, you can see this is very, very
+
+01:11:11.899 --> 01:11:14.472
+deterministic. It will only vary a
+
+01:11:14.472 --> 01:11:16.145
+little bit. Let's quickly cover the
+
+01:11:16.145 --> 01:11:18.082
+next one. Completeness, because we
+
+01:11:18.082 --> 01:11:20.816
+don't have to do anything new. What is
+
+01:11:20.816 --> 01:11:22.499
+the concept of completeness? The
+
+01:11:22.499 --> 01:11:24.291
+concept of completeness is also the
+
+01:11:24.291 --> 01:11:25.906
+same. First of all, what does
+
+01:11:25.906 --> 01:11:28.239
+completeness mean? I will explain it to
+
+01:11:28.239 --> 01:11:30.575
+you. What is the method to calculate
+
+01:11:30.575 --> 01:11:32.340
+completeness? It's that you have a
+
+01:11:32.340 --> 01:11:34.049
+golden data set here as well. Exactly
+
+01:11:34.049 --> 01:11:35.825
+the same golden data set that we are
+
+01:11:35.825 --> 01:11:38.464
+currently using. We have a question and
+
+01:11:38.464 --> 01:11:44.808
+its ideal answer. Okay? And we have a
+
+01:11:44.808 --> 01:11:48.546
+generated answer. Now, assume for a
+
+01:11:48.546 --> 01:11:50.515
+moment that your ideal answer is made
+
+01:11:50.515 --> 01:11:57.286
+of three points. A, B, and C. So your
+
+01:11:57.286 --> 01:11:58.981
+complete answer consists of three
+
+01:11:58.981 --> 01:12:03.117
+pointers. Point A, point B, point C.
+
+01:12:03.117 --> 01:12:05.269
+But your generated answer only covered
+
+01:12:05.269 --> 01:12:10.019
+A and B. So what will you do now? You
+
+01:12:10.019 --> 01:12:11.969
+will call an LLM and tell it, "Look,
+
+01:12:11.969 --> 01:12:15.107
+this is the generated answer.""This is
+
+01:12:15.107 --> 01:12:19.548
+the ideal answer.""Compare these two
+
+01:12:19.548 --> 01:12:21.399
+and tell me how complete this generated
+
+01:12:21.399 --> 01:12:23.203
+answer is compared to the ideal answer.
+
+01:12:23.203 --> 01:12:28.153
+" So it will go and see that here,
+
+01:12:28.153 --> 01:12:30.578
+three pointers were discussed. Here,
+
+01:12:30.578 --> 01:12:33.996
+only two pointers were discussed. So I
+
+01:12:33.996 --> 01:12:36.855
+would say out of 0 to 10, this is a 6.5
+
+01:12:36.855 --> 01:12:42.432
+. So again, this is something that an
+
+01:12:42.432 --> 01:12:44.568
+LLM judges. You don't have to do
+
+01:12:44.568 --> 01:12:48.090
+anything. Just bring in another metric.
+
+01:12:48.090 --> 01:12:49.974
+The rest of the setup is exactly the
+
+01:12:49.974 --> 01:12:53.964
+same. So what you have to do is you
+
+01:12:53.964 --> 01:12:55.836
+have to just create one more metric; I
+
+01:12:55.836 --> 01:13:02.006
+will show you. This time you simply
+
+01:13:02.006 --> 01:13:03.414
+bring in another metric called
+
+01:13:03.414 --> 01:13:05.049
+completeness and just patch it into
+
+01:13:05.049 --> 01:13:09.458
+your existing code. Look, what are you
+
+01:13:09.458 --> 01:13:11.058
+doing? You have already defined
+
+01:13:11.058 --> 01:13:13.917
+correctness. Right below that, you will
+
+01:13:13.917 --> 01:13:15.680
+define completeness and modify the
+
+01:13:15.680 --> 01:13:19.133
+evaluate function slightly. To have two
+
+01:13:19.133 --> 01:13:22.072
+metrics like this. This is our
+
+01:13:22.072 --> 01:13:25.066
+completeness trick. Okay? Name:
+
+01:13:25.066 --> 01:13:27.278
+completeness. These are the evaluation
+
+01:13:27.278 --> 01:13:29.082
+steps for completeness. Again, I will
+
+01:13:29.082 --> 01:13:30.753
+give you the code. Read through it at
+
+01:13:30.753 --> 01:13:32.988
+your leisure. And this is its rubric:
+
+01:13:32.988 --> 01:13:35.545
+if it's like this, then between 0 to 4.
+
+01:13:35.545 --> 01:13:37.905
+If it's like this, then between 5 to 8.
+
+01:13:37.905 --> 01:13:40.148
+If it's like this, then between 9 to
+
+01:13:40.148 --> 01:13:42.517
+10. We did nothing. We defined one more
+
+01:13:42.517 --> 01:13:46.165
+metric in the existing code. And now
+
+01:13:46.165 --> 01:13:47.882
+when you run it, you will get both
+
+01:13:47.882 --> 01:13:51.894
+scores. You will get the correctness
+
+01:13:51.894 --> 01:13:53.493
+score as well as the completeness score
+
+01:13:53.493 --> 01:13:56.839
+. Let me show it to you. And this is
+
+01:13:56.839 --> 01:13:59.142
+your output, guys. Correctness is
+
+01:13:59.142 --> 01:14:01.577
+coming out to around 0.83, just as we
+
+01:14:01.577 --> 01:14:04.806
+discussed. From the perspective of
+
+01:14:04.806 --> 01:14:08.641
+completeness, it is 0.68. And the more
+
+01:14:08.641 --> 01:14:10.211
+concerning part is that only five
+
+01:14:10.211 --> 01:14:12.871
+questions passed. 10 questions are
+
+01:14:12.871 --> 01:14:15.460
+failing. So, this is not a good result.
+
+01:14:15.460 --> 01:14:18.794
+So, again, I did the same thing. I
+
+01:14:18.794 --> 01:14:20.487
+studied the reasons for all those
+
+01:14:20.487 --> 01:14:22.479
+failures, specifically what my LLM as a
+
+01:14:22.479 --> 01:14:27.109
+judge was citing as the reason. So, it
+
+01:14:27.109 --> 01:14:33.994
+turned out that your generator—The
+
+01:14:33.994 --> 01:14:35.812
+generator in your RAG pipeline—we
+
+01:14:35.812 --> 01:14:37.579
+have instructed it to provide very
+
+01:14:37.579 --> 01:14:42.219
+concise answers from the context. So,
+
+01:14:42.219 --> 01:14:44.024
+we have sort of limited the scope of
+
+01:14:44.024 --> 01:14:45.878
+the generator right there, telling it
+
+01:14:45.878 --> 01:14:48.613
+not to say too much. Only speak as much
+
+01:14:48.613 --> 01:14:54.000
+as you have been told. So, if you go to
+
+01:14:54.000 --> 01:14:55.833
+the generator in the source, you will
+
+01:14:55.833 --> 01:14:57.714
+see that your prompt is very restricted
+
+01:14:57.714 --> 01:14:59.451
+, essentially telling it to quietly
+
+01:14:59.451 --> 01:15:01.187
+generate an answer from the context
+
+01:15:01.187 --> 01:15:02.972
+without saying anything else; that's
+
+01:15:02.972 --> 01:15:08.365
+exactly what is written there. Okay? So
+
+01:15:08.365 --> 01:15:10.889
+, what did I do? I refined this prompt
+
+01:15:10.889 --> 01:15:13.520
+a little bit. I told it—let me show
+
+01:15:13.520 --> 01:15:15.912
+you exactly how I refined the prompt.
+
+01:15:15.912 --> 01:15:17.677
+The prompt is written right here. I
+
+01:15:17.677 --> 01:15:19.519
+will simply copy this prompt and I will
+
+01:15:19.519 --> 01:15:28.597
+show you. So, this is the new prompt. I
+
+01:15:28.597 --> 01:15:29.998
+will simply go and replace the
+
+01:15:29.998 --> 01:15:35.137
+generator's prompt with—This new
+
+01:15:35.137 --> 01:15:37.374
+prompt. And I will show you exactly
+
+01:15:37.374 --> 01:15:43.593
+which line I added. Look, here it is: "
+
+01:15:43.593 --> 01:15:45.265
+Answer thoroughly, identify every
+
+01:15:45.265 --> 01:15:47.232
+distinct part of the question and cover
+
+01:15:47.232 --> 01:15:49.101
+each one"—we are trying to increase
+
+01:15:49.101 --> 01:15:50.970
+completeness and this exact line does
+
+01:15:50.970 --> 01:15:52.838
+that— "and include all the relevant
+
+01:15:52.838 --> 01:15:54.412
+points the context provides for
+
+01:15:54.412 --> 01:16:01.187
+answering it.""If the question has
+
+01:16:01.187 --> 01:16:02.786
+multiple parts or the concept has
+
+01:16:02.786 --> 01:16:04.479
+multiple components, address all of
+
+01:16:04.479 --> 01:16:06.312
+them rather than stopping at the first.
+
+01:16:06.312 --> 01:16:11.570
+" So, I am repeatedly motivating it to
+
+01:16:11.570 --> 01:16:13.430
+look at the question from every angle
+
+01:16:13.430 --> 01:16:17.149
+and answer all of its parts. But I am
+
+01:16:17.149 --> 01:16:18.824
+not telling it to invent things on its
+
+01:16:18.824 --> 01:16:20.782
+own. It still has to provide the answer
+
+01:16:20.782 --> 01:16:23.284
+from the context. But I am explicitly
+
+01:16:23.284 --> 01:16:25.055
+telling it not to miss any part of the
+
+01:16:25.055 --> 01:16:27.246
+question. So, I did a little bit of
+
+01:16:27.246 --> 01:16:29.573
+prompt engineering here. Okay? So, this
+
+01:16:29.573 --> 01:16:31.553
+is a simple fix. There are other types
+
+01:16:31.553 --> 01:16:33.102
+of fixes too. We will discuss those
+
+01:16:33.102 --> 01:16:34.979
+later. Right now, I am just showing you
+
+01:16:34.979 --> 01:16:36.831
+how you measure completeness. And how
+
+01:16:36.831 --> 01:16:38.681
+you can improve it in small, simple
+
+01:16:38.681 --> 01:16:42.331
+ways. So now what we will do is, we run
+
+01:16:42.331 --> 01:16:47.289
+it again with this small change. Look
+
+01:16:47.289 --> 01:16:49.961
+guys, the completeness score has become
+
+01:16:49.961 --> 01:16:54.134
+75. And now see, passed is 14. Failed
+
+01:16:54.134 --> 01:16:56.766
+is only one. What was our previous
+
+01:16:56.766 --> 01:17:00.066
+score? This was the previous score.
+
+01:17:01.040 --> 01:17:04.766
+Passed five, failed ten. So, you can
+
+01:17:04.766 --> 01:17:06.603
+actually see that when we fine-tuned
+
+01:17:06.603 --> 01:17:08.538
+and improved the generator prompt, our
+
+01:17:08.538 --> 01:17:09.928
+completeness score improved
+
+01:17:09.928 --> 01:17:11.715
+significantly and failed test cases
+
+01:17:11.715 --> 01:17:14.724
+dropped drastically. So, this is how
+
+01:17:14.724 --> 01:17:17.792
+you improve the scores. Okay? So, just
+
+01:17:17.792 --> 01:17:19.658
+a quick example, we will discuss in
+
+01:17:19.658 --> 01:17:21.523
+more detail how things can be fixed
+
+01:17:21.523 --> 01:17:23.339
+further down the pipeline. We will
+
+01:17:23.339 --> 01:17:25.126
+discuss that too. But right now, I am
+
+01:17:25.126 --> 01:17:26.818
+just showing you. What are the quick
+
+01:17:26.818 --> 01:17:28.246
+fixes. Okay?
+
+01:17:28.246 --> 01:17:30.320
+Uh, let's cover one last metric for
+
+01:17:30.320 --> 01:17:37.593
+this class. Which is style. So, now we
+
+01:17:37.593 --> 01:17:39.432
+also want to measure if the answer
+
+01:17:39.432 --> 01:17:41.429
+generated by our RAG pipeline follows
+
+01:17:41.429 --> 01:17:46.657
+the CampusX style or not. Whether it
+
+01:17:46.657 --> 01:17:48.978
+follows our brand style or not? This is
+
+01:17:48.978 --> 01:17:51.459
+also important. For this, you don't
+
+01:17:51.459 --> 01:17:54.066
+have to do much. In fact, you don't
+
+01:17:54.066 --> 01:17:56.564
+even need an ideal answer here. There
+
+01:17:56.564 --> 01:18:00.123
+is no ideal answer here. You simply
+
+01:18:00.123 --> 01:18:01.990
+need to define a rubric very clearly
+
+01:18:01.990 --> 01:18:03.856
+describing what the CampusX style is
+
+01:18:03.856 --> 01:18:10.820
+like. You need to write it down well,
+
+01:18:10.820 --> 01:18:12.586
+and your LLM as a judge will read that
+
+01:18:12.586 --> 01:18:14.306
+rubric and read your generated answer
+
+01:18:14.306 --> 01:18:15.846
+and tell you how well your answer
+
+01:18:15.846 --> 01:18:21.579
+matches that style. Okay? So again, you
+
+01:18:21.579 --> 01:18:23.605
+don't have to do anything. Just add one
+
+01:18:23.605 --> 01:18:26.092
+more metric to the existing code. Look,
+
+01:18:26.092 --> 01:18:28.049
+I will copy-paste this whole code for
+
+01:18:28.049 --> 01:18:30.455
+you to see. So the code for correctness
+
+01:18:30.455 --> 01:18:32.643
+and completeness is the same. We have
+
+01:18:32.643 --> 01:18:35.468
+added a third metric to it. I will show
+
+01:18:35.468 --> 01:18:42.515
+you. Uh. So we will go to this code.
+
+01:18:43.050 --> 01:18:45.092
+Removing the entire code and pasting it
+
+01:18:45.092 --> 01:18:47.744
+here. And look, we haven't done
+
+01:18:47.744 --> 01:18:50.460
+anything. All the code above is the
+
+01:18:50.460 --> 01:18:52.176
+same. Everything is the same. This
+
+01:18:52.176 --> 01:18:54.076
+correctness part is exactly the same.
+
+01:18:54.076 --> 01:18:55.910
+The completeness part is exactly the
+
+01:18:55.910 --> 01:18:58.933
+same. What is new? Look, this is what
+
+01:18:58.933 --> 01:19:01.432
+is new: style. Now, if you go and read
+
+01:19:01.432 --> 01:19:04.703
+it again, you will have this code. We
+
+01:19:04.703 --> 01:19:06.555
+have explicitly explained what a
+
+01:19:06.555 --> 01:19:09.719
+CampusX style explanation is. Look at
+
+01:19:09.719 --> 01:19:13.577
+this. Reward an intuitive explanatory
+
+01:19:13.577 --> 01:19:15.294
+tone, plain language, the idea
+
+01:19:15.294 --> 01:19:17.510
+explained before any formula or jargon,
+
+01:19:17.510 --> 01:19:19.560
+and technical terms briefly unpacked
+
+01:19:19.560 --> 01:19:23.941
+when used. Reward a direct
+
+01:19:23.941 --> 01:19:25.926
+conversational register that addresses
+
+01:19:25.926 --> 01:19:27.912
+the student as a CampusX lecturer would
+
+01:19:27.912 --> 01:19:29.897
+, rather than a dry formal or textbook
+
+01:19:29.897 --> 01:19:33.699
+tone. Reward the use of a concrete
+
+01:19:33.699 --> 01:19:35.935
+example, analogy, or' why it matters '
+
+01:19:35.935 --> 01:19:39.961
+framing. Where it basically defines our
+
+01:19:39.961 --> 01:19:41.734
+style into a rubric and provides the
+
+01:19:41.734 --> 01:19:45.661
+scoring criteria for it here. Score a
+
+01:19:45.661 --> 01:19:47.582
+nine or 10 when it is clearly in a
+
+01:19:47.582 --> 01:19:49.448
+CampusX teaching voice, intuitive
+
+01:19:49.448 --> 01:19:51.533
+conversational explanations before it
+
+01:19:51.533 --> 01:19:55.101
+formalizes. Give a five to eight if it
+
+01:19:55.101 --> 01:19:57.220
+is reasonably clear, but somewhat flat,
+
+01:19:57.220 --> 01:20:00.128
+formal, or sounding like a textbook.
+
+01:20:00.583 --> 01:20:02.323
+And give zero to four if it is
+
+01:20:02.323 --> 01:20:04.568
+completely dry, stiff, jargon-heavy, or
+
+01:20:04.568 --> 01:20:06.477
+robotic, and does not read like a
+
+01:20:06.477 --> 01:20:09.399
+teaching explanation. So I have defined
+
+01:20:09.399 --> 01:20:11.950
+this very clearly. So let's do one
+
+01:20:11.950 --> 01:20:15.530
+thing. Let's run this evaluation
+
+01:20:15.530 --> 01:20:17.273
+pipeline again to see how our RAG
+
+01:20:17.273 --> 01:20:18.964
+pipeline currently scores on the
+
+01:20:18.964 --> 01:20:23.135
+CampusX style metric. So if I go here
+
+01:20:23.135 --> 01:20:28.287
+and run it again, it will score very
+
+01:20:28.287 --> 01:20:30.753
+poorly right now. I guess you
+
+01:20:30.753 --> 01:20:34.269
+understand that. Because in the
+
+01:20:34.269 --> 01:20:36.258
+generator prompt, we haven't told it at
+
+01:20:36.258 --> 01:20:38.147
+all what CampusX style is, we haven't
+
+01:20:38.147 --> 01:20:39.787
+told it, and we are measuring it
+
+01:20:39.787 --> 01:20:44.018
+directly. So obviously, the style will
+
+01:20:44.018 --> 01:20:48.126
+not score very well. Let's see that,
+
+01:20:48.126 --> 01:20:50.371
+yep, look guys, this is the output,
+
+01:20:50.371 --> 01:20:55.714
+correctness is 8. Completeness is 75.
+
+01:20:55.714 --> 01:20:59.896
+Style is 54, just as I said. Obviously,
+
+01:20:59.896 --> 01:21:01.879
+the style will be bad because we never
+
+01:21:01.879 --> 01:21:03.914
+guided our RAG chatbot on how to answer
+
+01:21:03.914 --> 01:21:06.741
+in the CampusX style. So what is the
+
+01:21:06.741 --> 01:21:08.966
+fix now? It is very simple. First of
+
+01:21:08.966 --> 01:21:10.563
+all, you will have to improve your
+
+01:21:10.563 --> 01:21:12.900
+prompt. So I have written this prompt
+
+01:21:12.900 --> 01:21:17.660
+here. This is like an improvement. So
+
+01:21:17.660 --> 01:21:19.590
+what we will do is, first of all, we
+
+01:21:19.590 --> 01:21:25.314
+will go to the generator. And here, I
+
+01:21:25.314 --> 01:21:27.176
+will replace the existing prompt with
+
+01:21:27.176 --> 01:21:31.279
+the new prompt. I will also show you
+
+01:21:31.279 --> 01:21:34.064
+what is written here. If you read it a
+
+01:21:34.064 --> 01:21:35.982
+bit, the formatting somehow got messed
+
+01:21:35.982 --> 01:21:38.991
+up. But it must be written somewhere
+
+01:21:38.991 --> 01:21:42.550
+here. See this: write in flowing
+
+01:21:42.550 --> 01:21:44.720
+conversational prose, the way a teacher
+
+01:21:44.720 --> 01:21:46.782
+explains something out loud, not as a
+
+01:21:46.782 --> 01:21:50.967
+bulleted or numbered list. Only use a
+
+01:21:50.967 --> 01:21:52.938
+list when the question genuinely calls
+
+01:21:52.938 --> 01:21:56.146
+for enumeration. Explain the intuition
+
+01:21:56.146 --> 01:21:58.045
+first in plain language and briefly
+
+01:21:58.045 --> 01:22:00.892
+unpack any technical terms you use.
+
+01:22:01.059 --> 01:22:02.847
+Basically, I have tried to explain a
+
+01:22:02.847 --> 01:22:05.140
+little bit about what our style is.
+
+01:22:05.140 --> 01:22:07.755
+Okay? And now, one more change needs to
+
+01:22:07.755 --> 01:22:10.230
+be made. One last change. So what is
+
+01:22:10.230 --> 01:22:14.649
+one more change? I will quickly tell
+
+01:22:14.649 --> 01:22:17.094
+you that I noticed that our current
+
+01:22:22.651 --> 01:22:24.743
+style rubric, in this, we have written
+
+01:22:24.743 --> 01:22:26.728
+that we reward the use of a concrete
+
+01:22:26.728 --> 01:22:34.624
+example or analogy. So what I noticed
+
+01:22:34.624 --> 01:22:36.505
+was that wherever our test cases were
+
+01:22:36.505 --> 01:22:38.385
+failing, the LLM judge was citing the
+
+01:22:38.385 --> 01:22:40.364
+reason that it gave a low score because
+
+01:22:40.364 --> 01:22:42.294
+the answer lacked analogies or examples
+
+01:22:42.294 --> 01:22:49.746
+. I took that point to heart, deciding
+
+01:22:49.746 --> 01:22:51.578
+that every answer explanation must
+
+01:22:51.578 --> 01:22:55.127
+contain analogies or examples. Which is
+
+01:22:55.127 --> 01:22:57.637
+not correct. Right? Not every answer
+
+01:22:57.637 --> 01:23:00.020
+should contain analogies or examples.
+
+01:23:00.020 --> 01:23:02.818
+So this was kind of an over-correction.
+
+01:23:04.084 --> 01:23:06.181
+To improve this, I wrote a prompt here,
+
+01:23:06.181 --> 01:23:10.461
+in which I included this line. An
+
+01:23:10.461 --> 01:23:12.648
+analogy or concrete example is a bonus
+
+01:23:12.648 --> 01:23:14.667
+when the concept is abstract, but a
+
+01:23:14.667 --> 01:23:16.911
+clear, direct, well-explained answer is
+
+01:23:16.911 --> 01:23:19.668
+fully acceptable. I added this point to
+
+01:23:19.668 --> 01:23:22.345
+counter that issue. And that is why we
+
+01:23:22.345 --> 01:23:25.079
+are making one small change. In the
+
+01:23:25.079 --> 01:23:29.306
+rubric. So what we will do is replace
+
+01:23:29.306 --> 01:23:36.016
+this one with this new one. Like this.
+
+01:23:36.016 --> 01:23:39.290
+So we made two changes. First, we
+
+01:23:39.290 --> 01:23:41.085
+refined our generator prompt, and
+
+01:23:41.085 --> 01:23:43.092
+second, we fixed the evaluator metric
+
+01:23:43.092 --> 01:23:46.405
+that was a bit over-corrected. We made
+
+01:23:46.405 --> 01:23:48.198
+these two changes and are now running
+
+01:23:48.198 --> 01:23:51.050
+it again one final time. So let's see
+
+01:23:51.050 --> 01:23:53.868
+if this helps or not. Let's see if our
+
+01:23:53.868 --> 01:23:55.507
+style score increases or not. Obviously
+
+01:23:55.507 --> 01:23:56.715
+, it will increase because, instead of
+
+01:23:56.715 --> 01:23:57.893
+saying nothing, it is now explained a
+
+01:23:57.893 --> 01:23:59.256
+bit. So, the style score should
+
+01:23:59.256 --> 01:24:00.951
+definitely improve. I'm not saying it
+
+01:24:00.951 --> 01:24:02.625
+will be 100%perfect, but it should be
+
+01:24:02.625 --> 01:24:07.156
+better than before. Let's see that. I
+
+01:24:07.156 --> 01:24:08.068
+think you might be able to appreciate
+
+01:24:08.068 --> 01:24:08.933
+that prompt engineering, which is a
+
+01:24:08.933 --> 01:24:09.870
+famous topic often dismissed by people
+
+01:24:09.870 --> 01:24:10.886
+saying it doesn't really matter. It
+
+01:24:10.886 --> 01:24:13.326
+actually matters. To improve these
+
+01:24:13.326 --> 01:24:15.158
+metrics, you have to tweak your system
+
+01:24:15.158 --> 01:24:16.990
+prompts, and with the right adjustments
+
+01:24:16.990 --> 01:24:18.822
+, you can actually see improvements in
+
+01:24:18.822 --> 01:24:25.954
+your evaluation scores. So, prompt
+
+01:24:25.954 --> 01:24:27.614
+engineering is something you should
+
+01:24:27.614 --> 01:24:34.314
+have a good understanding of. Do it
+
+01:24:34.314 --> 01:24:36.441
+yourself or have an LLM do it for you.
+
+01:24:36.441 --> 01:24:38.076
+But prompt engineering matters; the
+
+01:24:38.076 --> 01:24:39.892
+right system prompts definitely improve
+
+01:24:39.892 --> 01:24:41.982
+your scores. And you can see the style
+
+01:24:41.982 --> 01:24:45.425
+score has gone up to around 74. Just by
+
+01:24:45.425 --> 01:24:47.139
+making two changes: tweaking the
+
+01:24:47.139 --> 01:24:48.905
+generator prompt and reducing the
+
+01:24:48.905 --> 01:24:58.385
+over-correctness. And here we are. We
+
+01:24:58.385 --> 01:24:59.936
+can keep tweaking this a bit more.
+
+01:24:59.936 --> 01:25:01.984
+Obviously, it won't reach a very high
+
+01:25:01.984 --> 01:25:03.696
+metric. But this shows how small
+
+01:25:03.696 --> 01:25:05.853
+adjustments yield results. Because if
+
+01:25:05.853 --> 01:25:07.661
+this metric starts to reach too high,
+
+01:25:07.661 --> 01:25:10.270
+other metrics will start taking a hit.
+
+01:25:10.270 --> 01:25:12.163
+Faithfulness and such will start taking
+
+01:25:12.163 --> 01:25:17.197
+a hit. So, 74 is good. You can already
+
+01:25:17.197 --> 01:25:19.294
+see that nine questions are passing.
+
+01:25:19.294 --> 01:25:21.294
+Only six are failing. You can also
+
+01:25:21.294 --> 01:25:23.400
+reduce the threshold slightly here. 7
+
+01:25:23.400 --> 01:25:26.088
+is a bit harsh. It is too much. You can
+
+01:25:26.088 --> 01:25:29.874
+bring it down to six. Okay? So yeah,
+
+01:25:29.874 --> 01:25:31.946
+this is how you create an application
+
+01:25:31.946 --> 01:25:34.018
+evaluation pipeline using G-Eval, and
+
+01:25:34.018 --> 01:25:37.927
+these are just three examples. You can
+
+01:25:37.927 --> 01:25:39.690
+create many such custom metrics.
+
+01:25:39.690 --> 01:25:41.909
+Helpfulness, for instance. In fact, let
+
+01:25:41.909 --> 01:25:47.652
+me show you the list. If you go to the
+
+01:25:47.652 --> 01:25:49.604
+DeepEval G-Eval page, they have a very
+
+01:25:49.604 --> 01:25:51.405
+good page where they have explained
+
+01:25:51.405 --> 01:25:57.122
+G-Eval. It's exactly the same things we
+
+01:25:57.122 --> 01:25:59.631
+discussed in today's class. Here they
+
+01:25:59.631 --> 01:26:01.084
+have listed what other things we can
+
+01:26:01.084 --> 01:26:05.554
+measure. How is it calculated, examples
+
+01:26:05.554 --> 01:26:09.864
+. So, we have already done correctness.
+
+01:26:09.864 --> 01:26:12.220
+Coherence is one thing. It can be
+
+01:26:12.220 --> 01:26:14.900
+measured. Tonality can be measured. We
+
+01:26:14.900 --> 01:26:16.905
+measured style. Tonality can be
+
+01:26:16.905 --> 01:26:18.999
+measured. We will study safety in the
+
+01:26:18.999 --> 01:26:21.208
+next class. G-Eval will be used there
+
+01:26:21.208 --> 01:26:24.815
+as well. So yeah, you can create many
+
+01:26:24.815 --> 01:26:26.773
+types of custom metrics with the help
+
+01:26:26.773 --> 01:26:28.732
+of G-Eval, but the method is the same
+
+01:26:28.732 --> 01:26:32.104
+as we saw today. So yeah, that's the
+
+01:26:32.104 --> 01:26:36.906
+class guys. If we go back to the start,
+
+01:26:36.906 --> 01:26:38.795
+to the very first slide, according to
+
+01:26:38.795 --> 01:26:40.684
+our plan of action, we have completed
+
+01:26:40.684 --> 01:26:47.259
+this part as well. This is done. What
+
+01:26:47.259 --> 01:26:48.883
+remains next is the safety and
+
+01:26:48.883 --> 01:26:51.162
+operations part. We will do that in the
+
+01:26:51.162 --> 01:26:52.680
+next class.

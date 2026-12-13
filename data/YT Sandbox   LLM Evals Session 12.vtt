@@ -1,0 +1,3331 @@
+WEBVTT
+
+00:00:00.410 --> 00:00:03.878
+Okay? So guys, let's start the session.
+
+00:00:04.738 --> 00:00:07.897
+First, I'll give you a quick recap. So,
+
+00:00:07.897 --> 00:00:10.345
+we've been doing Rag Evals for the last
+
+00:00:10.345 --> 00:00:14.962
+five or six sessions. We've been
+
+00:00:14.962 --> 00:00:17.068
+studying them in great detail, and all
+
+00:00:17.068 --> 00:00:19.174
+the work we've done so far in Rag Eval
+
+00:00:19.174 --> 00:00:20.956
+can be summarized in this single
+
+00:00:20.956 --> 00:00:27.460
+diagram. We've been building a Rag
+
+00:00:27.460 --> 00:00:29.639
+Evaluation suite, which is basically a
+
+00:00:29.639 --> 00:00:31.874
+set of evals that allow you to evaluate
+
+00:00:31.874 --> 00:00:37.324
+any Rag application. We're evaluating
+
+00:00:37.324 --> 00:00:39.624
+it at three levels: component level,
+
+00:00:39.624 --> 00:00:42.987
+pipeline level, and application level.
+
+00:00:43.357 --> 00:00:45.470
+And the cool thing is, we've created
+
+00:00:45.470 --> 00:00:49.597
+all three sets of evals. And in the
+
+00:00:49.597 --> 00:00:51.865
+process, we've explored 14 different
+
+00:00:51.865 --> 00:00:56.917
+metrics. We discussed metrics such as
+
+00:00:56.917 --> 00:00:59.324
+Age Faithfulness, Answer Relevance, and
+
+00:00:59.324 --> 00:01:02.966
+Safety. We discussed operational
+
+00:01:02.966 --> 00:01:06.857
+metrics. So, now we're at a place where
+
+00:01:06.857 --> 00:01:08.943
+we can proudly say we've built this
+
+00:01:08.943 --> 00:01:14.407
+entire Rag Eval suite. Now, today's
+
+00:01:14.407 --> 00:01:17.471
+session is about regression testing.
+
+00:01:18.637 --> 00:01:21.354
+That's the topic for today's session.
+
+00:01:24.615 --> 00:01:26.726
+Basically, we'll learn how to execute
+
+00:01:26.726 --> 00:01:28.616
+this entire Rag Eval suite from a
+
+00:01:28.616 --> 00:01:30.728
+single script and directly generate a
+
+00:01:30.728 --> 00:01:32.839
+summary of how our Rag application is
+
+00:01:32.839 --> 00:01:39.270
+currently performing. Did the changes
+
+00:01:39.270 --> 00:01:41.115
+we made improve it, or did something
+
+00:01:41.115 --> 00:01:44.364
+else go wrong? You'll be able to answer
+
+00:01:44.364 --> 00:01:46.045
+this question after watching today's
+
+00:01:46.045 --> 00:01:49.061
+session. Okay? And after that, there's
+
+00:01:49.061 --> 00:01:51.812
+just one more session left: Rag Evals.
+
+00:01:51.812 --> 00:01:55.814
+This will be online testing. We'll take
+
+00:01:55.814 --> 00:01:57.898
+this whole thing online so that we can
+
+00:01:57.898 --> 00:01:59.607
+evaluate our Rag system and Rag
+
+00:01:59.607 --> 00:02:02.691
+application even in a production setup.
+
+00:02:03.222 --> 00:02:05.873
+Okay? So, I hope you understand what
+
+00:02:05.873 --> 00:02:07.824
+we've done so far and what we're going
+
+00:02:07.824 --> 00:02:12.874
+to do in today's session. Okay? First,
+
+00:02:12.874 --> 00:02:15.052
+we'll obviously discuss what the term
+
+00:02:15.052 --> 00:02:20.531
+regression testing means. This term
+
+00:02:20.531 --> 00:02:23.474
+essentially translates to regression.
+
+00:02:24.072 --> 00:02:25.690
+You've probably heard the term
+
+00:02:25.690 --> 00:02:27.726
+regression many times in the past, but
+
+00:02:27.726 --> 00:02:30.554
+its English meaning is very simple.
+
+00:02:31.014 --> 00:02:33.198
+I've even written it here as returning
+
+00:02:33.198 --> 00:02:35.382
+to a previous, less advanced, or worse
+
+00:02:35.382 --> 00:02:40.524
+state. So, if your system reaches a
+
+00:02:40.524 --> 00:02:42.583
+worse state than before, we call it
+
+00:02:42.583 --> 00:02:47.618
+regression. And testing this is called
+
+00:02:47.618 --> 00:02:53.891
+regression testing. To illustrate,
+
+00:02:53.891 --> 00:02:55.477
+let's say you've built a rogue
+
+00:02:55.477 --> 00:03:04.906
+application and it's working. Right? At
+
+00:03:04.906 --> 00:03:06.754
+a particular point, you notice that
+
+00:03:06.754 --> 00:03:08.807
+your recall isn't as good, and you want
+
+00:03:08.807 --> 00:03:16.709
+to improve it. One way to improve
+
+00:03:16.709 --> 00:03:19.046
+recall is to increase the value of K or
+
+00:03:19.046 --> 00:03:24.426
+apply a reranker. Imagine what you did?
+
+00:03:24.426 --> 00:03:26.630
+You increased the value of k and added
+
+00:03:26.630 --> 00:03:29.170
+a reranker. Basically, you slightly
+
+00:03:29.170 --> 00:03:33.195
+modified your system. Now, after making
+
+00:03:33.195 --> 00:03:35.337
+these system changes, your recall
+
+00:03:35.337 --> 00:03:39.196
+obviously improved. For example, if it
+
+00:03:39.196 --> 00:03:42.320
+was 85%before, it now reached 90%.
+
+00:03:42.320 --> 00:03:46.068
+Which is good news. But what happened
+
+00:03:46.068 --> 00:03:48.153
+was that because you made these changes
+
+00:03:48.153 --> 00:03:50.130
+, one aspect of your RAG application
+
+00:03:50.130 --> 00:03:55.357
+improved. Because of that, other
+
+00:03:55.357 --> 00:03:59.220
+aspects regressed, deteriorated. For
+
+00:03:59.220 --> 00:04:01.218
+example, precision took a hit,
+
+00:04:01.218 --> 00:04:03.795
+contextual relevance went down, or your
+
+00:04:03.795 --> 00:04:07.135
+latency increased. Because you added a
+
+00:04:07.135 --> 00:04:09.760
+reranker, but you didn't measure it.
+
+00:04:09.760 --> 00:04:11.461
+Because you were simply measuring
+
+00:04:11.461 --> 00:04:13.630
+recall. Your entire focus was on recall
+
+00:04:13.630 --> 00:04:15.720
+. Recall was poor. Recall needs to be
+
+00:04:15.720 --> 00:04:17.827
+improved. You made the changes. Recall
+
+00:04:17.827 --> 00:04:20.078
+improved. You were happy. You deployed
+
+00:04:20.078 --> 00:04:25.290
+the new system. But when the system was
+
+00:04:25.290 --> 00:04:27.171
+deployed, you realized that in your
+
+00:04:27.171 --> 00:04:29.209
+quest to increase recall, you'd ruined
+
+00:04:29.209 --> 00:04:31.195
+three or four other important aspects
+
+00:04:31.195 --> 00:04:33.232
+of your application, and this could be
+
+00:04:33.232 --> 00:04:41.181
+very detrimental. That's why it's said
+
+00:04:41.181 --> 00:04:43.103
+that whenever you make any changes to
+
+00:04:43.103 --> 00:04:45.125
+your system, you have to make sure that
+
+00:04:45.125 --> 00:04:47.097
+your application performs the same way
+
+00:04:47.097 --> 00:04:48.918
+on all aspects as it did before the
+
+00:04:48.918 --> 00:04:54.863
+change. There have been no regressions.
+
+00:04:55.826 --> 00:04:57.493
+Testing for this is what we call
+
+00:04:57.493 --> 00:05:00.593
+regression testing. So, essentially,
+
+00:05:00.593 --> 00:05:02.892
+what would you do in regression testing
+
+00:05:02.892 --> 00:05:05.191
+if you made any changes to your system,
+
+00:05:05.191 --> 00:05:07.144
+like increasing the K or adding a
+
+00:05:07.144 --> 00:05:13.049
+reranker? You'd rerun your entire RAG
+
+00:05:13.049 --> 00:05:18.683
+Eval suite, built around 14 metrics. So
+
+00:05:18.683 --> 00:05:20.861
+, you'd run those 14 metrics and
+
+00:05:20.861 --> 00:05:23.038
+calculate the values of those 14
+
+00:05:23.038 --> 00:05:26.546
+metrics again. You'll then compare it
+
+00:05:26.546 --> 00:05:28.430
+to previous metric values, which you
+
+00:05:28.430 --> 00:05:32.546
+can call the baseline. By analyzing
+
+00:05:32.546 --> 00:05:34.366
+both, you'll conclude whether the
+
+00:05:34.366 --> 00:05:36.453
+change you made has pushed your system
+
+00:05:36.453 --> 00:05:41.816
+further backward. If it hasn't, then
+
+00:05:41.816 --> 00:05:43.763
+only you decide to move forward and
+
+00:05:43.763 --> 00:05:47.470
+deploy the change. That's the whole
+
+00:05:47.470 --> 00:05:50.359
+story behind regression testing. I
+
+00:05:50.359 --> 00:05:52.236
+really hope I've explained regression
+
+00:05:52.236 --> 00:05:55.063
+testing to you. Regression testing
+
+00:05:55.063 --> 00:05:58.175
+isn't a new thing. It's not that we
+
+00:05:58.175 --> 00:06:00.103
+only perform regression testing on
+
+00:06:00.103 --> 00:06:03.316
+LEM-based applications. It's a very old
+
+00:06:03.316 --> 00:06:05.688
+concept, and it exists in software as
+
+00:06:05.688 --> 00:06:09.900
+well. So, when you build software
+
+00:06:09.900 --> 00:06:12.422
+applications—websites, Android apps,
+
+00:06:12.422 --> 00:06:14.686
+or desktop applications—the same
+
+00:06:14.686 --> 00:06:17.274
+concept applies, that you've introduced
+
+00:06:17.274 --> 00:06:21.567
+some new change. It could be that you
+
+00:06:21.567 --> 00:06:24.297
+built v2 of the API. Previously, you
+
+00:06:24.297 --> 00:06:26.885
+had written the API in Flask. Then you
+
+00:06:26.885 --> 00:06:30.698
+used the Fast API. So, now that the new
+
+00:06:30.698 --> 00:06:32.730
+system is in place, you test its
+
+00:06:32.730 --> 00:06:37.450
+overall performance. Is it better or
+
+00:06:37.450 --> 00:06:41.794
+worse than before? Essentially, this is
+
+00:06:41.794 --> 00:06:43.863
+a software development concept that
+
+00:06:43.863 --> 00:06:46.048
+applies well to LLM-based application
+
+00:06:46.048 --> 00:06:49.092
+development as well. And that's why you
+
+00:06:49.092 --> 00:06:52.421
+should know about this. Okay? So, in
+
+00:06:52.421 --> 00:06:54.586
+today's session, we're going to look at
+
+00:06:54.586 --> 00:06:56.642
+exactly how to implement this concept
+
+00:06:56.642 --> 00:07:01.653
+in our development process. I'll give
+
+00:07:01.653 --> 00:07:03.977
+you a quick disclaimer: we're exploring
+
+00:07:03.977 --> 00:07:05.720
+this entire concept at a very
+
+00:07:05.720 --> 00:07:09.553
+conceptual level. We won't delve into
+
+00:07:09.553 --> 00:07:11.943
+it on a very practical level. I'll show
+
+00:07:11.943 --> 00:07:13.753
+you everything in code. But it's not
+
+00:07:13.753 --> 00:07:15.675
+necessary that when you go to work in a
+
+00:07:15.675 --> 00:07:17.597
+company, the regression testing process
+
+00:07:17.597 --> 00:07:19.519
+there will be the same as the one we're
+
+00:07:19.519 --> 00:07:21.235
+seeing today. The concepts will be
+
+00:07:21.235 --> 00:07:22.978
+exactly the same. The theory will be
+
+00:07:22.978 --> 00:07:24.654
+exactly the same. The idea will be
+
+00:07:24.654 --> 00:07:26.568
+exactly the same. The execution may be
+
+00:07:26.568 --> 00:07:28.518
+different. Because what we'll do is a
+
+00:07:28.518 --> 00:07:30.459
+completely bare-shell approach, where
+
+00:07:30.459 --> 00:07:33.126
+we'll write all the code ourselves.
+
+00:07:33.126 --> 00:07:35.016
+What happens in many companies is that
+
+00:07:35.016 --> 00:07:36.470
+there are dedicated tools for
+
+00:07:36.470 --> 00:07:38.883
+regression testing. So, I don't want to
+
+00:07:38.883 --> 00:07:40.962
+teach you any tool. I want to explain
+
+00:07:40.962 --> 00:07:42.925
+to you at a conceptual level how this
+
+00:07:42.925 --> 00:07:45.321
+thing works. You understand that.
+
+00:07:45.321 --> 00:07:47.985
+You'll be able to adapt any tool. Okay?
+
+00:07:47.985 --> 00:07:50.933
+I hope you understood this disclaimer.
+
+00:07:51.272 --> 00:07:52.724
+So now that you have a fair
+
+00:07:52.724 --> 00:07:54.435
+understanding of what regression
+
+00:07:54.435 --> 00:07:57.710
+testing is. Now let's delve deeper into
+
+00:07:57.710 --> 00:07:59.467
+how we'll introduce the concept of
+
+00:07:59.467 --> 00:08:01.475
+regression testing into our application
+
+00:08:01.475 --> 00:08:03.239
+and how we'll run it. So, now we'll
+
+00:08:03.239 --> 00:08:04.893
+discuss our application we're working
+
+00:08:04.893 --> 00:08:12.469
+on, Campus X Doubt Solve. Here, we'll
+
+00:08:12.469 --> 00:08:14.800
+use the RegEval suite we've created for
+
+00:08:14.800 --> 00:08:17.413
+regression testing. So, let me show you
+
+00:08:17.413 --> 00:08:20.531
+a simple setup. So, at this point, we
+
+00:08:20.531 --> 00:08:22.990
+have an eval suite, the Rag Eval suite,
+
+00:08:22.990 --> 00:08:25.450
+where we've written three types of eval
+
+00:08:25.450 --> 00:08:30.019
+tests. One is our Quality Evals, where
+
+00:08:30.019 --> 00:08:32.161
+you test the quality of the application
+
+00:08:32.161 --> 00:08:35.962
+. Okay? Faithfulness, Answer Relevance,
+
+00:08:35.962 --> 00:08:38.143
+and Contextual Relevance—all these
+
+00:08:38.143 --> 00:08:41.602
+metrics are included here. Then there's
+
+00:08:41.602 --> 00:08:43.997
+another set of evals, your Safety Evals
+
+00:08:43.997 --> 00:08:46.454
+, where we're testing for toxicity, PII
+
+00:08:46.454 --> 00:08:50.780
+leakage, and scope adherence. And we
+
+00:08:50.780 --> 00:08:52.859
+have one more class of evals, which
+
+00:08:52.859 --> 00:08:54.996
+we're calling Operation Evals, where
+
+00:08:54.996 --> 00:08:56.902
+we're measuring latency and cost
+
+00:08:56.902 --> 00:09:00.424
+overruns. Okay? So what do we need to
+
+00:09:00.424 --> 00:09:05.893
+do? First, we need to prepare a script.
+
+00:09:11.605 --> 00:09:13.551
+The special feature of this script is
+
+00:09:13.551 --> 00:09:15.497
+that as soon as you run it, all three
+
+00:09:15.497 --> 00:09:17.392
+sets of evals will automatically run
+
+00:09:17.392 --> 00:09:23.266
+and return their results. So far, these
+
+00:09:23.266 --> 00:09:27.078
+are all independent Python files. So,
+
+00:09:27.078 --> 00:09:29.359
+if I want to run a particular eval, I
+
+00:09:29.359 --> 00:09:31.760
+type the command to run that particular
+
+00:09:31.760 --> 00:09:34.901
+eval. I press Enter and that eval runs.
+
+00:09:34.901 --> 00:09:36.685
+You may have noticed this. There's a
+
+00:09:36.685 --> 00:09:38.544
+separate file for operational evals.
+
+00:09:38.544 --> 00:09:40.256
+There's a separate file for safety
+
+00:09:40.256 --> 00:09:42.233
+evals. And there's a separate file for
+
+00:09:42.233 --> 00:09:44.933
+quality evals. So, I'd have to manually
+
+00:09:44.933 --> 00:09:47.184
+run all the evals if I wanted to run my
+
+00:09:47.184 --> 00:09:50.429
+eval suite at this point. So, we'll
+
+00:09:50.429 --> 00:09:52.560
+automate this process with the help of
+
+00:09:52.560 --> 00:09:57.407
+a script. As soon as we run this script
+
+00:09:57.407 --> 00:09:59.394
+, what will happen automatically is
+
+00:09:59.394 --> 00:10:01.215
+that all these evals will run in
+
+00:10:01.215 --> 00:10:03.368
+sequence, and by the end of this script
+
+00:10:03.368 --> 00:10:05.576
+, we'll have all the results for all 14
+
+00:10:05.576 --> 00:10:12.754
+matrices. Okay? So, the process is
+
+00:10:12.754 --> 00:10:14.833
+something like this: in step one,
+
+00:10:14.833 --> 00:10:19.346
+you'll first build this script. This is
+
+00:10:19.346 --> 00:10:22.031
+nothing but a simple Python code. A
+
+00:10:22.031 --> 00:10:24.134
+Python code that calls and executes
+
+00:10:24.134 --> 00:10:26.862
+three other Python codes in sequence.
+
+00:10:26.862 --> 00:10:30.988
+Okay? What happens in the second step
+
+00:10:30.988 --> 00:10:32.887
+is that when you run this script for
+
+00:10:32.887 --> 00:10:34.736
+the first time, and your entire Rag
+
+00:10:34.736 --> 00:10:36.585
+Eval suite runs for the first time,
+
+00:10:36.585 --> 00:10:41.402
+you'll get the results. Basically,
+
+00:10:41.402 --> 00:10:43.440
+you'll save the results for your 14
+
+00:10:43.440 --> 00:10:49.132
+metrics somewhere. Preferably in a json
+
+00:10:49.132 --> 00:10:53.474
+file. This will serve as your baseline.
+
+00:10:54.962 --> 00:10:56.851
+We'll compare future runs with this to
+
+00:10:56.851 --> 00:10:58.497
+find out if we were in this state
+
+00:10:58.497 --> 00:11:02.660
+before. Then we made changes. If we
+
+00:11:02.660 --> 00:11:04.809
+arrive at a new state, is the new state
+
+00:11:04.809 --> 00:11:07.819
+worse than the previous one? Okay? So,
+
+00:11:07.819 --> 00:11:10.003
+we're essentially saving our current
+
+00:11:10.003 --> 00:11:14.367
+state in this baseline json file. Then,
+
+00:11:14.367 --> 00:11:16.763
+in step three, you'll make some changes
+
+00:11:16.763 --> 00:11:21.146
+. Whether you want to improve recall,
+
+00:11:21.146 --> 00:11:23.199
+precision, or reduce latency, you'll
+
+00:11:23.199 --> 00:11:25.031
+make some changes to your system
+
+00:11:25.031 --> 00:11:26.906
+accordingly. These changes can be
+
+00:11:26.906 --> 00:11:29.213
+anything. Increasing or decreasing the
+
+00:11:29.213 --> 00:11:31.439
+value of k, increasing or decreasing
+
+00:11:31.439 --> 00:11:33.786
+the chunk size, changing the model, or
+
+00:11:33.786 --> 00:11:36.804
+changing the system properties. Any of
+
+00:11:36.804 --> 00:11:38.468
+these things are included in the
+
+00:11:38.468 --> 00:11:42.449
+changes in step three. Once you've made
+
+00:11:42.449 --> 00:11:44.340
+the changes, what do you do in step
+
+00:11:44.340 --> 00:11:49.394
+four? You'll rerun this script with the
+
+00:11:49.394 --> 00:11:55.883
+new version of the software. And when
+
+00:11:55.883 --> 00:11:57.874
+you run it again, you'll have a new set
+
+00:11:57.874 --> 00:11:59.715
+of results, which you'll save in the
+
+00:11:59.715 --> 00:12:05.506
+form of json. We can call this file
+
+00:12:05.506 --> 00:12:11.356
+candidate.json. So, at this point, I
+
+00:12:11.356 --> 00:12:13.869
+have two files: baseline.json, which
+
+00:12:13.869 --> 00:12:16.518
+captures the state before the changes,
+
+00:12:16.518 --> 00:12:19.167
+and candidate.json, which captures the
+
+00:12:19.167 --> 00:12:21.884
+evaluation results based on the current
+
+00:12:21.884 --> 00:12:25.319
+changes. In both, we have the results
+
+00:12:25.319 --> 00:12:27.677
+of the 14-by-4 matrix stored. Then,
+
+00:12:27.677 --> 00:12:30.465
+what do we simply do in step five?
+
+00:12:30.465 --> 00:12:33.001
+We'll compare them. We need to compare
+
+00:12:33.001 --> 00:12:35.532
+these two results, metric by metric.
+
+00:12:35.532 --> 00:12:37.498
+The value of this metric was this much
+
+00:12:37.498 --> 00:12:39.604
+before, and this much after the change.
+
+00:12:39.604 --> 00:12:41.504
+The value of another metric was this
+
+00:12:41.504 --> 00:12:46.624
+much after the change. We'll compare
+
+00:12:46.624 --> 00:12:48.813
+them all and conclude, on an individual
+
+00:12:48.813 --> 00:12:50.837
+basis, whether any metric has gotten
+
+00:12:50.837 --> 00:12:56.203
+worse compared to the previous one. And
+
+00:12:56.203 --> 00:12:58.082
+this is what we call regression testing
+
+00:12:58.082 --> 00:13:00.819
+. Essentially, these steps I told you
+
+00:13:00.819 --> 00:13:04.157
+are what we call regression testing. So
+
+00:13:04.157 --> 00:13:05.758
+this is what we're going to do in
+
+00:13:05.758 --> 00:13:08.059
+practice. So, let me tell you what
+
+00:13:08.059 --> 00:13:09.887
+we'll essentially need to do, what
+
+00:13:09.887 --> 00:13:12.701
+changes we'll need to make to the code.
+
+00:13:12.701 --> 00:13:15.702
+First, obviously, you need your script.
+
+00:13:15.702 --> 00:13:19.093
+Okay? So, let's call that script 'run
+
+00:13:19.093 --> 00:13:23.301
+eval' or something. Let's say this is
+
+00:13:23.301 --> 00:13:25.084
+the script that will run all the other
+
+00:13:25.084 --> 00:13:29.339
+evals. And in addition, we'll need to
+
+00:13:29.339 --> 00:13:32.637
+write another Python script. Let's call
+
+00:13:32.637 --> 00:13:36.460
+it compare.py. What will compare.py do?
+
+00:13:36.460 --> 00:13:39.624
+I'm basically creating a flow diagram.
+
+00:13:39.922 --> 00:13:42.542
+The first time run eval runs, it will
+
+00:13:42.542 --> 00:13:48.179
+produce a baseline.json. Any time we
+
+00:13:48.179 --> 00:13:50.769
+run it again, run eval will return a
+
+00:13:50.769 --> 00:13:56.851
+candidate.json. In compare.py, you
+
+00:13:56.851 --> 00:14:00.431
+simply send these two files as input.
+
+00:14:01.331 --> 00:14:03.514
+We'll send these two files as input,
+
+00:14:03.514 --> 00:14:05.343
+and what compare.py will do is
+
+00:14:05.343 --> 00:14:07.648
+calculate a delta and return it. Delta
+
+00:14:07.648 --> 00:14:09.932
+means difference. So, we have 14
+
+00:14:09.932 --> 00:14:12.117
+metrics. So, the sum of those 14
+
+00:14:12.117 --> 00:14:14.330
+metrics will come out as a delta on a
+
+00:14:14.330 --> 00:14:18.068
+metric basis. If that delta is negative
+
+00:14:18.068 --> 00:14:21.245
+, it means that a metric has regressed.
+
+00:14:22.023 --> 00:14:24.782
+Its value has decreased. So, we'll
+
+00:14:24.782 --> 00:14:26.909
+understand that regression has occurred
+
+00:14:26.909 --> 00:14:29.116
+there. So, this is essentially what we
+
+00:14:29.116 --> 00:14:31.751
+need to build. The only problem is that
+
+00:14:31.751 --> 00:14:34.450
+there's a little complexity here. Okay?
+
+00:14:34.450 --> 00:14:36.801
+What's the complexity? The first
+
+00:14:36.801 --> 00:14:41.978
+complication is that not all metrics
+
+00:14:41.978 --> 00:14:47.201
+are the same. Not all metrics are the
+
+00:14:47.201 --> 00:14:53.108
+same. Which basically means that some
+
+00:14:53.108 --> 00:14:54.937
+metrics are considered good when their
+
+00:14:54.937 --> 00:15:00.442
+values are high. Such as Faithfulness,
+
+00:15:00.442 --> 00:15:03.206
+Recall, or Precision. The closer they
+
+00:15:03.206 --> 00:15:06.861
+are to 100, the better. There are also
+
+00:15:06.861 --> 00:15:08.666
+some metrics where the lower they are,
+
+00:15:08.666 --> 00:15:12.643
+the better. For example, latency: lower
+
+00:15:12.643 --> 00:15:18.032
+latency is good. Lower cost is good. We
+
+00:15:18.032 --> 00:15:21.478
+saw toxicity, and lowering it is good.
+
+00:15:23.734 --> 00:15:25.548
+So, basically, we need to store
+
+00:15:25.548 --> 00:15:27.817
+information somewhere about the type of
+
+00:15:27.817 --> 00:15:33.957
+metric. If it increases, it's good, or
+
+00:15:33.957 --> 00:15:36.887
+if it decreases, it's good. We need to
+
+00:15:36.887 --> 00:15:39.034
+keep this information somewhere. This
+
+00:15:39.034 --> 00:15:41.905
+is a complexity. Okay? What's the
+
+00:15:41.905 --> 00:15:46.897
+second complexity? That all the EVAs
+
+00:15:46.897 --> 00:15:49.113
+we're running, if you look at them, are
+
+00:15:49.113 --> 00:15:53.960
+basically LLM as a judge. Most of the
+
+00:15:53.960 --> 00:15:55.657
+EVAs. If you leave aside the
+
+00:15:55.657 --> 00:15:57.509
+operational EVAs, you can choose
+
+00:15:57.509 --> 00:16:00.530
+between Quality EVAs or Safety EVAs.
+
+00:16:00.888 --> 00:16:03.185
+Essentially, under the hood, they're
+
+00:16:03.185 --> 00:16:05.359
+using an LLM (Linear Error) judge,
+
+00:16:05.359 --> 00:16:07.408
+which basically means that, on a
+
+00:16:07.408 --> 00:16:09.768
+run-to-run basis, a system can have a
+
+00:16:09.768 --> 00:16:15.608
+bit of a probabilistic nature. Which
+
+00:16:15.608 --> 00:16:17.977
+basically means that, say, you ran your
+
+00:16:17.977 --> 00:16:20.286
+pipeline once, checking all the metrics
+
+00:16:20.286 --> 00:16:27.124
+. Then, if you ran the same eval again
+
+00:16:27.124 --> 00:16:28.908
+without making any changes, you
+
+00:16:28.908 --> 00:16:32.957
+wouldn't get the exact same results. I
+
+00:16:32.957 --> 00:16:36.064
+think you'd agree to this, right? You
+
+00:16:36.064 --> 00:16:37.864
+have a system with 14 metrics that
+
+00:16:37.864 --> 00:16:41.359
+you're measuring. You ran it once and
+
+00:16:41.359 --> 00:16:43.654
+got some numbers for all 14 metrics.
+
+00:16:43.654 --> 00:16:46.763
+For example, your precision value is
+
+00:16:46.763 --> 00:16:50.313
+85.6. Now, if you didn't make any
+
+00:16:50.313 --> 00:16:52.393
+changes to the system and measured the
+
+00:16:52.393 --> 00:16:54.474
+precision again, there's a good chance
+
+00:16:54.474 --> 00:16:57.871
+it would return 84.8 the next time. It
+
+00:16:57.871 --> 00:16:59.684
+certainly could. And why is this
+
+00:16:59.684 --> 00:17:02.763
+difference occurring? Because under the
+
+00:17:02.763 --> 00:17:04.874
+hood, we're using LLMs to calculate
+
+00:17:04.874 --> 00:17:08.051
+these metrics. And as you know, LLMs
+
+00:17:08.051 --> 00:17:10.544
+are probabilistic. So, even in the same
+
+00:17:10.544 --> 00:17:12.452
+setup, it can give you different
+
+00:17:12.452 --> 00:17:17.613
+results. Now, the problem is that if a
+
+00:17:17.613 --> 00:17:20.254
+metric goes from 85.6 to 84.8 in the
+
+00:17:20.254 --> 00:17:23.108
+same setup, your compare.py will simply
+
+00:17:23.108 --> 00:17:26.606
+say that your metric has regressed.
+
+00:17:29.216 --> 00:17:31.590
+Right? But regression hasn't occurred
+
+00:17:31.590 --> 00:17:33.469
+because you haven't made any changes to
+
+00:17:33.469 --> 00:17:37.127
+the system. So, essentially, this
+
+00:17:37.127 --> 00:17:39.184
+non-deterministic behavior of your
+
+00:17:39.184 --> 00:17:41.006
+regression testing needs to be
+
+00:17:41.006 --> 00:17:46.022
+suppressed somehow. So, here I want you
+
+00:17:46.022 --> 00:17:48.203
+to think a little bit, because again,
+
+00:17:48.203 --> 00:17:50.440
+this is a live class; some interaction
+
+00:17:50.440 --> 00:17:53.381
+is healthy. Can you tell me how we can
+
+00:17:53.381 --> 00:17:57.118
+solve this problem? Where I'm
+
+00:17:57.118 --> 00:17:59.232
+repeatedly running my eval pipeline in
+
+00:17:59.232 --> 00:18:01.400
+the same configuration, and I'm getting
+
+00:18:01.400 --> 00:18:03.242
+different results, obviously some
+
+00:18:03.242 --> 00:18:06.302
+metrics will go up, some will go down.
+
+00:18:06.470 --> 00:18:08.441
+So, even without any changes, the
+
+00:18:08.441 --> 00:18:10.668
+system is experiencing regression. So
+
+00:18:10.668 --> 00:18:12.796
+how do you solve this? According to you
+
+00:18:12.796 --> 00:18:15.024
+, what can be done? Amarjeet is saying
+
+00:18:15.024 --> 00:18:17.098
+noise threshold. Harry is saying
+
+00:18:17.098 --> 00:18:19.273
+variance we can take. Yes. So,
+
+00:18:19.273 --> 00:18:22.132
+basically, you know the answer. Let me
+
+00:18:22.132 --> 00:18:23.797
+explain it once for those who don't
+
+00:18:23.797 --> 00:18:30.267
+know. So, what happens is, as I said,
+
+00:18:30.267 --> 00:18:32.767
+when you run your entire pipeline for
+
+00:18:32.767 --> 00:18:35.268
+the first time, you store the output,
+
+00:18:35.268 --> 00:18:37.702
+the scores for all the metrics, in a
+
+00:18:37.702 --> 00:18:46.324
+file called basen dot .js on. But what
+
+00:18:46.324 --> 00:18:48.222
+you actually do is you don't create
+
+00:18:48.222 --> 00:18:54.658
+this file with just one run. What you
+
+00:18:54.658 --> 00:18:56.924
+do is you run the entire pipeline five
+
+00:18:56.924 --> 00:18:59.073
+to ten times with the same setup, or
+
+00:18:59.073 --> 00:19:02.223
+should I say, the same initial setup.
+
+00:19:04.942 --> 00:19:09.677
+Okay? So you did run one and got scores
+
+00:19:09.677 --> 00:19:14.842
+for 14 metrics. Then you did run two
+
+00:19:14.842 --> 00:19:18.069
+without changing anything. So, you have
+
+00:19:18.069 --> 00:19:21.061
+scores for 14 metrics. Again, there's a
+
+00:19:21.061 --> 00:19:26.238
+little variation in the scores. If you
+
+00:19:26.238 --> 00:19:28.956
+take 10 runs this way, you have 10 sets
+
+00:19:28.956 --> 00:19:36.229
+of 14 metric values. Okay? Basically,
+
+00:19:36.229 --> 00:19:38.391
+how many values will you have for each
+
+00:19:38.391 --> 00:19:42.327
+metric? You'll have 10 values. To
+
+00:19:42.327 --> 00:19:44.168
+illustrate this, let's say we're
+
+00:19:44.168 --> 00:19:46.232
+talking about recall, and we measure
+
+00:19:46.232 --> 00:19:49.978
+recall 10 times in the same setup. Once
+
+00:19:49.978 --> 00:19:53.713
+it's 90, once it's 90.8, once it's 89.7
+
+00:19:53.713 --> 00:19:58.013
+, so I have 10 values. Now what will I
+
+00:19:58.013 --> 00:20:01.103
+do? I'll find the standard deviation of
+
+00:20:01.103 --> 00:20:04.081
+these 10 values. Just to find out how
+
+00:20:04.081 --> 00:20:05.858
+much variability there is in these
+
+00:20:05.858 --> 00:20:09.801
+numbers. Okay? And then, to be on the
+
+00:20:09.801 --> 00:20:11.807
+safe side, I'll use two standard
+
+00:20:11.807 --> 00:20:17.682
+deviations. Suppose this standard
+
+00:20:17.682 --> 00:20:20.068
+deviation turns out to be 5, or 5
+
+00:20:20.068 --> 00:20:22.875
+standard deviations, so I'll use 2*5 as
+
+00:20:22.875 --> 00:20:34.017
+one as my noise threshold. Which
+
+00:20:34.017 --> 00:20:36.219
+basically means that if, in a future
+
+00:20:36.219 --> 00:20:38.361
+experiment, my recall shows a delta
+
+00:20:38.361 --> 00:20:40.623
+value less than one, I'll consider it
+
+00:20:40.623 --> 00:20:48.306
+noise, not regression. Let me explain
+
+00:20:48.306 --> 00:20:53.242
+again with an example. I had a recall
+
+00:20:53.242 --> 00:20:55.690
+value of 90, and I changed the value of
+
+00:20:55.690 --> 00:21:01.772
+K. I increased K from three to five. I
+
+00:21:01.772 --> 00:21:03.644
+ran the system again. I ran the
+
+00:21:03.644 --> 00:21:07.197
+pipeline again. And now my recall is
+
+00:21:07.197 --> 00:21:11.514
+90.5, or let's say our recall is 89.5.
+
+00:21:12.258 --> 00:21:15.841
+So, clearly, what was 90 before is now
+
+00:21:15.841 --> 00:21:18.813
+89.5. But would I consider this a
+
+00:21:18.813 --> 00:21:23.096
+regression? The answer is no. Why?
+
+00:21:23.785 --> 00:21:25.384
+Because it's falling within the
+
+00:21:25.384 --> 00:21:28.333
+permissible range of plus or minus one.
+
+00:21:29.186 --> 00:21:31.473
+So I'll say that this value has
+
+00:21:31.473 --> 00:21:35.513
+decreased from 90 to 89.5. It's not
+
+00:21:35.513 --> 00:21:37.595
+because of this change; it's because of
+
+00:21:37.595 --> 00:21:39.625
+the noise that's inherently present in
+
+00:21:39.625 --> 00:21:42.500
+the system because of the LLM judge.
+
+00:21:44.710 --> 00:21:46.960
+But if this same value were 87.5
+
+00:21:46.960 --> 00:21:49.551
+instead of 89.5, I'd say there's been
+
+00:21:49.551 --> 00:21:52.278
+regression because it's now outside the
+
+00:21:52.278 --> 00:21:58.034
+noise. So this is how I'll solve this
+
+00:21:58.034 --> 00:22:02.187
+second problem. So what do I need to do
+
+00:22:02.187 --> 00:22:05.826
+now? I need two pieces of information
+
+00:22:05.826 --> 00:22:10.683
+for each of my metrics. Right? I need
+
+00:22:10.683 --> 00:22:12.938
+two pieces of information for recall,
+
+00:22:12.938 --> 00:22:16.877
+precision, and each of my metrics. The
+
+00:22:16.877 --> 00:22:18.910
+first piece of information is what type
+
+00:22:18.910 --> 00:22:21.155
+of metric it is. Is decreasing or
+
+00:22:21.155 --> 00:22:23.106
+increasing better than increasing or
+
+00:22:23.106 --> 00:22:25.176
+decreasing better than decreasing? I
+
+00:22:25.176 --> 00:22:28.313
+need this information. And second, I
+
+00:22:28.313 --> 00:22:32.566
+need its noise threshold. Okay? Someone
+
+00:22:32.566 --> 00:22:34.745
+might have one, someone might have five
+
+00:22:34.745 --> 00:22:38.127
+, someone might have more. So we
+
+00:22:38.127 --> 00:22:40.070
+capture this information for each
+
+00:22:40.070 --> 00:22:44.281
+metric, okay? And we store it in a
+
+00:22:44.281 --> 00:22:48.950
+third file. Let's call that file the
+
+00:22:48.950 --> 00:22:52.417
+metric registry. Okay? I'll show you
+
+00:22:52.417 --> 00:22:54.243
+this file later. Essentially, this
+
+00:22:54.243 --> 00:22:56.329
+information is captured in this file.
+
+00:22:56.329 --> 00:23:04.814
+Okay? So, with these three files: my
+
+00:23:04.814 --> 00:23:07.318
+run pipeline, my compare.py, and my
+
+00:23:07.318 --> 00:23:09.614
+metric registry, I can easily do
+
+00:23:09.614 --> 00:23:18.475
+regression testing. I don't need any
+
+00:23:18.475 --> 00:23:21.056
+other machinery. Okay? Conceptually.
+
+00:23:21.056 --> 00:23:23.487
+Yes, one more disclaimer. I gave a
+
+00:23:23.487 --> 00:23:25.707
+disclaimer at the beginning: whatever
+
+00:23:25.707 --> 00:23:27.810
+we do, we will discuss it at a very
+
+00:23:27.810 --> 00:23:30.029
+conceptual level. We won't use any
+
+00:23:30.029 --> 00:23:33.914
+tools. That's one disclaimer. The
+
+00:23:33.914 --> 00:23:35.866
+second disclaimer is that the golden
+
+00:23:35.866 --> 00:23:37.924
+data sets we've been using are really,
+
+00:23:37.924 --> 00:23:44.305
+really small. Because of this, you'll
+
+00:23:44.305 --> 00:23:46.419
+see a lot of variability in our numbers
+
+00:23:46.419 --> 00:23:54.735
+. Quite literally, in one run, your PII
+
+00:23:54.735 --> 00:23:57.508
+leakage could be 60%, and in another,
+
+00:23:57.508 --> 00:24:03.040
+it could be 80%. You saw this when you
+
+00:24:03.040 --> 00:24:05.476
+simply re-ran the system and it jumped
+
+00:24:05.476 --> 00:24:07.412
+from 60 to 80. There's so much
+
+00:24:07.412 --> 00:24:10.761
+variability. And it's all because our
+
+00:24:10.761 --> 00:24:13.480
+golden data sets are really small. 10,
+
+00:24:13.480 --> 00:24:18.463
+5, 15 entries. As you increase the size
+
+00:24:18.463 --> 00:24:20.219
+of your data set, you'll see your
+
+00:24:20.219 --> 00:24:24.864
+system become more stable. Okay? So I
+
+00:24:24.864 --> 00:24:28.480
+hope this is clear to you. Okay? So,
+
+00:24:28.480 --> 00:24:30.487
+I've written most of the code, and
+
+00:24:30.487 --> 00:24:32.781
+again, I'm not focusing too much on the
+
+00:24:32.781 --> 00:24:36.804
+code. I'll explain everything to you.
+
+00:24:37.017 --> 00:24:38.928
+But the idea is to see this entire
+
+00:24:38.928 --> 00:24:42.126
+thing in action. Okay? So, let's do it
+
+00:24:42.126 --> 00:24:44.359
+step by step. I'll show you how to
+
+00:24:44.359 --> 00:24:50.172
+implement it in code. So, here, let me
+
+00:24:50.172 --> 00:24:55.062
+first increase the font size. I've
+
+00:24:55.062 --> 00:24:56.942
+written all the steps here. We'll make
+
+00:24:56.942 --> 00:24:58.921
+all these changes to our existing code
+
+00:24:58.921 --> 00:25:02.081
+base. Once you've made all the changes,
+
+00:25:02.081 --> 00:25:04.049
+your code will be ready for regression
+
+00:25:04.049 --> 00:25:06.929
+testing, and I'll show you a demo. Okay
+
+00:25:06.929 --> 00:25:11.041
+? So, first, we need to improve our
+
+00:25:11.041 --> 00:25:14.666
+current setup a little bit. So, what's
+
+00:25:14.666 --> 00:25:18.269
+our setup like right now? I'll show you
+
+00:25:18.269 --> 00:25:20.076
+that we've created an eval folder and
+
+00:25:20.076 --> 00:25:24.085
+put our different eval files in it. Let
+
+00:25:24.085 --> 00:25:28.331
+me show you. For example, we have three
+
+00:25:28.331 --> 00:25:32.195
+operational eval files. So, one is eval
+
+00:25:32.195 --> 00:25:34.227
+underscore reliability, which we
+
+00:25:34.227 --> 00:25:37.196
+created in the last class. We have eval
+
+00:25:37.196 --> 00:25:39.541
+underscore cost, which we also created
+
+00:25:39.541 --> 00:25:42.363
+in the last class. And we have eval
+
+00:25:42.363 --> 00:25:45.311
+unders latency.py. So, what I'll do is
+
+00:25:45.311 --> 00:25:48.432
+organize this whole thing a little bit.
+
+00:25:49.753 --> 00:25:52.167
+How I'm organizing this is that first,
+
+00:25:52.167 --> 00:25:54.582
+I'm merging all my operational evals—
+
+00:25:54.582 --> 00:25:56.935
+basically three evals—into a single
+
+00:25:56.935 --> 00:26:03.308
+file. I'm calling that file "eval under
+
+00:26:03.308 --> 00:26:07.280
+s ops." So, basically, when you run
+
+00:26:07.280 --> 00:26:09.457
+this single file, all three of your
+
+00:26:09.457 --> 00:26:12.714
+operational evals will run. Okay?
+
+00:26:12.714 --> 00:26:15.014
+Second, I'm doing the same thing with
+
+00:26:15.014 --> 00:26:17.381
+safety evals. So, at this point, if you
+
+00:26:17.381 --> 00:26:19.373
+look again, we have three separate
+
+00:26:19.373 --> 00:26:21.881
+files for safety. So, we have "eval
+
+00:26:21.881 --> 00:26:24.557
+leakage,""eval toxicity," and "eval
+
+00:26:24.557 --> 00:26:28.308
+scope," which checks scope adherence.
+
+00:26:28.311 --> 00:26:31.489
+So, we'll merge these three as well.
+
+00:26:32.312 --> 00:26:34.215
+And we'll again merge them into a
+
+00:26:34.215 --> 00:26:36.342
+single file and let's call that file "
+
+00:26:36.342 --> 00:26:40.830
+eval underscore safety." Okay? And I've
+
+00:26:40.830 --> 00:26:43.029
+already created these two files. You
+
+00:26:43.029 --> 00:26:45.192
+can go and see them. This is "eval
+
+00:26:45.192 --> 00:26:47.944
+underscore ops." We've merged all three
+
+00:26:47.944 --> 00:26:50.106
+files into this. Now, if you run this
+
+00:26:50.106 --> 00:26:52.322
+file, you'll see all three operational
+
+00:26:52.322 --> 00:26:54.354
+equals running simultaneously. And
+
+00:26:54.354 --> 00:26:56.355
+similarly, we have eval underscore
+
+00:26:56.355 --> 00:26:58.528
+safety, where again, we've merged all
+
+00:26:58.528 --> 00:27:01.758
+three safety equals into a single file.
+
+00:27:03.479 --> 00:27:05.351
+Which essentially means that if you
+
+00:27:05.351 --> 00:27:07.223
+want to organize your code a little
+
+00:27:07.223 --> 00:27:09.252
+more at this point, you can delete the
+
+00:27:09.252 --> 00:27:11.020
+individual operational equals and
+
+00:27:11.020 --> 00:27:12.996
+safety equals files and work on these
+
+00:27:12.996 --> 00:27:18.003
+consolidated files. The choice is yours
+
+00:27:18.003 --> 00:27:21.319
+. Okay? I've kept both because the
+
+00:27:21.319 --> 00:27:23.129
+individual files make it easier to
+
+00:27:23.129 --> 00:27:25.042
+understand the code, and you can use
+
+00:27:25.042 --> 00:27:26.801
+these merged files for regression
+
+00:27:26.801 --> 00:27:30.064
+testing. That's why I've kept both
+
+00:27:30.064 --> 00:27:32.297
+options. But if you want to organize
+
+00:27:32.297 --> 00:27:34.135
+and clean up the code, delete the
+
+00:27:34.135 --> 00:27:38.163
+individual files. Okay? And we're going
+
+00:27:38.163 --> 00:27:39.783
+to do the same thing with quality
+
+00:27:39.783 --> 00:27:44.207
+equals. Okay? So, for QualityEvals, I'm
+
+00:27:44.207 --> 00:27:46.049
+not going to combine all the
+
+00:27:46.049 --> 00:27:49.081
+QualityEvals into a single file.
+
+00:27:49.183 --> 00:27:51.343
+Instead, we'll have three files.
+
+00:27:51.343 --> 00:27:53.224
+Actually, there are probably still
+
+00:27:53.224 --> 00:27:55.402
+three files, if you remember. Three or
+
+00:27:55.402 --> 00:27:58.245
+four? I don't know. So, one file was
+
+00:27:58.245 --> 00:28:01.400
+for our retriever. Let me quickly check
+
+00:28:01.400 --> 00:28:05.022
+. Eval Retriever. This is one file. One
+
+00:28:05.022 --> 00:28:08.239
+was for our generator. One was for our
+
+00:28:08.239 --> 00:28:11.118
+entire pipeline. And one was for our
+
+00:28:11.118 --> 00:28:13.251
+application. If you remember, this was
+
+00:28:13.251 --> 00:28:15.645
+the first file we created. So, we have
+
+00:28:15.645 --> 00:28:18.184
+four files for QualityEvals. There's
+
+00:28:18.184 --> 00:28:21.198
+only one problem with these four files.
+
+00:28:22.068 --> 00:28:23.681
+And the problem is that we created
+
+00:28:23.681 --> 00:28:25.295
+these files in such a way that the
+
+00:28:25.295 --> 00:28:26.955
+output from them was printed to the
+
+00:28:26.955 --> 00:28:30.661
+terminal. So, I've changed that a
+
+00:28:30.661 --> 00:28:32.740
+little. I've refactored the code a
+
+00:28:32.740 --> 00:28:35.698
+little. And we've created this code
+
+00:28:35.698 --> 00:28:39.285
+this way. Let me show you. For example,
+
+00:28:39.285 --> 00:28:41.240
+let me show you the eel underscore
+
+00:28:41.240 --> 00:28:44.564
+retriever. Where did the evil retriever
+
+00:28:44.564 --> 00:28:46.881
+go? Here it is. Yes, it's actually on
+
+00:28:46.881 --> 00:28:50.508
+the screen. We've kept the code exactly
+
+00:28:50.508 --> 00:28:52.621
+the same, but we've organized it a bit,
+
+00:28:52.621 --> 00:28:54.734
+in the sense of creating a run function
+
+00:28:54.734 --> 00:28:56.741
+so that any other script from outside
+
+00:28:56.741 --> 00:28:59.474
+can call this file and execute it.
+
+00:28:59.474 --> 00:29:01.349
+Previously, this was a single
+
+00:29:01.349 --> 00:29:04.351
+procedural code, written line by line.
+
+00:29:04.351 --> 00:29:05.986
+And we simply put it inside an
+
+00:29:05.986 --> 00:29:09.213
+if-name-equals-to-main structure. The
+
+00:29:09.213 --> 00:29:11.279
+idea is that now you can run this file
+
+00:29:11.279 --> 00:29:14.010
+yourself. Basically, you can run this
+
+00:29:14.010 --> 00:29:16.027
+file, and someone else can run this
+
+00:29:16.027 --> 00:29:18.022
+file from outside. That's why we
+
+00:29:18.022 --> 00:29:20.185
+refactored this entire file slightly.
+
+00:29:20.185 --> 00:29:22.054
+And I did the same thing in the rest of
+
+00:29:22.054 --> 00:29:24.271
+the files. If you look, I made the same
+
+00:29:24.271 --> 00:29:27.235
+changes in the generator file. You can
+
+00:29:27.235 --> 00:29:29.624
+see the same. The rest of the logic is
+
+00:29:29.624 --> 00:29:32.218
+exactly the same. I made the same
+
+00:29:32.218 --> 00:29:34.346
+changes in the application file, and I
+
+00:29:34.346 --> 00:29:36.420
+made the same changes in the pipeline
+
+00:29:36.420 --> 00:29:40.121
+file. So, that's our refactoring. So
+
+00:29:40.121 --> 00:29:42.076
+these are the first three steps. We
+
+00:29:42.076 --> 00:29:47.024
+refactored the quality elvs. We brought
+
+00:29:47.024 --> 00:29:49.179
+the safety elvs into a single file and
+
+00:29:49.179 --> 00:29:51.334
+the operational elvs into a single file
+
+00:29:51.334 --> 00:29:54.303
+. There's one more change here, and
+
+00:29:54.303 --> 00:29:58.269
+I'll tell you quickly. What's in it?
+
+00:29:59.212 --> 00:30:01.127
+I'll tell you that we currently have
+
+00:30:01.127 --> 00:30:04.043
+four separate files for quality elvs.
+
+00:30:07.369 --> 00:30:09.249
+To tie them together, so that they
+
+00:30:09.249 --> 00:30:11.345
+receive the same input and output from
+
+00:30:11.345 --> 00:30:13.333
+the same place in the same format, I
+
+00:30:13.333 --> 00:30:15.321
+wrote a small bit of harness code (I
+
+00:30:15.321 --> 00:30:17.309
+didn't write it, I had it written by
+
+00:30:17.309 --> 00:30:22.414
+Klot). You can find it here, harness.py
+
+00:30:22.414 --> 00:30:26.783
+. The purpose of this entire file is
+
+00:30:26.783 --> 00:30:28.642
+simply to standardize these four
+
+00:30:28.642 --> 00:30:32.546
+application quality elvs. It
+
+00:30:32.546 --> 00:30:34.778
+standardizes the way they run. That's
+
+00:30:34.778 --> 00:30:38.556
+it. It has no other purpose. If
+
+00:30:38.556 --> 00:30:40.737
+harness.py didn't exist, you wouldn't
+
+00:30:40.737 --> 00:30:42.919
+be able to send the same input to all
+
+00:30:42.919 --> 00:30:44.985
+four and extract output in the same
+
+00:30:44.985 --> 00:30:48.942
+standardized format. So that's why I
+
+00:30:48.942 --> 00:30:51.812
+created this file. Okay? Harness Dr. py
+
+00:30:51.812 --> 00:30:54.720
+. So now that you understand these four
+
+00:30:54.720 --> 00:30:58.550
+things, what did we do? We created a
+
+00:30:58.550 --> 00:31:00.499
+script called run underscore sweet,
+
+00:31:00.499 --> 00:31:02.394
+which is basically this file I was
+
+00:31:02.394 --> 00:31:08.535
+talking about. This file is the main
+
+00:31:08.535 --> 00:31:10.407
+file that will carry the code to run
+
+00:31:10.407 --> 00:31:15.835
+all the scripts. So, that file is here,
+
+00:31:15.835 --> 00:31:19.804
+run sweet. What is it doing? It's
+
+00:31:19.804 --> 00:31:24.829
+running all these files. Okay? This is
+
+00:31:24.829 --> 00:31:28.409
+the main pipeline. So, if you ever need
+
+00:31:28.409 --> 00:31:30.647
+to do regression testing in the future,
+
+00:31:30.647 --> 00:31:35.647
+you'll run the run sweet file. And as
+
+00:31:35.647 --> 00:31:37.650
+soon as you run it, it will go behind
+
+00:31:37.650 --> 00:31:39.441
+the scenes and first run all your
+
+00:31:39.441 --> 00:31:41.285
+quality evidence, then your safety
+
+00:31:41.285 --> 00:31:42.971
+evidence, then your operational
+
+00:31:42.971 --> 00:31:46.566
+evidence. And it will generate a
+
+00:31:46.566 --> 00:31:48.542
+complete report for you, showing what's
+
+00:31:48.542 --> 00:31:52.611
+happening. And the first time you run
+
+00:31:52.611 --> 00:31:54.457
+it, where will it store all the results
+
+00:31:54.457 --> 00:31:59.275
+? In baseline.json. And then, every
+
+00:31:59.275 --> 00:32:01.383
+subsequent time you run it, where will
+
+00:32:01.383 --> 00:32:03.853
+it store those results? In
+
+00:32:03.853 --> 00:32:07.711
+candidate.json. So, this is the file,
+
+00:32:07.711 --> 00:32:11.722
+this a run sweet.py. I hope you
+
+00:32:11.722 --> 00:32:15.747
+understand its setup. Okay? After that,
+
+00:32:15.747 --> 00:32:17.991
+I created another file, the metric
+
+00:32:17.991 --> 00:32:20.315
+registry. What is this file? The one we
+
+00:32:20.315 --> 00:32:23.242
+just discussed. It solves two problems.
+
+00:32:23.242 --> 00:32:25.427
+This file will tell us the nature of
+
+00:32:25.427 --> 00:32:27.259
+each metric in our 14 metrics:
+
+00:32:27.259 --> 00:32:30.615
+ascending or descending. And second,
+
+00:32:30.615 --> 00:32:33.478
+what is its noise threshold? So, you
+
+00:32:33.478 --> 00:32:35.869
+can find this file here, in the metric
+
+00:32:35.869 --> 00:32:38.664
+registry. And here, you can actually go
+
+00:32:38.664 --> 00:32:40.574
+to each file and see what direction
+
+00:32:40.574 --> 00:32:43.485
+each metric has against each metric.
+
+00:32:43.965 --> 00:32:46.141
+Higher means higher is better, and what
+
+00:32:46.141 --> 00:32:49.245
+is its noise tolerance? Now, where does
+
+00:32:49.245 --> 00:32:51.384
+this noise tolerance come from? It's
+
+00:32:51.384 --> 00:32:55.324
+very simple. I ran this file,
+
+00:32:55.324 --> 00:33:00.411
+runsweet.py, multiple times. I
+
+00:33:00.411 --> 00:33:02.715
+explained the method. Although it
+
+00:33:02.715 --> 00:33:04.935
+should have been run 10 times, I ran it
+
+00:33:04.935 --> 00:33:08.450
+twice. Okay? But in an ideal setup, you
+
+00:33:08.450 --> 00:33:11.160
+would run it 10 times. I ran it twice
+
+00:33:11.160 --> 00:33:13.999
+because it takes time and money. So I'm
+
+00:33:13.999 --> 00:33:15.985
+not running it 10 times. But in an
+
+00:33:15.985 --> 00:33:18.314
+ideal setup, what would you do? You
+
+00:33:18.314 --> 00:33:20.163
+would run this file 10 times without
+
+00:33:20.163 --> 00:33:23.856
+changing anything in your code. And you
+
+00:33:23.856 --> 00:33:25.704
+would use the values from those 10
+
+00:33:25.704 --> 00:33:27.394
+times to calculate the standard
+
+00:33:27.394 --> 00:33:30.532
+deviation for each metric. Then,
+
+00:33:30.532 --> 00:33:34.092
+multiply that by two. You would write
+
+00:33:34.092 --> 00:33:35.767
+the resulting number here for each of
+
+00:33:35.767 --> 00:33:39.710
+the metrics. This is the setup. Okay?
+
+00:33:39.710 --> 00:33:41.643
+But currently, your metric file is
+
+00:33:41.643 --> 00:33:46.207
+ready. And finally, we have a
+
+00:33:46.207 --> 00:33:49.046
+compare.py whose simple function is to
+
+00:33:49.046 --> 00:33:55.554
+take baseline.json. It will take the
+
+00:33:55.554 --> 00:33:57.623
+candidate.json file and this metric
+
+00:33:57.623 --> 00:33:59.751
+registry file, and based on that, it
+
+00:33:59.751 --> 00:34:01.705
+will calculate the delta for each
+
+00:34:01.705 --> 00:34:04.005
+metric, and tell you which metrics have
+
+00:34:04.005 --> 00:34:06.189
+regressed, which metrics have seen no
+
+00:34:06.189 --> 00:34:08.029
+changes, and which metrics have
+
+00:34:08.029 --> 00:34:13.284
+improved. Okay? So, compare.py will
+
+00:34:13.284 --> 00:34:17.395
+give you the output. Okay? So, I hope
+
+00:34:17.395 --> 00:34:20.521
+you understand the setup. Now, let me
+
+00:34:20.521 --> 00:34:23.616
+do one thing. I'll run this whole thing
+
+00:34:23.616 --> 00:34:28.358
+for you. Okay? So, currently, if you
+
+00:34:28.358 --> 00:34:32.137
+look, I already have this base.json.
+
+00:34:32.940 --> 00:34:34.932
+Which basically means I have a baseline
+
+00:34:34.932 --> 00:34:37.675
+. This is the baseline against which
+
+00:34:37.675 --> 00:34:40.625
+we'll compare. In fact, I also have a
+
+00:34:40.625 --> 00:34:44.193
+candidate.json. But let's delete it.
+
+00:34:45.780 --> 00:34:48.469
+And let's generate a new candidate.json
+
+00:34:48.469 --> 00:34:52.008
+. Okay? So, what do we need to do for
+
+00:34:52.008 --> 00:34:54.352
+that? First, we need to make one change
+
+00:34:54.352 --> 00:34:57.921
+. What do I change? I'll tell you. We
+
+00:34:57.921 --> 00:35:06.097
+go into retriever.py and reduce your
+
+00:35:06.097 --> 00:35:13.717
+chunk size and chunk overlap. Okay? So
+
+00:35:13.717 --> 00:35:16.259
+currently, let's say it's 1500. I'll
+
+00:35:16.259 --> 00:35:18.938
+make it 500 and this one 100, and I'll
+
+00:35:18.938 --> 00:35:22.583
+save this code. So I've made the
+
+00:35:22.583 --> 00:35:28.309
+changes. Okay? And what I'll do is give
+
+00:35:28.309 --> 00:35:30.112
+it a narrative that our contextual
+
+00:35:30.112 --> 00:35:35.834
+relevance was very low. Around 43-44%,
+
+00:35:35.834 --> 00:35:38.827
+if you remember, we want to increase it
+
+00:35:38.827 --> 00:35:40.774
+. So one way to increase it is to
+
+00:35:40.774 --> 00:35:42.835
+reduce our chunk size. That's what we
+
+00:35:42.835 --> 00:35:46.633
+did. Okay? And obviously, since we
+
+00:35:46.633 --> 00:35:48.632
+changed these values, we'll have to
+
+00:35:48.632 --> 00:35:50.797
+delete our chroma store and our vector
+
+00:35:50.797 --> 00:35:55.187
+database. So that's the entire
+
+00:35:55.187 --> 00:35:57.162
+embedding again because we've removed
+
+00:35:57.162 --> 00:36:01.097
+the chunk size. So what do we do now?
+
+00:36:01.097 --> 00:36:03.351
+Simply, first of all, I'll increase the
+
+00:36:03.351 --> 00:36:05.447
+font size a little. I think it's a bit
+
+00:36:05.447 --> 00:36:07.859
+small. I don't know why it's not
+
+00:36:07.859 --> 00:36:11.111
+growing. Just one second. I guess this
+
+00:36:11.111 --> 00:36:19.415
+is too big. Let's clear it and run this
+
+00:36:19.415 --> 00:36:29.125
+code. Look, this is the code we're
+
+00:36:29.125 --> 00:36:31.841
+running. Go to Evaluates and select
+
+00:36:31.841 --> 00:36:35.197
+which file are we running? Run Suite.
+
+00:36:35.250 --> 00:36:37.245
+And here we're giving it an input, a,
+
+00:36:37.245 --> 00:36:42.073
+which will be logged. And our input is
+
+00:36:42.073 --> 00:36:44.854
+that we're saying the chunk size is now
+
+00:36:44.854 --> 00:36:48.426
+500 and the overlap is now 100. Okay?
+
+00:36:50.328 --> 00:36:52.349
+So now as soon as I run this, you'll
+
+00:36:52.349 --> 00:36:54.370
+see that the entire eval suite we've
+
+00:36:54.370 --> 00:36:56.391
+built in the last five sessions will
+
+00:36:56.391 --> 00:36:59.497
+automatically start executing. And when
+
+00:36:59.497 --> 00:37:01.716
+that execution is finished, all those
+
+00:37:01.716 --> 00:37:03.467
+metrics will be logged into a
+
+00:37:03.467 --> 00:37:05.744
+candidate.json file that we can compare
+
+00:37:05.744 --> 00:37:08.718
+. So let me hit Enter and the process
+
+00:37:08.718 --> 00:37:12.722
+will begin. The thing is, this will
+
+00:37:12.722 --> 00:37:14.989
+take some time because we're running
+
+00:37:14.989 --> 00:37:18.995
+literally 14-15 evaluations. And look,
+
+00:37:18.995 --> 00:37:23.685
+the pipeline is building. Because we
+
+00:37:23.685 --> 00:37:25.773
+deleted the entire vector database, it
+
+00:37:25.773 --> 00:37:27.486
+will be recreated, and then the
+
+00:37:27.486 --> 00:37:29.521
+pipeline will start, and then all the
+
+00:37:29.521 --> 00:37:32.502
+evaluations will start running on it.
+
+00:37:34.691 --> 00:37:36.862
+I'll make it a little bigger. We can
+
+00:37:36.862 --> 00:37:38.675
+also increase the fact size a little
+
+00:37:38.675 --> 00:37:40.899
+more. And I'll come here. Look, first
+
+00:37:40.899 --> 00:37:43.015
+of all, there are six evaluations in
+
+00:37:43.015 --> 00:37:45.595
+total. Why six evaluations? Look here,
+
+00:37:45.595 --> 00:37:48.294
+I'll tell you. Six evaluations because
+
+00:37:48.294 --> 00:37:50.436
+there's a retriever evaluation, a
+
+00:37:50.436 --> 00:37:52.515
+generator evaluation, a pipeline
+
+00:37:52.515 --> 00:37:54.468
+evaluation, and an application
+
+00:37:54.468 --> 00:37:57.584
+evaluation. That's four. There's a
+
+00:37:57.584 --> 00:37:59.918
+fifth, safety evaluation, and a sixth,
+
+00:37:59.918 --> 00:38:02.404
+operation evaluation. So we'll show six
+
+00:38:02.404 --> 00:38:05.040
+. Okay? So, look, the first one is done
+
+00:38:05.040 --> 00:38:07.065
+. These are our retriever values. So
+
+00:38:07.065 --> 00:38:08.603
+you can see the recall is 96. The
+
+00:38:08.603 --> 00:38:10.367
+precision is 90. I don't remember what
+
+00:38:10.367 --> 00:38:13.041
+the baseline was, but whatever it is.
+
+00:38:14.026 --> 00:38:16.185
+Now look, the second one has started,
+
+00:38:16.185 --> 00:38:18.493
+which is generator eval. In this we
+
+00:38:18.493 --> 00:38:20.339
+have Faithfulness and which one was the
+
+00:38:20.339 --> 00:38:22.525
+other? Answer Relevance. We will track
+
+00:38:22.525 --> 00:38:24.608
+these two things. It will take some
+
+00:38:24.608 --> 00:38:26.793
+time here. It takes around 5 minutes.
+
+00:38:26.793 --> 00:38:28.835
+This is what I calculated. So if you
+
+00:38:28.835 --> 00:38:30.911
+want, you can ask any question at this
+
+00:38:30.911 --> 00:38:33.001
+point if you have any doubts. I have
+
+00:38:33.001 --> 00:38:35.866
+opened the chart. So if you have any
+
+00:38:35.866 --> 00:38:39.190
+questions, you can ask. Now the third
+
+00:38:39.190 --> 00:38:41.030
+one has started, which is the rack
+
+00:38:41.030 --> 00:38:44.258
+tried one. Can we do like direction as
+
+00:38:44.258 --> 00:38:47.799
+-1 and one multiply with the diff. Now
+
+00:38:47.799 --> 00:38:49.722
+we have standard definition to judge
+
+00:38:49.722 --> 00:38:53.149
+higher is better. Yes, Amar, I mean we
+
+00:38:53.149 --> 00:38:54.999
+have written the code for the same
+
+00:38:54.999 --> 00:38:57.598
+thing. Meaning, you can also do -1 and
+
+00:38:57.598 --> 00:39:02.765
+one. So, the GK Metric Registry.py file
+
+00:39:02.765 --> 00:39:05.309
+contains two pieces of information for
+
+00:39:05.309 --> 00:39:07.852
+each metric: first, the nature of that
+
+00:39:07.852 --> 00:39:10.461
+metric: whether the higher side is good
+
+00:39:10.461 --> 00:39:13.115
+or the lower side is good. Second, the
+
+00:39:13.115 --> 00:39:15.175
+noise threshold value for that metric,
+
+00:39:15.175 --> 00:39:16.970
+which we calculated by repeatedly
+
+00:39:16.970 --> 00:39:18.977
+running the baseline and measuring it
+
+00:39:18.977 --> 00:39:21.012
+with the help of standard deviation.
+
+00:39:21.012 --> 00:39:23.474
+That information is stored there.
+
+00:39:23.474 --> 00:39:26.173
+That's it. We need that information
+
+00:39:26.173 --> 00:39:29.655
+when comparing. Right? When we compare
+
+00:39:29.655 --> 00:39:31.674
+to the baseline, we should know whether
+
+00:39:31.674 --> 00:39:33.541
+an increase is good or a decrease is
+
+00:39:33.541 --> 00:39:35.220
+good. That's how we'll understand
+
+00:39:35.220 --> 00:39:38.131
+regression. And second, whether the
+
+00:39:38.131 --> 00:39:41.615
+change is noise. It should be greater
+
+00:39:41.615 --> 00:39:44.267
+than the noise. How do you diagnose
+
+00:39:44.267 --> 00:39:46.102
+whether a bad answer is caused by
+
+00:39:46.102 --> 00:39:49.322
+retrieval and generation? Like, are you
+
+00:39:49.322 --> 00:39:51.377
+asking in the context of the entire
+
+00:39:51.377 --> 00:39:53.260
+application or in the context of
+
+00:39:53.260 --> 00:39:56.634
+regression testing, Amarjeet? How do
+
+00:39:56.634 --> 00:39:58.643
+you diagnose whether a bad answer is
+
+00:39:58.643 --> 00:40:00.917
+caused? It depends on the metric, right
+
+00:40:00.917 --> 00:40:02.973
+? All the metrics combined will tell us
+
+00:40:02.973 --> 00:40:06.471
+the same thing. For example, if your
+
+00:40:06.471 --> 00:40:08.840
+recall is good, precision is good, and
+
+00:40:08.840 --> 00:40:11.148
+contextual relevance is good, but the
+
+00:40:11.148 --> 00:40:13.030
+answer is wrong, then it's the
+
+00:40:13.030 --> 00:40:17.486
+generator's fault. Wherever the
+
+00:40:17.486 --> 00:40:19.487
+generator's metrics are sorted, if any
+
+00:40:19.487 --> 00:40:21.335
+of the retriever's metrics are off,
+
+00:40:21.335 --> 00:40:24.887
+then it's the retriever's fault. Look,
+
+00:40:24.887 --> 00:40:27.241
+guys, now we've come to safety issues.
+
+00:40:27.241 --> 00:40:28.783
+Safety issues will be a major
+
+00:40:28.783 --> 00:40:31.279
+consideration. Yes, Harry, it will take
+
+00:40:31.279 --> 00:40:33.609
+time. Obviously, if you're integrating
+
+00:40:33.609 --> 00:40:35.676
+this into CI, these tests will take
+
+00:40:35.676 --> 00:40:39.038
+time to run. Obviously, there's no need
+
+00:40:39.038 --> 00:40:41.818
+to rush to deploy immediately.
+
+00:40:42.091 --> 00:40:44.166
+Obviously, you can take your time with
+
+00:40:44.166 --> 00:40:46.189
+deployment, because you want the best
+
+00:40:46.189 --> 00:40:48.883
+software deployed. So, it's not our
+
+00:40:48.883 --> 00:40:51.222
+concern how long this whole thing takes
+
+00:40:51.222 --> 00:40:53.988
+. It should be done properly. That's
+
+00:40:53.988 --> 00:40:56.587
+the priority. Just two minutes and
+
+00:40:56.587 --> 00:41:00.561
+we'll have the safety numbers. After
+
+00:41:00.561 --> 00:41:02.807
+this, the operational numbers will come
+
+00:41:02.807 --> 00:41:05.880
+in, and our run will be successful. Yes
+
+00:41:05.880 --> 00:41:08.307
+, Harry, the next session is about
+
+00:41:08.307 --> 00:41:10.425
+online EVs. So, we'll run all the
+
+00:41:10.425 --> 00:41:12.550
+things we've just covered in the online
+
+00:41:12.550 --> 00:41:15.347
+setup as well. So, that's a very
+
+00:41:15.347 --> 00:41:17.643
+interesting session, the next one will
+
+00:41:17.643 --> 00:41:21.710
+complete our entire coverage. So,
+
+00:41:21.710 --> 00:41:23.658
+weren't you expecting us to study
+
+00:41:23.658 --> 00:41:25.860
+online as well? I mean, that shouldn't
+
+00:41:25.860 --> 00:41:29.031
+even be a question. When we're studying
+
+00:41:29.031 --> 00:41:30.795
+everything, we'll obviously study
+
+00:41:30.795 --> 00:41:33.134
+online as well. Because by not covering
+
+00:41:33.134 --> 00:41:35.245
+online, you've basically covered only
+
+00:41:35.245 --> 00:41:37.936
+half the story. After deployment, if
+
+00:41:37.936 --> 00:41:39.967
+you don't know how to evaluate, if you
+
+00:41:39.967 --> 00:41:41.685
+don't know how to evaluate, then
+
+00:41:41.685 --> 00:41:46.526
+there's no benefit. So, we're into the
+
+00:41:46.526 --> 00:41:49.095
+last leg of our pipeline. We're
+
+00:41:49.095 --> 00:41:51.570
+extracting operational EVs. First,
+
+00:41:51.570 --> 00:41:53.996
+we're calculating latency. So, you'll
+
+00:41:53.996 --> 00:41:56.215
+see all this behavior exactly as you've
+
+00:41:56.215 --> 00:41:58.811
+seen in previous sessions. We've just
+
+00:41:58.811 --> 00:42:01.240
+kind of stitched it together. We tied
+
+00:42:01.240 --> 00:42:03.386
+it down into a single script, so rather
+
+00:42:03.386 --> 00:42:05.479
+than running them individually, we ran
+
+00:42:05.479 --> 00:42:07.572
+an automated script that automatically
+
+00:42:07.572 --> 00:42:09.450
+executed all the behind-the-scenes
+
+00:42:09.450 --> 00:42:11.449
+operations. That's it. That's it. We
+
+00:42:11.449 --> 00:42:13.364
+didn't do anything new in today's class
+
+00:42:13.364 --> 00:42:15.648
+. We just tied it up. Yes, you can say
+
+00:42:15.648 --> 00:42:17.784
+this is CI in local. Right? That's
+
+00:42:17.784 --> 00:42:21.414
+right. When you move this to GitHub
+
+00:42:21.414 --> 00:42:23.421
+with the help of GH actions, you're
+
+00:42:23.421 --> 00:42:27.150
+basically performing CI. And this
+
+00:42:27.150 --> 00:42:29.248
+regression testing, on a conceptual
+
+00:42:29.248 --> 00:42:31.287
+level, is actually part of CI in a
+
+00:42:31.287 --> 00:42:34.805
+proper production setup. It's only
+
+00:42:34.805 --> 00:42:38.141
+utilized in CI. So, here are our
+
+00:42:38.141 --> 00:42:40.435
+latency values. Now the cost is being
+
+00:42:40.435 --> 00:42:42.345
+calculated, and reliability will be
+
+00:42:42.345 --> 00:42:44.466
+calculated against the cost, and that's
+
+00:42:44.466 --> 00:42:47.084
+it. And this is costly, by the way,
+
+00:42:47.084 --> 00:42:51.762
+this is an important point. Even with a
+
+00:42:51.762 --> 00:42:54.024
+small data set, I think I'm losing
+
+00:42:54.024 --> 00:42:56.544
+somewhere around ₹ 25 to ₹ 30, and
+
+00:42:56.544 --> 00:42:58.934
+maybe more, in a single execution of
+
+00:42:58.934 --> 00:43:02.300
+the pipeline. Now, imagine if our
+
+00:43:02.300 --> 00:43:05.086
+golden data sets were larger, with 50,
+
+00:43:05.086 --> 00:43:07.872
+100, or 500 queries per day instead of
+
+00:43:07.872 --> 00:43:12.307
+15. This entire process also has a cost
+
+00:43:12.307 --> 00:43:16.861
+that you need to consider. Running the
+
+00:43:16.861 --> 00:43:18.963
+software isn't the only thing; you have
+
+00:43:18.963 --> 00:43:22.619
+to be smart when evaluating it. I mean,
+
+00:43:22.619 --> 00:43:25.728
+it really depends on your application.
+
+00:43:27.815 --> 00:43:29.659
+And if it's possible, if you're a
+
+00:43:29.659 --> 00:43:31.666
+domain expert and you understand how
+
+00:43:31.666 --> 00:43:33.456
+your big application works, what
+
+00:43:33.456 --> 00:43:35.354
+quality metrics apply, and whether
+
+00:43:35.354 --> 00:43:37.470
+there's any relationship between them,
+
+00:43:37.470 --> 00:43:39.531
+then maybe you can create a composite
+
+00:43:39.531 --> 00:43:41.484
+number, a formula, where you assign
+
+00:43:41.484 --> 00:43:43.382
+weights and use a single number to
+
+00:43:43.382 --> 00:43:49.349
+determine your overall quality. But in
+
+00:43:49.349 --> 00:43:51.365
+my experience, this isn't generally
+
+00:43:51.365 --> 00:43:55.371
+done. There's a reason these different
+
+00:43:55.371 --> 00:43:57.219
+metrics exist, because they describe
+
+00:43:57.219 --> 00:43:58.717
+different aspects of your RAG
+
+00:43:58.717 --> 00:44:02.368
+application. So, merging them all into
+
+00:44:02.368 --> 00:44:04.619
+a single dimension is most likely not
+
+00:44:04.619 --> 00:44:07.531
+useful. Meaning, it's a tempting idea.
+
+00:44:07.531 --> 00:44:10.424
+So, guys, this is the thing. Here's our
+
+00:44:10.424 --> 00:44:16.396
+output. Here are all our 14 metrics,
+
+00:44:16.396 --> 00:44:18.697
+and their entire result is in front of
+
+00:44:18.697 --> 00:44:25.075
+us. If you look closely, there's this
+
+00:44:25.075 --> 00:44:27.107
+file inside the baseline called
+
+00:44:27.107 --> 00:44:29.583
+candidate.json, which logs exactly the
+
+00:44:29.583 --> 00:44:34.338
+same thing. That's it. So, at this
+
+00:44:34.338 --> 00:44:36.530
+point, we have our baseline: the
+
+00:44:36.530 --> 00:44:39.186
+previous one, and candidate.json, which
+
+00:44:39.186 --> 00:44:42.777
+contains the results after the changes.
+
+00:44:43.114 --> 00:44:45.184
+Now, what you simply need to do is
+
+00:44:45.184 --> 00:44:48.019
+compare these two files. Okay? And who
+
+00:44:48.019 --> 00:44:50.036
+will help you do the comparison? Your
+
+00:44:50.036 --> 00:44:51.797
+third file, which is the metric
+
+00:44:51.797 --> 00:44:54.268
+registry. Because that's how we'll tell
+
+00:44:54.268 --> 00:44:56.061
+you whether an increase in a number is
+
+00:44:56.061 --> 00:44:58.747
+a good thing or a bad thing. And we're
+
+00:44:58.747 --> 00:45:00.500
+also getting the noise threshold from
+
+00:45:00.500 --> 00:45:02.385
+that same file. So now you don't have
+
+00:45:02.385 --> 00:45:05.258
+to do anything. I'll simply tell you
+
+00:45:05.258 --> 00:45:08.278
+what to do. You simply need to run this
+
+00:45:08.278 --> 00:45:12.742
+command. We'll run the compare file.
+
+00:45:14.094 --> 00:45:17.692
+This file, sorry, this file, compare.py
+
+00:45:17.692 --> 00:45:21.657
+. And here we're specifying "all" as an
+
+00:45:21.657 --> 00:45:24.200
+input. What will happen if we specify "
+
+00:45:24.200 --> 00:45:26.545
+all"? This will tell us for each metric
+
+00:45:26.545 --> 00:45:28.329
+whether that metric has improved,
+
+00:45:28.329 --> 00:45:31.735
+worsened, or remained the same. Okay?
+
+00:45:31.735 --> 00:45:34.233
+So let's run it. And this is the result
+
+00:45:34.233 --> 00:45:36.693
+. This is the result, guys. Let me show
+
+00:45:36.693 --> 00:45:41.340
+you. So, most of the matrix is flat.
+
+00:45:42.262 --> 00:45:44.712
+Okay? Most of the matrix is flat, which
+
+00:45:44.712 --> 00:45:46.520
+basically means there's not much
+
+00:45:46.520 --> 00:45:48.990
+variation. Any variation is within the
+
+00:45:48.990 --> 00:45:51.518
+noise threshold. So we're assuming
+
+00:45:51.518 --> 00:45:54.417
+that's negligible. A lot of metrics
+
+00:45:54.417 --> 00:45:59.175
+have improved. Look, a lot of metrics
+
+00:45:59.175 --> 00:46:01.357
+have improved, around four or five
+
+00:46:01.357 --> 00:46:05.697
+metrics. Including the one that was
+
+00:46:05.697 --> 00:46:10.265
+supposed to improve, it decreased. Look
+
+00:46:10.265 --> 00:46:13.245
+, two metrics have regressed. Which two
+
+00:46:13.245 --> 00:46:15.492
+? Contextual Relevance, the one we
+
+00:46:15.492 --> 00:46:20.672
+worked so hard on, has decreased. It
+
+00:46:20.672 --> 00:46:23.354
+was around 45, but it's gone down to
+
+00:46:23.354 --> 00:46:26.180
+38. And our PII leakage score has also
+
+00:46:26.180 --> 00:46:32.046
+dropped to six. So, this is also a big
+
+00:46:32.046 --> 00:46:36.837
+regression. So, what do you do now?
+
+00:46:37.913 --> 00:46:39.836
+After looking at this entire report,
+
+00:46:39.836 --> 00:46:41.864
+you have to decide whether your system
+
+00:46:41.864 --> 00:46:45.977
+has regressed or not. Okay? Now, this
+
+00:46:45.977 --> 00:46:49.827
+is often very obvious. For example, if
+
+00:46:49.827 --> 00:46:51.825
+you look at the image on the screen,
+
+00:46:51.825 --> 00:46:53.499
+one of your safety metrics has
+
+00:46:53.499 --> 00:46:57.159
+decreased significantly. Which is a big
+
+00:46:57.159 --> 00:47:00.779
+red flag. If suddenly, after making a
+
+00:47:00.779 --> 00:47:02.856
+system change, one of your safety
+
+00:47:02.856 --> 00:47:05.117
+metrics drops by 20%, it's a big red
+
+00:47:05.117 --> 00:47:07.440
+flag that the changes you've made are
+
+00:47:07.440 --> 00:47:10.471
+not good. Why would you compromise on
+
+00:47:10.471 --> 00:47:12.416
+safety? Right? And also, your
+
+00:47:12.416 --> 00:47:15.636
+contextual relevance is taking a hit.
+
+00:47:15.636 --> 00:47:17.642
+So, it appears that your system is
+
+00:47:17.642 --> 00:47:21.268
+regressing due to two metrics. Although
+
+00:47:21.268 --> 00:47:25.475
+there is some improvement as well. So,
+
+00:47:25.475 --> 00:47:27.326
+a human being will come into the
+
+00:47:27.326 --> 00:47:32.538
+picture and decide whether this change
+
+00:47:32.538 --> 00:47:35.133
+is good or not. This is subjective. It
+
+00:47:35.133 --> 00:47:38.720
+depends on your application. But yes,
+
+00:47:38.720 --> 00:47:40.697
+you have this report in front of you,
+
+00:47:40.697 --> 00:47:42.569
+from which you can understand which
+
+00:47:42.569 --> 00:47:44.442
+metrics went up and which went down
+
+00:47:44.442 --> 00:47:47.846
+after making a change. This is the
+
+00:47:47.846 --> 00:47:50.923
+whole point of regression testing. I've
+
+00:47:50.923 --> 00:47:54.607
+created another small file. You'll see
+
+00:47:54.607 --> 00:47:59.049
+here that it's called promote.py. In
+
+00:47:59.049 --> 00:48:00.964
+this file, I've simply written some
+
+00:48:00.964 --> 00:48:05.172
+kind of decision-making code. What will
+
+00:48:05.172 --> 00:48:10.555
+it do? It will read this report and
+
+00:48:10.555 --> 00:48:12.438
+generate a summary of whether we should
+
+00:48:12.438 --> 00:48:18.165
+approve this new change or not. There's
+
+00:48:18.165 --> 00:48:23.372
+logic behind it. We've defined each of
+
+00:48:23.372 --> 00:48:25.281
+our metrics in a tier, either it's a
+
+00:48:25.281 --> 00:48:27.191
+metric whose reduction will not work
+
+00:48:27.191 --> 00:48:28.791
+for us, or it's a metric whose
+
+00:48:28.791 --> 00:48:30.597
+reduction can lead to a discussion
+
+00:48:30.597 --> 00:48:32.507
+about whether we can deploy this new
+
+00:48:32.507 --> 00:48:34.158
+version, or it's a metric whose
+
+00:48:34.158 --> 00:48:35.913
+reduction actually doesn't make a
+
+00:48:35.913 --> 00:48:41.425
+difference. Right? So we've defined
+
+00:48:41.425 --> 00:48:43.263
+them in classes, and based on that,
+
+00:48:43.263 --> 00:48:45.255
+I've created a small decision framework
+
+00:48:45.255 --> 00:48:46.736
+, which will again vary from
+
+00:48:46.736 --> 00:48:48.626
+application to application, but I'll
+
+00:48:48.626 --> 00:48:52.302
+run it and show you. So, if I run it,
+
+00:48:52.302 --> 00:48:55.335
+the file's name is promote.py, here it
+
+00:48:55.335 --> 00:49:01.749
+is. This is the file promote.py, it has
+
+00:49:01.749 --> 00:49:04.055
+a small logic written in it, and it has
+
+00:49:04.055 --> 00:49:07.189
+to tell it whether to promote or not.
+
+00:49:08.593 --> 00:49:10.609
+This means that this change should be
+
+00:49:10.609 --> 00:49:12.254
+sent forward for deployment or
+
+00:49:12.254 --> 00:49:14.165
+consideration, or put into a review
+
+00:49:14.165 --> 00:49:17.918
+state. Which basically means that human
+
+00:49:17.918 --> 00:49:19.892
+experts will come and decide whether to
+
+00:49:19.892 --> 00:49:21.816
+accept this change or completely block
+
+00:49:21.816 --> 00:49:24.956
+it. Which basically means that it's
+
+00:49:24.956 --> 00:49:26.600
+introducing such a significant and
+
+00:49:26.600 --> 00:49:28.479
+negative change that it doesn't need to
+
+00:49:28.479 --> 00:49:30.560
+be implemented. So, it's basically a
+
+00:49:30.560 --> 00:49:32.704
+decision framework. This isn't at all
+
+00:49:32.704 --> 00:49:35.530
+necessary. I just made it up for myself
+
+00:49:35.530 --> 00:49:37.419
+so that I can quickly conclude whether
+
+00:49:37.419 --> 00:49:41.488
+I should make a change or not. Okay? So
+
+00:49:41.488 --> 00:49:43.826
+, as soon as you run it, it will simply
+
+00:49:43.826 --> 00:49:45.931
+take the output of your compare.py,
+
+00:49:45.931 --> 00:49:48.035
+which is basically this output, and
+
+00:49:48.035 --> 00:49:53.366
+give you a judgment based on it. And
+
+00:49:53.366 --> 00:49:55.711
+that judgment is that you should block
+
+00:49:55.711 --> 00:49:57.875
+if a very important metric, safety,
+
+00:49:57.875 --> 00:50:00.220
+drops below 20%, then there's no point
+
+00:50:00.220 --> 00:50:04.260
+in approving this change. If the safety
+
+00:50:04.260 --> 00:50:06.032
+metric hadn't dropped, but only the
+
+00:50:06.032 --> 00:50:07.952
+contextual relevance metric had dropped
+
+00:50:07.952 --> 00:50:09.430
+, then using the logic of our
+
+00:50:09.430 --> 00:50:12.216
+promoted.py file, we would have put it
+
+00:50:12.216 --> 00:50:13.802
+under review. Human experts would have
+
+00:50:13.802 --> 00:50:15.243
+reviewed it, and human experts would
+
+00:50:15.243 --> 00:50:17.153
+have reviewed it. Contextual relevance
+
+00:50:17.153 --> 00:50:19.285
+has dropped slightly, but five metrics
+
+00:50:19.285 --> 00:50:21.353
+have improved. So what should we do?
+
+00:50:21.353 --> 00:50:24.061
+Should we forward it or not? Then more
+
+00:50:24.061 --> 00:50:26.185
+tests are conducted, and based on those
+
+00:50:26.185 --> 00:50:28.309
+, you decide, and then you upgrade the
+
+00:50:28.309 --> 00:50:30.645
+version and deploy it. But again,
+
+00:50:30.645 --> 00:50:33.837
+that's not our goal. Our goal is to
+
+00:50:33.837 --> 00:50:35.698
+perform regression testing, which
+
+00:50:35.698 --> 00:50:37.834
+basically means that after any change,
+
+00:50:37.834 --> 00:50:39.805
+we should have a complete report of
+
+00:50:39.805 --> 00:50:41.886
+which metrics are taking a hit, which
+
+00:50:41.886 --> 00:50:43.693
+metrics are improving, and which
+
+00:50:43.693 --> 00:50:47.171
+metrics are flat. That's what we just
+
+00:50:47.171 --> 00:50:50.586
+did for you. And as I mentioned, you
+
+00:50:50.586 --> 00:50:52.381
+generally do this with the help of
+
+00:50:52.381 --> 00:50:55.432
+software. For example, Himanshu is
+
+00:50:55.432 --> 00:50:57.794
+teaching this same concept in his LLM
+
+00:50:57.794 --> 00:51:01.032
+Ops course with the help of ML Flow.
+
+00:51:01.424 --> 00:51:03.590
+Another team might use Confident AI or
+
+00:51:03.590 --> 00:51:05.757
+some other tool for this entire concept
+
+00:51:05.757 --> 00:51:09.774
+. But I showed you the entire code so
+
+00:51:09.774 --> 00:51:12.612
+that I could understand your concept.
+
+00:51:12.956 --> 00:51:15.207
+The concept remains the same. The
+
+00:51:15.207 --> 00:51:17.264
+concept of finding the noise threshold
+
+00:51:17.264 --> 00:51:21.370
+remains the same. You also create this
+
+00:51:21.370 --> 00:51:23.150
+decision-making framework, and
+
+00:51:23.150 --> 00:51:26.275
+baselines are derived multiple times.
+
+00:51:26.618 --> 00:51:28.763
+All of that is the same. The only
+
+00:51:28.763 --> 00:51:30.368
+difference is we're doing it through
+
+00:51:30.368 --> 00:51:32.470
+code. Through handwritten code. Someone
+
+00:51:32.470 --> 00:51:34.651
+else uses a sophisticated tool for this
+
+00:51:34.651 --> 00:51:36.969
+. Because obviously, it's much better.
+
+00:51:36.969 --> 00:51:40.021
+Right? So, that's it. This is what
+
+00:51:40.021 --> 00:51:42.648
+regression testing is in practice. And
+
+00:51:42.648 --> 00:51:45.332
+that's all we'll cover on this topic.
+
+00:51:45.576 --> 00:51:47.878
+Because it doesn't directly fall under
+
+00:51:47.878 --> 00:51:51.420
+LLM Evaluations. Although it's related,
+
+00:51:51.420 --> 00:51:53.421
+we're not learning any new evaluations
+
+00:51:53.421 --> 00:51:55.657
+here. So I don't want to deviate too
+
+00:51:55.657 --> 00:51:58.319
+much. I just wanted to give you a
+
+00:51:58.319 --> 00:52:00.363
+high-level overview of how all the hard
+
+00:52:00.363 --> 00:52:02.101
+work we've done so far can be put
+
+00:52:02.101 --> 00:52:03.634
+together and used in a proper
+
+00:52:03.634 --> 00:52:06.755
+production setup. Okay? So, let me tell
+
+00:52:06.755 --> 00:52:08.700
+you, that's what today's class is about
+
+00:52:08.700 --> 00:52:10.604
+. That's all we had to discuss. It's a
+
+00:52:10.604 --> 00:52:12.283
+short, one-hour class, and today I
+
+00:52:12.283 --> 00:52:14.201
+don't want to teach online EVIs because
+
+00:52:14.201 --> 00:52:15.974
+it would take two hours. So I don't
+
+00:52:15.974 --> 00:52:17.814
+want to take a three-hour class. So
+
+00:52:17.814 --> 00:52:19.877
+this is a separate, short class where
+
+00:52:19.877 --> 00:52:22.316
+we covered regression testing. That's
+
+00:52:22.316 --> 00:52:23.996
+it. We didn't learn anything very
+
+00:52:23.996 --> 00:52:26.265
+in-depth. Just a little bit: what is
+
+00:52:26.265 --> 00:52:28.571
+regression testing? Why is it important
+
+00:52:28.571 --> 00:52:31.056
+? And how is it implemented practically
+
+00:52:31.056 --> 00:52:34.313
+? In an EVI setup. So, Harry's question
+
+00:52:34.313 --> 00:52:36.031
+is, Sir, for the noise threshold
+
+00:52:36.031 --> 00:52:38.062
+calculation here, we're only including
+
+00:52:38.062 --> 00:52:40.145
+the values for calculating the standard
+
+00:52:40.145 --> 00:52:41.967
+deviation when calculating all the
+
+00:52:41.967 --> 00:52:44.591
+parameter values. Yes, that's correct.
+
+00:52:44.591 --> 00:52:48.882
+And I've run it twice in my setup. When
+
+00:52:48.882 --> 00:52:50.822
+you work in a company, on an actual
+
+00:52:50.822 --> 00:52:52.816
+project, you have to run it at least
+
+00:52:52.816 --> 00:52:54.922
+five to ten times. So that you get a
+
+00:52:54.922 --> 00:52:56.765
+standard deviation value. Other
+
+00:52:56.765 --> 00:52:58.674
+concepts are involved in that as well.
+
+00:52:58.674 --> 00:53:00.821
+When you do it properly, statistical
+
+00:53:00.821 --> 00:53:03.519
+concepts come into play. P-values and
+
+00:53:03.519 --> 00:53:05.465
+all that. Is it statistically
+
+00:53:05.465 --> 00:53:08.024
+significant? Your standard deviation,
+
+00:53:08.024 --> 00:53:10.554
+hypotheses, hypothesis testing, and all
+
+00:53:10.554 --> 00:53:14.193
+those concepts also apply here. As I
+
+00:53:14.193 --> 00:53:17.059
+said, this is a vast field because,
+
+00:53:17.059 --> 00:53:19.926
+imagine a large-scale software like
+
+00:53:19.926 --> 00:53:24.535
+Chat.GPT. You make some improvements to
+
+00:53:24.535 --> 00:53:26.687
+it, and then, using those improvements,
+
+00:53:26.687 --> 00:53:28.516
+you have to prove that the entire
+
+00:53:28.516 --> 00:53:32.124
+system hasn't regressed. Only when
+
+00:53:32.124 --> 00:53:34.025
+you're sure it hasn't regressed, will
+
+00:53:34.025 --> 00:53:36.976
+you proceed with deploying that system.
+
+00:53:38.354 --> 00:53:40.421
+So, imagine how critical regression
+
+00:53:40.421 --> 00:53:42.603
+testing is in a system where billions
+
+00:53:42.603 --> 00:53:46.447
+of rupees are at stake. So, whatever
+
+00:53:46.447 --> 00:53:48.307
+concepts we have studied there in
+
+00:53:48.307 --> 00:53:50.440
+statistics, an attempt is made to deal
+
+00:53:50.440 --> 00:53:52.727
+with all that uncertainty. So, in that
+
+00:53:52.727 --> 00:53:55.150
+sense, a lot of study is done here. A
+
+00:53:55.150 --> 00:53:57.467
+lot of experts are needed here. We have
+
+00:53:57.467 --> 00:53:59.370
+taken it only at a surface level. So
+
+00:53:59.370 --> 00:54:01.264
+that you can crack the interviews. We
+
+00:54:01.264 --> 00:54:03.039
+have studied it at that level. This is
+
+00:54:03.039 --> 00:54:04.732
+the session by the way, we are not
+
+00:54:04.732 --> 00:54:06.880
+studying anything else. So if you have
+
+00:54:06.880 --> 00:54:10.822
+no doubts, then you can leave the
+
+00:54:10.822 --> 00:54:12.672
+session and if you have any questions,
+
+00:54:12.672 --> 00:54:15.844
+then I am right here. Let me know.

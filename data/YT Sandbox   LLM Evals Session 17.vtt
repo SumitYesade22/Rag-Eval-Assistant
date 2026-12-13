@@ -1,0 +1,3142 @@
+WEBVTT
+
+00:00:00.619 --> 00:00:02.478
+Before I tell you what we are going to
+
+00:00:02.478 --> 00:00:04.195
+do in this session, I would like to
+
+00:00:04.195 --> 00:00:05.816
+give a quick recap of this entire
+
+00:00:05.816 --> 00:00:08.267
+playlist so far. Because we have
+
+00:00:08.267 --> 00:00:10.783
+covered two major milestones in this
+
+00:00:10.783 --> 00:00:13.499
+playlist already. So, it is good to
+
+00:00:13.499 --> 00:00:16.067
+know where we stand in the entire
+
+00:00:16.067 --> 00:00:20.131
+curriculum. In this LLM Eval playlist,
+
+00:00:20.131 --> 00:00:23.428
+the first three or four lectures we
+
+00:00:23.428 --> 00:00:27.000
+spent were kind of an introduction, or
+
+00:00:27.000 --> 00:00:29.655
+you could say we covered the
+
+00:00:29.655 --> 00:00:33.135
+fundamentals, where we understood why
+
+00:00:33.135 --> 00:00:36.916
+LLM evals are needed. What LLM evals
+
+00:00:36.916 --> 00:00:39.622
+are—all these things were covered. We
+
+00:00:39.622 --> 00:00:42.046
+discussed reference-based evals and
+
+00:00:42.046 --> 00:00:44.710
+reference-free evals. We discussed
+
+00:00:44.710 --> 00:00:47.324
+online evals, offline evals, all these
+
+00:00:47.324 --> 00:00:49.536
+concepts, and the most important
+
+00:00:49.536 --> 00:00:52.218
+concept we discussed was that there are
+
+00:00:52.218 --> 00:00:55.001
+two types of LLM evals. One is model
+
+00:00:55.001 --> 00:00:57.697
+evals and the other is application
+
+00:00:57.697 --> 00:01:00.683
+evals. And we had talked about focusing
+
+00:01:00.683 --> 00:01:03.663
+more on application evals. But we went
+
+00:01:03.663 --> 00:01:06.143
+ahead and covered model evals first,
+
+00:01:06.143 --> 00:01:08.624
+which we have been doing in the last
+
+00:01:08.624 --> 00:01:11.639
+two or three sessions. While studying
+
+00:01:11.639 --> 00:01:13.225
+model evals, we also discussed that
+
+00:01:13.225 --> 00:01:14.810
+there are two types of evals within
+
+00:01:14.810 --> 00:01:18.316
+model evals. One is standardized evals,
+
+00:01:18.316 --> 00:01:22.336
+which we call benchmarks. The knowledge
+
+00:01:22.336 --> 00:01:25.097
+capability topic we studied, where we
+
+00:01:25.097 --> 00:01:27.785
+discussed multiple benchmarks, falls
+
+00:01:27.785 --> 00:01:31.466
+under this category. And then we also
+
+00:01:31.466 --> 00:01:33.915
+discussed that when you need to choose
+
+00:01:33.915 --> 00:01:35.799
+a model according to your own
+
+00:01:35.799 --> 00:01:38.185
+application, you can run custom model
+
+00:01:38.185 --> 00:01:40.696
+evals that you run by creating your own
+
+00:01:40.696 --> 00:01:42.840
+dataset. So, we covered this in the
+
+00:01:42.840 --> 00:01:46.165
+previous lecture. In short, this is how
+
+00:01:46.165 --> 00:01:49.183
+much we have covered in this playlist
+
+00:01:49.183 --> 00:01:54.412
+so far. And now the most important part
+
+00:01:54.412 --> 00:01:57.079
+of this playlist is coming up, which is
+
+00:01:57.079 --> 00:02:00.458
+application evals. And we will start
+
+00:02:00.458 --> 00:02:03.256
+this from today. Starting today, we
+
+00:02:03.256 --> 00:02:06.013
+will learn how you can evaluate an
+
+00:02:06.013 --> 00:02:09.085
+LLM-based application based on all the
+
+00:02:09.085 --> 00:02:12.259
+knowledge we have gathered until now.
+
+00:02:12.259 --> 00:02:15.348
+Right? And here too, you have to
+
+00:02:15.348 --> 00:02:18.010
+understand one thing: there can be many
+
+00:02:18.010 --> 00:02:21.900
+types of LLM-based applications. Right?
+
+00:02:21.900 --> 00:02:26.321
+So, you can have simple chatbots, or
+
+00:02:26.321 --> 00:02:30.622
+RAG-based chatbots, or you can have
+
+00:02:30.622 --> 00:02:34.026
+agents. All of these are examples of
+
+00:02:34.026 --> 00:02:36.576
+LLM-based applications. And to give
+
+00:02:36.576 --> 00:02:38.169
+another example, there can be
+
+00:02:38.169 --> 00:02:40.516
+multimodal apps. Basically,
+
+00:02:40.516 --> 00:02:42.848
+applications where work or interaction
+
+00:02:42.848 --> 00:02:45.121
+is happening in a modality other than
+
+00:02:45.121 --> 00:02:48.679
+text. For example, an image generator.
+
+00:02:48.679 --> 00:02:51.008
+That is also an LLM-based application,
+
+00:02:51.008 --> 00:02:53.340
+but there you are generating images.
+
+00:02:53.340 --> 00:02:58.495
+Right? Then you might also have a fixed
+
+00:02:58.495 --> 00:03:03.500
+schema output type of application.
+
+00:03:03.500 --> 00:03:05.918
+Where your application uses an LLM to
+
+00:03:05.918 --> 00:03:09.298
+provide some fixed schema output. An
+
+00:03:09.298 --> 00:03:11.934
+example of this could be the Zomato
+
+00:03:11.934 --> 00:03:14.642
+case study we discussed two or three
+
+00:03:14.642 --> 00:03:17.571
+lectures ago, where you are reading the
+
+00:03:17.571 --> 00:03:20.426
+content of an email and classifying it
+
+00:03:20.426 --> 00:03:23.281
+as a support email, a refund email, or
+
+00:03:23.281 --> 00:03:26.845
+a technical email. So here, the output
+
+00:03:26.845 --> 00:03:29.443
+will follow a fixed schema. So, this is
+
+00:03:29.443 --> 00:03:31.842
+also a type of LLM-based application.
+
+00:03:31.842 --> 00:03:34.825
+Honestly, it is not possible for me to
+
+00:03:34.825 --> 00:03:37.885
+teach you all kinds of applications and
+
+00:03:37.885 --> 00:03:40.841
+their application evals. I cannot teach
+
+00:03:40.841 --> 00:03:42.948
+you how to perform application
+
+00:03:42.948 --> 00:03:45.366
+evaluation on chatbots as well. Or
+
+00:03:45.366 --> 00:03:47.806
+teach it for RAG as well. Or teach it
+
+00:03:47.806 --> 00:03:50.403
+for agents as well. So, I had the
+
+00:03:50.403 --> 00:03:52.580
+decision to make, and I kept in mind
+
+00:03:52.580 --> 00:03:56.121
+that I would teach you two things. The
+
+00:03:56.121 --> 00:03:58.542
+two things I have selected that we will
+
+00:03:58.542 --> 00:04:01.108
+study going forward are these. The
+
+00:04:01.108 --> 00:04:04.155
+first one is RAG, because it is very
+
+00:04:04.155 --> 00:04:07.969
+important. Most of the chatbots that
+
+00:04:07.969 --> 00:04:10.144
+you will build in your professional
+
+00:04:10.144 --> 00:04:13.640
+journey will have RAG functionality. So
+
+00:04:13.640 --> 00:04:15.515
+, RAG becomes very important in that
+
+00:04:15.515 --> 00:04:18.008
+sense. And second, I will teach you the
+
+00:04:18.008 --> 00:04:20.239
+application evaluation for agents.
+
+00:04:20.239 --> 00:04:22.259
+Because agents are also very important.
+
+00:04:22.259 --> 00:04:25.548
+Right? So, the other things, like a
+
+00:04:25.548 --> 00:04:27.595
+simple chatbot that has neither RAG
+
+00:04:27.595 --> 00:04:29.813
+functionality nor agent functionality,
+
+00:04:29.813 --> 00:04:31.974
+I am not teaching you how to evaluate
+
+00:04:31.974 --> 00:04:35.354
+that. I would expect that if you have
+
+00:04:35.354 --> 00:04:37.248
+learned the more difficult things, then
+
+00:04:37.248 --> 00:04:39.001
+you will automatically be able to do
+
+00:04:39.001 --> 00:04:42.527
+the easier ones. Okay? This one is also
+
+00:04:42.527 --> 00:04:45.693
+kind of easy. This one is also kind of
+
+00:04:45.693 --> 00:04:47.853
+easy. The multimodal app one is a bit
+
+00:04:47.853 --> 00:04:49.384
+different. I would not say it is
+
+00:04:49.384 --> 00:04:51.274
+difficult. It is slightly different
+
+00:04:51.274 --> 00:04:53.455
+from the other things. But again, you
+
+00:04:53.455 --> 00:04:56.267
+can do it. The only thing is that these
+
+00:04:56.267 --> 00:04:58.879
+exist a bit less in production setups.
+
+00:04:58.879 --> 00:05:00.299
+I mean, there are very few companies.
+
+00:05:00.299 --> 00:05:02.187
+There are very few projects that are
+
+00:05:02.187 --> 00:05:04.775
+multimodal in nature. Mostly, you will
+
+00:05:04.775 --> 00:05:07.704
+see RAG and agent-based design patterns
+
+00:05:07.704 --> 00:05:10.473
+. That is why we are going to cover RAG
+
+00:05:10.473 --> 00:05:12.950
+and agent application evaluation going
+
+00:05:12.950 --> 00:05:16.371
+forward. So, today's session and the
+
+00:05:16.371 --> 00:05:18.784
+next two or three sessions we have are
+
+00:05:18.784 --> 00:05:21.640
+going to be on RAG evaluation.
+
+00:05:21.820 --> 00:05:24.915
+Basically, we will build a RAG chatbot
+
+00:05:24.915 --> 00:05:28.161
+and evaluate it properly. And after
+
+00:05:28.161 --> 00:05:30.200
+watching these three or four sessions,
+
+00:05:30.200 --> 00:05:32.135
+you will be able to answer this very
+
+00:05:32.135 --> 00:05:33.913
+important interview question very
+
+00:05:33.913 --> 00:05:38.886
+easily. The question is, how do you
+
+00:05:38.886 --> 00:05:44.016
+evaluate your RAG chatbot? It is a very
+
+00:05:44.016 --> 00:05:46.795
+famous question for GenAI interviews.
+
+00:05:46.795 --> 00:05:49.040
+It is asked in almost eight out of ten
+
+00:05:49.040 --> 00:05:50.875
+interviews. And most of the time,
+
+00:05:50.875 --> 00:05:52.521
+students are unable to provide a
+
+00:05:52.521 --> 00:05:54.358
+convincing answer. Many people don't
+
+00:05:54.358 --> 00:05:55.877
+even know it because they have never
+
+00:05:55.877 --> 00:05:57.612
+studied evaluations. Even those who
+
+00:05:57.612 --> 00:05:59.514
+have studied evaluations cannot provide
+
+00:05:59.514 --> 00:06:01.715
+a very structured or proper answer. I
+
+00:06:01.715 --> 00:06:04.049
+guarantee you that if you watch today's
+
+00:06:04.049 --> 00:06:06.091
+session and the next three to four
+
+00:06:06.091 --> 00:06:08.366
+sessions properly, you will be able to
+
+00:06:08.366 --> 00:06:10.641
+answer this question very well and you
+
+00:06:10.641 --> 00:06:13.000
+will kind of impress the interviewer.
+
+00:06:13.000 --> 00:06:15.733
+That is my guarantee. So I hope I have
+
+00:06:15.733 --> 00:06:17.837
+been able to explain where we currently
+
+00:06:17.837 --> 00:06:19.731
+stand in this playlist and what our
+
+00:06:19.731 --> 00:06:23.002
+next direction is. Okay? Our next
+
+00:06:23.002 --> 00:06:24.918
+direction is that, based on everything
+
+00:06:24.918 --> 00:06:26.883
+we have learned so far, we are going to
+
+00:06:26.883 --> 00:06:28.800
+study RAG evaluations with the help of
+
+00:06:28.800 --> 00:06:33.119
+a case study. So now, let's start our
+
+00:06:33.119 --> 00:06:36.828
+RAG evaluation. Obviously, first, we
+
+00:06:36.828 --> 00:06:38.900
+will need a RAG project that we can
+
+00:06:38.900 --> 00:06:42.902
+evaluate. So, I will tell you what this
+
+00:06:42.902 --> 00:06:45.806
+project is. I intentionally did not
+
+00:06:45.806 --> 00:06:48.979
+choose a very fancy problem statement.
+
+00:06:48.979 --> 00:06:51.146
+I had some very good problem statements
+
+00:06:51.146 --> 00:06:53.394
+in mind. In which you could do many
+
+00:06:53.394 --> 00:06:55.099
+different types of things in the
+
+00:06:55.099 --> 00:06:57.319
+process of building the application.
+
+00:06:57.319 --> 00:07:00.131
+But I felt that our focus here should
+
+00:07:00.131 --> 00:07:02.795
+not be on building a very fancy RAG
+
+00:07:02.795 --> 00:07:05.607
+application, but rather on how we can
+
+00:07:05.607 --> 00:07:08.271
+properly evaluate even a simple RAG
+
+00:07:08.271 --> 00:07:10.711
+application. And that is why I have
+
+00:07:10.711 --> 00:07:12.939
+chosen a very simple problem statement.
+
+00:07:12.939 --> 00:07:15.380
+It will be a RAG chatbot, but it will
+
+00:07:15.380 --> 00:07:17.822
+be simple, and you will have a lot of
+
+00:07:17.822 --> 00:07:21.031
+fun evaluating it. Okay? So what we are
+
+00:07:21.031 --> 00:07:24.100
+building is CampusX's doubt solver.
+
+00:07:24.100 --> 00:07:27.935
+Okay? So the basic problem statement
+
+00:07:27.935 --> 00:07:30.794
+premise is that you are taking this LLM
+
+00:07:30.794 --> 00:07:33.296
+course where we conduct around two
+
+00:07:33.296 --> 00:07:36.084
+lectures every week, and at the end of
+
+00:07:36.084 --> 00:07:38.873
+every lecture, we provide you with the
+
+00:07:38.873 --> 00:07:41.661
+recording as well as the transcript of
+
+00:07:41.661 --> 00:07:45.168
+the lecture. Right? So, we have a
+
+00:07:45.168 --> 00:07:47.294
+transcript for every lecture so far. So
+
+00:07:47.294 --> 00:07:51.032
+what will we do? We will use these
+
+00:07:51.032 --> 00:07:54.263
+transcripts as documents and feed these
+
+00:07:54.263 --> 00:07:57.494
+documents into an LLM, and then you can
+
+00:07:57.494 --> 00:08:00.482
+ask this LLM any doubt you have from
+
+00:08:00.482 --> 00:08:04.452
+this entire playlist. So basically, we
+
+00:08:04.452 --> 00:08:06.679
+are making a RAG chatbot for this
+
+00:08:06.679 --> 00:08:09.199
+particular course. Okay? With the help
+
+00:08:09.199 --> 00:08:11.295
+of all the transcripts that we have. I
+
+00:08:11.295 --> 00:08:13.082
+am not going to explain to you again
+
+00:08:13.082 --> 00:08:15.123
+how RAG works. I am pretty sure you
+
+00:08:15.123 --> 00:08:17.286
+must have read it so many times by now
+
+00:08:17.286 --> 00:08:19.772
+that you know how RAG works. There is a
+
+00:08:19.772 --> 00:08:22.135
+retriever, a generator, and a vector
+
+00:08:22.135 --> 00:08:24.062
+database. There is an embedding model.
+
+00:08:24.062 --> 00:08:25.642
+You understand all of that. So, I am
+
+00:08:25.642 --> 00:08:27.208
+not going into its working. I am just
+
+00:08:27.208 --> 00:08:28.285
+roughly explaining the problem
+
+00:08:28.285 --> 00:08:30.277
+statement to you. That we are going to
+
+00:08:30.277 --> 00:08:32.756
+build a simple CampusX doubt solver for
+
+00:08:32.756 --> 00:08:34.641
+this particular course. I am not
+
+00:08:34.641 --> 00:08:36.578
+talking about other courses. Just the
+
+00:08:36.578 --> 00:08:39.116
+LLM course. Because we have the
+
+00:08:39.116 --> 00:08:41.591
+transcript for every lecture of this
+
+00:08:41.591 --> 00:08:45.355
+course. Okay? So, what will we do? We
+
+00:08:45.355 --> 00:08:49.037
+will first build this chatbot, this RAG
+
+00:08:49.037 --> 00:08:52.741
+project, and then evaluate it. In fact,
+
+00:08:52.741 --> 00:08:55.174
+in the process of building it, we will
+
+00:08:55.174 --> 00:08:58.127
+keep evaluating it as well. Okay? So, I
+
+00:08:58.127 --> 00:08:59.774
+hope you have understood the problem
+
+00:08:59.774 --> 00:09:01.643
+statement. There is nothing much to
+
+00:09:01.643 --> 00:09:05.358
+explain here. So, let's move forward
+
+00:09:05.358 --> 00:09:08.561
+and discuss the most important thing,
+
+00:09:08.561 --> 00:09:11.511
+which is how we will evaluate this
+
+00:09:11.511 --> 00:09:16.246
+chatbot once it is built. Okay? So, we
+
+00:09:16.246 --> 00:09:20.719
+are going to build a proper eval suite.
+
+00:09:20.719 --> 00:09:22.548
+I perhaps taught you this in one of the
+
+00:09:22.548 --> 00:09:25.669
+lectures. I don't know if you remember,
+
+00:09:25.669 --> 00:09:27.697
+but whenever you build an LLM-based
+
+00:09:27.697 --> 00:09:29.725
+application, it doesn't just have a
+
+00:09:29.725 --> 00:09:33.053
+single evaluation. It has multiple
+
+00:09:33.053 --> 00:09:36.550
+evaluations. So, we are going to do the
+
+00:09:36.550 --> 00:09:39.168
+same; we will evaluate our RAG chatbot
+
+00:09:39.168 --> 00:09:41.718
+from every angle at different levels,
+
+00:09:41.718 --> 00:09:43.932
+and only after passing all those
+
+00:09:43.932 --> 00:09:46.616
+evaluations will we deploy it, and even
+
+00:09:46.616 --> 00:09:49.166
+after deployment, we will evaluate it
+
+00:09:49.166 --> 00:09:52.703
+with the help of online evals. So, I
+
+00:09:52.703 --> 00:09:55.194
+want to share with you the framework
+
+00:09:55.194 --> 00:09:57.754
+for this entire process of evaluating
+
+00:09:57.754 --> 00:10:01.972
+this RAG chatbot. Okay? So, the first
+
+00:10:01.972 --> 00:10:04.372
+and most important point is that we
+
+00:10:04.372 --> 00:10:06.972
+will evaluate our RAG chatbot at three
+
+00:10:06.972 --> 00:10:10.243
+levels. The first level will be the
+
+00:10:10.243 --> 00:10:13.599
+component level. The second will be the
+
+00:10:13.599 --> 00:10:16.704
+pipeline level, and the third will be
+
+00:10:16.704 --> 00:10:20.418
+the application or system level. I have
+
+00:10:20.418 --> 00:10:23.043
+taught you before that you can evaluate
+
+00:10:23.043 --> 00:10:25.339
+any LLM-based application at three
+
+00:10:25.339 --> 00:10:27.589
+levels. These are the three levels.
+
+00:10:27.589 --> 00:10:29.849
+Okay? So, let's first talk about the
+
+00:10:29.849 --> 00:10:32.844
+component level. At the component level
+
+00:10:32.844 --> 00:10:34.981
+, what you do is, at the same time you
+
+00:10:34.981 --> 00:10:37.118
+are building the RAG chatbot, you also
+
+00:10:37.118 --> 00:10:38.817
+keep evaluating the components
+
+00:10:38.817 --> 00:10:41.705
+simultaneously. So, we will have to
+
+00:10:41.705 --> 00:10:43.770
+discuss the RAG architecture a little
+
+00:10:43.770 --> 00:10:46.251
+bit here. You must already know it. You
+
+00:10:46.251 --> 00:10:50.180
+have a retriever, you have a generator,
+
+00:10:50.180 --> 00:10:53.813
+and you have a vector database where
+
+00:10:53.813 --> 00:10:57.447
+all your documents are stored in the
+
+00:10:57.447 --> 00:11:01.602
+form of vectors. As soon as you receive
+
+00:11:01.602 --> 00:11:03.580
+a query, you send that query to the
+
+00:11:03.580 --> 00:11:07.284
+vector database. What the vector
+
+00:11:07.284 --> 00:11:09.719
+database does is it sends the closest
+
+00:11:09.719 --> 00:11:12.282
+four or five relevant documents back to
+
+00:11:12.282 --> 00:11:14.529
+you. Basically, this entire task
+
+00:11:14.529 --> 00:11:16.623
+belongs to the retriever. So, the
+
+00:11:16.623 --> 00:11:18.544
+retriever gives you the question plus
+
+00:11:18.544 --> 00:11:21.832
+the relevant context here. You send
+
+00:11:21.832 --> 00:11:23.918
+this question and relevant context to
+
+00:11:23.918 --> 00:11:26.059
+the generator, and the generator takes
+
+00:11:26.059 --> 00:11:28.034
+both of these things to generate an
+
+00:11:28.034 --> 00:11:30.576
+answer. This is the working of a basic
+
+00:11:30.576 --> 00:11:32.893
+RAG chatbot. Right? So, if you want to
+
+00:11:32.893 --> 00:11:34.793
+develop and build this step-by-step,
+
+00:11:34.793 --> 00:11:36.959
+then obviously, what will you do first?
+
+00:11:36.959 --> 00:11:40.771
+You will build this retriever. Once
+
+00:11:40.771 --> 00:11:42.539
+this retriever is made, then you will
+
+00:11:42.539 --> 00:11:44.260
+build this generator and connect the
+
+00:11:44.260 --> 00:11:47.692
+two of them. So, this pipeline is what
+
+00:11:47.692 --> 00:11:50.942
+you call RAG. Our strategy will be that
+
+00:11:50.942 --> 00:11:53.473
+in step one, we will build the
+
+00:11:53.473 --> 00:11:55.671
+retriever first. Basically, we will
+
+00:11:55.671 --> 00:11:57.579
+write the code for the retriever. Okay?
+
+00:11:57.579 --> 00:11:58.802
+So, this is where you perform all of
+
+00:11:58.802 --> 00:12:00.971
+that work. You will load the documents.
+
+00:12:00.971 --> 00:12:03.413
+You will chunk them. You will put them
+
+00:12:03.413 --> 00:12:05.446
+into an embedding model to convert them
+
+00:12:05.446 --> 00:12:07.478
+into vectors, and then with the help of
+
+00:12:07.478 --> 00:12:09.358
+a retriever, you will bring in a new
+
+00:12:09.358 --> 00:12:11.580
+query and fetch the relevant documents.
+
+00:12:11.580 --> 00:12:13.437
+This entire task is what we call the
+
+00:12:13.437 --> 00:12:15.921
+retriever. Right? So, as soon as we
+
+00:12:15.921 --> 00:12:17.992
+build this retriever, what will we do
+
+00:12:17.992 --> 00:12:20.471
+immediately in step two? We will start
+
+00:12:20.471 --> 00:12:22.479
+evaluating this retriever.
+
+00:12:22.479 --> 00:12:24.774
+Independently, just the retriever. We
+
+00:12:24.774 --> 00:12:26.176
+are not focusing on the entire
+
+00:12:26.176 --> 00:12:29.466
+application. Right now, our entire
+
+00:12:29.466 --> 00:12:31.933
+focus is on whether the retriever we
+
+00:12:31.933 --> 00:12:34.532
+built is working correctly or not, and
+
+00:12:34.532 --> 00:12:36.932
+a retriever working correctly means
+
+00:12:36.932 --> 00:12:39.599
+only one thing: given a question, is my
+
+00:12:39.599 --> 00:12:41.999
+retriever able to fetch the correct
+
+00:12:41.999 --> 00:12:44.532
+documents from the vector database or
+
+00:12:44.532 --> 00:12:48.139
+not? So, here we will use two metrics
+
+00:12:48.139 --> 00:12:51.943
+for evaluation. One will be recall,
+
+00:12:51.943 --> 00:12:54.678
+which tells us how many of the correct
+
+00:12:54.678 --> 00:12:57.344
+documents I was able to retrieve, and
+
+00:12:57.344 --> 00:12:59.940
+the second is precision, which means
+
+00:12:59.940 --> 00:13:02.465
+how many of the documents I brought
+
+00:13:02.465 --> 00:13:05.999
+were actually useful. So, we will
+
+00:13:05.999 --> 00:13:08.936
+evaluate our retriever based on both of
+
+00:13:08.936 --> 00:13:11.873
+these, and once this evaluation is done
+
+00:13:11.873 --> 00:13:14.809
+and we are satisfied that our retriever
+
+00:13:14.809 --> 00:13:17.746
+is working correctly, then we will move
+
+00:13:17.746 --> 00:13:20.462
+to step three, and in step three, we
+
+00:13:20.462 --> 00:13:23.693
+will start building our generator. Okay
+
+00:13:23.693 --> 00:13:25.274
+? So, now we will write the code for
+
+00:13:25.274 --> 00:13:26.959
+the generator. The generator is
+
+00:13:26.959 --> 00:13:29.223
+basically an LLM where you provide a
+
+00:13:29.223 --> 00:13:31.548
+question and relevant context, and in
+
+00:13:31.548 --> 00:13:33.690
+return, the generator gives you an
+
+00:13:33.690 --> 00:13:36.066
+answer. So, we will build this in
+
+00:13:36.066 --> 00:13:39.535
+isolation. And after building it, we
+
+00:13:39.535 --> 00:13:43.286
+will also evaluate it in step four. And
+
+00:13:43.286 --> 00:13:45.312
+you will learn two or three metrics to
+
+00:13:45.312 --> 00:13:48.262
+evaluate this. One will be faithfulness
+
+00:13:48.262 --> 00:13:50.668
+, which basically tells whether the
+
+00:13:50.668 --> 00:13:53.141
+generated answer is derived from the
+
+00:13:53.141 --> 00:13:55.146
+given context or if the model
+
+00:13:55.146 --> 00:13:57.930
+hallucinated something on its own. So,
+
+00:13:57.930 --> 00:14:01.497
+we will check this. Second, we will
+
+00:14:01.497 --> 00:14:04.681
+check if your generated answer is
+
+00:14:04.681 --> 00:14:09.165
+relevant to the question or not. And
+
+00:14:09.165 --> 00:14:11.324
+third, we will also judge citation
+
+00:14:11.324 --> 00:14:14.410
+accuracy. You must have seen that
+
+00:14:14.410 --> 00:14:16.647
+sometimes ChatGPT also gives answers
+
+00:14:16.647 --> 00:14:18.824
+after looking at a document, and it
+
+00:14:18.824 --> 00:14:21.000
+refers to the specific line or link
+
+00:14:21.000 --> 00:14:23.739
+from where it sourced that information.
+
+00:14:23.739 --> 00:14:26.115
+So, we call this a citation. So, what
+
+00:14:26.115 --> 00:14:28.395
+is our doubt solver doing? It is
+
+00:14:28.395 --> 00:14:30.960
+solving a doubt for a given question.
+
+00:14:30.960 --> 00:14:33.081
+So, along with that, it will tell us in
+
+00:14:33.081 --> 00:14:35.202
+which session Nitish sir discussed this
+
+00:14:35.202 --> 00:14:37.660
+question. So, we will provide the link
+
+00:14:37.660 --> 00:14:40.394
+to that transcript. So, we will also
+
+00:14:40.394 --> 00:14:42.292
+judge that citation accuracy in the
+
+00:14:42.292 --> 00:14:46.023
+generator. Okay? Now, an important
+
+00:14:46.023 --> 00:14:48.966
+point here is that we will evaluate the
+
+00:14:48.966 --> 00:14:53.147
+generator in isolation. Which basically
+
+00:14:53.147 --> 00:14:55.177
+means that at this point, your
+
+00:14:55.177 --> 00:14:57.404
+generator is not connected to the
+
+00:14:57.404 --> 00:15:01.369
+retriever. Which basically means that
+
+00:15:01.369 --> 00:15:03.783
+we will manually provide some questions
+
+00:15:03.783 --> 00:15:05.895
+and some context to this generator
+
+00:15:05.895 --> 00:15:09.238
+ourselves. Kind of like a golden
+
+00:15:09.238 --> 00:15:11.143
+dataset. We are providing it
+
+00:15:11.143 --> 00:15:12.727
+independently. It is not getting
+
+00:15:12.727 --> 00:15:14.314
+anything from the retriever. We haven't
+
+00:15:14.314 --> 00:15:16.700
+built this pipeline yet. We are doing
+
+00:15:16.700 --> 00:15:19.634
+component-level evaluation. Once this
+
+00:15:19.634 --> 00:15:21.933
+generator is evaluated in isolation and
+
+00:15:21.933 --> 00:15:23.773
+we are satisfied that yes, this
+
+00:15:23.773 --> 00:15:26.040
+generator is working well on its own.
+
+00:15:26.040 --> 00:15:28.719
+Then our goal for this level will be
+
+00:15:28.719 --> 00:15:31.471
+achieved, that we have done things at
+
+00:15:31.471 --> 00:15:33.897
+the component level. Our retriever is
+
+00:15:33.897 --> 00:15:35.567
+working well in isolation. Our
+
+00:15:35.567 --> 00:15:37.859
+generator is working well in isolation.
+
+00:15:37.859 --> 00:15:41.452
+We are done with stage one. After that
+
+00:15:41.452 --> 00:15:44.911
+comes the next stage, which is step
+
+00:15:44.911 --> 00:15:47.634
+five. Where now what will we do? We
+
+00:15:47.634 --> 00:15:51.302
+will build our RAG pipeline. Building a
+
+00:15:51.302 --> 00:15:54.004
+RAG pipeline simply means that we will
+
+00:15:54.004 --> 00:15:56.936
+connect our retriever and generator. It
+
+00:15:56.936 --> 00:15:59.619
+is very simple code. It's connected.
+
+00:15:59.619 --> 00:16:03.393
+After this comes step six. Where we
+
+00:16:03.393 --> 00:16:06.317
+will check that once both of these are
+
+00:16:06.317 --> 00:16:09.242
+connected and form a pipeline, is this
+
+00:16:09.242 --> 00:16:12.016
+entire pipeline working correctly or
+
+00:16:12.016 --> 00:16:14.940
+not, and the evaluation here is a very
+
+00:16:14.940 --> 00:16:19.470
+famous term. We call this the RAG Triad
+
+00:16:19.470 --> 00:16:22.686
+. So basically, what do you do here? As
+
+00:16:22.686 --> 00:16:25.640
+soon as you build a RAG pipeline here,
+
+00:16:25.640 --> 00:16:28.396
+you check three metrics. And we call
+
+00:16:28.396 --> 00:16:30.430
+these three metrics the RAG Triad. Why
+
+00:16:30.430 --> 00:16:32.292
+do we call it that? Let me tell you. So
+
+00:16:32.292 --> 00:16:36.087
+, three things exist here. First, the
+
+00:16:36.087 --> 00:16:38.203
+user's question, the context we
+
+00:16:38.203 --> 00:16:40.781
+received from the vector database that
+
+00:16:40.781 --> 00:16:43.294
+the retriever brought, and the answer
+
+00:16:43.294 --> 00:16:45.939
+generated by the generator; these three
+
+00:16:45.939 --> 00:16:51.141
+things exist. Right? So, three metrics
+
+00:16:51.141 --> 00:16:56.606
+exist in the pairs of these three. For
+
+00:16:56.606 --> 00:16:59.876
+instance, for the question and context,
+
+00:16:59.876 --> 00:17:02.982
+a metric exists which we call Context
+
+00:17:02.982 --> 00:17:07.722
+Relevance. Which tells us whether the
+
+00:17:07.722 --> 00:17:10.644
+context fetched from the retriever for
+
+00:17:10.644 --> 00:17:13.341
+a given question is relevant to the
+
+00:17:13.341 --> 00:17:18.555
+question or not. Okay? The second is
+
+00:17:18.555 --> 00:17:21.607
+the answer and context; we call this
+
+00:17:21.607 --> 00:17:25.747
+Faithfulness. This basically tells us
+
+00:17:25.747 --> 00:17:27.517
+whether the answer generated was
+
+00:17:27.517 --> 00:17:29.609
+produced from the context itself or if
+
+00:17:29.609 --> 00:17:32.957
+the model hallucinated something. And
+
+00:17:32.957 --> 00:17:35.091
+third, you check if your answer and
+
+00:17:35.091 --> 00:17:37.404
+question have a relationship with each
+
+00:17:37.404 --> 00:17:40.679
+other. And the metric for this is what
+
+00:17:40.679 --> 00:17:44.399
+we call Answer Relevance. Here, it is
+
+00:17:44.399 --> 00:17:46.212
+basically told to you whether the
+
+00:17:46.212 --> 00:17:47.972
+answer that came out for a given
+
+00:17:47.972 --> 00:17:50.105
+question is relevant to the question or
+
+00:17:50.105 --> 00:17:54.705
+not. So, we test these three metrics in
+
+00:17:54.705 --> 00:17:58.878
+isolation for our RAG pipeline. If
+
+00:17:58.878 --> 00:18:01.002
+these three metrics are working
+
+00:18:01.002 --> 00:18:03.524
+correctly, it means your RAG pipeline
+
+00:18:03.524 --> 00:18:06.316
+is working correctly. And if these
+
+00:18:06.316 --> 00:18:08.190
+three metrics are done, then this
+
+00:18:08.190 --> 00:18:10.284
+particular level of ours will also be
+
+00:18:10.284 --> 00:18:12.417
+done. So, I guess you are understanding
+
+00:18:12.417 --> 00:18:14.422
+the flow so far. What are we doing? We
+
+00:18:14.422 --> 00:18:16.581
+are not doing it in a way where we
+
+00:18:16.581 --> 00:18:18.988
+build our entire RAG chatbot first and
+
+00:18:18.988 --> 00:18:21.759
+then evaluate it. No, that's not how it
+
+00:18:21.759 --> 00:18:24.302
+works. Building the chatbot and
+
+00:18:24.302 --> 00:18:26.639
+evaluating it. That happens together.
+
+00:18:26.639 --> 00:18:28.843
+It is just like software. In software,
+
+00:18:28.843 --> 00:18:30.895
+you don't build the entire application
+
+00:18:30.895 --> 00:18:32.927
+and then test it, right? No, you do
+
+00:18:32.927 --> 00:18:34.940
+testing at the feature level as well.
+
+00:18:34.940 --> 00:18:36.538
+You do testing at the function level as
+
+00:18:36.538 --> 00:18:38.222
+well. Exactly the same thing is
+
+00:18:38.222 --> 00:18:39.864
+happening here, where you tested your
+
+00:18:39.864 --> 00:18:41.427
+components. When you connected the
+
+00:18:41.427 --> 00:18:43.057
+components, you tested the pipeline as
+
+00:18:43.057 --> 00:18:44.825
+well. The pipeline is also done. Now
+
+00:18:44.825 --> 00:18:46.265
+that your application is ready, you
+
+00:18:46.265 --> 00:18:47.745
+will also test it at the application
+
+00:18:47.745 --> 00:18:49.279
+level. I really hope you are
+
+00:18:49.279 --> 00:18:51.259
+understanding the flow so far. All
+
+00:18:51.259 --> 00:18:55.132
+right? So, now that we have tested the
+
+00:18:55.132 --> 00:18:58.160
+pipeline. Next is that you perform
+
+00:18:58.160 --> 00:19:01.064
+application-level testing at step seven
+
+00:19:01.064 --> 00:19:03.577
+. Here, you are basically testing
+
+00:19:03.577 --> 00:19:05.577
+whether your application, the doubt
+
+00:19:05.577 --> 00:19:07.744
+solver, is functioning correctly or not
+
+00:19:07.744 --> 00:19:09.424
+. So, there are several other types of
+
+00:19:09.424 --> 00:19:10.918
+metrics that come into play here. For
+
+00:19:10.918 --> 00:19:13.683
+instance, a very important metric is
+
+00:19:13.683 --> 00:19:16.348
+correctness. Is the answer that has
+
+00:19:16.348 --> 00:19:19.105
+been generated correct or not? You need
+
+00:19:19.105 --> 00:19:21.489
+to determine this. Then there is
+
+00:19:21.489 --> 00:19:23.291
+another metric which we call
+
+00:19:23.291 --> 00:19:26.667
+completeness. Completeness indicates
+
+00:19:26.667 --> 00:19:29.522
+whether, given a question, the answer
+
+00:19:29.522 --> 00:19:32.453
+is addressing that question completely
+
+00:19:32.453 --> 00:19:34.788
+or not. Suppose your question has two
+
+00:19:34.788 --> 00:19:36.694
+parts, but the answer you received
+
+00:19:36.694 --> 00:19:38.769
+addresses only one part. If the second
+
+00:19:38.769 --> 00:19:40.440
+part was ignored, then there is no
+
+00:19:40.440 --> 00:19:42.537
+completeness. Even if the answer to one
+
+00:19:42.537 --> 00:19:43.919
+part is correct, there is no
+
+00:19:43.919 --> 00:19:46.212
+completeness. So, we check for that as
+
+00:19:46.212 --> 00:19:48.986
+well. Third, we will also check the
+
+00:19:48.986 --> 00:19:52.445
+style. We will try to ensure that our
+
+00:19:52.445 --> 00:19:54.816
+CampusX doubt solver’s explanation
+
+00:19:54.816 --> 00:19:56.929
+style is the same as that of the
+
+00:19:56.929 --> 00:19:59.829
+CampusX teachers. We will evaluate this
+
+00:19:59.829 --> 00:20:01.506
+aspect as well, and you can certainly
+
+00:20:01.506 --> 00:20:03.937
+do that. So, this also falls under
+
+00:20:03.937 --> 00:20:06.700
+application-level evaluation. These
+
+00:20:06.700 --> 00:20:10.020
+were some quality-related metrics.
+
+00:20:10.020 --> 00:20:11.773
+Apart from this, at the application
+
+00:20:11.773 --> 00:20:13.576
+level, you will also test for safety
+
+00:20:13.576 --> 00:20:16.906
+here. You will check whether your
+
+00:20:16.906 --> 00:20:19.663
+response is toxic or not. Or you will
+
+00:20:19.663 --> 00:20:21.535
+check whether your response is
+
+00:20:21.535 --> 00:20:23.830
+revealing any personally identifiable
+
+00:20:23.830 --> 00:20:26.716
+information in any way. You will check
+
+00:20:26.716 --> 00:20:29.597
+whether your CampusX doubt solver can
+
+00:20:29.597 --> 00:20:32.743
+be jailbroken. So, we will also perform
+
+00:20:32.743 --> 00:20:35.087
+these safety evaluations at step number
+
+00:20:35.087 --> 00:20:39.115
+eight. At step number eight, we will
+
+00:20:39.115 --> 00:20:43.959
+run safety evals on this application.
+
+00:20:44.199 --> 00:20:46.724
+And lastly, there are operations evals,
+
+00:20:46.724 --> 00:20:49.249
+where you primarily check three things:
+
+00:20:49.249 --> 00:20:51.459
+what your latency is, how much the
+
+00:20:51.459 --> 00:20:53.795
+application costs you per query, and
+
+00:20:53.795 --> 00:20:57.642
+how many tokens you are spending. So,
+
+00:20:57.642 --> 00:21:01.286
+this comes at step number nine, which
+
+00:21:01.286 --> 00:21:04.739
+we call ops evals, and we will test
+
+00:21:04.739 --> 00:21:08.151
+this. Okay, so the entire thing I have
+
+00:21:08.151 --> 00:21:10.883
+told you so far—component, pipeline,
+
+00:21:10.883 --> 00:21:13.615
+and application—are the three levels
+
+00:21:13.615 --> 00:21:16.278
+at which we are evaluating our entire
+
+00:21:16.278 --> 00:21:19.596
+application. We call this, in its
+
+00:21:19.596 --> 00:21:23.407
+combined form, an eval suite. This is
+
+00:21:23.407 --> 00:21:26.205
+like our entire testing suite. Whenever
+
+00:21:26.205 --> 00:21:27.991
+we need to test this application of
+
+00:21:27.991 --> 00:21:30.980
+ours. So, instead of running just one
+
+00:21:30.980 --> 00:21:34.239
+test, we run all these tests together.
+
+00:21:34.560 --> 00:21:37.003
+That is when we find out whether our
+
+00:21:37.003 --> 00:21:39.381
+application is working correctly in
+
+00:21:39.381 --> 00:21:42.107
+every aspect. So, we are going to
+
+00:21:42.107 --> 00:21:43.902
+perform this many tests. We are going
+
+00:21:43.902 --> 00:21:45.844
+to perform this many evaluations. This
+
+00:21:45.844 --> 00:21:48.195
+will be our evaluation strategy. Are we
+
+00:21:48.195 --> 00:21:51.013
+going to generate golden datasets? Yes,
+
+00:21:51.013 --> 00:21:53.419
+Samar, for many of these evals, you
+
+00:21:53.419 --> 00:21:56.579
+will need to generate golden datasets.
+
+00:21:56.579 --> 00:21:59.051
+There are also some evals where you do
+
+00:21:59.051 --> 00:22:02.394
+not need a golden dataset. Up until now
+
+00:22:02.394 --> 00:22:05.044
+, in all the classes we've had, we were
+
+00:22:05.044 --> 00:22:07.097
+writing the code for the evals
+
+00:22:07.097 --> 00:22:10.723
+ourselves. Especially if you saw the
+
+00:22:10.723 --> 00:22:12.801
+last lecture where we were running
+
+00:22:12.801 --> 00:22:15.176
+custom model evals, you would have seen
+
+00:22:15.176 --> 00:22:17.744
+that I wrote the code myself. But we
+
+00:22:17.744 --> 00:22:20.660
+are not going to do that in this case.
+
+00:22:20.660 --> 00:22:22.451
+If we write all this code ourselves, it
+
+00:22:22.451 --> 00:22:25.235
+will be a very big project. Instead,
+
+00:22:25.235 --> 00:22:27.275
+what we will do is we will use a
+
+00:22:27.275 --> 00:22:31.756
+library called DeepEval. If you go into
+
+00:22:31.756 --> 00:22:35.056
+DeepEval, you will see that many of the
+
+00:22:35.056 --> 00:22:37.944
+metrics we discussed already exist
+
+00:22:37.944 --> 00:22:42.530
+there. For example, look here, if you
+
+00:22:42.530 --> 00:22:44.843
+go to RAG, you will see that Answer
+
+00:22:44.843 --> 00:22:47.155
+Relevancy, Faithfulness, Contextual
+
+00:22:47.155 --> 00:22:49.340
+Precision, Recall, and Contextual
+
+00:22:49.340 --> 00:22:53.223
+Relevancy all already exist. Then, if
+
+00:22:53.223 --> 00:22:56.363
+you go to Safety, things like Toxicity
+
+00:22:56.363 --> 00:22:59.911
+and PII Leakage already exist. So,
+
+00:22:59.911 --> 00:23:02.053
+instead of writing custom code to
+
+00:23:02.053 --> 00:23:04.448
+evaluate our RAG application, we will
+
+00:23:04.448 --> 00:23:06.843
+instead use this great library called
+
+00:23:06.843 --> 00:23:08.923
+DeepEval, which is currently the
+
+00:23:08.923 --> 00:23:11.816
+state-of-the-art library. Most big
+
+00:23:11.816 --> 00:23:14.270
+companies use this exact library for
+
+00:23:14.270 --> 00:23:17.411
+performing LLM-based evaluations. And
+
+00:23:17.411 --> 00:23:19.492
+the best part about this library is
+
+00:23:19.492 --> 00:23:21.515
+that its entire syntax is based on
+
+00:23:21.515 --> 00:23:23.597
+Pytest, the main Python library for
+
+00:23:23.597 --> 00:23:26.756
+software testing. So, if you have ever
+
+00:23:26.756 --> 00:23:28.601
+done software testing using Pytest,
+
+00:23:28.601 --> 00:23:30.549
+this library will make you feel right
+
+00:23:30.549 --> 00:23:33.053
+at home. So, we are going to use this
+
+00:23:33.053 --> 00:23:35.339
+library. We are not going to use Ragas
+
+00:23:35.339 --> 00:23:37.495
+because you can use either of them. You
+
+00:23:37.495 --> 00:23:39.006
+can do all this work in Ragas as well.
+
+00:23:39.006 --> 00:23:40.975
+You can also do it in DeepEval. I am
+
+00:23:40.975 --> 00:23:43.455
+selecting DeepEval particularly because
+
+00:23:43.455 --> 00:23:46.057
+of two reasons. First is that we have
+
+00:23:46.057 --> 00:23:48.700
+already taught Ragas in the advanced
+
+00:23:48.700 --> 00:23:51.924
+RAG course. Second, DeepEval is a
+
+00:23:51.924 --> 00:23:55.006
+broader library. Its scope extends to
+
+00:23:55.006 --> 00:23:57.640
+other things as well. Such as agents.
+
+00:23:57.640 --> 00:24:00.268
+You can see here that you can use
+
+00:24:00.268 --> 00:24:02.974
+DeepEval for everything, including
+
+00:24:02.974 --> 00:24:05.835
+agents, multi-turn chatbots, non-LLM
+
+00:24:05.835 --> 00:24:08.154
+applications, and image-based
+
+00:24:08.154 --> 00:24:10.845
+applications. That is why its adoption
+
+00:24:10.845 --> 00:24:14.076
+is higher. And there is a good chance
+
+00:24:14.076 --> 00:24:16.812
+that in a year or so, it will become
+
+00:24:16.812 --> 00:24:19.031
+the benchmark library for LLM
+
+00:24:19.031 --> 00:24:21.609
+evaluations. Like, it will become the
+
+00:24:21.609 --> 00:24:23.440
+standard. So it is a good strategy for
+
+00:24:23.440 --> 00:24:25.537
+us to focus more on DeepEval. I really
+
+00:24:25.537 --> 00:24:27.002
+hope you don't have a problem with that
+
+00:24:27.002 --> 00:24:29.397
+. Yeah, Ragas is good. Obviously, there
+
+00:24:29.397 --> 00:24:30.934
+is no problem with that. As I just
+
+00:24:30.934 --> 00:24:32.806
+mentioned two reasons. We have already
+
+00:24:32.806 --> 00:24:34.653
+covered them as well. And second,
+
+00:24:34.653 --> 00:24:36.833
+DeepEval is a better library in
+
+00:24:36.833 --> 00:24:40.279
+comparison to Ragas. Now, a very
+
+00:24:40.279 --> 00:24:43.319
+important discussion: once you create
+
+00:24:43.319 --> 00:24:46.199
+your eval suite, which we just did,
+
+00:24:46.199 --> 00:24:48.999
+comes a very important task called
+
+00:24:48.999 --> 00:24:52.907
+regression testing. After that, we
+
+00:24:52.907 --> 00:24:55.511
+perform regression testing. What is
+
+00:24:55.511 --> 00:24:59.272
+regression testing? Regression testing
+
+00:24:59.272 --> 00:25:04.324
+is basically the act of running your
+
+00:25:04.324 --> 00:25:08.950
+eval suite on your application. What
+
+00:25:08.950 --> 00:25:11.280
+have we been doing so far? We are
+
+00:25:11.280 --> 00:25:15.295
+building our eval suite. We are writing
+
+00:25:15.295 --> 00:25:17.479
+code for different evaluations for
+
+00:25:17.479 --> 00:25:19.787
+different components, pipelines, and
+
+00:25:19.787 --> 00:25:23.178
+applications. Once the whole thing is
+
+00:25:23.178 --> 00:25:25.354
+built, when you run it all together on
+
+00:25:25.354 --> 00:25:27.419
+the entire application, we call that
+
+00:25:27.419 --> 00:25:31.100
+regression testing. The simple concept
+
+00:25:31.100 --> 00:25:32.779
+of regression testing is that if you
+
+00:25:32.779 --> 00:25:34.276
+have version one of the software
+
+00:25:34.276 --> 00:25:37.260
+running. Now, you have created version
+
+00:25:37.260 --> 00:25:40.125
+two of the same software. So, how do
+
+00:25:40.125 --> 00:25:43.130
+you know version two is objectively not
+
+00:25:43.130 --> 00:25:46.021
+worse than version one? Has my
+
+00:25:46.021 --> 00:25:48.868
+application become worse? How will I
+
+00:25:48.868 --> 00:25:51.372
+test this? You get the answer to this
+
+00:25:51.372 --> 00:25:53.115
+in regression testing. So, there is
+
+00:25:53.115 --> 00:25:54.506
+nothing very special about regression
+
+00:25:54.506 --> 00:25:57.528
+testing. Basically, you run the entire
+
+00:25:57.528 --> 00:25:59.463
+eval suite you have created at once,
+
+00:25:59.463 --> 00:26:02.399
+and running it gives you the results.
+
+00:26:02.899 --> 00:26:04.946
+You get a full report showing that this
+
+00:26:04.946 --> 00:26:07.268
+metric is lower than it was. Or that
+
+00:26:07.268 --> 00:26:10.656
+this metric is higher than it was. So,
+
+00:26:10.656 --> 00:26:12.678
+by running this entire regression
+
+00:26:12.678 --> 00:26:14.938
+testing, you get a very clear picture
+
+00:26:14.938 --> 00:26:16.960
+of whether the new version of the
+
+00:26:16.960 --> 00:26:19.041
+software we created is objectively
+
+00:26:19.041 --> 00:26:21.360
+better than the previous version or not
+
+00:26:21.360 --> 00:26:25.364
+. And based on that, it is decided
+
+00:26:25.364 --> 00:26:27.733
+whether we will deploy the new version
+
+00:26:27.733 --> 00:26:30.839
+or not. Okay? So, let me explain it to
+
+00:26:30.839 --> 00:26:32.752
+you in very simple words. So, what will
+
+00:26:32.752 --> 00:26:35.564
+happen? Step by step, we will create a
+
+00:26:35.564 --> 00:26:38.804
+project folder. In that project folder,
+
+00:26:38.804 --> 00:26:40.971
+there will be a folder named 'src'
+
+00:26:40.971 --> 00:26:43.448
+where we will write the source code for
+
+00:26:43.448 --> 00:26:46.195
+our RAG chatbot. Here we will have our
+
+00:26:46.195 --> 00:26:48.806
+retriever file, generator file, and RAG
+
+00:26:48.806 --> 00:26:51.804
+pipeline file. We might use FastAPI to
+
+00:26:51.804 --> 00:26:54.876
+build the API. We might use Streamlit
+
+00:26:54.876 --> 00:26:57.479
+to build the UI. So, all this code will
+
+00:26:57.479 --> 00:26:59.586
+be in the 'src' folder. Apart from that
+
+00:26:59.586 --> 00:27:01.783
+, there will be another folder in our
+
+00:27:01.783 --> 00:27:03.691
+project named 'evals' which will
+
+00:27:03.691 --> 00:27:06.107
+contain all our evaluation files. So
+
+00:27:06.107 --> 00:27:09.603
+here you will have a retriever.py file
+
+00:27:09.603 --> 00:27:13.099
+or an eval_retriever.py file that will
+
+00:27:13.099 --> 00:27:17.212
+basically handle this task. Similarly,
+
+00:27:17.212 --> 00:27:20.732
+you will have another file named
+
+00:27:20.732 --> 00:27:25.359
+eval_generator.py in which we will
+
+00:27:26.500 --> 00:27:29.379
+write the code to evaluate it.
+
+00:27:29.379 --> 00:27:31.054
+Similarly, as you can understand, there
+
+00:27:31.054 --> 00:27:32.562
+will be a separate file for the RAG
+
+00:27:32.562 --> 00:27:36.309
+pipeline. There will be a separate file
+
+00:27:36.309 --> 00:27:38.912
+for testing the application. There will
+
+00:27:38.912 --> 00:27:40.599
+be a separate file for safety. There
+
+00:27:40.599 --> 00:27:43.159
+will be a separate file for operations.
+
+00:27:43.259 --> 00:27:46.123
+So, all these files inside the 'evals'
+
+00:27:46.123 --> 00:27:48.914
+folder, where we have written all our
+
+00:27:48.914 --> 00:27:52.779
+tests, are what we call our eval suite.
+
+00:27:52.999 --> 00:27:56.365
+And what happens next? Outside all
+
+00:27:56.365 --> 00:28:01.213
+folders, we will have a file that we
+
+00:28:01.213 --> 00:28:06.060
+will call run_evals.py, and the code
+
+00:28:06.060 --> 00:28:11.170
+inside it will be such that as soon as
+
+00:28:11.170 --> 00:28:16.455
+we trigger this file, it will run all
+
+00:28:16.455 --> 00:28:20.998
+these tests on our application one by
+
+00:28:20.998 --> 00:28:26.783
+one and generate a report for us. And
+
+00:28:26.783 --> 00:28:29.362
+when you analyze that report, you will
+
+00:28:29.362 --> 00:28:31.941
+understand whether your new version of
+
+00:28:31.941 --> 00:28:34.587
+the software is objectively better than
+
+00:28:34.587 --> 00:28:38.420
+the previous version or not. Right?
+
+00:28:38.420 --> 00:28:40.398
+Your retriever file tells you whether
+
+00:28:40.398 --> 00:28:42.377
+your new retriever is better than the
+
+00:28:42.377 --> 00:28:45.295
+previous one or not. The new generator
+
+00:28:45.295 --> 00:28:46.702
+file tells you whether the new
+
+00:28:46.702 --> 00:28:48.427
+generator is better than the previous
+
+00:28:48.427 --> 00:28:52.309
+generator or not. And so on. I guess
+
+00:28:52.309 --> 00:28:55.159
+you understand. This is how you do
+
+00:28:55.159 --> 00:28:58.081
+regression testing. Is the concept of
+
+00:28:58.081 --> 00:29:00.724
+regression testing clear? What we did
+
+00:29:00.724 --> 00:29:04.019
+was build the application step by step.
+
+00:29:04.159 --> 00:29:06.145
+In the process of building the
+
+00:29:06.145 --> 00:29:08.580
+application, we built our eval suite,
+
+00:29:08.580 --> 00:29:11.143
+in which we created multiple evaluation
+
+00:29:11.143 --> 00:29:13.578
+files, and then we have a single code
+
+00:29:13.578 --> 00:29:15.820
+to run all those evaluation files,
+
+00:29:15.820 --> 00:29:17.935
+which is called run_evals.py; so
+
+00:29:17.935 --> 00:29:20.498
+whenever our application is complete or
+
+00:29:20.498 --> 00:29:23.061
+we make some changes to it, we run this
+
+00:29:23.061 --> 00:29:25.368
+run_evals.py file and it gives us a
+
+00:29:25.368 --> 00:29:27.482
+complete report on where the new
+
+00:29:27.482 --> 00:29:29.789
+version stands in comparison to the
+
+00:29:29.789 --> 00:29:32.870
+previous version. From this, we
+
+00:29:32.870 --> 00:29:35.018
+understand whether we should deploy the
+
+00:29:35.018 --> 00:29:37.119
+new version or not. Now I want to
+
+00:29:37.119 --> 00:29:40.119
+explain one more thing to you here.
+
+00:29:40.179 --> 00:29:42.435
+Although the discussion we will have
+
+00:29:42.435 --> 00:29:44.752
+now will fall more into the domain of
+
+00:29:44.752 --> 00:29:47.099
+LLMOps. It will lean more towards the
+
+00:29:47.099 --> 00:29:48.623
+engineering domain. Rather than just
+
+00:29:48.623 --> 00:29:50.343
+evaluation. But I want to tell you
+
+00:29:50.343 --> 00:29:53.763
+because it is related. So, regression
+
+00:29:53.763 --> 00:29:59.459
+testing is done in a very advanced way.
+
+00:29:59.459 --> 00:30:01.180
+What I told you just now is a very
+
+00:30:01.180 --> 00:30:03.659
+basic way where you just ran this file.
+
+00:30:03.659 --> 00:30:06.394
+What did this file do? It compared all
+
+00:30:06.394 --> 00:30:08.870
+your metrics with the previous version
+
+00:30:08.870 --> 00:30:11.410
+and told you whether the new version is
+
+00:30:11.410 --> 00:30:13.863
+better or not. But there are many other
+
+00:30:13.863 --> 00:30:15.979
+things that can be done here. Right?
+
+00:30:15.979 --> 00:30:19.365
+Let me tell you what. The first thing
+
+00:30:19.365 --> 00:30:21.865
+is that you can do experiment tracking
+
+00:30:21.865 --> 00:30:26.323
+in this. So if you have studied MLOps,
+
+00:30:26.323 --> 00:30:28.731
+you might have heard about MLflow,
+
+00:30:28.731 --> 00:30:30.726
+which we use to run multiple
+
+00:30:30.726 --> 00:30:34.495
+experiments on our application. So you
+
+00:30:34.495 --> 00:30:37.339
+can do exactly the same thing here too.
+
+00:30:37.339 --> 00:30:39.673
+So basically what you will do is that
+
+00:30:39.673 --> 00:30:41.823
+you built your application for the
+
+00:30:41.823 --> 00:30:44.536
+first time. Now you will have some
+
+00:30:44.536 --> 00:30:48.025
+settings. Right? How many characters
+
+00:30:48.025 --> 00:30:52.519
+are you using for chunking? How much is
+
+00:30:52.519 --> 00:30:55.576
+the overlap? How much temperature are
+
+00:30:55.576 --> 00:30:58.047
+you using? There will be some settings
+
+00:30:58.047 --> 00:31:00.901
+related to your embedding model. So you
+
+00:31:00.901 --> 00:31:04.406
+kept all these settings in one place
+
+00:31:04.406 --> 00:31:08.005
+and ran this eval suite for the first
+
+00:31:08.005 --> 00:31:10.760
+time. So what will this eval suite do?
+
+00:31:10.760 --> 00:31:14.529
+It will give you some numbers for all
+
+00:31:14.529 --> 00:31:19.036
+the metrics. For example, suppose your
+
+00:31:19.036 --> 00:31:23.020
+retriever's recall came out to be 82.
+
+00:31:24.639 --> 00:31:27.272
+And the precision came out to be 68, so
+
+00:31:27.272 --> 00:31:29.839
+in this way, you will get some numbers
+
+00:31:29.839 --> 00:31:33.239
+for every metric. So what will you do?
+
+00:31:33.239 --> 00:31:35.127
+This run that you just performed on
+
+00:31:35.127 --> 00:31:36.649
+your software, and all these
+
+00:31:36.649 --> 00:31:38.695
+configuration numbers and these metric
+
+00:31:38.695 --> 00:31:40.741
+numbers that came, you will go and log
+
+00:31:40.741 --> 00:31:44.178
+them where? On software like MLflow. So
+
+00:31:44.178 --> 00:31:46.434
+basically, experiment one: these were
+
+00:31:46.434 --> 00:31:48.996
+the configuration values. Around that,
+
+00:31:48.996 --> 00:31:51.548
+we got these metric values, and what
+
+00:31:51.548 --> 00:31:54.738
+will you call this? You will call this
+
+00:31:54.738 --> 00:31:56.291
+your baseline, that when we ran the
+
+00:31:56.291 --> 00:31:58.016
+software for the first time, these were
+
+00:31:58.016 --> 00:32:00.682
+the readings we got. After that, you
+
+00:32:00.682 --> 00:32:02.655
+thought, "Let's improve this a bit." So
+
+00:32:02.655 --> 00:32:04.759
+, to improve, you went ahead. You
+
+00:32:04.759 --> 00:32:08.119
+increased the chunking size. You
+
+00:32:08.119 --> 00:32:10.647
+decreased the overlapping size and ran
+
+00:32:10.647 --> 00:32:14.515
+your application again. With the help
+
+00:32:14.515 --> 00:32:17.290
+of this file. Now, new readings came
+
+00:32:17.290 --> 00:32:20.052
+for the new settings, so you went and
+
+00:32:20.052 --> 00:32:22.235
+logged those as well. So you can
+
+00:32:22.235 --> 00:32:23.893
+directly compare them with the previous
+
+00:32:23.893 --> 00:32:26.953
+one. Visually, you literally get a
+
+00:32:26.953 --> 00:32:29.441
+dashboard here, and on that dashboard,
+
+00:32:29.441 --> 00:32:31.930
+you can go and compare every metric to
+
+00:32:31.930 --> 00:32:34.355
+see how these metrics have fluctuated
+
+00:32:34.355 --> 00:32:38.379
+over the last 10 runs. So, this
+
+00:32:38.379 --> 00:32:41.426
+regression testing becomes a part of
+
+00:32:41.426 --> 00:32:44.390
+your experiment tracking and also a
+
+00:32:44.390 --> 00:32:50.230
+part of dashboarding. Okay? So, this
+
+00:32:50.230 --> 00:32:52.187
+can be basic-level regression testing,
+
+00:32:52.187 --> 00:32:53.792
+and if you want to make it more
+
+00:32:53.792 --> 00:32:55.599
+advanced, you can add an experiment
+
+00:32:55.599 --> 00:32:57.405
+tracker and a dashboard tool, which
+
+00:32:57.405 --> 00:33:01.721
+makes it even better. In fact, you can
+
+00:33:01.721 --> 00:33:06.573
+make it even better by adding CI to the
+
+00:33:06.573 --> 00:33:10.813
+mix. CI stands for Continuous
+
+00:33:10.813 --> 00:33:14.653
+Integration. So, what you will do is
+
+00:33:14.653 --> 00:33:18.541
+take a CI tool. For example, you pick
+
+00:33:18.541 --> 00:33:23.553
+GitHub Actions, and what do you do? You
+
+00:33:23.553 --> 00:33:26.090
+set some conditions there so that as
+
+00:33:26.090 --> 00:33:28.559
+soon as you make any change in your
+
+00:33:28.559 --> 00:33:33.051
+code and git push it. Suppose you
+
+00:33:33.051 --> 00:33:35.729
+changed the chunking size value and
+
+00:33:35.729 --> 00:33:38.258
+pushed it, so as soon as the code
+
+00:33:38.258 --> 00:33:41.233
+changes, you write code in your CI that
+
+00:33:41.233 --> 00:33:44.059
+as soon as there is any change in the
+
+00:33:44.059 --> 00:33:47.696
+code, run the eval again. Run the
+
+00:33:47.696 --> 00:33:50.700
+entire evaluation suite again. And as
+
+00:33:50.700 --> 00:33:53.561
+soon as it runs, basically a new set of
+
+00:33:53.561 --> 00:33:55.968
+readings will come. You will
+
+00:33:55.968 --> 00:33:57.837
+immediately compare those set of
+
+00:33:57.837 --> 00:34:00.937
+readings with the current baseline. If
+
+00:34:00.937 --> 00:34:04.027
+your current reading is lower than the
+
+00:34:04.027 --> 00:34:06.733
+baseline. You will define a threshold
+
+00:34:06.733 --> 00:34:09.105
+that it shouldn't be 3 less than the
+
+00:34:09.105 --> 00:34:11.806
+previous one. Suppose it is lower. Then
+
+00:34:11.806 --> 00:34:14.728
+what will you do instantly? You will
+
+00:34:14.728 --> 00:34:18.021
+pause your new deployment. You will say
+
+00:34:18.021 --> 00:34:19.910
+that I cannot deploy the new change
+
+00:34:19.910 --> 00:34:22.806
+that has been made just now. Because my
+
+00:34:22.806 --> 00:34:24.992
+new change is worse than my current
+
+00:34:24.992 --> 00:34:27.410
+baseline. So, the software has
+
+00:34:27.410 --> 00:34:30.089
+regressed. It has deteriorated. On the
+
+00:34:30.089 --> 00:34:33.074
+other hand, if you made a good change
+
+00:34:33.074 --> 00:34:36.138
+and it resulted in an improvement over
+
+00:34:36.138 --> 00:34:39.123
+your baseline, then you will allow it
+
+00:34:39.123 --> 00:34:42.365
+to go and deploy. So, basically, with
+
+00:34:42.365 --> 00:34:45.305
+the help of CI, you can also create a
+
+00:34:45.305 --> 00:34:49.129
+gating mechanism. Which will allow you
+
+00:34:49.129 --> 00:34:52.119
+to change your software easily without
+
+00:34:52.119 --> 00:34:56.486
+any tension. Keep making improvements,
+
+00:34:56.486 --> 00:34:59.573
+keep pushing it, and keep deploying it,
+
+00:34:59.573 --> 00:35:02.428
+and it will only be deployed if your
+
+00:35:02.428 --> 00:35:05.438
+changes are bringing a positive impact
+
+00:35:05.438 --> 00:35:08.448
+on your current baseline, otherwise it
+
+00:35:08.448 --> 00:35:12.175
+will be rejected. So, I really hope you
+
+00:35:12.175 --> 00:35:14.551
+understand how an engineering team is
+
+00:35:14.551 --> 00:35:18.061
+handling this entire thing. So, you
+
+00:35:18.061 --> 00:35:22.235
+have built an evaluation suite. We are
+
+00:35:22.235 --> 00:35:24.292
+using that same evaluation suite in
+
+00:35:24.292 --> 00:35:26.063
+regression testing as a gating
+
+00:35:26.063 --> 00:35:27.500
+mechanism. I really hope you are
+
+00:35:27.500 --> 00:35:28.907
+understanding this. I will show you how
+
+00:35:28.907 --> 00:35:30.128
+to do all of this. By the way,
+
+00:35:30.128 --> 00:35:31.931
+regarding CI, I am not really sure if I
+
+00:35:31.931 --> 00:35:33.553
+will be able to show you continuous
+
+00:35:33.553 --> 00:35:35.615
+integration or not. But most likely
+
+00:35:35.615 --> 00:35:37.687
+Himanshu will show it to you because
+
+00:35:37.687 --> 00:35:40.369
+that will be taught to you in LLMOps. I
+
+00:35:40.369 --> 00:35:42.406
+could have skipped this topic, but I
+
+00:35:42.406 --> 00:35:44.534
+felt that since it is related. So, I
+
+00:35:44.534 --> 00:35:47.256
+will teach it to you once. So, based on
+
+00:35:47.256 --> 00:35:49.528
+our discussion so far, our entire eval
+
+00:35:49.528 --> 00:35:51.625
+strategy is that we are building an
+
+00:35:51.625 --> 00:35:53.780
+eval suite at three levels and using
+
+00:35:53.780 --> 00:35:55.993
+that eval suite to perform regression
+
+00:35:55.993 --> 00:35:58.644
+testing. Now, in regression testing too
+
+00:35:58.644 --> 00:36:01.170
+, we discussed three levels. Level one
+
+00:36:01.170 --> 00:36:03.418
+is simple regression testing where we
+
+00:36:03.418 --> 00:36:05.665
+run the software once to get baseline
+
+00:36:05.665 --> 00:36:08.888
+numbers. Then, every subsequent time we
+
+00:36:08.888 --> 00:36:11.265
+run it, we get new numbers and compare
+
+00:36:11.265 --> 00:36:13.614
+them manually. That helps us understand
+
+00:36:13.614 --> 00:36:15.206
+whether our software is improving or
+
+00:36:15.206 --> 00:36:17.831
+not. Level number two, you can automate
+
+00:36:17.831 --> 00:36:20.108
+this a bit more by adding an experiment
+
+00:36:20.108 --> 00:36:22.433
+tracking tool such as MLflow. So, what
+
+00:36:22.433 --> 00:36:24.197
+are you doing now? Every time you
+
+00:36:24.197 --> 00:36:26.585
+trigger your eval pipeline, the metric
+
+00:36:26.585 --> 00:36:28.790
+values are logged according to your
+
+00:36:28.790 --> 00:36:30.919
+configuration settings. And you can
+
+00:36:30.919 --> 00:36:32.439
+view them visually with the help of a
+
+00:36:32.439 --> 00:36:34.699
+dashboard. So, it got a little better.
+
+00:36:34.699 --> 00:36:37.118
+And an even better strategy is to use
+
+00:36:37.118 --> 00:36:40.585
+this entire thing for automation. Bring
+
+00:36:40.585 --> 00:36:43.487
+a CI tool into the picture and tell it
+
+00:36:43.487 --> 00:36:46.315
+that whenever I run my eval pipeline,
+
+00:36:46.315 --> 00:36:49.291
+automatically test if the metrics of my
+
+00:36:49.291 --> 00:36:52.268
+new software version are better than my
+
+00:36:52.268 --> 00:36:55.423
+baseline or not. If it is better than
+
+00:36:55.423 --> 00:36:57.374
+the baseline, then we will also perform
+
+00:36:57.374 --> 00:36:59.033
+deployment and we will change our
+
+00:36:59.033 --> 00:37:01.202
+baseline to the new metrics. And you
+
+00:37:01.202 --> 00:37:03.496
+keep doing this continuously. So, this
+
+00:37:03.496 --> 00:37:05.708
+is how this entire thing is done. By
+
+00:37:05.708 --> 00:37:08.439
+the way, MLflow is not the only option.
+
+00:37:08.439 --> 00:37:10.053
+You can use many other types of
+
+00:37:10.053 --> 00:37:13.036
+software for experiment tracking. Even
+
+00:37:13.036 --> 00:37:15.412
+DeepEval's company has another software
+
+00:37:15.412 --> 00:37:17.610
+called Confident AI, where this work
+
+00:37:17.610 --> 00:37:20.151
+can also be done. There is a software
+
+00:37:20.151 --> 00:37:21.542
+called Weights&Biases, where this can
+
+00:37:21.542 --> 00:37:23.179
+also be done. There are many players in
+
+00:37:23.179 --> 00:37:25.804
+this. So, again, the main idea is that
+
+00:37:25.804 --> 00:37:28.380
+don't get stuck on the tool. Get a hold
+
+00:37:28.380 --> 00:37:29.638
+of the concept so that if you
+
+00:37:29.638 --> 00:37:31.189
+understand the concept, then you can
+
+00:37:31.189 --> 00:37:32.867
+learn any tool even if you spend a week
+
+00:37:32.867 --> 00:37:34.989
+on it. Because it is not necessary that
+
+00:37:34.989 --> 00:37:36.442
+we send you off after teaching you
+
+00:37:36.442 --> 00:37:38.570
+MLflow here. That the company where you
+
+00:37:38.570 --> 00:37:40.323
+get a job is also using MLflow. It is
+
+00:37:40.323 --> 00:37:43.166
+not necessary. No such standard tool
+
+00:37:43.166 --> 00:37:46.661
+has been established yet for LLMs. For
+
+00:37:46.661 --> 00:37:48.711
+machine learning, yes, MLflow has
+
+00:37:48.711 --> 00:37:51.265
+become the de facto standard. But here,
+
+00:37:51.265 --> 00:37:53.019
+no such standard has been formed yet.
+
+00:37:53.019 --> 00:37:55.807
+So focus on the concepts. Now let's
+
+00:37:55.807 --> 00:37:59.663
+talk about the last step. Once you have
+
+00:37:59.663 --> 00:38:02.266
+done your regression testing and
+
+00:38:02.266 --> 00:38:05.185
+realized that the new version of the
+
+00:38:05.185 --> 00:38:07.788
+software has better readings and
+
+00:38:07.788 --> 00:38:11.987
+metrics than the baseline. So what will
+
+00:38:11.987 --> 00:38:15.206
+you do now? Now you will deploy that
+
+00:38:15.206 --> 00:38:18.482
+software. Right? Deployment will happen
+
+00:38:18.482 --> 00:38:21.096
+. But evaluation does not stop after
+
+00:38:21.096 --> 00:38:23.821
+deployment. I taught you this. And that
+
+00:38:23.821 --> 00:38:25.476
+is exactly what we are going to do here
+
+00:38:25.476 --> 00:38:28.148
+. Once the software is deployed, we
+
+00:38:28.148 --> 00:38:30.842
+will continue to evaluate it even after
+
+00:38:30.842 --> 00:38:33.884
+that. And this evaluation is called
+
+00:38:33.884 --> 00:38:36.533
+online evaluation. Now let me quickly
+
+00:38:36.533 --> 00:38:39.100
+tell you what things you will do here.
+
+00:38:39.100 --> 00:38:41.380
+Here you measure three to four things.
+
+00:38:41.380 --> 00:38:43.530
+Once the software is online, you
+
+00:38:43.530 --> 00:38:46.479
+measure three or four things. First,
+
+00:38:46.479 --> 00:38:50.639
+you capture some things. Like every
+
+00:38:50.639 --> 00:38:53.617
+time a student comes to our chatbot to
+
+00:38:53.617 --> 00:38:56.290
+ask doubts, what is the latency in
+
+00:38:56.290 --> 00:39:00.080
+answering their question? What is the
+
+00:39:00.080 --> 00:39:02.543
+cost? Did they give a thumbs up or a
+
+00:39:02.543 --> 00:39:04.835
+thumbs down? You capture all these
+
+00:39:04.835 --> 00:39:07.711
+signals. Quickly write in the chat and
+
+00:39:07.711 --> 00:39:10.607
+tell me which software we can use to do
+
+00:39:10.607 --> 00:39:13.370
+all this? Give me one software name
+
+00:39:13.370 --> 00:39:15.480
+that we can use. I have shown you in
+
+00:39:15.480 --> 00:39:17.497
+the past as well. LangSmith is one
+
+00:39:17.497 --> 00:39:20.410
+option. We also have Langfuse. In fact,
+
+00:39:20.410 --> 00:39:23.101
+Confident AI also does this job. We
+
+00:39:23.101 --> 00:39:26.682
+call this tracing or observability in
+
+00:39:26.682 --> 00:39:29.967
+the world of LLMs. So basically, what
+
+00:39:29.967 --> 00:39:32.680
+will we do? We will add some tracing
+
+00:39:32.680 --> 00:39:35.987
+code inside our code. And by adding
+
+00:39:35.987 --> 00:39:38.013
+that tracing code, all the interactions
+
+00:39:38.013 --> 00:39:40.038
+that happen on our software while it is
+
+00:39:40.038 --> 00:39:41.760
+live, we will keep capturing data
+
+00:39:41.760 --> 00:39:45.766
+related to those interactions. Latency,
+
+00:39:45.766 --> 00:39:47.564
+cost, tokens, thumbs up, thumbs down,
+
+00:39:47.564 --> 00:39:49.458
+we will capture all these things and we
+
+00:39:49.458 --> 00:39:51.256
+will be able to see everything in one
+
+00:39:51.256 --> 00:39:52.913
+place in a dashboard, which is the
+
+00:39:52.913 --> 00:39:56.325
+LangSmith dashboard. Apart from this,
+
+00:39:56.325 --> 00:39:59.349
+we will also compute some other values.
+
+00:39:59.349 --> 00:40:01.444
+These are captured values. Whatever is
+
+00:40:01.444 --> 00:40:03.225
+coming, as it comes, we are storing it.
+
+00:40:03.225 --> 00:40:05.239
+But we will also compute some things.
+
+00:40:05.239 --> 00:40:08.500
+For instance, once our software is
+
+00:40:08.500 --> 00:40:11.482
+deployed, we look at its online
+
+00:40:11.482 --> 00:40:14.744
+faithfulness, answer relevance, or
+
+00:40:14.744 --> 00:40:18.285
+correctness; essentially, we test the
+
+00:40:18.285 --> 00:40:21.454
+same things online that we tested
+
+00:40:21.454 --> 00:40:24.274
+offline. So, this is also one of our
+
+00:40:24.274 --> 00:40:27.225
+tasks. After that, we also check for
+
+00:40:27.225 --> 00:40:29.595
+drift. Drift basically means checking
+
+00:40:29.595 --> 00:40:31.747
+whether our software's performance is
+
+00:40:31.747 --> 00:40:35.215
+degrading over time. I mentioned in a
+
+00:40:35.215 --> 00:40:37.755
+lecture that we will have a graph for
+
+00:40:37.755 --> 00:40:40.324
+the last 24 hours. In that, we will be
+
+00:40:40.324 --> 00:40:42.214
+tracking a specific metric. For example
+
+00:40:42.214 --> 00:40:45.328
+, faithfulness. So, if the faithfulness
+
+00:40:45.328 --> 00:40:47.943
+curve suddenly starts dropping over the
+
+00:40:47.943 --> 00:40:50.427
+last 8 hours, that is a type of drift
+
+00:40:50.427 --> 00:40:52.845
+we are detecting, and then we set up
+
+00:40:52.845 --> 00:40:55.739
+alerting and improve it accordingly. So
+
+00:40:55.739 --> 00:40:57.707
+, you have to do this whole process as
+
+00:40:57.707 --> 00:41:00.666
+well. Once the software is deployed, we
+
+00:41:00.666 --> 00:41:03.272
+will carry out this task too. And
+
+00:41:03.272 --> 00:41:05.937
+lastly, there will be a self-improving
+
+00:41:05.937 --> 00:41:09.169
+loop. Which basically means that
+
+00:41:09.169 --> 00:41:11.688
+sometimes there will be a chat with a
+
+00:41:11.688 --> 00:41:13.876
+student where our software might
+
+00:41:13.876 --> 00:41:17.002
+misbehave. If our application
+
+00:41:17.002 --> 00:41:19.829
+misbehaves, we will take those specific
+
+00:41:19.829 --> 00:41:22.515
+instances and make them a part of our
+
+00:41:22.515 --> 00:41:25.429
+offline eval again. We will make them a
+
+00:41:25.429 --> 00:41:27.568
+part of our offline dataset. So that
+
+00:41:27.568 --> 00:41:29.684
+our offline dataset, our golden
+
+00:41:29.684 --> 00:41:32.541
+datasets, continue to get enriched. So
+
+00:41:32.541 --> 00:41:35.513
+that when we build a new version in the
+
+00:41:35.513 --> 00:41:38.410
+future and evaluate it offline, it can
+
+00:41:38.410 --> 00:41:41.604
+be evaluated more effectively. That is
+
+00:41:41.604 --> 00:41:45.359
+why there is a loop here as well. Okay?
+
+00:41:45.359 --> 00:41:48.444
+So, this is how the entire evaluation
+
+00:41:48.444 --> 00:41:52.473
+strategy will be carried out. I have
+
+00:41:52.473 --> 00:41:55.067
+planned for you guys that we will build
+
+00:41:55.067 --> 00:41:57.531
+a RAG application and test it at this
+
+00:41:57.531 --> 00:41:59.931
+level, following the entire page you
+
+00:41:59.931 --> 00:42:04.543
+see on the screen. The plan of action
+
+00:42:04.543 --> 00:42:08.424
+is that in the next class, I will teach
+
+00:42:08.424 --> 00:42:11.432
+you the entire component-level
+
+00:42:11.432 --> 00:42:14.693
+evaluation. Which basically means that
+
+00:42:14.693 --> 00:42:16.647
+in the next class, I will show you how
+
+00:42:16.647 --> 00:42:19.184
+to build a retriever. Then I will teach
+
+00:42:19.184 --> 00:42:21.339
+you how to test the retriever. Then I
+
+00:42:21.339 --> 00:42:23.565
+will show you how to build a generator
+
+00:42:23.565 --> 00:42:25.704
+and teach you how to test it. And in
+
+00:42:25.704 --> 00:42:27.462
+that same process, you will use
+
+00:42:27.462 --> 00:42:30.867
+DeepEval for the first time. After that
+
+00:42:30.867 --> 00:42:34.253
+, in the next session, we will build a
+
+00:42:34.253 --> 00:42:37.292
+RAG pipeline and we will run these
+
+00:42:37.292 --> 00:42:40.765
+three RAG Triad metrics to see how they
+
+00:42:40.765 --> 00:42:44.920
+work. After that, in the third session,
+
+00:42:44.920 --> 00:42:48.026
+or maybe it could be a bit sooner. I
+
+00:42:48.026 --> 00:42:49.313
+don't really know because I'm not sure
+
+00:42:49.313 --> 00:42:51.360
+how things will turn out in the future.
+
+00:42:51.360 --> 00:42:53.567
+We will run the entire evaluation at
+
+00:42:53.567 --> 00:42:56.527
+the application level. And in the
+
+00:42:56.527 --> 00:42:58.887
+fourth and final session, we will cover
+
+00:42:58.887 --> 00:43:01.011
+regression testing and these online
+
+00:43:01.011 --> 00:43:05.346
+evaluations. So basically, in the next
+
+00:43:05.346 --> 00:43:07.457
+four sessions, we will practically
+
+00:43:07.457 --> 00:43:09.809
+carry out the entire framework we have
+
+00:43:09.809 --> 00:43:13.336
+built to test a RAG application. This
+
+00:43:13.336 --> 00:43:15.162
+is our roadmap for the next four
+
+00:43:15.162 --> 00:43:18.467
+sessions. I am not starting it today
+
+00:43:18.467 --> 00:43:20.480
+because this whole thing is around 2
+
+00:43:20.480 --> 00:43:23.216
+hours long. And I want to do these 2
+
+00:43:23.216 --> 00:43:24.919
+hours in a single stretch. I don’t
+
+00:43:24.919 --> 00:43:26.406
+want it to be like, study for an hour
+
+00:43:26.406 --> 00:43:27.782
+today. And then study for an hour on
+
+00:43:27.782 --> 00:43:29.688
+Saturday. The flow gets broken. So I
+
+00:43:29.688 --> 00:43:32.680
+have specifically kept today's class.
+
+00:43:32.680 --> 00:43:35.949
+To have this entire discussion. By the
+
+00:43:35.949 --> 00:43:37.999
+way, I think that based on today's
+
+00:43:37.999 --> 00:43:40.167
+session, you can kind of handle this
+
+00:43:40.167 --> 00:43:43.787
+question quite well. Don't you think,
+
+00:43:43.787 --> 00:43:46.194
+do you think if someone asks you now, "
+
+00:43:46.194 --> 00:43:49.159
+How do you evaluate your RAG chatbot?"
+
+00:43:49.159 --> 00:43:51.025
+Then will you be able to answer this
+
+00:43:51.025 --> 00:43:52.771
+question? Just think about it. It is
+
+00:43:52.771 --> 00:43:55.105
+very simple. You just have to say that
+
+00:43:55.105 --> 00:43:57.634
+first, I will build an evaluation suite
+
+00:43:57.634 --> 00:43:59.499
+. The other person will ask, "What is
+
+00:43:59.499 --> 00:44:01.891
+an evaluation suite?" You will say that
+
+00:44:01.891 --> 00:44:04.276
+I will test my application at three
+
+00:44:04.276 --> 00:44:06.868
+levels. I will test it at the component
+
+00:44:06.868 --> 00:44:09.147
+level, where I will test the retriever
+
+00:44:09.147 --> 00:44:11.169
+and the generator. Mention the names of
+
+00:44:11.169 --> 00:44:12.994
+the metrics there. Then I will test at
+
+00:44:12.994 --> 00:44:15.069
+the pipeline level. Mention the RAG
+
+00:44:15.069 --> 00:44:16.611
+triad. Then I will test at the
+
+00:44:16.611 --> 00:44:18.447
+application level. Correctness,
+
+00:44:18.447 --> 00:44:20.409
+completeness, then I will also test
+
+00:44:20.409 --> 00:44:22.886
+safety and operational metrics. And
+
+00:44:22.886 --> 00:44:24.574
+once this whole thing is done, then
+
+00:44:24.574 --> 00:44:26.168
+using all of this, I will perform
+
+00:44:26.168 --> 00:44:28.455
+regression testing. Regression testing
+
+00:44:28.455 --> 00:44:30.642
+can also have three levels. Basic,
+
+00:44:30.642 --> 00:44:34.192
+experiment tracking, and CI/CD. I will
+
+00:44:34.192 --> 00:44:36.697
+operate at one level according to my
+
+00:44:36.697 --> 00:44:39.755
+company. And once regression testing is
+
+00:44:39.755 --> 00:44:42.445
+done and I get a new baseline. I will
+
+00:44:42.445 --> 00:44:44.761
+deploy it, and even after deployment, I
+
+00:44:44.761 --> 00:44:46.767
+won't stop. I will run online
+
+00:44:46.767 --> 00:44:48.568
+evaluations. You should also explain
+
+00:44:48.568 --> 00:44:50.259
+what you will run in online evaluation.
+
+00:44:50.259 --> 00:44:52.259
+And I will take the errors found there
+
+00:44:52.259 --> 00:44:54.055
+and make them a part of my offline
+
+00:44:54.055 --> 00:44:57.413
+evaluation. Trust me on this. When you
+
+00:44:57.413 --> 00:44:59.081
+answer this in an interview, the
+
+00:44:59.081 --> 00:45:00.951
+interviewer will properly understand
+
+00:45:00.951 --> 00:45:03.259
+that this person knows their stuff.
+
+00:45:03.259 --> 00:45:04.862
+Because there is nothing else to RAG
+
+00:45:04.862 --> 00:45:06.666
+evaluation beyond this. This is the
+
+00:45:06.666 --> 00:45:08.627
+answer to this question. What do many
+
+00:45:08.627 --> 00:45:10.249
+people do? Since I have conducted
+
+00:45:10.249 --> 00:45:12.293
+interviews myself, I can tell you. When
+
+00:45:12.293 --> 00:45:14.285
+I ask candidates, when I ask many
+
+00:45:14.285 --> 00:45:16.512
+people, "How would you evaluate a RAG
+
+00:45:16.512 --> 00:45:18.655
+chatbot?" A lot of people don't know
+
+00:45:18.655 --> 00:45:20.303
+this answer because they have never
+
+00:45:20.303 --> 00:45:22.309
+studied evaluations. Among those who
+
+00:45:22.309 --> 00:45:24.476
+have studied evaluations, the majority
+
+00:45:24.476 --> 00:45:27.048
+of people answer this. That we will
+
+00:45:27.048 --> 00:45:29.773
+check recall, we will check precision,
+
+00:45:29.773 --> 00:45:32.814
+we will check answer relevance. They
+
+00:45:32.814 --> 00:45:34.800
+name three to four metrics and they
+
+00:45:34.800 --> 00:45:37.451
+think that is the answer. But trust me,
+
+00:45:37.451 --> 00:45:40.158
+there is a framework. When you answer
+
+00:45:40.158 --> 00:45:41.549
+it like a framework, then the other
+
+00:45:41.549 --> 00:45:43.056
+person will respect you, thinking, "Yes
+
+00:45:43.056 --> 00:45:45.194
+, boss, he knows his stuff." He knows
+
+00:45:45.194 --> 00:45:46.899
+it in-depth. He has actually done it.
+
+00:45:46.899 --> 00:45:48.800
+That is the kind of thing. So, when you
+
+00:45:48.800 --> 00:45:50.647
+do this practically in the next four
+
+00:45:50.647 --> 00:45:52.543
+sessions, it will be deeply ingrained
+
+00:45:52.543 --> 00:45:55.004
+in your mind. And that is the idea,
+
+00:45:55.004 --> 00:45:56.741
+that in the next four sessions I want
+
+00:45:56.741 --> 00:45:58.296
+to create a resource such that if
+
+00:45:58.296 --> 00:46:00.124
+anyone in the world wants to understand
+
+00:46:00.124 --> 00:46:01.816
+RAG evaluation, they can watch these
+
+00:46:01.816 --> 00:46:04.220
+four lectures and understand it. That
+
+00:46:04.220 --> 00:46:06.959
+is the whole idea. So yeah, we are
+
+00:46:06.959 --> 00:46:10.209
+ending this lecture with a promise that
+
+00:46:10.209 --> 00:46:13.899
+the next four lectures will be amazing.
+
+00:46:13.899 --> 00:46:16.460
+So yeah, that is all for today.

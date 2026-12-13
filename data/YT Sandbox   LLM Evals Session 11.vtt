@@ -1,0 +1,5230 @@
+WEBVTT
+
+00:00:00.160 --> 00:00:03.520
+So guys once you have a plan for today's session
+
+00:00:03.520 --> 00:00:05.359
+Let's discuss the action. so if you
+
+00:00:05.359 --> 00:00:08.639
+Remember we were two classes ago.
+
+00:00:08.639 --> 00:00:13.360
+Evals have been started. And we have a lot of detail
+
+00:00:13.360 --> 00:00:15.280
+I've made a plan that we'll go to a rag
+
+00:00:15.280 --> 00:00:17.920
+How will the application be evaluated and
+
+00:00:17.920 --> 00:00:20.320
+In the detailed plan, currently we only
+
+00:00:20.320 --> 00:00:23.359
+We are doing one thing and that is we
+
+00:00:23.359 --> 00:00:28.880
+A Rag Eval for your Rag application
+
+00:00:28.880 --> 00:00:32.160
+Sweet is building. basically a set off
+
+00:00:32.160 --> 00:00:35.120
+evaluations that we run together and
+
+00:00:35.120 --> 00:00:37.440
+We've got your entire rag application covered.
+
+00:00:37.440 --> 00:00:39.760
+I may get to do the evaluation. This is us people
+
+00:00:39.760 --> 00:00:41.920
+Build is underway. And we do this on three levels.
+
+00:00:41.920 --> 00:00:44.320
+Build is underway. So we're building at
+
+00:00:44.320 --> 00:00:46.559
+Component level,
+
+00:00:46.559 --> 00:00:51.280
+We are building at pipeline level,
+
+00:00:51.280 --> 00:00:55.280
+And we're building at the application level. So
+
+00:00:55.280 --> 00:00:57.840
+In the last session we started
+
+00:00:57.840 --> 00:00:59.920
+Building at the component level. I….to you
+
+00:00:59.920 --> 00:01:01.760
+It was told that there are only two components in rag
+
+00:01:01.760 --> 00:01:04.640
+There are. First Is Retriever
+
+00:01:04.640 --> 00:01:08.080
+And the second one is generator.
+
+00:01:08.080 --> 00:01:12.000
+So in the last session we did a retriever.
+
+00:01:12.000 --> 00:01:14.000
+The evaluation was completed. We have two
+
+00:01:14.000 --> 00:01:16.560
+Tracked the metrics, created them. A
+
+00:01:16.560 --> 00:01:18.960
+We have completed both recall and precision.
+
+00:01:18.960 --> 00:01:21.520
+Had taken. Now this is our plan for today's session.
+
+00:01:21.520 --> 00:01:26.320
+Here we will learn to evaluate generators.
+
+00:01:26.320 --> 00:01:29.600
+And then today we will release our complete rag.
+
+00:01:29.600 --> 00:01:32.479
+You will also learn to evaluate the pipeline. So
+
+00:01:32.479 --> 00:01:35.920
+We have to complete both these tasks in today's session.
+
+00:01:35.920 --> 00:01:38.079
+Have to do it. This is our plan for today. Correct
+
+00:01:38.079 --> 00:01:41.680
+Is? So I hope the plan is clear. Now let's
+
+00:01:41.680 --> 00:01:46.560
+Move on to the start of the session. So most
+
+00:01:46.560 --> 00:01:49.280
+First, if we need to evaluate the generator
+
+00:01:49.280 --> 00:01:52.159
+If so, for that first we need to tell you about our application.
+
+00:01:52.159 --> 00:01:55.759
+I will also have to make a generator. So we
+
+00:01:55.759 --> 00:01:58.479
+What are you doing first? make a generator
+
+00:01:58.479 --> 00:02:00.719
+Have been. Ok? You will remember this.
+
+00:02:00.719 --> 00:02:02.960
+We have also discussed that we will not do this.
+
+00:02:02.960 --> 00:02:05.280
+Complete rag application in one go
+
+00:02:05.280 --> 00:02:08.000
+Build it and then test it.
+
+00:02:08.000 --> 00:02:12.400
+Are. We are component by component
+
+00:02:12.400 --> 00:02:15.120
+Building a Rag application and
+
+00:02:15.120 --> 00:02:17.440
+Along with making each component,
+
+00:02:17.440 --> 00:02:18.800
+Testing is also being done. exactly the same
+
+00:02:18.800 --> 00:02:20.959
+Like in software. Absolutely beans
+
+00:02:20.959 --> 00:02:22.959
+The format we are using. to the retriever
+
+00:02:22.959 --> 00:02:25.120
+Created, evaluated the retriever. Today
+
+00:02:25.120 --> 00:02:27.360
+Create the generator, evaluate the generator
+
+00:02:27.360 --> 00:02:29.280
+do. This process is going to continue. Correct
+
+00:02:29.280 --> 00:02:32.560
+Is? So the generator is a very simple component.
+
+00:02:32.560 --> 00:02:34.319
+You probably know what the whole funda is.
+
+00:02:34.319 --> 00:02:37.920
+It is of generator. in a rack pipeline
+
+00:02:37.920 --> 00:02:40.720
+What is the job of your retriever that he
+
+00:02:40.720 --> 00:02:44.560
+As soon as a query is received, that query
+
+00:02:44.560 --> 00:02:49.200
+He sends it to a vector database.
+
+00:02:49.200 --> 00:02:52.959
+Embedding and reversing
+
+00:02:52.959 --> 00:02:57.280
+fetch five or ten relevant docs
+
+00:02:57.280 --> 00:02:59.680
+Is. What do you do in the rack pipeline after that?
+
+00:02:59.680 --> 00:03:02.720
+Do you? These five or ten relevant docs
+
+00:03:02.720 --> 00:03:06.159
+And raising this question
+
+00:03:06.159 --> 00:03:08.959
+You send it to the generator. and generator work
+
+00:03:08.959 --> 00:03:11.040
+What happens? This question and relevant
+
+00:03:11.040 --> 00:03:14.959
+Generating an answer based on the docs. So
+
+00:03:14.959 --> 00:03:18.480
+Basically a generator is a function that needs to be called as an input
+
+00:03:18.480 --> 00:03:20.879
+I am getting two things. your question
+
+00:03:20.879 --> 00:03:23.280
+And these relevant documents and that output
+
+00:03:23.280 --> 00:03:26.159
+I am giving you one thing. That is the answer
+
+00:03:26.159 --> 00:03:29.120
+To your question. Ok? So today we
+
+00:03:29.120 --> 00:03:31.760
+Basically this component has to be built. Very
+
+00:03:31.760 --> 00:03:34.080
+This is the only simple component. It basically uses a
+
+00:03:34.080 --> 00:03:37.120
+LL.M. That's it. So again, I code
+
+00:03:37.120 --> 00:03:39.280
+I will not write from scratch because it will take
+
+00:03:39.280 --> 00:03:42.080
+Time. Instead, I have already written the code
+
+00:03:42.080 --> 00:03:44.799
+I have kept it and I will push that code at the gate.
+
+00:03:44.799 --> 00:03:47.120
+I will use it. So this is the repo that I
+
+00:03:47.120 --> 00:03:49.280
+I showed it to you in the last session. In this very
+
+00:03:49.280 --> 00:03:51.920
+I have also pushed new files today. So if
+
+00:03:51.920 --> 00:03:56.159
+If you go to SRC here, now you
+
+00:03:56.159 --> 00:03:58.080
+A new file will appear here generator
+
+00:03:58.080 --> 00:04:01.040
+Dotpy. As soon as you click on this
+
+00:04:01.040 --> 00:04:03.760
+Here is your generator code. Very simple
+
+00:04:03.760 --> 00:04:05.680
+It's a lovely code. A quick study
+
+00:04:05.680 --> 00:04:08.560
+Let's do it. So first of all, libraries.
+
+00:04:08.560 --> 00:04:12.319
+Imported. Called loadnb. because
+
+00:04:12.319 --> 00:04:14.879
+We need Open AI's API keys. here
+
+00:04:14.879 --> 00:04:17.680
+We called an LL.M. Our LLM
+
+00:04:17.680 --> 00:04:20.880
+Is GPT 4O Mini. It is cheap and temperature
+
+00:04:20.880 --> 00:04:22.639
+We set it to zero. Most of the Times
+
+00:04:22.639 --> 00:04:24.880
+You will see us at the time of evaluation.
+
+00:04:24.880 --> 00:04:26.720
+The temperature is set to zero only. Although
+
+00:04:26.720 --> 00:04:29.199
+This is the process of making rag. but whatever
+
+00:04:29.199 --> 00:04:31.600
+Is. Now here we have created a form.
+
+00:04:31.600 --> 00:04:33.280
+to your generator. very simple
+
+00:04:33.280 --> 00:04:35.440
+It is prompt. You are a helpful teaching
+
+00:04:35.440 --> 00:04:37.680
+Assistant for a course on LLM
+
+00:04:37.680 --> 00:04:40.720
+Evaluations. Answer the Students' Questions
+
+00:04:40.720 --> 00:04:43.280
+Only from the Context Provided
+
+00:04:43.280 --> 00:04:46.960
+Below. We have told you some rules that you can use only
+
+00:04:46.960 --> 00:04:49.680
+Information Present in the Context
+
+00:04:49.680 --> 00:04:52.960
+Do not add outside knowledge. Obviously Rack
+
+00:04:52.960 --> 00:04:54.560
+Chartbots are the answer
+
+00:04:54.560 --> 00:04:56.479
+I give it in context only. Our
+
+00:04:56.479 --> 00:04:58.160
+Training is not given through knowledge. So this is what we
+
+00:04:58.160 --> 00:05:01.040
+Wrote it explicitly. If the context
+
+00:05:01.040 --> 00:05:04.720
+does not contain enough information to answer
+
+00:05:04.720 --> 00:05:08.000
+I don't have enough information in the course
+
+00:05:08.000 --> 00:05:10.320
+material to answer that so we straight away
+
+00:05:10.320 --> 00:05:12.960
+I told you not to hallucinate, no matter what happens.
+
+00:05:12.960 --> 00:05:15.360
+You may not know, so don't say it directly.
+
+00:05:15.360 --> 00:05:18.240
+It's okay and lastly keep the answer
+
+00:05:18.240 --> 00:05:20.479
+Clear and Concise and together we
+
+00:05:20.479 --> 00:05:22.160
+providing the context that allows us to
+
+00:05:22.160 --> 00:05:24.160
+Meeting the Retriever and asking questions.
+
+00:05:24.160 --> 00:05:25.840
+We are providing what the user is giving us
+
+00:05:25.840 --> 00:05:28.320
+And here we have a simple long chain
+
+00:05:28.320 --> 00:05:30.240
+made us we're getting prt. For him
+
+00:05:30.240 --> 00:05:31.680
+We are sending it to LL.M. Who
+
+00:05:31.680 --> 00:05:33.039
+The response is coming, we are sending it
+
+00:05:33.039 --> 00:05:34.880
+String to put into the output parser
+
+00:05:34.880 --> 00:05:36.880
+Are extracting. Here we have a
+
+00:05:36.880 --> 00:05:39.440
+Created a simple generate function that contains two
+
+00:05:39.440 --> 00:05:41.600
+Things are being input. query and
+
+00:05:41.600 --> 00:05:44.080
+Context and what does this reversal do to us?
+
+00:05:44.080 --> 00:05:47.680
+Is he making a return? Our Answer Joe Generator
+
+00:05:47.680 --> 00:05:50.160
+It will generate and this is the code simply for that
+
+00:05:50.160 --> 00:05:52.240
+To test. You can also ignore this
+
+00:05:52.240 --> 00:05:54.400
+yes. So we just use this simple code
+
+00:05:54.400 --> 00:05:58.560
+do. I will copy this and I will
+
+00:05:58.560 --> 00:06:02.800
+I'll go into the code and there I'll go into SRC.
+
+00:06:02.800 --> 00:06:06.160
+I will create a new file by the name of
+
+00:06:06.160 --> 00:06:08.479
+generator
+
+00:06:08.479 --> 00:06:11.840
+dot py and here I will paste the beans
+
+00:06:11.840 --> 00:06:16.080
+Code to And I Will Save It. Ok? Simple.
+
+00:06:16.080 --> 00:06:18.479
+We can try it once and see.
+
+00:06:18.479 --> 00:06:20.880
+So what have we written in the code to run it?
+
+00:06:20.880 --> 00:06:25.360
+We basically created a dummy context ourselves.
+
+00:06:25.360 --> 00:06:27.120
+has made. We don't get this from the retriever.
+
+00:06:27.120 --> 00:06:30.160
+remained. We are generating it ourselves and bringing it. And
+
+00:06:30.160 --> 00:06:32.800
+We created a question as per our convenience.
+
+00:06:32.800 --> 00:06:34.880
+What is Online Eval? And the context we
+
+00:06:34.880 --> 00:06:37.759
+Passed to the generate function. both of these
+
+00:06:37.759 --> 00:06:39.680
+With the help of things, LLM gives us an answer
+
+00:06:39.680 --> 00:06:42.000
+Will generate it. Let's Quickly Try
+
+00:06:42.000 --> 00:06:48.240
+Dec. So if we go to the terminal
+
+00:06:48.240 --> 00:06:50.000
+End
+
+00:06:50.000 --> 00:06:54.720
+If we run then now this code is being run and
+
+00:06:54.720 --> 00:06:57.919
+Hopefully I will get an answer. Okay, here it is.
+
+00:06:57.919 --> 00:07:00.880
+Online Eval Means Evaluating Your System On
+
+00:07:00.880 --> 00:07:03.199
+Live Production Traffic After Deployment
+
+00:07:03.199 --> 00:07:05.520
+It Works Without an Answer Key Unlikely
+
+00:07:05.520 --> 00:07:08.080
+offline eva
+
+00:07:08.080 --> 00:07:10.400
+Guys, he told the answer from right here.
+
+00:07:10.400 --> 00:07:13.520
+Given that it clearly shows how our code works
+
+00:07:13.520 --> 00:07:15.120
+doing. We have some more proof than this
+
+00:07:15.120 --> 00:07:18.479
+Didn't do it. So in a nutshell, we have
+
+00:07:18.479 --> 00:07:21.599
+Generator created and it is working.
+
+00:07:21.599 --> 00:07:23.280
+Doing good work, doing bad work
+
+00:07:23.280 --> 00:07:25.280
+We don't know that. Find out by evaluating that
+
+00:07:25.280 --> 00:07:27.759
+Will work. But we made the generator. Now we
+
+00:07:27.759 --> 00:07:31.199
+We will evaluate this. So now comes the question
+
+00:07:31.199 --> 00:07:34.400
+If you have a generator, you
+
+00:07:34.400 --> 00:07:37.759
+How will you evaluate that? Look anytime
+
+00:07:37.759 --> 00:07:40.080
+If you need to evaluate any system
+
+00:07:40.080 --> 00:07:42.319
+If you have to do it then what is the way to think?
+
+00:07:42.319 --> 00:07:43.919
+What is the first principle method?
+
+00:07:43.919 --> 00:07:46.400
+You think about where that system is and
+
+00:07:46.400 --> 00:07:48.960
+How can he fail? basically that
+
+00:07:48.960 --> 00:07:52.000
+You find the failure modes of the system. So if
+
+00:07:52.000 --> 00:07:53.919
+If we want to evaluate the generator, we
+
+00:07:53.919 --> 00:07:56.000
+Failure modes of generators discussed earlier
+
+00:07:56.000 --> 00:07:59.199
+We will find out in what ways the generator fails.
+
+00:07:59.199 --> 00:08:02.479
+Can do. So there are two very major ways
+
+00:08:02.479 --> 00:08:05.440
+In which the generator can fail. out of that
+
+00:08:05.440 --> 00:08:11.680
+The first way is that your generator
+
+00:08:11.680 --> 00:08:14.639
+Unfaithful
+
+00:08:14.639 --> 00:08:18.560
+Give response. What does unfaithful mean?
+
+00:08:18.560 --> 00:08:21.840
+that you gave the generator a question and
+
+00:08:21.840 --> 00:08:24.560
+Along with this, some context was brought in and
+
+00:08:24.560 --> 00:08:26.479
+You said look at this question.
+
+00:08:26.479 --> 00:08:28.639
+Read the context and answer this question.
+
+00:08:28.639 --> 00:08:31.120
+Answer based on the context. But
+
+00:08:31.120 --> 00:08:33.440
+What went wrong with the generator that it
+
+00:08:33.440 --> 00:08:36.399
+He read the context but he read very little.
+
+00:08:36.399 --> 00:08:40.080
+I also added information from my side.
+
+00:08:40.080 --> 00:08:42.880
+This is called unfaithful response. As
+
+00:08:42.880 --> 00:08:45.680
+See an example here. Dus the Campus
+
+00:08:45.680 --> 00:08:47.279
+XX AI Engineering Program
+
+00:08:47.279 --> 00:08:49.600
+Does it include live classes? This question user
+
+00:08:49.600 --> 00:08:52.320
+asked. The context we fetched
+
+00:08:52.320 --> 00:08:54.640
+This is it. The AI ​​Engineering Program
+
+00:08:54.640 --> 00:08:57.279
+Includes recorded lessons, coding
+
+00:08:57.279 --> 00:09:00.160
+Assignments, Projects and Weekly Doubts
+
+00:09:00.160 --> 00:09:03.519
+Solving sessions. But here exactly
+
+00:09:03.519 --> 00:09:05.760
+It is not written whether it is Live Sessions or Live
+
+00:09:05.760 --> 00:09:07.680
+Are there classes or not? the rest of it
+
+00:09:07.680 --> 00:09:09.440
+Additional items written in context
+
+00:09:09.440 --> 00:09:13.519
+Are. Now see what answer is coming here?
+
+00:09:13.519 --> 00:09:16.480
+The answer is coming yes. The Program Includes
+
+00:09:16.480 --> 00:09:18.800
+Two live classes every week along with
+
+00:09:18.800 --> 00:09:22.640
+Weekly doubt solving sessions. now you tell me
+
+00:09:22.640 --> 00:09:25.200
+Is this answer faithful to the context?
+
+00:09:25.200 --> 00:09:28.720
+Together and not. you can clearly see this is
+
+00:09:28.720 --> 00:09:32.800
+Not Faithful. The LLM is hallucinating and
+
+00:09:32.800 --> 00:09:36.080
+It Is Creating Response From Its Own
+
+00:09:36.080 --> 00:09:38.880
+End. When he did not get the answer to this
+
+00:09:38.880 --> 00:09:41.600
+In the context, he used his freedom
+
+00:09:41.600 --> 00:09:44.800
+Answer has been created. This is what we call it
+
+00:09:44.800 --> 00:09:47.760
+Hallucinated response or unfaithful
+
+00:09:47.760 --> 00:09:50.320
+Response. And this is very very dangerous.
+
+00:09:50.320 --> 00:09:53.600
+Because if this thing is in your rag application
+
+00:09:53.600 --> 00:09:55.680
+is [nasal sound] so it can
+
+00:09:55.680 --> 00:09:58.720
+Create massive problems. which in the past
+
+00:09:58.720 --> 00:10:00.800
+We also saw it in the examples when we
+
+00:10:00.800 --> 00:10:04.399
+She discussed the Air Canada case study.
+
+00:10:04.399 --> 00:10:06.399
+that the Air Canada guy just said that
+
+00:10:06.399 --> 00:10:08.000
+You book the ticket and we will pay you later.
+
+00:10:08.000 --> 00:10:10.640
+Will reimburse. So this was a generator
+
+00:10:10.640 --> 00:10:13.120
+Problem. The generator had failed there.
+
+00:10:13.120 --> 00:10:15.920
+He ignored the context and said to himself
+
+00:10:15.920 --> 00:10:18.480
+Information created and presented to the user
+
+00:10:18.480 --> 00:10:20.399
+Gave it to. So this is a very very
+
+00:10:20.399 --> 00:10:23.040
+Dangerous situation. This is what you should avoid
+
+00:10:23.040 --> 00:10:26.959
+Is. So, this is the metric that defines this thing.
+
+00:10:26.959 --> 00:10:28.880
+It tests, we call it
+
+00:10:28.880 --> 00:10:31.120
+Faithfulness.
+
+00:10:31.120 --> 00:10:36.000
+In simple words, your generated answer
+
+00:10:36.000 --> 00:10:38.480
+How Faithful is Towards You
+
+00:10:38.480 --> 00:10:40.000
+Context.
+
+00:10:40.000 --> 00:10:41.920
+This measure is done with the help of
+
+00:10:41.920 --> 00:10:44.880
+Faithfulness. I really hope I understand you
+
+00:10:44.880 --> 00:10:47.360
+I was able to explain. One more important thing here
+
+00:10:47.360 --> 00:10:50.399
+There will be times when your
+
+00:10:50.399 --> 00:10:53.760
+You will get it by retrieving the context
+
+00:10:53.760 --> 00:10:57.760
+That would be absolutely wrong. This is how your rack looks like
+
+00:10:57.760 --> 00:11:00.079
+Chartbot's Retriever incorrect context fetch
+
+00:11:00.079 --> 00:11:04.480
+So what a proper generator will do is
+
+00:11:04.480 --> 00:11:07.440
+Create the answer from that wrong context only
+
+00:11:07.440 --> 00:11:11.279
+Will do. Even if that answer is completely wrong.
+
+00:11:11.279 --> 00:11:13.920
+So here's an important thing you need to remember.
+
+00:11:13.920 --> 00:11:17.120
+Remember that being faithful means being
+
+00:11:17.120 --> 00:11:19.600
+It is not that your answer is correct.
+
+00:11:19.600 --> 00:11:21.839
+Being faithful simply means that
+
+00:11:21.839 --> 00:11:24.800
+The context that has come is right or wrong
+
+00:11:24.800 --> 00:11:27.440
+I will create the entire answer from that.
+
+00:11:27.440 --> 00:11:30.240
+Apart from that, I also share a bit of information with you.
+
+00:11:30.240 --> 00:11:32.240
+I will not give it from the side. Same thing happens
+
+00:11:32.240 --> 00:11:34.720
+The Promise of Faithfulness. I really hope I
+
+00:11:34.720 --> 00:11:36.959
+I was able to explain it to you. So Faithfulness as a
+
+00:11:36.959 --> 00:11:40.720
+The metric we will evaluate for our generator
+
+00:11:40.720 --> 00:11:43.760
+Above. This is our first Key Matric. Its
+
+00:11:43.760 --> 00:11:46.240
+Apart from this, if we talk then there is one more
+
+00:11:46.240 --> 00:11:49.040
+Failure mode. Another way to make a generator fail
+
+00:11:49.040 --> 00:11:51.839
+Can. How?
+
+00:11:51.839 --> 00:11:57.160
+So imagine that
+
+00:11:57.600 --> 00:12:00.880
+Again this is your question. Dus the Campus
+
+00:12:00.880 --> 00:12:02.720
+X AI Engineering Program Include
+
+00:12:02.720 --> 00:12:07.200
+Live classes? And this answer was generated. The
+
+00:12:07.200 --> 00:12:09.600
+Program Includes Coding Assignment,
+
+00:12:09.600 --> 00:12:12.000
+Projects, Recorded Lessons and Weekly
+
+00:12:12.000 --> 00:12:14.720
+Doubt solving sessions. Ok? this is the
+
+00:12:14.720 --> 00:12:17.839
+Question. This is the answer. now you tell me
+
+00:12:17.839 --> 00:12:21.040
+In the first chat, say yes or no that this is
+
+00:12:21.040 --> 00:12:24.240
+Answer Faithful to the Context? This is it
+
+00:12:24.240 --> 00:12:26.959
+Context. By the way. Is this the answer that
+
+00:12:26.959 --> 00:12:29.760
+Generated, Is It Faithful? I guess you
+
+00:12:29.760 --> 00:12:33.040
+Can you see that The Answer is Fully Faithful?
+
+00:12:33.040 --> 00:12:35.040
+To the context. Whatever is in context
+
+00:12:35.040 --> 00:12:38.079
+He prepared the answer from the material he got.
+
+00:12:38.079 --> 00:12:39.600
+Have done. Almost Maybe Word By
+
+00:12:39.600 --> 00:12:43.360
+The word should be same. So clearly this answer is
+
+00:12:43.360 --> 00:12:47.600
+Faithful? Second question: Is this the answer?
+
+00:12:47.600 --> 00:12:50.560
+Is it relevant to the question? Thinking this
+
+00:12:50.560 --> 00:12:53.519
+Tell. is this the answer
+
+00:12:53.519 --> 00:12:55.440
+Relevant
+
+00:12:55.440 --> 00:12:59.040
+To the question? Is this the answer to the question
+
+00:12:59.040 --> 00:13:02.399
+Is it doing what the user asked? The answer is no.
+
+00:13:02.399 --> 00:13:06.079
+So this is also a failure mode that sometimes this
+
+00:13:06.079 --> 00:13:10.079
+It will happen that the generator will be created only after catching the context.
+
+00:13:10.079 --> 00:13:12.959
+Answer will be generated. But that answer is relevant.
+
+00:13:12.959 --> 00:13:15.120
+There will be no need to answer the question.
+
+00:13:15.120 --> 00:13:17.519
+That is also a failure mode. because this case
+
+00:13:17.519 --> 00:13:20.000
+Even in this the user did not get his answer.
+
+00:13:20.000 --> 00:13:24.240
+Ideally, a relevant answer would be if
+
+00:13:24.240 --> 00:13:26.560
+The generator would print this. The Provided
+
+00:13:26.560 --> 00:13:29.120
+context does not confirm that the
+
+00:13:29.120 --> 00:13:32.399
+Program includes live classes. It
+
+00:13:32.399 --> 00:13:35.200
+Only Mentions Recorded Lessons, Coding
+
+00:13:35.200 --> 00:13:37.600
+Assignments, Projects and Weekly Doubts
+
+00:13:37.600 --> 00:13:40.480
+Solving sessions. So now this thing is
+
+00:13:40.480 --> 00:13:44.000
+It is at least relevant. The Answer Is Relevant
+
+00:13:44.000 --> 00:13:46.639
+to the question and at the same time it is also
+
+00:13:46.639 --> 00:13:49.120
+Faithful. Because this information itself
+
+00:13:49.120 --> 00:13:51.839
+is not creating from. So this is the
+
+00:13:51.839 --> 00:13:54.800
+Second failure mode that where context
+
+00:13:54.800 --> 00:13:57.760
+The answer came from that only but that answer itself is relevant.
+
+00:13:57.760 --> 00:14:00.000
+Not there. So this is called a second.
+
+00:14:00.000 --> 00:14:05.279
+Matric and its name is Answer Relevance.
+
+00:14:05.279 --> 00:14:07.519
+There are also some other metrics.
+
+00:14:07.519 --> 00:14:11.680
+The test you do on the generator is true edge
+
+00:14:11.680 --> 00:14:15.519
+Citation Accuracy Completeness
+
+00:14:15.519 --> 00:14:17.839
+Correctness, all these things also happen but
+
+00:14:17.839 --> 00:14:21.040
+We will test these at the application level.
+
+00:14:21.040 --> 00:14:24.639
+Not right now, okay, so right now our goal is
+
+00:14:24.639 --> 00:14:28.399
+That is, we can use our generator for two things.
+
+00:14:28.399 --> 00:14:31.920
+First we will evaluate it on
+
+00:14:31.920 --> 00:14:35.920
+Evaluate Faithfulness Based on Which
+
+00:14:35.920 --> 00:14:39.760
+Basically the answers we generated for the tests
+
+00:14:39.760 --> 00:14:42.639
+Is it out of context?
+
+00:14:42.639 --> 00:14:44.959
+Or is he inventing something different?
+
+00:14:44.959 --> 00:14:48.000
+Generator. And the second thing that we will test
+
+00:14:48.000 --> 00:14:52.560
+Is answer relevance which basically means that
+
+00:14:52.560 --> 00:14:56.240
+Is the answer generated correct to the question?
+
+00:14:56.240 --> 00:14:57.760
+Is it relevant for you or not? Is that
+
+00:14:57.760 --> 00:14:59.760
+Answering the question correctly
+
+00:14:59.760 --> 00:15:02.399
+Or not? These are the two quantities we test
+
+00:15:02.399 --> 00:15:05.920
+do. Ok? So our next goal is
+
+00:15:05.920 --> 00:15:08.079
+To fully understand that both of these
+
+00:15:08.079 --> 00:15:11.120
+How metrics are calculated.
+
+00:15:11.120 --> 00:15:14.720
+What have we discussed so far? What
+
+00:15:14.720 --> 00:15:18.240
+The metrics we will evaluate? Now we how
+
+00:15:18.240 --> 00:15:20.720
+We will discuss Exactly Faithfulness
+
+00:15:20.720 --> 00:15:23.519
+How is it calculated? Answer Relevance
+
+00:15:23.519 --> 00:15:25.440
+How is it calculated? And then we him
+
+00:15:25.440 --> 00:15:28.240
+Implement in Deep Eval and then run
+
+00:15:28.240 --> 00:15:31.040
+We will see if our generator is really
+
+00:15:31.040 --> 00:15:33.600
+Is it working correctly or not. First of all
+
+00:15:33.600 --> 00:15:36.160
+We need Faithfulness
+
+00:15:36.160 --> 00:15:39.920
+No data set to calculate
+
+00:15:39.920 --> 00:15:42.000
+Needed Now where will that data set come from?
+
+00:15:42.000 --> 00:15:43.760
+We will discuss it after some time. At the moment I
+
+00:15:43.760 --> 00:15:45.760
+Let me tell you what that data set will look like.
+
+00:15:45.760 --> 00:15:48.720
+How. So this data set has two columns
+
+00:15:48.720 --> 00:15:52.880
+Will be. The first column will be the question and the second
+
+00:15:52.880 --> 00:15:55.920
+The column will be golden
+
+00:15:55.920 --> 00:15:58.959
+Context. These will be two columns. Now I
+
+00:15:58.959 --> 00:16:00.320
+Let me explain to you that both of these
+
+00:16:00.320 --> 00:16:03.600
+What will be in the columns? so basically
+
+00:16:03.600 --> 00:16:05.440
+There will be a question here. Simple Question
+
+00:16:05.440 --> 00:16:10.560
+Is. Suppose the question is a what is
+
+00:16:10.560 --> 00:16:14.560
+Raga triad which we discussed in some session
+
+00:16:14.560 --> 00:16:17.920
+Had done. Now its corresponding Golden
+
+00:16:17.920 --> 00:16:19.360
+I will tell you what will happen in the context.
+
+00:16:19.360 --> 00:16:22.560
+Let me tell you. So there must be some guy who
+
+00:16:22.560 --> 00:16:27.360
+He will do that, that he will take our entire chunks
+
+00:16:27.360 --> 00:16:31.839
+by going to our vector database
+
+00:16:31.839 --> 00:16:37.360
+He will search the whole thing and from there he will take out the chunks.
+
+00:16:37.360 --> 00:16:40.240
+Will take out where Rag Triard is about
+
+00:16:40.240 --> 00:16:44.240
+I have talked about it. Ok? and all those chunks
+
+00:16:44.240 --> 00:16:47.519
+will put it here.
+
+00:16:47.519 --> 00:16:49.839
+Then we can take another question similarly.
+
+00:16:49.839 --> 00:16:52.880
+Will come. what are
+
+00:16:52.880 --> 00:16:56.000
+Eves online?
+
+00:16:56.000 --> 00:16:58.880
+And here again we will go and find out that
+
+00:16:58.880 --> 00:17:01.519
+In which chunks does the online eves matter?
+
+00:17:01.519 --> 00:17:04.240
+It has happened and we can take all those chunks here.
+
+00:17:04.240 --> 00:17:08.640
+I will come and keep it. And we do this for 10, 15, 50
+
+00:17:08.640 --> 00:17:11.039
+Will do it for questions. Ok? So
+
+00:17:11.039 --> 00:17:14.319
+We basically have this data set. So
+
+00:17:14.319 --> 00:17:17.120
+In a way, this is a golden data set. This
+
+00:17:17.120 --> 00:17:20.880
+Contain our golden context. Ok?
+
+00:17:20.880 --> 00:17:23.600
+Now the process is very simple. what you
+
+00:17:23.600 --> 00:17:27.199
+What do you do with an LLM as a judge?
+
+00:17:27.199 --> 00:17:32.160
+Will you come? You will bring an LLM as a judge. And
+
+00:17:32.160 --> 00:17:36.720
+You will send him this first question.
+
+00:17:36.720 --> 00:17:40.720
+Ok? And what is this LLM of yours?
+
+00:17:40.720 --> 00:17:43.360
+will do that
+
+00:17:43.360 --> 00:17:46.559
+First of all, our generator is our
+
+00:17:46.559 --> 00:17:49.600
+Suppose the generator is here, then first of all
+
+00:17:49.600 --> 00:17:52.080
+Actually this LLM as a judge picture
+
+00:17:52.080 --> 00:17:53.679
+Will not come. What will we do first? This
+
+00:17:53.679 --> 00:17:56.320
+will raise the question and go to the generator
+
+00:17:56.320 --> 00:17:57.840
+Will send.
+
+00:17:57.840 --> 00:18:02.559
+And we also give this golden context to the generator
+
+00:18:02.559 --> 00:18:05.440
+I will give it. Ok? So always give the generator
+
+00:18:05.440 --> 00:18:07.280
+Things are needed. I need a question
+
+00:18:07.280 --> 00:18:08.960
+It happens. Second context would have been needed
+
+00:18:08.960 --> 00:18:12.400
+Is. Here's an important thing for you to know right now.
+
+00:18:12.400 --> 00:18:14.720
+I would like to clarify. Since we
+
+00:18:14.720 --> 00:18:18.720
+Evaluating generators in isolation
+
+00:18:18.720 --> 00:18:23.600
+Are. it means at this point
+
+00:18:23.600 --> 00:18:26.400
+This connection is not in the picture.
+
+00:18:26.400 --> 00:18:29.360
+Retriever is connected to generator. Which
+
+00:18:29.360 --> 00:18:33.280
+Basically means that whatever context we send
+
+00:18:33.280 --> 00:18:35.919
+He is staying near the generator with the retriever
+
+00:18:35.919 --> 00:18:39.679
+I am not coming. We can run the generator independently
+
+00:18:39.679 --> 00:18:41.840
+These isolation tests are being done. this is a
+
+00:18:41.840 --> 00:18:43.679
+Very critical point. So that is why
+
+00:18:43.679 --> 00:18:46.480
+What we are doing is that we are using our generator
+
+00:18:46.480 --> 00:18:49.520
+from within our golden data set
+
+00:18:49.520 --> 00:18:53.600
+Send both the question and the golden context
+
+00:18:53.600 --> 00:18:56.799
+Have been. Ok? What if the generator is overturned?
+
+00:18:56.799 --> 00:18:58.880
+Will he? will look at this question, this golden
+
+00:18:58.880 --> 00:19:02.559
+will look at the context and generate an answer
+
+00:19:02.559 --> 00:19:06.080
+Will do. Right? Simple setup. Now what are we
+
+00:19:06.080 --> 00:19:11.120
+do? We will pick up this answer and we will
+
+00:19:11.120 --> 00:19:16.559
+Will send to this LLM as a judge. LLM Edge
+
+00:19:16.559 --> 00:19:19.760
+What will a judge do? That answer in claims
+
+00:19:19.760 --> 00:19:21.600
+Will brake.
+
+00:19:21.600 --> 00:19:24.559
+Suppose there is a break in five claims. And
+
+00:19:24.559 --> 00:19:28.640
+What will he do now? will take up every claim and
+
+00:19:28.640 --> 00:19:32.320
+will go and check that in the golden context
+
+00:19:32.320 --> 00:19:35.039
+anywhere that claim exists that
+
+00:19:35.039 --> 00:19:38.240
+No. Then he will raise the second claim.
+
+00:19:38.240 --> 00:19:40.240
+and will go and check again that Golden
+
+00:19:40.240 --> 00:19:41.760
+That claim anywhere in context
+
+00:19:41.760 --> 00:19:43.840
+Does it exist or not? And so he
+
+00:19:43.840 --> 00:19:46.000
+Will do it for all five claims. a little while
+
+00:19:46.000 --> 00:19:47.840
+For example, let's assume that the first claim
+
+00:19:47.840 --> 00:19:49.919
+Used to exist in golden context.
+
+00:19:49.919 --> 00:19:52.320
+The second one also used to do it. The fourth one too
+
+00:19:52.320 --> 00:19:55.520
+used to do. But the third one did not do it,
+
+00:19:55.520 --> 00:19:58.559
+The fifth one did not do it. So Faithfulness
+
+00:19:58.559 --> 00:20:01.840
+How will it be calculated? You will simply say out
+
+00:20:01.840 --> 00:20:07.360
+Of the five claims in the answer, only three were
+
+00:20:07.360 --> 00:20:09.679
+Golden was in context. So that is
+
+00:20:09.679 --> 00:20:12.720
+Why for this question the Faithfulness score
+
+00:20:12.720 --> 00:20:15.200
+Wood B 3/5
+
+00:20:15.200 --> 00:20:18.000
+And you will repeat this process for everyone
+
+00:20:18.000 --> 00:20:19.840
+Question and then you will do the average
+
+00:20:19.840 --> 00:20:22.160
+Score. Exactly the same thing in this graphic
+
+00:20:22.160 --> 00:20:25.120
+You will get to see it. So here you are
+
+00:20:25.120 --> 00:20:27.440
+The question is what does it mean for a
+
+00:20:27.440 --> 00:20:29.840
+Benchmark to get saturated? this question
+
+00:20:29.840 --> 00:20:33.840
+asked and this is the golden context which
+
+00:20:33.840 --> 00:20:35.520
+We provided it. The retriever did not
+
+00:20:35.520 --> 00:20:37.440
+We provided our data set
+
+00:20:37.440 --> 00:20:41.360
+From inside. This answer was generated. Now we have this
+
+00:20:41.360 --> 00:20:45.679
+Answer with the help of an LLM as a judge
+
+00:20:45.679 --> 00:20:47.600
+Break down in claims. Claim One,
+
+00:20:47.600 --> 00:20:50.240
+Claim two, claim three. Now he is pursuing LLM as a
+
+00:20:50.240 --> 00:20:52.080
+What is the judge doing? going to see that
+
+00:20:52.080 --> 00:20:54.720
+Is this claim true in this golden context?
+
+00:20:54.720 --> 00:20:57.520
+Does it exist or not? It does good.
+
+00:20:57.520 --> 00:20:59.760
+Second claim in golden context
+
+00:20:59.760 --> 00:21:02.400
+Does it exist? Does. Good. Third
+
+00:21:02.400 --> 00:21:04.480
+Does the claim exist? does not
+
+00:21:04.480 --> 00:21:08.960
+Is. Bad. So 2ed / 3 the Faithfulness Score
+
+00:21:08.960 --> 00:21:12.080
+For this particular question is 67. and such
+
+00:21:12.080 --> 00:21:14.559
+You can answer every question on your golden data set.
+
+00:21:14.559 --> 00:21:17.919
+You will do it with And then you calculate the average.
+
+00:21:17.919 --> 00:21:21.520
+You will do it. That is your Faithfulness score. So
+
+00:21:21.520 --> 00:21:24.400
+Is this entire discussion clear? Faithfulness
+
+00:21:24.400 --> 00:21:26.000
+How is it being calculated? Understood
+
+00:21:26.000 --> 00:21:28.480
+Went? We created the golden data set. in that
+
+00:21:28.480 --> 00:21:32.240
+Keep the questions and keep the golden context.
+
+00:21:32.240 --> 00:21:34.320
+Sent both those things to the generator.
+
+00:21:34.320 --> 00:21:36.400
+The generator generated an answer. generated
+
+00:21:36.400 --> 00:21:38.640
+Answers were broken down into claims.
+
+00:21:38.640 --> 00:21:40.640
+And then we checked each claim one by one.
+
+00:21:40.640 --> 00:21:42.640
+that in the golden context is that claim or
+
+00:21:42.640 --> 00:21:44.720
+No, is it or not? Is it there or not? and then
+
+00:21:44.720 --> 00:21:46.720
+Final total number of claims divided by
+
+00:21:46.720 --> 00:21:49.520
+In as many contexts as we found. Divide
+
+00:21:49.520 --> 00:21:52.000
+Mara, we got our answer. this is how
+
+00:21:52.000 --> 00:21:54.559
+You calculate faithfulness.
+
+00:21:54.559 --> 00:21:57.039
+A question came from Harry. Sir is
+
+00:21:57.039 --> 00:21:59.039
+There's Any Way We Can Evaluate LL.M.
+
+00:21:59.039 --> 00:22:00.960
+Applications in general other than rag and
+
+00:22:00.960 --> 00:22:03.760
+Agentic AI Based Systems Example N
+
+00:22:03.760 --> 00:22:05.760
+Application which acts as an interview
+
+00:22:05.760 --> 00:22:09.520
+Synth? Yes yes obviously a DP well in
+
+00:22:09.520 --> 00:22:11.520
+If you go I will lie down I will come quickly
+
+00:22:11.520 --> 00:22:14.480
+Show you just one second. Suppose you are a DP wall
+
+00:22:14.480 --> 00:22:16.559
+If you go here, you will find all kinds of
+
+00:22:16.559 --> 00:22:19.600
+Matrix is ​​available. You'll find the agentic rag
+
+00:22:19.600 --> 00:22:21.600
+If you don't want it, you can go to multiturn
+
+00:22:21.600 --> 00:22:25.280
+yes. All suppose it's a chatbot, so that chatbot
+
+00:22:25.280 --> 00:22:28.799
+In These Are the Matrix That You Can Use and
+
+00:22:28.799 --> 00:22:32.960
+If your application is something that is completely
+
+00:22:32.960 --> 00:22:35.919
+It is different. It's Not a Chatbot Nar a Rag
+
+00:22:35.919 --> 00:22:38.559
+Application Nar en Agent so you can custom
+
+00:22:38.559 --> 00:22:41.280
+You can also create a matrix. that we
+
+00:22:41.280 --> 00:22:43.360
+I am going to study in the next class. so like this
+
+00:22:43.360 --> 00:22:45.679
+Nothing that only rags and agents
+
+00:22:45.679 --> 00:22:47.600
+Only you can evaluate it. you in any way
+
+00:22:47.600 --> 00:22:50.240
+Evaluate LLM based application
+
+00:22:50.240 --> 00:22:53.280
+You can. It's completely possible.
+
+00:22:53.280 --> 00:22:57.200
+A. Some more questions are coming. So Do We
+
+00:22:57.200 --> 00:22:59.679
+Pass a subset of the golden data set and the full
+
+00:22:59.679 --> 00:23:01.679
+Golden? or this is a completely new
+
+00:23:01.679 --> 00:23:03.600
+The golden data set we created for Faithfulness
+
+00:23:03.600 --> 00:23:05.840
+It is made only for calculations. So we
+
+00:23:05.840 --> 00:23:08.480
+Faithfulness scores over this entire data set
+
+00:23:08.480 --> 00:23:10.559
+Take it out. If there are 15 questions then 15
+
+00:23:10.559 --> 00:23:12.799
+Will take out above 15. If it is 50 then 50
+
+00:23:12.799 --> 00:23:14.799
+Will take it out above.
+
+00:23:14.799 --> 00:23:17.039
+We're Not Checking Precision Recall for
+
+00:23:17.039 --> 00:23:19.520
+Generator. No no no this is not precision and
+
+00:23:19.520 --> 00:23:21.679
+Recall. This is completely different.
+
+00:23:21.679 --> 00:23:24.000
+Actually if you pay attention then it will be recalled.
+
+00:23:24.000 --> 00:23:28.000
+The process is exactly the opposite. what did you generate there
+
+00:23:28.000 --> 00:23:30.559
+Do you? generate the context and
+
+00:23:30.559 --> 00:23:32.880
+You compare it with an ideal answer.
+
+00:23:32.880 --> 00:23:34.720
+The exact opposite is happening here. Here
+
+00:23:34.720 --> 00:23:37.520
+But you have the ideal context and
+
+00:23:37.520 --> 00:23:40.960
+This is the generated answer. Two completely opposite
+
+00:23:40.960 --> 00:23:43.120
+There are things. Calculating recall, first
+
+00:23:43.120 --> 00:23:45.679
+Calculating Faithfulness Is Like Having to Obey
+
+00:23:45.679 --> 00:23:48.000
+Things. butt or if the trigger in your mind
+
+00:23:48.000 --> 00:23:49.679
+If it happens then it is a good thing. it basically means
+
+00:23:49.679 --> 00:23:52.240
+You are recalling. means reconnecting
+
+00:23:52.240 --> 00:23:54.880
+Yes, those things. So now that we know
+
+00:23:54.880 --> 00:23:57.679
+How the Faithfulness Score is Calculated
+
+00:23:57.679 --> 00:24:00.960
+Is. Let's focus on answer relevance. Answer
+
+00:24:00.960 --> 00:24:04.080
+Relevance is a little more simple. Honestly Answer
+
+00:24:04.080 --> 00:24:06.400
+You don't have any golden data for relevance.
+
+00:24:06.400 --> 00:24:09.039
+Don't even need a set. You without golden data
+
+00:24:09.039 --> 00:24:11.840
+You can do the set work. So in that manner we
+
+00:24:11.840 --> 00:24:14.640
+Can that answer relevance is a reference
+
+00:24:14.640 --> 00:24:17.039
+Free Eval. Because we don't need anyone
+
+00:24:17.039 --> 00:24:18.880
+References. How does it work? i you
+
+00:24:18.880 --> 00:24:21.760
+Let me tell you. It is a very simple funda. what you
+
+00:24:21.760 --> 00:24:24.480
+What are you doing? You
+
+00:24:24.480 --> 00:24:26.480
+a question
+
+00:24:26.480 --> 00:24:30.000
+end context
+
+00:24:30.000 --> 00:24:33.919
+You are sending it to the generator.
+
+00:24:33.919 --> 00:24:38.960
+The generator is generating an answer. Now you are a
+
+00:24:38.960 --> 00:24:42.720
+You bring LLM as a judge into the picture.
+
+00:24:42.720 --> 00:24:47.120
+And you tell him, look, this is the question.
+
+00:24:47.120 --> 00:24:52.000
+And this is the answer. What do you do? tell that
+
+00:24:52.000 --> 00:24:55.279
+This answer is relevant to the question.
+
+00:24:55.279 --> 00:24:58.000
+Is it or not? How will you tell? It is very simple.
+
+00:24:58.000 --> 00:25:01.120
+You can break this answer in Again Claims
+
+00:25:01.120 --> 00:25:04.320
+Turn it down. Claim one, claim two, claim
+
+00:25:04.320 --> 00:25:08.159
+Three. And then each claim is asked this question
+
+00:25:08.159 --> 00:25:12.640
+Compare it with and ask if this claim is true.
+
+00:25:12.640 --> 00:25:15.360
+Helping to answer the question
+
+00:25:15.360 --> 00:25:19.520
+Is it true or irrelevant? If it is helping
+
+00:25:19.520 --> 00:25:22.159
+So we will consider it relevant. what seconds
+
+00:25:22.159 --> 00:25:24.880
+The claim that this question is answered
+
+00:25:24.880 --> 00:25:28.320
+Is he helping? Yes. what the third one
+
+00:25:28.320 --> 00:25:31.039
+Claims help answer this question
+
+00:25:31.039 --> 00:25:34.559
+doing? No. So two out of three claims
+
+00:25:34.559 --> 00:25:37.520
+It is relevant. A claim is irrelevant. So
+
+00:25:37.520 --> 00:25:40.640
+Answer relevance score will be 2/3 for this
+
+00:25:40.640 --> 00:25:43.279
+Particular question. And then how many of you
+
+00:25:43.279 --> 00:25:45.440
+You can also do it on questions. So here
+
+00:25:45.440 --> 00:25:48.720
+Pay you golden data set just in this sense
+
+00:25:48.720 --> 00:25:51.919
+You need to generate some answers.
+
+00:25:51.919 --> 00:25:54.159
+Are. But you can also use any of the golden data sets
+
+00:25:54.159 --> 00:25:56.640
+Do not use aspects as references
+
+00:25:56.640 --> 00:25:59.440
+are. You are not referring back to see
+
+00:25:59.440 --> 00:26:02.480
+This is correct. Please keep this in mind. V
+
+00:26:02.480 --> 00:26:05.760
+Need a golden data set for you know generating
+
+00:26:05.760 --> 00:26:08.799
+Multiple Answers But We Don't Need It For
+
+00:26:08.799 --> 00:26:10.799
+Reference. That's the main difference. So here we are
+
+00:26:10.799 --> 00:26:13.360
+Pay will use the data set but not as a
+
+00:26:13.360 --> 00:26:16.080
+Reference. Ok? Look at this example.
+
+00:26:16.080 --> 00:26:19.279
+Suppose Again is your query. what does it
+
+00:26:19.279 --> 00:26:22.960
+Meaning for a benchmark to get saturated? And
+
+00:26:22.960 --> 00:26:25.520
+This is your generated answer. A benchmark gate
+
+00:26:25.520 --> 00:26:28.720
+Saturated When Model Scores Model
+
+00:26:28.720 --> 00:26:31.760
+Scores cluster high and close together. So
+
+00:26:31.760 --> 00:26:34.960
+It can no lager tell models apart.
+
+00:26:34.960 --> 00:26:38.159
+Separately benchmark contamination events
+
+00:26:38.159 --> 00:26:40.720
+When Test Data Leaks Into Training
+
+00:26:40.720 --> 00:26:43.039
+data. Now there are three claims in this. First
+
+00:26:43.039 --> 00:26:46.400
+The claim is saturation is when all models
+
+00:26:46.400 --> 00:26:48.080
+They start to cluster. their score is one
+
+00:26:48.080 --> 00:26:50.080
+As it seems to come. statement to is
+
+00:26:50.080 --> 00:26:52.559
+Benchmark between two good models
+
+00:26:52.559 --> 00:26:54.240
+Cannot differentiate. and then a third
+
+00:26:54.240 --> 00:26:57.679
+Claim is benchmark contamination is test
+
+00:26:57.679 --> 00:27:00.400
+Data leaking. So the first one is obviously
+
+00:27:00.400 --> 00:27:02.240
+It is relevant to answer the question.
+
+00:27:02.240 --> 00:27:04.880
+The second one is also relevant. But the third one
+
+00:27:04.880 --> 00:27:07.520
+It's a bit off topic. And that is why we
+
+00:27:07.520 --> 00:27:09.679
+This will be called that is, that this is
+
+00:27:09.679 --> 00:27:12.080
+Irrelevant. And that is why the score would
+
+00:27:12.080 --> 00:27:14.240
+B 2/3.67
+
+00:27:14.240 --> 00:27:16.559
+And we do this for every question.
+
+00:27:16.559 --> 00:27:19.039
+Will go. This is how you calculate the answer
+
+00:27:19.039 --> 00:27:21.919
+Relevancy. This is even simpler than the previous one.
+
+00:27:21.919 --> 00:27:23.760
+You did not make any comparisons in this. One
+
+00:27:23.760 --> 00:27:26.159
+You left it to the judgment of LLM that
+
+00:27:26.159 --> 00:27:29.120
+You tell me, answer this claim question.
+
+00:27:29.120 --> 00:27:31.600
+Is it happening or not? That's it. something here
+
+00:27:31.600 --> 00:27:35.120
+Not much. So we
+
+00:27:35.120 --> 00:27:37.679
+How are both metrics calculated?
+
+00:27:37.679 --> 00:27:40.640
+Yes, that has been discussed.
+
+00:27:40.640 --> 00:27:43.520
+Now what will we do next? to both of these
+
+00:27:43.520 --> 00:27:47.440
+Will implement using DP value. Sir
+
+00:27:47.440 --> 00:27:50.400
+What if some claim point is missed by
+
+00:27:50.400 --> 00:27:54.640
+Generator than how to calculate relevance?
+
+00:27:54.640 --> 00:27:57.840
+a point
+
+00:27:57.840 --> 00:28:00.320
+What if some claim point is missed by
+
+00:28:00.320 --> 00:28:04.799
+Generator. So his
+
+00:28:04.799 --> 00:28:07.440
+Relevancy will be impaired. That's the whole point
+
+00:28:07.440 --> 00:28:10.159
+No. We want to judge whether the generator
+
+00:28:10.159 --> 00:28:12.799
+Is it good or bad? If he is missing
+
+00:28:12.799 --> 00:28:15.120
+He is good, he claims it means he is bad.
+
+00:28:15.120 --> 00:28:19.279
+Is. We have to evaluate it.
+
+00:28:19.279 --> 00:28:22.720
+The LLM Which We Are The LLM Which We
+
+00:28:22.720 --> 00:28:25.360
+Will use for breaking into claims and the
+
+00:28:25.360 --> 00:28:27.840
+LLMs Which We Use to Analyze the Answer.
+
+00:28:27.840 --> 00:28:30.080
+No love both are same. Deepwell's
+
+00:28:30.080 --> 00:28:34.240
+A Joe LLM Claims in Implementation
+
+00:28:34.240 --> 00:28:37.120
+and then settles each claim
+
+00:28:37.120 --> 00:28:39.919
+Analyzes Against the Question They Are
+
+00:28:39.919 --> 00:28:43.440
+The same LLMs are the same, what difference does it make?
+
+00:28:43.440 --> 00:28:45.520
+It doesn't make any difference, it's the same
+
+00:28:45.520 --> 00:28:48.159
+What difference does it make if it is different?
+
+00:28:48.159 --> 00:28:50.720
+LLM API call so even such independent
+
+00:28:50.720 --> 00:28:52.720
+right, we don't provide any context
+
+00:28:52.720 --> 00:28:55.120
+For the first time, we are using the same LLM.
+
+00:28:55.120 --> 00:28:57.360
+By doing this I am saying that this answer should be broken down.
+
+00:28:57.360 --> 00:29:00.480
+Do it, he did it, it's an API call.
+
+00:29:00.480 --> 00:29:02.159
+What are we doing in the next one? These
+
+00:29:02.159 --> 00:29:03.919
+raising questions and this one
+
+00:29:03.919 --> 00:29:05.679
+Picking up the statement and telling LLM
+
+00:29:05.679 --> 00:29:07.200
+are you telling me this question and this
+
+00:29:07.200 --> 00:29:08.880
+Is the statement related or not? it's a
+
+00:29:08.880 --> 00:29:11.120
+Separate API calls. No context at all
+
+00:29:11.120 --> 00:29:12.720
+There is no difference between the two. so it does not
+
+00:29:12.720 --> 00:29:14.880
+Make Any Sense That You Use Two Different LLMs
+
+00:29:14.880 --> 00:29:17.200
+do it. Use only one LLM which is good.
+
+00:29:17.200 --> 00:29:20.399
+Since it is on LLM reasoning there will be
+
+00:29:20.399 --> 00:29:22.640
+Chance of False Positive and False Negative
+
+00:29:22.640 --> 00:29:24.640
+Correct. Or obviously look at all these
+
+00:29:24.640 --> 00:29:27.520
+Whatever methods we use in LLM as a judge
+
+00:29:27.520 --> 00:29:30.240
+We are discussing a very big one here.
+
+00:29:30.240 --> 00:29:34.240
+Chances are that your judge
+
+00:29:34.240 --> 00:29:37.679
+He too can make mistakes, obviously.
+
+00:29:37.679 --> 00:29:40.640
+This is bound to happen and let us accept this.
+
+00:29:40.640 --> 00:29:42.960
+If you remember at the beginning, we
+
+00:29:42.960 --> 00:29:45.440
+There were theoretical classes where we studied every
+
+00:29:45.440 --> 00:29:47.760
+Whenever I have read that LLM as a Judge
+
+00:29:47.760 --> 00:29:49.520
+We will use this discussion there.
+
+00:29:49.520 --> 00:29:52.000
+I have done that LLM as a judge completely
+
+00:29:52.000 --> 00:29:55.840
+You can't relay. But the good thing is
+
+00:29:55.840 --> 00:30:00.880
+that you run the same judge twice
+
+00:30:00.880 --> 00:30:02.960
+It's the same mistake both times. It's
+
+00:30:02.960 --> 00:30:06.640
+Like if a pitch is bad for playing cricket
+
+00:30:06.640 --> 00:30:09.760
+So, it is bad for both the teams. So
+
+00:30:09.760 --> 00:30:12.159
+The evaluation of that match is also on the same basis.
+
+00:30:12.159 --> 00:30:15.120
+will be. So similarly, you give it to a judge
+
+00:30:15.120 --> 00:30:17.600
+If you are scoring runs then at least that is a fault.
+
+00:30:17.600 --> 00:30:20.080
+Is. The bias regarding this matter has been removed, right? be now
+
+00:30:20.080 --> 00:30:22.080
+Ideally, your application may
+
+00:30:22.080 --> 00:30:24.799
+The Faithfulness score should have been 40. But your
+
+00:30:24.799 --> 00:30:27.039
+30 is coming in because of LLM as a judge
+
+00:30:27.039 --> 00:30:29.440
+A particular run. So the next time you
+
+00:30:29.440 --> 00:30:32.240
+Even if you score runs on him, it will be around 30.
+
+00:30:32.240 --> 00:30:34.480
+It will remain, right? So you compare the two evaluations
+
+00:30:34.480 --> 00:30:37.440
+You can do it. But or this is true that LL.M.
+
+00:30:37.440 --> 00:30:39.679
+As a judge can make mistakes. And its only one
+
+00:30:39.679 --> 00:30:43.600
+The session then is that you use good judgement
+
+00:30:43.600 --> 00:30:46.799
+do it. Powerful judge. Because in this you also
+
+00:30:46.799 --> 00:30:49.600
+You don't have to spend a lot of money. Right? you like this
+
+00:30:49.600 --> 00:30:51.440
+It is not that you serve crores of users.
+
+00:30:51.440 --> 00:30:53.440
+What are you doing. No, you need to look at some samples.
+
+00:30:53.440 --> 00:30:55.360
+Testing has to be done. So the best you have
+
+00:30:55.360 --> 00:30:58.320
+It is possible that you can use LLM for this.
+
+00:30:58.320 --> 00:31:01.520
+So it will cost a little, but you will have it.
+
+00:31:01.520 --> 00:31:03.600
+There will be security that in LLM as a judge
+
+00:31:03.600 --> 00:31:05.600
+We are using a very powerful model.
+
+00:31:05.600 --> 00:31:08.880
+Final score would be average value as the
+
+00:31:08.880 --> 00:31:12.000
+Change in number of claims. Ya Ya Aman for
+
+00:31:12.000 --> 00:31:13.760
+This is what we just discussed, this was for
+
+00:31:13.760 --> 00:31:16.159
+One question. So we have 15 questions.
+
+00:31:16.159 --> 00:31:18.000
+are in our data set. So every question
+
+00:31:18.000 --> 00:31:19.760
+will have a Faithfulness score of . every question
+
+00:31:19.760 --> 00:31:22.720
+will have an answer relevant score. all of us
+
+00:31:22.720 --> 00:31:24.880
+Let's do the average. So that's our final
+
+00:31:24.880 --> 00:31:27.279
+The Faithfulness score comes from the generator.
+
+00:31:27.279 --> 00:31:29.679
+Final Answer Relevancy Score comes for the
+
+00:31:29.679 --> 00:31:32.640
+Generator. R. The number of claims which we
+
+00:31:32.640 --> 00:31:34.720
+Decide as a hyperparameter. No Rahul I
+
+00:31:34.720 --> 00:31:36.799
+Don't think. So there is no such restriction
+
+00:31:36.799 --> 00:31:39.840
+that you decide how many claims
+
+00:31:39.840 --> 00:31:41.360
+I have to do a breakdown. that is not a
+
+00:31:41.360 --> 00:31:44.320
+Hyper Parameters in My Opinion.
+
+00:31:44.320 --> 00:31:46.720
+Sir if for the same query generator gives
+
+00:31:46.720 --> 00:31:49.039
+Statement two and misses statement one vs.
+
+00:31:49.039 --> 00:31:50.799
+is the main answer to our query and
+
+00:31:50.799 --> 00:31:52.399
+Statement three is also there which is
+
+00:31:52.399 --> 00:31:54.640
+not relevant than what would be the score in
+
+00:31:54.640 --> 00:31:59.919
+That Case 50% You made two claims, one correct
+
+00:31:59.919 --> 00:32:03.039
+If one question was wrong then your answer becomes 50%.
+
+00:32:03.039 --> 00:32:05.519
+Rails
+
+00:32:05.519 --> 00:32:07.279
+We are not talking about correctness here.
+
+00:32:07.279 --> 00:32:09.840
+Yes, understand this, Faithfulness tells us this.
+
+00:32:09.840 --> 00:32:11.919
+How faithful is your answer to the
+
+00:32:11.919 --> 00:32:14.320
+Context That Is Not Correctness Answer
+
+00:32:14.320 --> 00:32:16.720
+Relevance tells how important your answer is.
+
+00:32:16.720 --> 00:32:19.360
+It is relevant in answering the question. again
+
+00:32:19.360 --> 00:32:21.519
+It's relevant does not mean that it is correct
+
+00:32:21.519 --> 00:32:23.440
+Is. Correctness is a different metric. They
+
+00:32:23.440 --> 00:32:25.519
+We will discuss it in the next class. Now
+
+00:32:25.519 --> 00:32:28.000
+The Next Step Is
+
+00:32:28.000 --> 00:32:32.640
+A that this data set that I talked about where
+
+00:32:32.640 --> 00:32:38.640
+There will be a question on one side and on the other side
+
+00:32:38.640 --> 00:32:41.519
+Relevant Not Relevant Actually Golden
+
+00:32:41.519 --> 00:32:43.360
+There will be context.
+
+00:32:43.360 --> 00:32:46.559
+How to make this?
+
+00:32:46.559 --> 00:32:49.279
+So, what did I do?
+
+00:32:49.279 --> 00:32:53.039
+I simply created my entire vector
+
+00:32:53.039 --> 00:32:55.840
+There was a database in which all the
+
+00:32:55.840 --> 00:32:59.039
+The chunks were stiff, I took the whole thing
+
+00:32:59.039 --> 00:33:01.760
+Exported it.
+
+00:33:01.760 --> 00:33:04.640
+Ok? So if I show you
+
+00:33:04.640 --> 00:33:08.399
+Here in getb this is a code export
+
+00:33:08.399 --> 00:33:13.760
+Chroma Chunks Lyrics This Is The Entire
+
+00:33:13.760 --> 00:33:17.519
+code what code is written in it how
+
+00:33:17.519 --> 00:33:20.000
+You are
+
+00:33:20.000 --> 00:33:22.159
+the entirety of your vector database
+
+00:33:22.159 --> 00:33:24.399
+There are all these chunks, how do you put them together?
+
+00:33:24.399 --> 00:33:27.840
+If you can export, I have some 862
+
+00:33:27.840 --> 00:33:31.360
+They were chunks, I exported them completely.
+
+00:33:31.360 --> 00:33:35.440
+Exported into a JSON file.
+
+00:33:35.440 --> 00:33:38.480
+And then what did I do? This entire jason
+
+00:33:38.480 --> 00:33:41.440
+Picked up the file and put it on the cloud. And
+
+00:33:41.440 --> 00:33:44.480
+I told Claude to create this data.
+
+00:33:44.480 --> 00:33:46.960
+Set for me. But one important thing I
+
+00:33:46.960 --> 00:33:49.600
+What did you say? Create it step by step.
+
+00:33:49.600 --> 00:33:52.799
+Meaning one question and one golden at a time
+
+00:33:52.799 --> 00:33:55.039
+Generate context pairs only. Then
+
+00:33:55.039 --> 00:33:58.480
+He analyzed all 862 chunks.
+
+00:33:58.480 --> 00:34:00.320
+Kia and It Generated the First Question
+
+00:34:00.320 --> 00:34:02.480
+For me. I looked at the first question.
+
+00:34:02.480 --> 00:34:04.320
+The context that came out of it
+
+00:34:04.320 --> 00:34:06.000
+I read it because I read all of it.
+
+00:34:06.000 --> 00:34:07.760
+I had taken classes. So I know when I
+
+00:34:07.760 --> 00:34:10.000
+What has been taught where? And when I get it right
+
+00:34:10.000 --> 00:34:13.839
+I felt like I was adding her into a
+
+00:34:13.839 --> 00:34:17.359
+Jason file. And in doing so, I made 15
+
+00:34:17.359 --> 00:34:21.359
+Created a data set of questions. and this
+
+00:34:21.359 --> 00:34:24.480
+This is how you can do it. One way is manually
+
+00:34:24.480 --> 00:34:26.720
+The second way is with the help of LLM but you
+
+00:34:26.720 --> 00:34:30.560
+Do the Reviewing and the Third Way is Again
+
+00:34:30.560 --> 00:34:34.000
+Deepwell's synthesizer in the last class
+
+00:34:34.000 --> 00:34:36.159
+I showed it to you but I still don't have it
+
+00:34:36.159 --> 00:34:38.000
+If I am not able to use it properly then further
+
+00:34:38.000 --> 00:34:39.919
+I will teach you well in some class
+
+00:34:39.919 --> 00:34:42.159
+I'll show you how to do it, but this is
+
+00:34:42.159 --> 00:34:45.520
+How I created this data set is so
+
+00:34:45.520 --> 00:34:48.560
+Data set I guess here is in golds
+
+00:34:48.560 --> 00:34:50.879
+If you go, look at this Faithfulness
+
+00:34:50.879 --> 00:34:53.404
+Underscore data set, speaking of these data sets
+
+00:34:53.404 --> 00:34:54.399
+[nasal sound] in which
+
+00:34:54.399 --> 00:34:57.200
+There is the question and then there is its ideal
+
+00:34:57.200 --> 00:35:00.240
+There is context. Ok? and 15 such
+
+00:35:00.240 --> 00:35:03.440
+There are questions. There are 15 questions. Correct
+
+00:35:03.440 --> 00:35:05.680
+Is? So again I have verified it. You
+
+00:35:05.680 --> 00:35:08.400
+You can do it if you want. What will you do? You
+
+00:35:08.400 --> 00:35:12.560
+Simply copy this file and
+
+00:35:12.560 --> 00:35:15.280
+You will go into your code. Where all your
+
+00:35:15.280 --> 00:35:18.160
+There are golden data sets. You are a new one there
+
+00:35:18.160 --> 00:35:20.880
+You will create a file by the name of
+
+00:35:20.880 --> 00:35:23.920
+Faithfulness. Unders
+
+00:35:23.920 --> 00:35:29.040
+data set dot json and you paste it here
+
+00:35:29.040 --> 00:35:31.440
+Will you give me apples?
+
+00:35:31.440 --> 00:35:34.079
+Ok? So this became our golden data.
+
+00:35:34.079 --> 00:35:35.920
+Set.
+
+00:35:35.920 --> 00:35:39.599
+We now have our golden data set.
+
+00:35:39.599 --> 00:35:42.480
+What do we do now? Simply Deep Eval's
+
+00:35:42.480 --> 00:35:45.440
+Let's write some code that does both for us.
+
+00:35:45.440 --> 00:35:48.320
+The matrix will evaluate our generator
+
+00:35:48.320 --> 00:35:51.200
+Above. Ok? So again the code is very simple.
+
+00:35:51.200 --> 00:35:53.520
+Let me show you. You will receive the code
+
+00:35:53.520 --> 00:35:57.040
+Here in the eels section. here
+
+00:35:57.040 --> 00:35:59.599
+evel underscore generator dot py file I
+
+00:35:59.599 --> 00:36:02.240
+Have made it. Very simple file as you
+
+00:36:02.240 --> 00:36:04.000
+Looked for the retriever. Absolutely beans
+
+00:36:04.000 --> 00:36:06.160
+There is a file. What is there to see here? To all
+
+00:36:06.160 --> 00:36:09.760
+First, the golden data set that we just created
+
+00:36:09.760 --> 00:36:11.920
+Made Faithfulness guy loading it
+
+00:36:11.920 --> 00:36:15.760
+Are. This is our judge model. We are using GPT 4o.
+
+00:36:15.760 --> 00:36:17.359
+I am using Mini. A little more if you want
+
+00:36:17.359 --> 00:36:19.359
+You can use a powerful model. One
+
+00:36:19.359 --> 00:36:21.200
+Setting thresholds. Below this we
+
+00:36:21.200 --> 00:36:23.920
+Will consider it a failure. We will consider it passed above this.
+
+00:36:23.920 --> 00:36:25.680
+Here we are loading that data set.
+
+00:36:25.680 --> 00:36:28.720
+Are. into a File object. Then we make a loop
+
+00:36:28.720 --> 00:36:31.200
+in which we ask a query every time
+
+00:36:31.200 --> 00:36:34.240
+By raising an LLM test case object
+
+00:36:34.240 --> 00:36:36.160
+Are making. Now look here, it's interesting.
+
+00:36:36.160 --> 00:36:40.240
+The thing is where in the input do we query
+
+00:36:40.240 --> 00:36:43.200
+Are you bringing it from? From our golden data set.
+
+00:36:43.200 --> 00:36:45.760
+Where is the actual output coming from? Answer
+
+00:36:45.760 --> 00:36:48.000
+From. And where is this answer coming from? Attention
+
+00:36:48.000 --> 00:36:50.880
+Give from the generate function. and this generate function
+
+00:36:50.880 --> 00:36:53.280
+Where it is? This is your generate function.
+
+00:36:53.280 --> 00:36:55.599
+Inside the generator. So basically we question
+
+00:36:55.599 --> 00:36:57.680
+And giving it to the context generator.
+
+00:36:57.680 --> 00:37:01.200
+Look here at the question and the context.
+
+00:37:01.200 --> 00:37:04.079
+Context also gives us the golden data set
+
+00:37:04.079 --> 00:37:05.760
+It is available only from. Both of these things we
+
+00:37:05.760 --> 00:37:07.359
+Sending it to the generator. generator us
+
+00:37:07.359 --> 00:37:10.320
+He is answering. So the golden data in the input
+
+00:37:10.320 --> 00:37:13.440
+Question went from the set. In actual output
+
+00:37:13.440 --> 00:37:16.320
+Answer generator and retrieval
+
+00:37:16.320 --> 00:37:19.520
+Using Our Golden Data Set in Context
+
+00:37:19.520 --> 00:37:20.960
+Context gone. The ideal one
+
+00:37:20.960 --> 00:37:23.119
+Context. And then here we are, two
+
+00:37:23.119 --> 00:37:25.280
+Defining the matrix. One is
+
+00:37:25.280 --> 00:37:28.560
+Faithfulness and One is Answer Relevancy
+
+00:37:28.560 --> 00:37:31.359
+Matriculation. Both of these are a built-in matrix
+
+00:37:31.359 --> 00:37:33.280
+Yes, DP Vale's. And here we are
+
+00:37:33.280 --> 00:37:35.280
+Sending threshold. send the model
+
+00:37:35.280 --> 00:37:37.359
+Have been. Send IncludeReason equal to true
+
+00:37:37.359 --> 00:37:38.880
+Are giving. This will tell us whether ever
+
+00:37:38.880 --> 00:37:41.040
+If a test case fails, why?
+
+00:37:41.040 --> 00:37:43.760
+Did? And finally we call the evaluate function.
+
+00:37:43.760 --> 00:37:45.920
+and all your test cases and metrics
+
+00:37:45.920 --> 00:37:48.400
+Are sending. Exactly the same code that we
+
+00:37:48.400 --> 00:37:50.720
+Saw it in Retriever. Look exactly like the beans
+
+00:37:50.720 --> 00:37:52.240
+Code.
+
+00:37:52.240 --> 00:37:54.880
+Exactly the same code. There are also two matrices
+
+00:37:54.880 --> 00:37:57.040
+and your evaluate function was. Evaluate Now
+
+00:37:57.040 --> 00:37:58.560
+I added all these hyper parameters in
+
+00:37:58.560 --> 00:38:00.400
+Have not done it. You can do it if you want. But
+
+00:38:00.400 --> 00:38:02.480
+Or This Is the Code. So what I will do is
+
+00:38:02.480 --> 00:38:04.960
+I will copy
+
+00:38:04.960 --> 00:38:06.640
+And
+
+00:38:06.640 --> 00:38:09.599
+Here I will go to Eves. And I will
+
+00:38:09.599 --> 00:38:12.160
+Create a new file by the name of eval
+
+00:38:12.160 --> 00:38:13.920
+Underseer
+
+00:38:13.920 --> 00:38:16.320
+generator
+
+00:38:16.320 --> 00:38:19.280
+dot py. And here I will paste this file.
+
+00:38:19.280 --> 00:38:22.800
+I will do it. I'll save it and that's it.
+
+00:38:22.800 --> 00:38:26.160
+Now we are ready to run our first evil on
+
+00:38:26.160 --> 00:38:28.480
+Generator. Ok? So how to run? Then
+
+00:38:28.480 --> 00:38:30.000
+From
+
+00:38:30.000 --> 00:38:32.640
+In Python 3, we can run it as a module.
+
+00:38:32.640 --> 00:38:34.720
+do. Eves
+
+00:38:34.720 --> 00:38:38.079
+Dot Eval
+
+00:38:38.079 --> 00:38:39.839
+Generator.
+
+00:38:39.839 --> 00:38:43.119
+Ok? And we will hit enter and our
+
+00:38:43.119 --> 00:38:46.079
+DP Eval will start its work on both of them.
+
+00:38:46.079 --> 00:38:48.560
+above the matrix. Let's wait and see what
+
+00:38:48.560 --> 00:38:50.000
+It happens.
+
+00:38:50.000 --> 00:38:51.920
+I would expand this a little bit more.
+
+00:38:51.920 --> 00:38:54.240
+Am. Let me tell you one thing here again.
+
+00:38:54.240 --> 00:38:57.680
+I would like to. At this point, our generator is not
+
+00:38:57.680 --> 00:39:00.720
+Connected to retriever. We are in isolation
+
+00:39:00.720 --> 00:39:02.880
+Evaluating the generator. So Joe
+
+00:39:02.880 --> 00:39:04.640
+Golden context is what context is
+
+00:39:04.640 --> 00:39:06.400
+That's coming from our data set. Retriever
+
+00:39:06.400 --> 00:39:08.240
+It is not coming from Ok? Two test cases. Even
+
+00:39:08.240 --> 00:39:11.920
+How do I know if there is one or two live classes?
+
+00:39:11.920 --> 00:39:13.839
+The test case is saved. a little more time
+
+00:39:13.839 --> 00:39:16.079
+Takes. When I test normally
+
+00:39:16.079 --> 00:39:17.760
+Neither live classes are going on nor
+
+00:39:17.760 --> 00:39:19.200
+Everything happens very fast. This is the last
+
+00:39:19.200 --> 00:39:20.560
+I saw it in class too. I don't know
+
+00:39:20.560 --> 00:39:23.599
+What is the problem with this? May be the system is a little
+
+00:39:23.599 --> 00:39:25.839
+Takes more load when live classes are going on
+
+00:39:25.839 --> 00:39:28.240
+it occurs. There is no problem of money.
+
+00:39:28.240 --> 00:39:32.079
+I just got mine today
+
+00:39:32.079 --> 00:39:34.480
+Openi Wala
+
+00:39:34.480 --> 00:39:37.760
+Wallet is where you can access the API
+
+00:39:37.760 --> 00:39:39.680
+Do you use it? The platform that he has there
+
+00:39:39.680 --> 00:39:44.400
+But I have recharge with $10. So I have enough
+
+00:39:44.400 --> 00:39:47.200
+Credits. So this time because of something else
+
+00:39:47.200 --> 00:39:50.240
+Seems like So ya guys this is the output. These
+
+00:39:50.240 --> 00:39:52.800
+Here are our aggregate metrics. Faithfulness
+
+00:39:52.800 --> 00:39:56.880
+Is quite good. Is around 91%. Butt Joe
+
+00:39:56.880 --> 00:40:00.480
+The answer is relevance is that is not that great.
+
+00:40:00.480 --> 00:40:03.520
+73 is coming. Ok?
+
+00:40:03.520 --> 00:40:06.240
+So
+
+00:40:06.240 --> 00:40:09.440
+We have to improve this. So once
+
+00:40:09.440 --> 00:40:12.720
+Let's have a discussion
+
+00:40:12.720 --> 00:40:16.079
+How can we improve this? To all
+
+00:40:16.079 --> 00:40:19.359
+Let's have a simple discussion first.
+
+00:40:19.359 --> 00:40:24.000
+The Faithfulness Score is coming out to be 91.
+
+00:40:24.000 --> 00:40:26.320
+Is. Which is quite good. Something above 9190
+
+00:40:26.320 --> 00:40:29.520
+It is also good. So
+
+00:40:29.520 --> 00:40:31.760
+Well, why did you come?
+
+00:40:31.760 --> 00:40:34.720
+91 Well, why did it come straight to 91? Why less
+
+00:40:34.720 --> 00:40:37.680
+Didn't you come? Does anyone have this answer?
+
+00:40:37.680 --> 00:40:40.480
+Can anyone think and tell that directly without
+
+00:40:40.480 --> 00:40:43.520
+Tweaking Any Code Without Doing Any Effort
+
+00:40:43.520 --> 00:40:47.920
+He scored 91 in the first attempt itself. As such
+
+00:40:47.920 --> 00:40:50.880
+Why? Can anyone tell me? who is behind this
+
+00:40:50.880 --> 00:40:54.240
+The reason is very simple. In Faithfulness
+
+00:40:54.240 --> 00:40:55.839
+There is no need to work hard. you think of
+
+00:40:55.839 --> 00:40:57.839
+Look what we are doing? we have a
+
+00:40:57.839 --> 00:41:01.359
+LLM is our generator, we call it a
+
+00:41:01.359 --> 00:41:04.720
+giving questions and we are giving a context
+
+00:41:04.720 --> 00:41:07.520
+We are giving this LLM and we are
+
+00:41:07.520 --> 00:41:09.359
+I am giving instructions that brother, this
+
+00:41:09.359 --> 00:41:11.760
+Answer the question in this context
+
+00:41:11.760 --> 00:41:13.839
+From help
+
+00:41:13.839 --> 00:41:15.839
+And here we get our answer.
+
+00:41:15.839 --> 00:41:18.880
+Is. So friend, obviously about this
+
+00:41:18.880 --> 00:41:21.839
+The probability will be very high that this answer
+
+00:41:21.839 --> 00:41:24.640
+It must have been made in this context.
+
+00:41:24.640 --> 00:41:27.440
+Because the LLMs that exist today
+
+00:41:27.440 --> 00:41:30.000
+which instruction following
+
+00:41:30.000 --> 00:41:33.280
+capability is that is quite high right so
+
+00:41:33.280 --> 00:41:34.960
+If I'm giving it a context
+
+00:41:34.960 --> 00:41:36.560
+I am asking a question and saying that
+
+00:41:36.560 --> 00:41:39.200
+If you answer from this context then there is a
+
+00:41:39.200 --> 00:41:41.599
+Good Chance That Faithful Joe Faithfulness Matric
+
+00:41:41.599 --> 00:41:44.720
+Yes, it will be good. Answer Relevancy
+
+00:41:44.720 --> 00:41:48.400
+Therefore whatever came is less because now we are
+
+00:41:48.400 --> 00:41:51.280
+Asking whether the answer generated is
+
+00:41:51.280 --> 00:41:54.079
+to ask questions or to answer questions
+
+00:41:54.079 --> 00:41:56.960
+Is it relevant for or not. Right? So I came
+
+00:41:56.960 --> 00:41:58.560
+Hope you understand that
+
+00:41:58.560 --> 00:42:01.839
+Scoring on Faithfulness Is Kind of
+
+00:42:01.839 --> 00:42:07.200
+Easier in comparison to an answer relevance.
+
+00:42:07.200 --> 00:42:11.680
+Now comes the question as to how we can power the generator
+
+00:42:11.680 --> 00:42:14.800
+How to improve? Its answer relevance
+
+00:42:14.800 --> 00:42:18.880
+How to increase? Look, improve the generator.
+
+00:42:18.880 --> 00:42:21.440
+There are only two or three ways to do it. As
+
+00:42:21.440 --> 00:42:24.560
+We've learned how to improve your retriever training.
+
+00:42:24.560 --> 00:42:26.079
+Had seen. Does anyone remember the last class?
+
+00:42:26.079 --> 00:42:27.440
+We had discussed it. to the retriever
+
+00:42:27.440 --> 00:42:29.359
+How can it be improved? Any
+
+00:42:29.359 --> 00:42:31.359
+Will you tell me?
+
+00:42:31.359 --> 00:42:33.520
+Will anyone tell me? What methods did we discuss?
+
+00:42:33.520 --> 00:42:36.400
+Did you do it in the last class? to improve the
+
+00:42:36.400 --> 00:42:39.040
+Quality of retrieval.
+
+00:42:39.040 --> 00:42:40.880
+What Was the First Thing That We Tried.
+
+00:42:40.880 --> 00:42:44.319
+Obviously, first you set your chunk size and
+
+00:42:44.319 --> 00:42:47.280
+You can change everything. Apart from that you
+
+00:42:47.280 --> 00:42:50.560
+You can change the embedding model. His
+
+00:42:50.560 --> 00:42:53.200
+What else was there besides?
+
+00:42:53.200 --> 00:42:55.760
+You can apply re-encruster. Right? So these three or four
+
+00:42:55.760 --> 00:42:58.000
+There were ways to help you get a retriever.
+
+00:42:58.000 --> 00:43:00.240
+You can fix it. In the generator you have
+
+00:43:00.240 --> 00:43:03.680
+Actually there are not many options. two who
+
+00:43:03.680 --> 00:43:06.640
+These are the biggest options. first you
+
+00:43:06.640 --> 00:43:10.000
+Switch to a better model
+
+00:43:10.000 --> 00:43:13.119
+Which will give you better instruction following
+
+00:43:13.119 --> 00:43:16.319
+And secondly, your system is printed.
+
+00:43:16.319 --> 00:43:19.920
+The generator matters a lot here.
+
+00:43:19.920 --> 00:43:23.040
+This is what we have written, if you
+
+00:43:23.040 --> 00:43:26.760
+Go to the generator
+
+00:43:27.359 --> 00:43:30.000
+SRC generator
+
+00:43:30.000 --> 00:43:34.319
+So this is the proposal, I will just set it.
+
+00:43:34.319 --> 00:43:37.760
+View to WordPress. This form matters a lot.
+
+00:43:37.760 --> 00:43:39.920
+Is.
+
+00:43:39.920 --> 00:43:42.720
+You will tweak the prep correctly, right?
+
+00:43:42.720 --> 00:43:46.160
+So you will be able to get better results. So
+
+00:43:46.160 --> 00:43:47.920
+I did exactly the same. Right now I
+
+00:43:47.920 --> 00:43:51.119
+You don't see exactly all the tweaks
+
+00:43:51.119 --> 00:43:53.440
+Maybe because I took multiple runs and
+
+00:43:53.440 --> 00:43:55.680
+In every run I improved the system prep
+
+00:43:55.680 --> 00:43:58.160
+Tried to do it. I'll give you the final version
+
+00:43:58.160 --> 00:44:00.640
+I will show you. So what did I do? two three
+
+00:44:00.640 --> 00:44:02.880
+After running it four times, it displays all the results.
+
+00:44:02.880 --> 00:44:04.960
+Analyzed which test cases failed
+
+00:44:04.960 --> 00:44:06.960
+are doing and what region is giving and this
+
+00:44:06.960 --> 00:44:09.520
+I put everything into an LLM and
+
+00:44:09.520 --> 00:44:12.079
+Gradually I refined the prt. So
+
+00:44:12.079 --> 00:44:15.200
+After refining it three to four times, my
+
+00:44:15.200 --> 00:44:19.280
+I got this print. This was the perfect. Correct
+
+00:44:19.280 --> 00:44:21.760
+Is? This was not made in one go. These three from
+
+00:44:21.760 --> 00:44:23.920
+Made in four times. I copied it once
+
+00:44:23.920 --> 00:44:26.640
+and go back to the code once
+
+00:44:26.640 --> 00:44:28.960
+Am. And this is our existing simple one
+
+00:44:28.960 --> 00:44:33.359
+It is perfect, I will replace it.
+
+00:44:33.359 --> 00:44:35.280
+So here you will see first of all that
+
+00:44:35.280 --> 00:44:37.920
+The rules became a bit excessive and all these
+
+00:44:37.920 --> 00:44:39.839
+Rules have been added gradually. every
+
+00:44:39.839 --> 00:44:43.200
+By looking at individual failed test cases
+
+00:44:43.200 --> 00:44:45.440
+I made refinements and added a few points.
+
+00:44:45.440 --> 00:44:48.880
+Add it. Use only information present in the
+
+00:44:48.880 --> 00:44:51.440
+Context does not add outside knowledge. it
+
+00:44:51.440 --> 00:44:54.480
+It was there before also. Do Not Strengthen and Overstate
+
+00:44:54.480 --> 00:44:57.359
+Claims if the context cesses to different
+
+00:44:57.359 --> 00:45:00.319
+Things to Things Are Different Do Not
+
+00:45:00.319 --> 00:45:03.359
+Upgrade that to separate methods and stronger
+
+00:45:03.359 --> 00:45:07.520
+Wording the context is an informal
+
+00:45:07.520 --> 00:45:10.160
+Lecture transcript synthesis and
+
+00:45:10.160 --> 00:45:12.960
+Rephrase what is there does not require the
+
+00:45:12.960 --> 00:45:15.119
+Questions exact wording and appearance. So
+
+00:45:15.119 --> 00:45:16.960
+Basically what I am saying is that multiple
+
+00:45:16.960 --> 00:45:20.000
+Ransacked all the test cases that were failing.
+
+00:45:20.000 --> 00:45:22.240
+Why were you failing? I raised his reason. This
+
+00:45:22.240 --> 00:45:24.160
+put the whole thing in this whole context
+
+00:45:24.160 --> 00:45:26.960
+Over the LL, over the clod and slowly
+
+00:45:26.960 --> 00:45:29.280
+System preparation over three to four iterations
+
+00:45:29.280 --> 00:45:31.440
+I improvised. And this was the final
+
+00:45:31.440 --> 00:45:33.440
+The one that gave me the best results. So
+
+00:45:33.440 --> 00:45:35.760
+What do I do? I save this code
+
+00:45:35.760 --> 00:45:38.319
+and once again this new system
+
+00:45:38.319 --> 00:45:42.000
+By running you evaluation with Prt
+
+00:45:42.000 --> 00:45:44.880
+I will show you. Let's See This Improvement
+
+00:45:44.880 --> 00:45:47.280
+Does it come or not? Well, by the way, this thing
+
+00:45:47.280 --> 00:45:48.960
+I did not discuss it with you. when you
+
+00:45:48.960 --> 00:45:52.240
+Do you use the evaluate function or deep eval?
+
+00:45:52.240 --> 00:45:54.800
+So if you have 15 test cases
+
+00:45:54.800 --> 00:45:57.359
+They are used parallelly.
+
+00:45:57.359 --> 00:46:00.000
+They are run parallelly. So this
+
+00:46:00.000 --> 00:46:01.839
+It is happening parallelly. not sequentially
+
+00:46:01.839 --> 00:46:03.680
+Used to be. That Is Why Evaluation Is Very
+
+00:46:03.680 --> 00:46:06.000
+Fast. This is one thing you should know. So
+
+00:46:06.000 --> 00:46:08.880
+Or Guys This Is The Output. You Can See This
+
+00:46:08.880 --> 00:46:11.760
+Here is our output. So this system print
+
+00:46:11.760 --> 00:46:14.480
+Tweaking our Faithfulness Score and
+
+00:46:14.480 --> 00:46:17.599
+gone up. 96 and our answer relevance too
+
+00:46:17.599 --> 00:46:20.319
+It increased a lot. 092 pe aa gaya which is a
+
+00:46:20.319 --> 00:46:22.480
+Very good score. So that's what I'm saying
+
+00:46:22.480 --> 00:46:24.720
+If that generator does not give you good results
+
+00:46:24.720 --> 00:46:26.240
+giving on these to the matrix so your
+
+00:46:26.240 --> 00:46:28.800
+You don't have many options. You
+
+00:46:28.800 --> 00:46:32.480
+You can tweak your system properties
+
+00:46:32.480 --> 00:46:35.359
+to a large extent and you can change to a
+
+00:46:35.359 --> 00:46:38.000
+Better model. If you use a good model
+
+00:46:38.000 --> 00:46:40.079
+So both these quantities are automatically yours.
+
+00:46:40.079 --> 00:46:43.920
+She will improve. soy
+
+00:46:43.920 --> 00:46:47.760
+This is the prop that gave me this score and
+
+00:46:47.760 --> 00:46:50.720
+Still one test case is failing. For him
+
+00:46:50.720 --> 00:46:53.040
+We can also analyze and improve a little more.
+
+00:46:53.040 --> 00:46:56.079
+Can do. But again, it's too much of an if.
+
+00:46:56.079 --> 00:46:58.960
+You have too much data in one data set. Golden Data
+
+00:46:58.960 --> 00:47:01.200
+If you tweak it according to the set
+
+00:47:01.200 --> 00:47:04.000
+To protect your entire system
+
+00:47:04.000 --> 00:47:06.720
+Kind of an overfitting that could happen to your
+
+00:47:06.720 --> 00:47:09.200
+It is giving good results based on test data
+
+00:47:09.200 --> 00:47:11.920
+Results. But when new data comes to you
+
+00:47:11.920 --> 00:47:14.000
+The new retrieved context will be the retriever
+
+00:47:14.000 --> 00:47:16.240
+Your Faithfulness When You Connect to
+
+00:47:16.240 --> 00:47:18.319
+If the score drops suddenly, then we will
+
+00:47:18.319 --> 00:47:20.480
+We will test the pipeline now.
+
+00:47:20.480 --> 00:47:22.880
+What will happen if you build what was retrieved?
+
+00:47:22.880 --> 00:47:24.800
+The context is that from the golden data set
+
+00:47:24.800 --> 00:47:27.119
+It will not come through the retriever, so there
+
+00:47:27.119 --> 00:47:28.960
+But you will come to know that this system is
+
+00:47:28.960 --> 00:47:32.240
+We have written this only for our test data.
+
+00:47:32.240 --> 00:47:34.160
+Was it giving good results or overall
+
+00:47:34.160 --> 00:47:35.839
+It is also giving good results on our pipeline.
+
+00:47:35.839 --> 00:47:38.640
+If it is there then we will test it, tell us in advance
+
+00:47:38.640 --> 00:47:40.800
+I will give you a good score on that too
+
+00:47:40.800 --> 00:47:42.880
+Because this is kind of a general kind of
+
+00:47:42.880 --> 00:47:45.040
+We have created a system prt. Butt or
+
+00:47:45.040 --> 00:47:48.079
+This Is the Improvement in a Nutshell. A model
+
+00:47:48.079 --> 00:47:49.760
+You can improve it, system print improve
+
+00:47:49.760 --> 00:47:51.359
+You can do it. We have improved the system performance
+
+00:47:51.359 --> 00:47:56.000
+Did. So I'll come back and with that we
+
+00:47:56.000 --> 00:47:58.400
+Slide with "Can Go to the Plan of Action"
+
+00:47:58.400 --> 00:48:02.000
+And we can say that we
+
+00:48:02.000 --> 00:48:06.160
+Both these components have been done. to both of these
+
+00:48:06.160 --> 00:48:09.280
+We learned to evaluate. We Components
+
+00:48:09.280 --> 00:48:11.920
+Both the retriever and the generator are placed on the level
+
+00:48:11.920 --> 00:48:14.000
+Have evaluated it. So this part is
+
+00:48:14.000 --> 00:48:17.520
+Complete. The four metrics we learned are recall,
+
+00:48:17.520 --> 00:48:21.359
+Precision for Retriever, Faithfulness, Answer
+
+00:48:21.359 --> 00:48:24.960
+Relevancy for generator and we are done. Now
+
+00:48:24.960 --> 00:48:28.720
+We will move on to the next level which is
+
+00:48:28.720 --> 00:48:31.440
+Pipeline level. These are all reproducible
+
+00:48:31.440 --> 00:48:33.599
+Results. By the way. You can also use your machine
+
+00:48:33.599 --> 00:48:35.760
+If you score runs then there will be a little plus or minus
+
+00:48:35.760 --> 00:48:39.599
+will be. It will not happen that if I were here
+
+00:48:39.599 --> 00:48:42.720
+If it is showing 96 then it will show you 76. Yours
+
+00:48:42.720 --> 00:48:45.119
+Even on the machine, it will give you similar kinds of
+
+00:48:45.119 --> 00:48:46.640
+Results. Obviously a little bit of change
+
+00:48:46.640 --> 00:48:48.319
+It happens because LLMs are
+
+00:48:48.319 --> 00:48:50.559
+Probabilistic but very high difference
+
+00:48:50.559 --> 00:48:53.200
+Will not come. Full discussion, full narrative
+
+00:48:53.200 --> 00:48:55.280
+Clear is going on in your mind. What
+
+00:48:55.280 --> 00:48:57.760
+Did you start doing it? Rag application
+
+00:48:57.760 --> 00:49:00.880
+Had come to evaluate. Then we discussed this
+
+00:49:00.880 --> 00:49:03.760
+That a rag eval sweet will have to be made. They
+
+00:49:03.760 --> 00:49:06.160
+We are making Eval Sweet on three levels.
+
+00:49:06.160 --> 00:49:08.559
+We completed the first level in that. That
+
+00:49:08.559 --> 00:49:11.119
+Read four new metrics in the process. For them
+
+00:49:11.119 --> 00:49:13.040
+Implemented Deep Eval Pay. So is this
+
+00:49:13.040 --> 00:49:15.680
+Is the whole thing clear in your head? One
+
+00:49:15.680 --> 00:49:18.160
+Is the narrative going on? Sir, can we do the
+
+00:49:18.160 --> 00:49:20.079
+Entire Evaluation Using Open Source
+
+00:49:20.079 --> 00:49:22.160
+Models Including Generation of Golds. I
+
+00:49:22.160 --> 00:49:24.160
+Saw Rate Limiting Issues When Trying to
+
+00:49:24.160 --> 00:49:26.400
+Generate Golds?
+
+00:49:26.400 --> 00:49:28.960
+Yes, there are rate limiting issues for certain
+
+00:49:28.960 --> 00:49:30.880
+Models. You can tweak it in the settings
+
+00:49:30.880 --> 00:49:33.280
+Or you can choose slightly smaller models.
+
+00:49:33.280 --> 00:49:36.079
+You can use it. If you are here on GPT
+
+00:49:36.079 --> 00:49:40.240
+Will you use five here?
+
+00:49:40.240 --> 00:49:45.040
+Sorry, I was also facing that issue.
+
+00:49:45.040 --> 00:49:48.720
+A limits how much you can do at one time
+
+00:49:48.720 --> 00:49:52.079
+How many parallel LLM calls can you make?
+
+00:49:52.079 --> 00:49:54.319
+So there is no such restriction on GPT4 and Mini.
+
+00:49:54.319 --> 00:49:56.400
+Was. So I'm getting it done with GPT4 and Mini.
+
+00:49:56.400 --> 00:49:59.920
+But you can do it with GPT 4.1 or 5.6.
+
+00:49:59.920 --> 00:50:04.240
+You will have to check some settings in your open
+
+00:50:04.240 --> 00:50:06.800
+Go to the AI ​​dashboard. But if you
+
+00:50:06.800 --> 00:50:09.200
+If you want to do it completely with open source
+
+00:50:09.200 --> 00:50:13.200
+A Himanshu is there an option that you can use as DP
+
+00:50:13.200 --> 00:50:15.599
+Run open source models on well. you did
+
+00:50:15.599 --> 00:50:18.160
+Have you ever? If you are in the chat, please tell me once.
+
+00:50:18.160 --> 00:50:20.800
+So Himanshu is saying set a sync config
+
+00:50:20.800 --> 00:50:23.280
+There Is A Way But A Lot Of Glue Code. Ok.
+
+00:50:23.280 --> 00:50:24.960
+Yes, that's it. I mean, some way or the other
+
+00:50:24.960 --> 00:50:26.480
+will be. So this is the benefit. Look Open
+
+00:50:26.480 --> 00:50:28.480
+Source libraries have this advantage
+
+00:50:28.480 --> 00:50:30.319
+That you can tweak a lot at your level
+
+00:50:30.319 --> 00:50:34.079
+You can. But come on, I will show you some demo.
+
+00:50:34.079 --> 00:50:35.520
+In the next class. and any other questions
+
+00:50:35.520 --> 00:50:38.559
+Guys at this point?
+
+00:50:38.559 --> 00:50:40.800
+We Do Recall and Contextual Precision
+
+00:50:40.800 --> 00:50:42.640
+For Retriever and Answer Relevancy and
+
+00:50:42.640 --> 00:50:44.880
+Faithfulness for Generator. Is it true always
+
+00:50:44.880 --> 00:50:47.599
+For all rag apps and can change as per use
+
+00:50:47.599 --> 00:50:49.200
+Cases? It's true for no no rag.
+
+00:50:49.200 --> 00:50:52.160
+In fact, that's why if you go
+
+00:50:52.160 --> 00:50:55.119
+A Deep Eval documentation on and there
+
+00:50:55.119 --> 00:50:57.920
+If you select Rag then there you will
+
+00:50:57.920 --> 00:51:00.720
+Only five metrics will be visible. those five
+
+00:51:00.720 --> 00:51:03.520
+We also did four of them. So you have the answer
+
+00:51:03.520 --> 00:51:05.680
+Relevancy and faithfulness will be visible. These
+
+00:51:05.680 --> 00:51:07.760
+We did both. You need contextual
+
+00:51:07.760 --> 00:51:09.839
+Precision contextual recall will appear
+
+00:51:09.839 --> 00:51:11.599
+Which we did. One is left
+
+00:51:11.599 --> 00:51:14.480
+We will now discuss contextual relevance.
+
+00:51:14.480 --> 00:51:16.720
+In a while. So these five are your core
+
+00:51:16.720 --> 00:51:17.760
+are metrics. Apart from this there are more
+
+00:51:17.760 --> 00:51:20.240
+There are metrics such as correctness
+
+00:51:20.240 --> 00:51:23.280
+how you define or style you
+
+00:51:23.280 --> 00:51:25.599
+How do you define it? Completeness how you
+
+00:51:25.599 --> 00:51:27.200
+Do you define it? These are all the things too
+
+00:51:27.200 --> 00:51:28.480
+We will see in the next class. That custom
+
+00:51:28.480 --> 00:51:30.079
+Matrix is ​​what you create according to your needs.
+
+00:51:30.079 --> 00:51:32.640
+yes. There a concept is used
+
+00:51:32.640 --> 00:51:34.960
+By saying evil. Look here it is written
+
+00:51:34.960 --> 00:51:36.800
+G. Eval. We will use this. This Next
+
+00:51:36.800 --> 00:51:39.680
+It's about the session. So Mostly Joe Standard
+
+00:51:39.680 --> 00:51:41.440
+The matrix is ​​what we're discussing right now.
+
+00:51:41.440 --> 00:51:43.440
+Are doing. Will you make any rag application
+
+00:51:43.440 --> 00:51:46.559
+So these four will remain yours. A When We
+
+00:51:46.559 --> 00:51:48.800
+changed multiple properties should we save all
+
+00:51:48.800 --> 00:51:50.960
+Preps and their scores are their option.
+
+00:51:50.960 --> 00:51:55.760
+To a no it's this option yes right? what you
+
+00:51:55.760 --> 00:51:58.960
+Can you do it? Confident AI is what you see
+
+00:51:58.960 --> 00:52:00.319
+An option comes here. I have so far
+
+00:52:00.319 --> 00:52:02.480
+I haven't shown you. because he actually
+
+00:52:02.480 --> 00:52:06.319
+It doesn't matter to us. But if you are here
+
+00:52:06.319 --> 00:52:10.760
+Look at that
+
+00:52:10.800 --> 00:52:13.040
+Here you will see an option Run.
+
+00:52:13.040 --> 00:52:16.559
+Deep Eval View to Analyze and Save Testing
+
+00:52:16.559 --> 00:52:19.680
+Results to Confident AI if I want
+
+00:52:19.680 --> 00:52:22.160
+So what can I do now, run this command
+
+00:52:22.160 --> 00:52:24.800
+By doing this, I have just completed the run.
+
+00:52:24.800 --> 00:52:27.359
+This is called Confident AI, which is also part of Deep Evil.
+
+00:52:27.359 --> 00:52:30.079
+The parent company can store it there.
+
+00:52:30.079 --> 00:52:32.640
+Am. So all the prime changes I made
+
+00:52:32.640 --> 00:52:34.160
+I can save every run. so one
+
+00:52:34.160 --> 00:52:35.599
+How you can track your experiments
+
+00:52:35.599 --> 00:52:38.079
+You can. I can show you how. But
+
+00:52:38.079 --> 00:52:39.839
+Then I got a confident AI for him.
+
+00:52:39.839 --> 00:52:42.079
+You will have to create an account. Fetching their API
+
+00:52:42.079 --> 00:52:44.720
+Will have to. Come on, let me show you
+
+00:52:44.720 --> 00:52:47.680
+How are you done. Deep Eval View Bol
+
+00:52:47.680 --> 00:52:52.319
+We ran this command.
+
+00:52:52.319 --> 00:52:54.480
+Now he brought me here. it
+
+00:52:54.480 --> 00:52:56.800
+Confident is AI. This Is The Parent Company
+
+00:52:56.800 --> 00:53:00.480
+DP Vale is their library. And
+
+00:53:00.480 --> 00:53:02.559
+What did he say to me here? My
+
+00:53:02.559 --> 00:53:06.079
+I'm logged into my account and now
+
+00:53:06.079 --> 00:53:09.040
+He is asking me for my API. So
+
+00:53:09.040 --> 00:53:12.079
+Where is the API key located? Let's do it here
+
+00:53:12.079 --> 00:53:18.400
+Inside the project. Test Three Create
+
+00:53:18.400 --> 00:53:20.640
+Copy.
+
+00:53:20.640 --> 00:53:23.680
+This is my last try. If this time
+
+00:53:23.680 --> 00:53:25.839
+It's okay if he goes.
+
+00:53:25.839 --> 00:53:29.680
+Otherwise, we will look at it again carefully.
+
+00:53:29.680 --> 00:53:32.720
+The same project opened again. And this time
+
+00:53:32.720 --> 00:53:35.760
+We have created an API key for this project.
+
+00:53:35.760 --> 00:53:37.760
+Done.
+
+00:53:37.760 --> 00:53:42.000
+So look at this one we just ran.
+
+00:53:42.000 --> 00:53:44.240
+That was the entire evaluation log.
+
+00:53:44.240 --> 00:53:46.240
+Confident AI's dashboard is done
+
+00:53:46.240 --> 00:53:49.599
+In. So You Can See Test Pass 14 out of 15
+
+00:53:49.599 --> 00:53:52.640
+Here is what failed. By clicking on this you
+
+00:53:52.640 --> 00:53:55.680
+You can basically see it all. every
+
+00:53:55.680 --> 00:53:58.559
+Individual A
+
+00:53:58.559 --> 00:54:02.319
+You can evaluate the row. here
+
+00:54:02.319 --> 00:54:04.559
+You can also store your configs as well.
+
+00:54:04.559 --> 00:54:06.400
+You can do it. Which system app did you use?
+
+00:54:06.400 --> 00:54:08.240
+Did? What was your chunk size? all this
+
+00:54:08.240 --> 00:54:10.800
+Parameters you can store with this rune
+
+00:54:10.800 --> 00:54:12.640
+yes. So in a way you experiment tracking
+
+00:54:12.640 --> 00:54:14.000
+What are you doing. What you did in ML Flow
+
+00:54:14.000 --> 00:54:17.359
+Was. Same thing is happening here. So I guess
+
+00:54:17.359 --> 00:54:19.599
+You got the answer to your question.
+
+00:54:19.599 --> 00:54:21.760
+We gave a little extra time to this.
+
+00:54:21.760 --> 00:54:24.079
+But you can do it. This is a bit of LLM Obs.
+
+00:54:24.079 --> 00:54:26.640
+The part is over. Rather than absolutely hard core
+
+00:54:26.640 --> 00:54:28.720
+Evals are not part of what we are studying
+
+00:54:28.720 --> 00:54:31.040
+This is it. From what Himanshu is teaching
+
+00:54:31.040 --> 00:54:33.200
+Is connected. But I guess Himanshu is using
+
+00:54:33.200 --> 00:54:36.480
+ML flow for this. Ah But Confident AI
+
+00:54:36.480 --> 00:54:39.680
+I also have this option. What do we have to do now
+
+00:54:39.680 --> 00:54:43.680
+That our retriever has been created. Our
+
+00:54:43.680 --> 00:54:46.480
+The generator has also been made. And what is the good thing
+
+00:54:46.480 --> 00:54:49.520
+Both of these are working properly.
+
+00:54:49.520 --> 00:54:52.079
+what shall we do now? connect these two
+
+00:54:52.079 --> 00:54:55.280
+do. And as soon as we connect them
+
+00:54:55.280 --> 00:55:00.800
+So our rack pipeline will be complete.
+
+00:55:00.800 --> 00:55:03.200
+Ok? And then what will we do? as soon as
+
+00:55:03.200 --> 00:55:06.079
+Once this rack pipeline is built, we will
+
+00:55:06.079 --> 00:55:11.599
+The entire rag pipeline on the hole
+
+00:55:11.599 --> 00:55:14.240
+Will evaluate.
+
+00:55:14.240 --> 00:55:16.559
+Basically we evaluate it at the pipeline level.
+
+00:55:16.559 --> 00:55:19.119
+do. Ok? So now step by step
+
+00:55:19.119 --> 00:55:22.480
+What is our job? Step One Is
+
+00:55:22.480 --> 00:55:27.800
+First to build this pipeline.
+
+00:55:27.920 --> 00:55:30.319
+First we will create this pipeline. Then step
+
+00:55:30.319 --> 00:55:32.720
+What will we do in two? We will evaluate
+
+00:55:32.720 --> 00:55:34.240
+It.
+
+00:55:34.240 --> 00:55:36.640
+Ok? This is our step by step now.
+
+00:55:36.640 --> 00:55:38.720
+There is a process. So build the pipeline
+
+00:55:38.720 --> 00:55:40.559
+It is very simple. You need both of these components
+
+00:55:40.559 --> 00:55:42.079
+To add. These are the two files
+
+00:55:42.079 --> 00:55:44.000
+Connecting them into a single component
+
+00:55:44.000 --> 00:55:46.160
+Have to convert. It's very simple. You
+
+00:55:46.160 --> 00:55:48.799
+It has already been done. So here if you
+
+00:55:48.799 --> 00:55:53.280
+If you go, you will find the rack inside SRC again.
+
+00:55:53.280 --> 00:55:56.079
+You will get pipeline.py. where a very
+
+00:55:56.079 --> 00:55:58.880
+Simple code is written. what is written? We are the most
+
+00:55:58.880 --> 00:56:01.839
+First we are bringing the retriever from here. We
+
+00:56:01.839 --> 00:56:04.480
+Using a reranking retriever. And what about us
+
+00:56:04.480 --> 00:56:07.520
+Bringing the generator from here. And here
+
+00:56:07.520 --> 00:56:09.760
+We are creating a class called Rack
+
+00:56:09.760 --> 00:56:13.280
+line pipe. And inside the rack pipeline we
+
+00:56:13.280 --> 00:56:15.359
+What are you doing simply? Step by step
+
+00:56:15.359 --> 00:56:19.680
+First of all, with the help of a retriever
+
+00:56:19.680 --> 00:56:23.280
+We are fetching the context and using that
+
+00:56:23.280 --> 00:56:26.640
+Convert the context to a string
+
+00:56:26.640 --> 00:56:29.839
+are doing and then that context and that
+
+00:56:29.839 --> 00:56:32.079
+Sending queries to the generator
+
+00:56:32.079 --> 00:56:35.040
+From which we are getting answers and that answer we
+
+00:56:35.040 --> 00:56:36.960
+returning and here we have
+
+00:56:36.960 --> 00:56:40.160
+Basically the same code has been tested. I
+
+00:56:40.160 --> 00:56:42.720
+Guess you understand. It's simple.
+
+00:56:42.720 --> 00:56:46.079
+Brought the generator. Brought the retriever.
+
+00:56:46.079 --> 00:56:48.480
+Took the question. Sent to the retriever.
+
+00:56:48.480 --> 00:56:50.559
+Retriever provided context.
+
+00:56:50.559 --> 00:56:52.400
+Context picked up. Raised the question.
+
+00:56:52.400 --> 00:56:54.960
+Sent to the generator. The generator answered.
+
+00:56:54.960 --> 00:56:57.599
+The answer was displayed. This is the code.
+
+00:56:57.599 --> 00:56:59.440
+Basically glue is code. to connect the two
+
+00:56:59.440 --> 00:57:02.559
+The code is. So we'll copy this.
+
+00:57:02.559 --> 00:57:06.079
+will go back to our code base.
+
+00:57:06.079 --> 00:57:10.559
+and inside SRC
+
+00:57:10.559 --> 00:57:15.280
+We will create a new file rack
+
+00:57:15.280 --> 00:57:18.799
+Call pipeline.py and write this code there
+
+00:57:18.799 --> 00:57:23.040
+will paste it and save it
+
+00:57:23.040 --> 00:57:25.440
+And we will try it once. Ok?
+
+00:57:25.440 --> 00:57:29.200
+So assume this question was asked. what is
+
+00:57:29.200 --> 00:57:31.440
+Drift and Why Does It Matter After
+
+00:57:31.440 --> 00:57:34.319
+Deployment? We asked this question. So
+
+00:57:34.319 --> 00:57:36.799
+Now this question is actually our real
+
+00:57:36.799 --> 00:57:38.960
+Will go to the retriever. from there
+
+00:57:38.960 --> 00:57:41.839
+context fetch and then query and
+
+00:57:41.839 --> 00:57:43.839
+We pass the context to a real generator
+
+00:57:43.839 --> 00:57:46.960
+We will send it and the generator will generate the answer for us.
+
+00:57:46.960 --> 00:57:49.119
+Will give. So this is like a real thing. This only
+
+00:57:49.119 --> 00:57:51.280
+This is our application that we just created.
+
+00:57:51.280 --> 00:57:53.119
+Did. So try it once and see
+
+00:57:53.119 --> 00:57:55.760
+Are. So what we need to do is we simply
+
+00:57:55.760 --> 00:58:00.079
+We will write Python three. And we do this again
+
+00:58:00.079 --> 00:58:01.760
+It will run as a module. Because we
+
+00:58:01.760 --> 00:58:03.839
+Have taken imports. And We Will Run
+
+00:58:03.839 --> 00:58:07.040
+src dot rack
+
+00:58:07.040 --> 00:58:09.440
+line pipe.
+
+00:58:09.440 --> 00:58:12.720
+And we'll get our answer to this.
+
+00:58:12.720 --> 00:58:16.480
+Question. Here it is. This is the answer.
+
+00:58:16.480 --> 00:58:20.720
+Here is the answer. This question was as it is. it
+
+00:58:20.720 --> 00:58:23.200
+Our answer is and these chunks were retrieved
+
+00:58:23.200 --> 00:58:25.920
+Are. These are five chunks retrieved. So
+
+00:58:25.920 --> 00:58:28.400
+You can actually read the question was what is
+
+00:58:28.400 --> 00:58:30.559
+Drift and Why Does It Matter After
+
+00:58:30.559 --> 00:58:34.000
+Deployment? The answer is drift refers to the
+
+00:58:34.000 --> 00:58:36.799
+Gradual change in a system's performance
+
+00:58:36.799 --> 00:58:39.359
+and the relevance of its evaluation setup
+
+00:58:39.359 --> 00:58:41.599
+Over time particularly after deployment.
+
+00:58:41.599 --> 00:58:45.359
+It matters because as a business operates which
+
+00:58:45.359 --> 00:58:47.040
+It is also not visible properly. But you can
+
+00:58:47.040 --> 00:58:49.280
+Read it. And that's here in this context.
+
+00:58:49.280 --> 00:58:52.319
+It has been produced. Ok? it basically
+
+00:58:52.319 --> 00:58:54.799
+Means that our rack pipeline is working
+
+00:58:54.799 --> 00:58:57.200
+Fine. No errors are being thrown. So if I
+
+00:58:57.200 --> 00:59:01.359
+Go back to our plan so we can say that we
+
+00:59:01.359 --> 00:59:04.799
+Have Successfully Built Our Retriever Rack
+
+00:59:04.799 --> 00:59:07.280
+line pipe. The pipeline is working fine. Now
+
+00:59:07.280 --> 00:59:10.079
+What do we have to do? Let us evaluate it
+
+00:59:10.079 --> 00:59:12.640
+Have to do it. This pipeline is called pipeline level.
+
+00:59:12.640 --> 00:59:15.520
+Have to evaluate. Ok? So is this?
+
+00:59:15.520 --> 00:59:18.240
+clear? How we built this pipeline
+
+00:59:18.240 --> 00:59:21.440
+Is it clear? Clarify right at the start
+
+00:59:21.440 --> 00:59:24.240
+I would like to do it. At the application level, we
+
+00:59:24.240 --> 00:59:26.799
+Not evaluating. We are at the pipeline level
+
+00:59:26.799 --> 00:59:28.720
+Pay is being evaluated. which basically
+
+00:59:28.720 --> 00:59:31.520
+Means that we need to evaluate a rack pipeline
+
+00:59:31.520 --> 00:59:33.760
+Have to do it. And once you go on the internet
+
+00:59:33.760 --> 00:59:36.079
+You will search how do you evaluate a rack
+
+00:59:36.079 --> 00:59:38.720
+Pipeline. You will only see one keyword.
+
+00:59:38.720 --> 00:59:43.119
+Which we call rag tried.
+
+00:59:43.119 --> 00:59:45.680
+This is what evaluation of rack pipeline is.
+
+00:59:45.680 --> 00:59:47.359
+What happens? Let me quickly tell you again.
+
+00:59:47.359 --> 00:59:50.240
+I have told this in the past also. There are three things.
+
+00:59:50.240 --> 00:59:52.720
+First of all, you have a question that
+
+00:59:52.720 --> 00:59:57.280
+the user asked. You sent him to the retriever
+
+00:59:57.280 --> 00:59:59.920
+Pass and retriever generated
+
+00:59:59.920 --> 01:00:01.520
+Context.
+
+01:00:01.520 --> 01:00:04.720
+And then that question and context
+
+01:00:04.720 --> 01:00:09.680
+Answer generated from Help.
+
+01:00:09.680 --> 01:00:12.559
+Now, based on the combination of these three, there are three
+
+01:00:12.559 --> 01:00:14.960
+The Matrix Exists. Now you me
+
+01:00:14.960 --> 01:00:18.960
+Will you tell me the difference between question and context?
+
+01:00:18.960 --> 01:00:22.079
+Which metric exists on relation?
+
+01:00:22.079 --> 01:00:25.359
+Is? Let me tell you this at last. You tell me this
+
+01:00:25.359 --> 01:00:27.440
+that answer
+
+01:00:27.440 --> 01:00:31.040
+and context
+
+01:00:31.040 --> 01:00:32.960
+Ma'am tells me the matrix, I discussed it today.
+
+01:00:32.960 --> 01:00:35.680
+Have done.
+
+01:00:35.680 --> 01:00:38.480
+Answer and Question Context. What is our
+
+01:00:38.480 --> 01:00:40.880
+The answer that has come out is from the context
+
+01:00:40.880 --> 01:00:43.599
+Is? Yes or no? Which metric does this indicate?
+
+01:00:43.599 --> 01:00:45.200
+Is?
+
+01:00:45.200 --> 01:00:49.040
+No no. Think carefully. What is the answer to
+
+01:00:49.040 --> 01:00:51.520
+Is it made of context or not? it
+
+01:00:51.520 --> 01:00:53.680
+It is revealed through faithfulness. Right? Today itself
+
+01:00:53.680 --> 01:00:56.000
+We had read it.
+
+01:00:56.000 --> 01:00:58.720
+Faithfulness.
+
+01:00:58.720 --> 01:01:02.400
+The next answer we have come up with is that
+
+01:01:02.400 --> 01:01:06.559
+This is related to the question, it is relevant
+
+01:01:06.559 --> 01:01:09.040
+Where do you find out from
+
+01:01:09.040 --> 01:01:15.000
+Answer relevance just discussed
+
+01:01:15.680 --> 01:01:19.359
+And the third context that has been generated is
+
+01:01:19.359 --> 01:01:23.440
+Is it related or relevant to the question?
+
+01:01:23.440 --> 01:01:25.200
+Here comes your third matrix which is called
+
+01:01:25.200 --> 01:01:30.760
+We speak of contextual relevance.
+
+01:01:32.079 --> 01:01:34.960
+By combining these three matrices, we get
+
+01:01:34.960 --> 01:01:38.319
+Racks call the triad. If these three
+
+01:01:38.319 --> 01:01:40.559
+In the Matrix we're doing well, it
+
+01:01:40.559 --> 01:01:43.760
+Means our rack pipeline is working fine.
+
+01:01:43.760 --> 01:01:46.720
+This is the basic funda. Ok? Now here
+
+01:01:46.720 --> 01:01:48.799
+I am asking you a quick question. Correct
+
+01:01:48.799 --> 01:01:51.200
+Is? If you have followed everything so far
+
+01:01:51.200 --> 01:01:55.359
+Then you will tell me. We have individual components
+
+01:01:55.359 --> 01:01:57.680
+on the level
+
+01:01:57.680 --> 01:02:00.319
+Faithfulness was also calculated when we
+
+01:02:00.319 --> 01:02:02.559
+Were evaluating the generator and the answer
+
+01:02:02.559 --> 01:02:04.799
+Relevancy was calculated when we installed the generator
+
+01:02:04.799 --> 01:02:08.319
+were evaluating. so can you tell me
+
+01:02:08.319 --> 01:02:10.880
+How is this one different at the pipeline level?
+
+01:02:10.880 --> 01:02:13.440
+Faithfulness and this answer relevance
+
+01:02:13.440 --> 01:02:16.559
+From What We Just Discussed on Component
+
+01:02:16.559 --> 01:02:18.960
+What is the difference in the level of these two things?
+
+01:02:18.960 --> 01:02:21.280
+Faithfulness did not become exactly the same
+
+01:02:21.280 --> 01:02:22.799
+The answer was released a while ago
+
+01:02:22.799 --> 01:02:24.559
+Relevancy was removed a while ago.
+
+01:02:24.559 --> 01:02:26.079
+Why are you taking it out again, what's different?
+
+01:02:26.079 --> 01:02:28.319
+is at this time
+
+01:02:28.319 --> 01:02:31.200
+Prem said it right this time.
+
+01:02:31.200 --> 01:02:34.640
+The context is different last time we
+
+01:02:34.640 --> 01:02:36.400
+If we were discussing at the component level
+
+01:02:36.400 --> 01:02:38.160
+Where is the generator getting the context from?
+
+01:02:38.160 --> 01:02:41.680
+Was? From our golden data set. But now since
+
+01:02:41.680 --> 01:02:43.680
+If the pipeline is built, then where is that context?
+
+01:02:43.680 --> 01:02:45.760
+Coming from? That context is coming
+
+01:02:45.760 --> 01:02:48.319
+From your retriever. And that is why
+
+01:02:48.319 --> 01:02:50.000
+Things will be different. When you are here
+
+01:02:50.000 --> 01:02:52.960
+You will find out Faithfulness and Answer Relevancy
+
+01:02:52.960 --> 01:02:54.559
+You will get it, this will give you different
+
+01:02:54.559 --> 01:02:57.760
+Scores. Right? I hope you understand this
+
+01:02:57.760 --> 01:03:00.240
+I am coming. This Is a Man Change Pipeline
+
+01:03:00.240 --> 01:03:03.520
+Level and component level. Ok? But
+
+01:03:03.520 --> 01:03:05.920
+The method of calculating again is exactly the same.
+
+01:03:05.920 --> 01:03:08.960
+Is. How will faithfulness be calculated?
+
+01:03:08.960 --> 01:03:10.960
+Everything is exactly the same. The Only Difference
+
+01:03:10.960 --> 01:03:13.599
+Will be that this time you are in the ideal context
+
+01:03:13.599 --> 01:03:15.680
+Use a context with a retriever instead of
+
+01:03:15.680 --> 01:03:18.240
+Will you do it? That's the only difference. and answer
+
+01:03:18.240 --> 01:03:20.559
+The relevance is the same. which generates answer
+
+01:03:20.559 --> 01:03:22.799
+It happened and we will answer the question as LL.M.
+
+01:03:22.799 --> 01:03:24.960
+Sending it to the judge. who is a matric
+
+01:03:24.960 --> 01:03:27.359
+What we haven't discussed yet is
+
+01:03:27.359 --> 01:03:30.240
+Contextual relevance.
+
+01:03:30.240 --> 01:03:32.000
+Let us discuss this once that
+
+01:03:32.000 --> 01:03:34.880
+How is it calculated? Then we have to rack
+
+01:03:34.880 --> 01:03:36.960
+All three metrics of the triad will come. Correct
+
+01:03:36.960 --> 01:03:38.400
+Is? [sound of clearing throat] So
+
+01:03:38.400 --> 01:03:40.240
+What is contextual relevance?
+
+01:03:40.240 --> 01:03:44.160
+In simple words, we see that the
+
+01:03:44.160 --> 01:03:47.440
+Context my retriever pulled by
+
+01:03:47.440 --> 01:03:51.520
+I have been given how relevant it is to
+
+01:03:51.520 --> 01:03:54.400
+Answer the question. How is it calculated
+
+01:03:54.400 --> 01:03:58.079
+Is? Let me tell you. So basically, man
+
+01:03:58.079 --> 01:04:00.000
+Take it with you
+
+01:04:00.000 --> 01:04:04.960
+There is a retriever. What have you done?
+
+01:04:04.960 --> 01:04:09.119
+Gave the retriever a question
+
+01:04:09.119 --> 01:04:10.880
+And
+
+01:04:10.880 --> 01:04:13.119
+That's it. You will just ask the question. Retriever
+
+01:04:13.119 --> 01:04:14.480
+Doesn't need anything else. And
+
+01:04:14.480 --> 01:04:16.960
+What did the retriever flip produce?
+
+01:04:16.960 --> 01:04:18.640
+Context.
+
+01:04:18.640 --> 01:04:22.559
+Suppose k = 5, then five contexts
+
+01:04:22.559 --> 01:04:26.319
+I brought it after [ __ ] it. what shall we do now? Again
+
+01:04:26.319 --> 01:04:29.520
+Beans will work. Take an LLM as a Judge
+
+01:04:29.520 --> 01:04:31.760
+will come
+
+01:04:31.760 --> 01:04:34.160
+and him
+
+01:04:34.160 --> 01:04:37.359
+The first of the five will give context and
+
+01:04:37.359 --> 01:04:40.000
+We will say that this first context
+
+01:04:40.000 --> 01:04:45.119
+Break down the claims. So Claim One,
+
+01:04:45.119 --> 01:04:51.039
+By doing claim two, claim three like this. Then
+
+01:04:51.039 --> 01:04:53.520
+The second context is also included in the claims.
+
+01:04:53.520 --> 01:04:55.039
+Will break down. The third one too
+
+01:04:55.039 --> 01:04:57.200
+Will break down the claims. accept it
+
+01:04:57.200 --> 01:05:00.559
+In total, we have 15 claims.
+
+01:05:00.559 --> 01:05:03.520
+In our retrieved context. Now we
+
+01:05:03.520 --> 01:05:06.799
+What to do? Each claim is processed individually
+
+01:05:06.799 --> 01:05:08.400
+will pick up
+
+01:05:08.400 --> 01:05:12.799
+And will raise questions and this LLM as a
+
+01:05:12.799 --> 01:05:16.000
+Ask the judge if this claim is
+
+01:05:16.000 --> 01:05:20.160
+Is it related or relevant to the question? Yes
+
+01:05:20.160 --> 01:05:23.920
+And no. So for these 15 you will get a yes no
+
+01:05:23.920 --> 01:05:25.920
+Answer. The first one, yes, related to the
+
+01:05:25.920 --> 01:05:27.440
+There is a question. The second one is related to
+
+01:05:27.440 --> 01:05:29.520
+There is a question. There is no third one. Fourth
+
+01:05:29.520 --> 01:05:32.079
+Going to do. So I found out out of these 15
+
+01:05:32.079 --> 01:05:35.440
+Clams that the retriever fetched
+
+01:05:35.440 --> 01:05:38.160
+Out of these, 10 claims are actually relevant.
+
+01:05:38.160 --> 01:05:41.599
+To answer the question. So your for that
+
+01:05:41.599 --> 01:05:43.280
+particular question contextual
+
+01:05:43.280 --> 01:05:47.520
+Relevancy will be 10/15
+
+01:05:47.520 --> 01:05:49.920
+And this is what you do for multiple questions.
+
+01:05:49.920 --> 01:05:52.160
+Will you do it? So our golden data set has 15
+
+01:05:52.160 --> 01:05:54.480
+There are questions. We will answer 15 questions.
+
+01:05:54.480 --> 01:05:57.280
+Will pick it up and send it to the retriever. So
+
+01:05:57.280 --> 01:06:01.680
+This is also a reference
+
+01:06:01.680 --> 01:06:04.240
+Free Evaluation. Because again we are golden
+
+01:06:04.240 --> 01:06:06.319
+We only need a data set because
+
+01:06:06.319 --> 01:06:08.400
+I need some questions. And we don't have anything
+
+01:06:08.400 --> 01:06:10.720
+Things are not needed. any reference
+
+01:06:10.720 --> 01:06:14.079
+There is no need. So that is how you calculate
+
+01:06:14.079 --> 01:06:17.039
+Contextual relevance. is this thing
+
+01:06:17.039 --> 01:06:18.559
+clear?
+
+01:06:18.559 --> 01:06:20.319
+Is this thing clear? Contextual
+
+01:06:20.319 --> 01:06:22.079
+How is relevance determined? Very
+
+01:06:22.079 --> 01:06:24.720
+It's simple. Pick up the question, near the retriever
+
+01:06:24.720 --> 01:06:26.960
+Send. The retriever will generate the context.
+
+01:06:26.960 --> 01:06:28.640
+Breaking Down the Context into Claims
+
+01:06:28.640 --> 01:06:31.280
+do it. Raise every claim, raise every question,
+
+01:06:31.280 --> 01:06:33.920
+Send it to LLM and ask this question
+
+01:06:33.920 --> 01:06:36.720
+Whether this claim is related to this or not. do this
+
+01:06:36.720 --> 01:06:39.520
+for all the claims and then you calculate a ratio
+
+01:06:39.520 --> 01:06:41.280
+You can calculate that for that
+
+01:06:41.280 --> 01:06:43.119
+particular question contextual
+
+01:06:43.119 --> 01:06:45.760
+What is the relevance? Do this for 10-15
+
+01:06:45.760 --> 01:06:48.480
+Questions Average It Out That Will Be Your
+
+01:06:48.480 --> 01:06:50.799
+Contextual of the Entire Rack Pipeline
+
+01:06:50.799 --> 01:06:53.440
+Relevancy. It's all LLM as a judge because
+
+01:06:53.440 --> 01:06:55.920
+These are like reference free evas. So here
+
+01:06:55.920 --> 01:06:58.000
+You can also do some kind of evaluation like this.
+
+01:06:58.000 --> 01:06:59.839
+Can't do it. You will have to enter LLM only
+
+01:06:59.839 --> 01:07:01.440
+Or you can bring a human into judgment.
+
+01:07:01.440 --> 01:07:03.039
+Can you bring in the picture which will be
+
+01:07:03.039 --> 01:07:05.440
+Costly. So LLM is the solution. So
+
+01:07:05.440 --> 01:07:08.400
+Now that we are clear that these three
+
+01:07:08.400 --> 01:07:11.680
+How are matrices calculated? So now
+
+01:07:11.680 --> 01:07:15.119
+What will we do? Implement these three
+
+01:07:15.119 --> 01:07:17.839
+Will do using Deep Evil. So what do we do now
+
+01:07:17.839 --> 01:07:22.799
+Are you? Create another eval file. again
+
+01:07:22.799 --> 01:07:26.880
+The file is at our gate. So if you Ewells
+
+01:07:26.880 --> 01:07:29.039
+If you go there, you will find the Eval Rack here.
+
+01:07:29.039 --> 01:07:32.880
+You will get a file called pipeline. again
+
+01:07:32.880 --> 01:07:36.720
+Very simple code, pay attention to all this code
+
+01:07:36.720 --> 01:07:39.119
+To import. From here we
+
+01:07:39.119 --> 01:07:41.039
+Imported our rack pipeline which
+
+01:07:41.039 --> 01:07:43.920
+We just created it. We have a data
+
+01:07:43.920 --> 01:07:46.880
+I need a set. That data set is Faithfulness.
+
+01:07:46.880 --> 01:07:50.160
+Data set using the same dot json model
+
+01:07:50.160 --> 01:07:52.799
+Have been. is from the threshold. again we
+
+01:07:52.799 --> 01:07:55.839
+What are you doing? Our Golden Data Set
+
+01:07:55.839 --> 01:07:59.920
+are loading the . And for every row we are
+
+01:07:59.920 --> 01:08:03.039
+Creating an LLM Test Case Object.
+
+01:08:03.039 --> 01:08:06.000
+Just pay attention here what is the input? Who
+
+01:08:06.000 --> 01:08:09.520
+Our golden data set has a question.
+
+01:08:09.520 --> 01:08:12.640
+What is the actual output that our generator gives?
+
+01:08:12.640 --> 01:08:15.200
+Produced by. and retrieved
+
+01:08:15.200 --> 01:08:17.520
+What is the context to watch this time? Who
+
+01:08:17.520 --> 01:08:22.080
+Coming from our rack pipeline. Ok?
+
+01:08:22.080 --> 01:08:24.080
+What was the last time? If you have a generator
+
+01:08:24.080 --> 01:08:26.480
+So go to retrieved context here
+
+01:08:26.480 --> 01:08:30.799
+What was inside your golden data set?
+
+01:08:30.799 --> 01:08:32.880
+Was. Butt Rack Look Into Pipeline Guys
+
+01:08:32.880 --> 01:08:35.839
+Where is the context coming from? your racks
+
+01:08:35.839 --> 01:08:38.000
+Send the retriever from inside the pipeline
+
+01:08:38.000 --> 01:08:40.319
+Used to be. So it is simple. The question is coming
+
+01:08:40.319 --> 01:08:44.560
+From the golden data set. Output Coming Rack
+
+01:08:44.560 --> 01:08:47.520
+More context is also coming from the pipeline
+
+01:08:47.520 --> 01:08:50.560
+From the rack pipeline. Ok? And here we have
+
+01:08:50.560 --> 01:08:52.640
+All three metrics were defined. because
+
+01:08:52.640 --> 01:08:54.719
+All three are built-in metrics. So we
+
+01:08:54.719 --> 01:08:56.640
+You can define them. And then we
+
+01:08:56.640 --> 01:08:59.040
+The evaluate function is called. Same same
+
+01:08:59.040 --> 01:09:01.040
+We are going to repeat the format. nothing
+
+01:09:01.040 --> 01:09:05.759
+Special. We will simply copy this code.
+
+01:09:05.759 --> 01:09:11.839
+and in our project we'll go and
+
+01:09:11.839 --> 01:09:13.920
+Inside the folder containing eels, we will create a
+
+01:09:13.920 --> 01:09:18.799
+New file by the name of eval rack
+
+01:09:18.799 --> 01:09:22.799
+pipeline dot py
+
+01:09:22.799 --> 01:09:26.560
+And we will paste it here. Save it.
+
+01:09:26.560 --> 01:09:29.520
+Also saved the rack pipeline. and or
+
+01:09:29.520 --> 01:09:35.120
+We are ready. We are ready to run our evening.
+
+01:09:35.120 --> 01:09:41.440
+Ok? nothing to be done. Again we beans
+
+01:09:41.440 --> 01:09:44.080
+will run the command.
+
+01:09:44.080 --> 01:09:48.600
+This time Ewell
+
+01:09:49.279 --> 01:09:54.480
+Under the rack there will be under the pipeline and we
+
+01:09:54.480 --> 01:09:58.040
+will hit enter
+
+01:09:59.520 --> 01:10:02.719
+And let's see what our scores are.
+
+01:10:02.719 --> 01:10:06.640
+Or This Is The Output Guys
+
+01:10:06.640 --> 01:10:08.480
+Look at this
+
+01:10:08.480 --> 01:10:12.719
+This is the summary of our rack tried
+
+01:10:12.719 --> 01:10:15.960
+Faith Faithfulness
+
+01:10:16.000 --> 01:10:20.159
+Let's write it down somewhere. Faithfulness
+
+01:10:20.159 --> 01:10:23.520
+Is Coming Out To B9293
+
+01:10:23.520 --> 01:10:25.120
+Actually.
+
+01:10:25.120 --> 01:10:28.239
+So this is a very good sign. Answer
+
+01:10:28.239 --> 01:10:32.880
+Relevancy is also good.
+
+01:10:32.880 --> 01:10:37.679
+87 It was, right? 86 86 But one thing was not good.
+
+01:10:37.679 --> 01:10:40.159
+Rahi Hai and That Is
+
+01:10:40.159 --> 01:10:42.640
+Contextual
+
+01:10:42.640 --> 01:10:45.360
+Relevancy
+
+01:10:45.360 --> 01:10:50.080
+It is coming out to be just 43 42 one thing
+
+01:10:50.080 --> 01:10:52.719
+Which has been clearly proven first of all that
+
+01:10:52.719 --> 01:10:55.280
+The system part that we wrote for the generator
+
+01:10:55.280 --> 01:10:58.400
+Due to which the answer relevance score increases
+
+01:10:58.400 --> 01:11:01.040
+We have written correctly that it had gone because when
+
+01:11:01.040 --> 01:11:02.880
+We have also changed the context now.
+
+01:11:02.880 --> 01:11:05.040
+Where is the context retriever coming from?
+
+01:11:05.040 --> 01:11:07.840
+Even then the answer relevance score is very low
+
+01:11:07.840 --> 01:11:11.360
+If it hasn't gone then it's okay, it's okay, the only
+
+01:11:11.360 --> 01:11:14.480
+The Problem in This Entire Evaluation Piece Is
+
+01:11:14.480 --> 01:11:17.480
+This
+
+01:11:17.679 --> 01:11:21.280
+Now this is a bit of a curious case.
+
+01:11:21.280 --> 01:11:24.000
+This is a curious case because ours is
+
+01:11:24.000 --> 01:11:25.840
+First of all, if contextual
+
+01:11:25.840 --> 01:11:30.640
+If the relevance is low, can you tell me why?
+
+01:11:30.640 --> 01:11:33.600
+Who is responsible after thinking about it?
+
+01:11:33.600 --> 01:11:36.080
+Tell Rack Pipeline in Contextual
+
+01:11:36.080 --> 01:11:38.159
+If the relevance is coming down then its core
+
+01:11:38.159 --> 01:11:41.120
+Who will take responsibility? Who Will Be the Culpet?
+
+01:11:41.120 --> 01:11:44.640
+Retriever Right Retriever So Responsibility
+
+01:11:44.640 --> 01:11:47.280
+Isn't it?. He is bringing the same context.
+
+01:11:47.280 --> 01:11:49.199
+But the curious case is that when we
+
+01:11:49.199 --> 01:11:50.960
+Evaluating the Retriever
+
+01:11:50.960 --> 01:11:53.520
+Independently. I will look at you once again
+
+01:11:53.520 --> 01:11:56.000
+I will show you by doing it. In the last class, we
+
+01:11:56.000 --> 01:11:57.520
+I had done it. I'm running again.
+
+01:11:57.520 --> 01:12:00.800
+Eval Retriever which we last
+
+01:12:00.800 --> 01:12:04.320
+Made it in class. Now watch this evolve
+
+01:12:04.320 --> 01:12:06.960
+Things will be scored on recall and precision.
+
+01:12:06.960 --> 01:12:09.040
+Once you take the recall and precision scores,
+
+01:12:09.040 --> 01:12:11.280
+We are at this very point. Does anyone remember how much
+
+01:12:11.280 --> 01:12:14.000
+Did you come in the last class? Recall and Precision
+
+01:12:14.000 --> 01:12:17.280
+If you remember because coming around the same
+
+01:12:17.280 --> 01:12:20.280
+Needed
+
+01:12:22.239 --> 01:12:24.880
+I remember the recall was 90 plus. yo
+
+01:12:24.880 --> 01:12:28.080
+Nice. Look at this.
+
+01:12:28.080 --> 01:12:31.840
+So if I go back, the recall is coming.
+
+01:12:31.840 --> 01:12:34.840
+99%
+
+01:12:35.199 --> 01:12:39.480
+And the preseason is coming
+
+01:12:39.600 --> 01:12:41.760
+89%.
+
+01:12:41.760 --> 01:12:44.960
+Now what is this mess? On the one hand, when I
+
+01:12:44.960 --> 01:12:47.679
+Evaluating the Retriever
+
+01:12:47.679 --> 01:12:50.719
+Independently, his own
+
+01:12:50.719 --> 01:12:54.239
+Matrix is ​​very good.
+
+01:12:54.239 --> 01:12:56.000
+But when we put it in a pipeline
+
+01:12:56.000 --> 01:12:58.400
+Finding contextual relevance.
+
+01:12:58.400 --> 01:13:02.000
+It's Just 42%
+
+01:13:02.000 --> 01:13:05.120
+So can someone explain why a retriever is good?
+
+01:13:05.120 --> 01:13:08.560
+How can it be good and bad at the same time?
+
+01:13:08.560 --> 01:13:11.840
+Can someone explain this? Retriever's Agar
+
+01:13:11.840 --> 01:13:16.159
+If the recall is good, it means that
+
+01:13:16.159 --> 01:13:20.400
+out of context as correct as that
+
+01:13:20.400 --> 01:13:23.199
+99% of what should have been brought
+
+01:13:23.199 --> 01:13:27.440
+The context is being fetched correctly. as many seconds
+
+01:13:27.440 --> 01:13:30.320
+He is bringing the context from that
+
+01:13:30.320 --> 01:13:34.080
+89% or 90% context
+
+01:13:34.080 --> 01:13:37.600
+It is valid. Correct. But Contextual
+
+01:13:37.600 --> 01:13:40.080
+The relevance is low.
+
+01:13:40.080 --> 01:13:44.320
+Now can anyone explain this duality?
+
+01:13:44.320 --> 01:13:47.199
+Where did the off retriever come from? Some metrics
+
+01:13:47.199 --> 01:13:50.400
+They are good. Then how is a matriculation bad?
+
+01:13:50.400 --> 01:13:53.120
+Contextual relevance is impaired while
+
+01:13:53.120 --> 01:13:55.520
+Having good recall and precision. can someone
+
+01:13:55.520 --> 01:13:57.440
+Explain why this is happening? I will
+
+01:13:57.440 --> 01:14:00.159
+Wet. I actually want you to answer.
+
+01:14:00.159 --> 01:14:03.360
+Because now you are seeing everything. Any
+
+01:14:03.360 --> 01:14:06.000
+If you answer, I will be very happy.
+
+01:14:06.000 --> 01:14:08.640
+It's not overfitting actually. A I will
+
+01:14:08.640 --> 01:14:10.800
+Tell you the exact reason. I will tell you the
+
+01:14:10.800 --> 01:14:12.880
+Exact Reagent. It's very interesting.
+
+01:14:12.880 --> 01:14:16.480
+It's very simple. Again we have definitions
+
+01:14:16.480 --> 01:14:19.040
+I will have to go. Ok? Go to the definitions
+
+01:14:19.040 --> 01:14:25.040
+Are. The recall is good. This means that
+
+01:14:25.040 --> 01:14:30.239
+If 100 correct contexts were needed, one answer
+
+01:14:30.239 --> 01:14:33.199
+To answer a question, we
+
+01:14:33.199 --> 01:14:37.360
+We are able to bring 99 of them.
+
+01:14:37.360 --> 01:14:42.080
+That is recall. Precision basically means that
+
+01:14:42.080 --> 01:14:44.880
+If we are fetching 100 contexts
+
+01:14:44.880 --> 01:14:49.280
+If so, 89 of them are helpful to answer the
+
+01:14:49.280 --> 01:14:52.800
+Question. On the Other Hand Contextual
+
+01:14:52.800 --> 01:14:54.640
+What relevance tells us is that the
+
+01:14:54.640 --> 01:14:57.199
+The context you have drawn is what you are taking
+
+01:14:57.199 --> 01:15:01.679
+How relevant is it to answer the question
+
+01:15:01.679 --> 01:15:03.840
+Question.
+
+01:15:03.840 --> 01:15:06.719
+So the strange thing is that the recall is coming out well.
+
+01:15:06.719 --> 01:15:09.120
+Is. The precision is also coming good. Precision
+
+01:15:09.120 --> 01:15:11.760
+Actually if you see it then don't you think
+
+01:15:11.760 --> 01:15:13.600
+Precision
+
+01:15:13.600 --> 01:15:15.920
+and contextual relevance are very
+
+01:15:15.920 --> 01:15:18.800
+Similar matrix.
+
+01:15:18.800 --> 01:15:21.199
+What does precision indicate? Precision states
+
+01:15:21.199 --> 01:15:24.960
+that whatever you bring, there will be something useful in it.
+
+01:15:24.960 --> 01:15:28.159
+How many are there? Context. Right? And
+
+01:15:28.159 --> 01:15:30.640
+What does contextual relevance mean?
+
+01:15:30.640 --> 01:15:34.960
+That whatever your context is, that answer will be
+
+01:15:34.960 --> 01:15:38.800
+How much is it related or relevant to this? But
+
+01:15:38.800 --> 01:15:41.360
+Here, precision is 89 contextual.
+
+01:15:41.360 --> 01:15:43.440
+Relevance is 42. Now someone please tell me. I
+
+01:15:43.440 --> 01:15:46.640
+So I immediately revealed the answer. Yes, that's
+
+01:15:46.640 --> 01:15:51.040
+It. Rahul was absolutely right. too much noise
+
+01:15:51.040 --> 01:15:56.159
+But chunk. So suppose we set K = 5
+
+01:15:56.159 --> 01:15:58.400
+Are. So we have five contexts.
+
+01:15:58.400 --> 01:16:05.840
+C1, C2, C3, C4, C5. Ok? Now these five
+
+01:16:05.840 --> 01:16:10.000
+Four of them in context
+
+01:16:10.000 --> 01:16:12.480
+There are relevant chunks. We basically means that
+
+01:16:12.480 --> 01:16:15.600
+Instructions to answer the question
+
+01:16:15.600 --> 01:16:17.280
+It is available in this also. Also available in
+
+01:16:17.280 --> 01:16:18.560
+It is available in this also, in this also
+
+01:16:18.560 --> 01:16:21.360
+It is available. is not in. So in this case
+
+01:16:21.360 --> 01:16:24.239
+What will happen? Your precision will obviously be
+
+01:16:24.239 --> 01:16:28.000
+Hi. But there is one more situation and that
+
+01:16:28.000 --> 01:16:32.000
+The situation is that within every context
+
+01:16:32.000 --> 01:16:34.960
+So there may be noise. Think about it. Now this
+
+01:16:34.960 --> 01:16:39.199
+Suppose there are five lines in the context
+
+01:16:39.199 --> 01:16:42.239
+And only two out of five lines are useful.
+
+01:16:42.239 --> 01:16:45.840
+Are. The remaining three lines are something else. So
+
+01:16:45.840 --> 01:16:49.199
+When you break it down into claims
+
+01:16:49.199 --> 01:16:52.320
+So these will be five claims.
+
+01:16:52.320 --> 01:16:55.520
+And out of five claims, only two are useful. So
+
+01:16:55.520 --> 01:16:57.600
+What is the contextual relevance? 2 /
+
+01:16:57.600 --> 01:17:00.159
+5 Similarly, here too in five claims
+
+01:17:00.159 --> 01:17:02.719
+So let's assume that only one is useful. Now since he is a
+
+01:17:02.719 --> 01:17:05.679
+If it is also useful then we consider that chunk as useful
+
+01:17:05.679 --> 01:17:07.360
+If you are agreeing then at the precision level
+
+01:17:07.360 --> 01:17:10.560
+It is becoming useful. Noise inside the butt chunk
+
+01:17:10.560 --> 01:17:13.120
+Is. Exactly this is what you will know here
+
+01:17:13.120 --> 01:17:16.239
+It is being said that the chunks that are coming our way are good
+
+01:17:16.239 --> 01:17:19.520
+He on the hole, one or two sentences inside it
+
+01:17:19.520 --> 01:17:22.239
+Which will help us in answering.
+
+01:17:22.239 --> 01:17:25.600
+But there's a lot of noise in the rest of the stuff.
+
+01:17:25.600 --> 01:17:28.560
+This is what contextual relevance means
+
+01:17:28.560 --> 01:17:32.080
+Is this point clear why recall is good?
+
+01:17:32.080 --> 01:17:33.920
+Is? Why is precision good? Why butt?
+
+01:17:33.920 --> 01:17:36.400
+Contextual relevance is bad? is this
+
+01:17:36.400 --> 01:17:39.440
+Point clear guys? is the curious case of
+
+01:17:39.440 --> 01:17:42.239
+Retriever Settled Now?
+
+01:17:42.239 --> 01:17:45.920
+The problem is not that we are out of line
+
+01:17:45.920 --> 01:17:48.400
+How many correct ones are you able to bring? He saw the recall
+
+01:17:48.400 --> 01:17:50.159
+Is taking. The problem is not even that
+
+01:17:50.159 --> 01:17:52.239
+How much noise is there in all that we brought?
+
+01:17:52.239 --> 01:17:54.320
+Are. He is looking at the precision. But we are now
+
+01:17:54.320 --> 01:17:56.480
+were not checking till that a single
+
+01:17:56.480 --> 01:17:58.800
+How much noise is there within the context. They
+
+01:17:58.800 --> 01:18:02.239
+Contextual relevance tells us. Now
+
+01:18:02.239 --> 01:18:06.000
+You think and tell me which parameter to tweak
+
+01:18:06.000 --> 01:18:08.800
+Improves contextual relevance
+
+01:18:08.800 --> 01:18:11.600
+Can do?
+
+01:18:11.600 --> 01:18:15.840
+Exactly chunking allows you to reduce the chunk size.
+
+01:18:15.840 --> 01:18:19.120
+Try it and see. If the chunks are small then there will be noise.
+
+01:18:19.120 --> 01:18:23.040
+There is a chance of it decreasing. Right?
+
+01:18:23.040 --> 01:18:28.080
+So now that's your job. The rest I did at this level
+
+01:18:28.080 --> 01:18:29.840
+It has already been conveyed to you that if your
+
+01:18:29.840 --> 01:18:33.600
+Faithfulness Score, Answer Relevancy, Recall
+
+01:18:33.600 --> 01:18:37.360
+And if the precision is good then
+
+01:18:37.360 --> 01:18:39.440
+Contextual relevance is not that good
+
+01:18:39.440 --> 01:18:40.880
+Even if it is coming, it doesn't matter.
+
+01:18:40.880 --> 01:18:42.880
+Because at the end your answers are coming out good.
+
+01:18:42.880 --> 01:18:45.520
+Are. Now what difference does it make whether you
+
+01:18:45.520 --> 01:18:47.120
+There is noise in a context. Meaning
+
+01:18:47.120 --> 01:18:49.600
+Obviously, if you reduce the noise a little, the rest will be reduced.
+
+01:18:49.600 --> 01:18:52.800
+Values ​​will also increase slightly. Butt or Sins
+
+01:18:52.800 --> 01:18:54.400
+If the other four things are working well then
+
+01:18:54.400 --> 01:18:56.800
+Even if the contextual relevance is a little low
+
+01:18:56.800 --> 01:18:59.760
+It Can Be Accepted But Or You Can Always
+
+01:18:59.760 --> 01:19:02.640
+Go and try it out now for me again
+
+01:19:02.640 --> 01:19:06.640
+You should try chunk size 70-80 not burning
+
+01:19:06.640 --> 01:19:09.280
+reduce overlapping a little bit
+
+01:19:09.280 --> 01:19:11.760
+Try Out With Different Parameters and You
+
+01:19:11.760 --> 01:19:14.480
+Might see that contextual relevance maybe
+
+01:19:14.480 --> 01:19:16.159
+It has increased a bit but it is also possible that the trade
+
+01:19:16.159 --> 01:19:18.239
+Come off, contextual relevance goes up
+
+01:19:18.239 --> 01:19:20.239
+If it is there then the rest of the four will start coming down.
+
+01:19:20.239 --> 01:19:25.840
+Might Be Possible But Or Now Again We Have
+
+01:19:25.840 --> 01:19:30.000
+Discussed and we have completed this part
+
+01:19:30.000 --> 01:19:33.679
+Off our evil sweet. This is also done. Now enough
+
+01:19:33.679 --> 01:19:36.719
+Evaluation is left at the application level
+
+01:19:36.719 --> 01:19:39.520
+to do. where we see different things
+
+01:19:39.520 --> 01:19:43.199
+We will check if our
+
+01:19:43.199 --> 01:19:45.440
+Is the answer correct or not? That we have so far
+
+01:19:45.440 --> 01:19:47.360
+Did not check. We will check whether
+
+01:19:47.360 --> 01:19:49.679
+Is our answer complete or not? that we
+
+01:19:49.679 --> 01:19:51.760
+Haven't checked yet. We will check this
+
+01:19:51.760 --> 01:19:54.159
+whether the style of answer is the same as that of campus
+
+01:19:54.159 --> 01:19:56.239
+Whether the ex or my style matches or not.
+
+01:19:56.239 --> 01:19:58.239
+We haven't checked this yet. and its
+
+01:19:58.239 --> 01:20:02.880
+Apart from this, safety evals and ops were also saved.
+
+01:20:02.880 --> 01:20:06.159
+Wale Ewells. This takes us to the next class
+
+01:20:06.159 --> 01:20:09.120
+Have to do it. and then regression testing online
+
+01:20:09.120 --> 01:20:12.560
+Eval. So we're like on track. Ok? Two
+
+01:20:12.560 --> 01:20:14.719
+We have done the important things. interesting
+
+01:20:14.719 --> 01:20:17.040
+It seems that what we started with in this course
+
+01:20:17.040 --> 01:20:20.480
+I promised that I would understand you better than others.
+
+01:20:20.480 --> 01:20:22.000
+you will find
+
+01:20:22.000 --> 01:20:24.480
+You will be able to perceive it. Rag application everyone
+
+01:20:24.480 --> 01:20:26.640
+Make it. You make me think you're a little
+
+01:20:26.640 --> 01:20:29.120
+You have leveled up. You look through a different lens
+
+01:20:29.120 --> 01:20:32.080
+You will see when you create a rag application. They
+
+01:20:32.080 --> 01:20:34.320
+Understanding I Hope Is Developing
+
+01:20:34.320 --> 01:20:36.640
+Yours. That is variant.
+
+01:20:36.640 --> 01:20:39.120
+And more importantly, you interview me.
+
+01:20:39.120 --> 01:20:42.000
+Looks like you will perform better because because
+
+01:20:42.000 --> 01:20:44.560
+of this
+
+01:20:44.560 --> 01:20:46.960
+Scarce Knowledge
+
+01:20:46.960 --> 01:20:48.960
+You are not feeling boring, right? This is not
+
+01:20:48.960 --> 01:20:51.840
+boring right means or a matric so
+
+01:20:51.840 --> 01:20:53.679
+Clearly, how many people are attending?
+
+01:20:53.679 --> 01:20:56.960
+Are. Even that makes very little sense
+
+01:20:56.960 --> 01:20:59.440
+There are people. So it might be boring, but I
+
+01:20:59.440 --> 01:21:02.320
+I am trying from my side that
+
+01:21:02.320 --> 01:21:06.000
+It's very logical, very narrative driven.
+
+01:21:06.000 --> 01:21:08.159
+End progression should be very logical. This, I
+
+01:21:08.159 --> 01:21:10.960
+I am trying from my side. the rest of you
+
+01:21:10.960 --> 01:21:13.520
+Tell people. Even on YouTube, few people watch it.
+
+01:21:13.520 --> 01:21:15.679
+Have been. I've noticed Hardly 3
+
+01:21:15.679 --> 01:21:19.120
+5000 people are watching. So it's okay. Maybe
+
+01:21:19.120 --> 01:21:21.520
+Gradually, when its meaning increases, people
+
+01:21:21.520 --> 01:21:24.080
+We will see. This is a bit niche right now. that many people
+
+01:21:24.080 --> 01:21:26.320
+Now you are serious about evaluations.
+
+01:21:26.320 --> 01:21:30.000
+No, but it will be done in one year.

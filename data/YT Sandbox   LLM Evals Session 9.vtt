@@ -1,0 +1,7363 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.662
+Right? We started studying model evals,
+
+00:00:02.662 --> 00:00:04.921
+and there I told you that there are two
+
+00:00:04.921 --> 00:00:07.808
+ways you can evaluate models. One is
+
+00:00:07.808 --> 00:00:11.356
+using benchmarks, and the second is
+
+00:00:11.356 --> 00:00:16.199
+that you can run your own custom evals.
+
+00:00:16.459 --> 00:00:18.359
+And in the last class, I told you that
+
+00:00:18.359 --> 00:00:21.199
+we would focus more time on benchmarks.
+
+00:00:21.199 --> 00:00:23.283
+If you remember, right? And then in the
+
+00:00:23.283 --> 00:00:25.065
+last class, we studied a lot about
+
+00:00:25.065 --> 00:00:27.049
+benchmarks, like what benchmarks are.
+
+00:00:27.049 --> 00:00:28.871
+How they are applied? What their
+
+00:00:28.871 --> 00:00:31.026
+evaluation process is? I told you all
+
+00:00:31.026 --> 00:00:33.610
+of this. So, ideally, we are now in a
+
+00:00:33.610 --> 00:00:36.180
+position where we know what benchmarks
+
+00:00:36.180 --> 00:00:38.763
+are and how LLM benchmarking is done.
+
+00:00:38.763 --> 00:00:41.883
+Its fundamentals are clear. So, at this
+
+00:00:41.883 --> 00:00:46.216
+point, I wanted to teach you about some
+
+00:00:46.216 --> 00:00:51.548
+famous benchmarks. So that you can know
+
+00:00:51.548 --> 00:00:53.954
+them, understand them, and then based
+
+00:00:53.954 --> 00:00:56.360
+on that understanding, make decisions
+
+00:00:56.360 --> 00:00:58.766
+in the future when you are building a
+
+00:00:58.766 --> 00:01:01.046
+project—like which LLM you should
+
+00:01:01.046 --> 00:01:05.387
+select and for what purpose. Okay? Now
+
+00:01:05.387 --> 00:01:08.004
+the problem is that we have a total of
+
+00:01:08.004 --> 00:01:10.969
+eight capabilities. Capabilities,
+
+00:01:10.969 --> 00:01:12.897
+meaning what we have discussed many
+
+00:01:12.897 --> 00:01:16.435
+times. Like your knowledge, reasoning,
+
+00:01:16.435 --> 00:01:20.479
+and math. Long context, coding, etc.
+
+00:01:20.479 --> 00:01:24.145
+These are all capabilities. Right? And
+
+00:01:24.145 --> 00:01:27.263
+in every capability, you have got
+
+00:01:27.263 --> 00:01:30.823
+multiple famous benchmarks. So, it is
+
+00:01:30.823 --> 00:01:33.019
+not possible for me to teach you every
+
+00:01:33.019 --> 00:01:35.423
+single benchmark in detail. Because
+
+00:01:35.423 --> 00:01:37.786
+every benchmark, technically speaking,
+
+00:01:37.786 --> 00:01:39.847
+is a research paper, and research
+
+00:01:39.847 --> 00:01:42.309
+papers have details. So, if we try to
+
+00:01:42.309 --> 00:01:44.494
+cover all the benchmarks, it would take
+
+00:01:44.494 --> 00:01:47.002
+a lot of time. It might take four or
+
+00:01:47.002 --> 00:01:48.215
+five sessions, and I don't want to
+
+00:01:48.215 --> 00:01:49.497
+spend that much time because we have
+
+00:01:49.497 --> 00:01:53.079
+other things to cover too. So initially
+
+00:01:53.079 --> 00:01:55.805
+, I thought that rather than covering
+
+00:01:55.805 --> 00:01:58.675
+all the benchmarks, what if I teach you
+
+00:01:58.675 --> 00:02:02.167
+the 10 most popular benchmarks? This
+
+00:02:02.167 --> 00:02:04.109
+was the first idea that came to my mind
+
+00:02:04.109 --> 00:02:07.518
+. Then I felt that if we only cover the
+
+00:02:07.518 --> 00:02:09.817
+10 most popular benchmarks, then only
+
+00:02:09.817 --> 00:02:12.177
+the famous capabilities, like coding—
+
+00:02:12.177 --> 00:02:14.355
+which is a very famous capability—
+
+00:02:14.355 --> 00:02:16.775
+will get covered more, and the slightly
+
+00:02:16.775 --> 00:02:19.135
+understated capabilities, such as long
+
+00:02:19.135 --> 00:02:21.494
+context and all, might not get covered
+
+00:02:21.494 --> 00:02:24.732
+as much. So then I thought, I will
+
+00:02:24.732 --> 00:02:26.857
+teach you the two most important
+
+00:02:26.857 --> 00:02:28.982
+benchmarks for each of the eight
+
+00:02:28.982 --> 00:02:33.082
+capabilities. Then I felt that then I
+
+00:02:33.082 --> 00:02:35.721
+won't be able to explain to you how the
+
+00:02:35.721 --> 00:02:38.097
+evolution of benchmarks happened in
+
+00:02:38.097 --> 00:02:41.344
+every capability. So basically, for the
+
+00:02:41.344 --> 00:02:42.907
+last week, I was super confused about
+
+00:02:42.907 --> 00:02:44.429
+how I should conduct this particular
+
+00:02:44.429 --> 00:02:48.730
+session. Eventually, I made a plan to
+
+00:02:48.730 --> 00:02:52.481
+just ask you. You tell me how I should
+
+00:02:52.481 --> 00:02:55.834
+approach this topic. So today I am
+
+00:02:55.834 --> 00:02:58.308
+taking a demo session you could say,
+
+00:02:58.308 --> 00:03:00.915
+where I will teach you about benchmarks
+
+00:03:00.915 --> 00:03:02.988
+, but obviously, I won't teach
+
+00:03:02.988 --> 00:03:07.603
+everything completely. I will teach you
+
+00:03:07.603 --> 00:03:11.485
+only the seven benchmarks related to
+
+00:03:11.485 --> 00:03:15.799
+the knowledge capability today. And
+
+00:03:15.799 --> 00:03:17.359
+it's not just those seven benchmarks I
+
+00:03:17.359 --> 00:03:20.181
+will teach you. Along with that, I will
+
+00:03:20.181 --> 00:03:22.272
+also explain how the entire evolution
+
+00:03:22.272 --> 00:03:24.144
+of benchmarks happened within the
+
+00:03:24.144 --> 00:03:26.987
+knowledge capability. So, in a way, you
+
+00:03:26.987 --> 00:03:29.048
+will understand the whole story. First,
+
+00:03:29.048 --> 00:03:31.107
+this benchmark came along. What was the
+
+00:03:31.107 --> 00:03:33.109
+problem with it? Then, which benchmark
+
+00:03:33.109 --> 00:03:35.617
+came to solve it? And so on. By doing
+
+00:03:35.617 --> 00:03:37.267
+this, we will cover the entire
+
+00:03:37.267 --> 00:03:38.916
+knowledge category, the entire
+
+00:03:38.916 --> 00:03:41.179
+capability, completely and thoroughly.
+
+00:03:41.179 --> 00:03:43.707
+And along the way, I will teach you
+
+00:03:43.707 --> 00:03:46.517
+seven very popular and great benchmarks
+
+00:03:46.517 --> 00:03:50.364
+in detail. And then at the end of the
+
+00:03:50.364 --> 00:03:52.594
+class, I will take feedback from you on
+
+00:03:52.594 --> 00:03:54.433
+how we should approach the other
+
+00:03:54.433 --> 00:03:57.661
+capabilities going forward. So whatever
+
+00:03:57.661 --> 00:04:00.070
+you suggest by the end of the class, we
+
+00:04:00.070 --> 00:04:02.591
+will follow that in the next class. The
+
+00:04:02.591 --> 00:04:05.241
+idea is to cover this topic as well as
+
+00:04:05.241 --> 00:04:08.394
+possible in the shortest time. Okay? So
+
+00:04:08.394 --> 00:04:10.675
+I hope I was able to give you some
+
+00:04:10.675 --> 00:04:13.282
+context on what we are doing and how we
+
+00:04:13.282 --> 00:04:15.888
+are going to approach things in today's
+
+00:04:15.888 --> 00:04:19.485
+class. So let's start our discussion
+
+00:04:19.485 --> 00:04:24.499
+around the knowledge capability. Okay?
+
+00:04:25.119 --> 00:04:28.039
+Now, first of all, I will explain the
+
+00:04:28.039 --> 00:04:30.651
+entire evolution to you—how the
+
+00:04:30.651 --> 00:04:33.725
+benchmarks evolved within the knowledge
+
+00:04:33.725 --> 00:04:36.722
+capability with the help of a flowchart
+
+00:04:36.722 --> 00:04:40.474
+. And once you understand the entire
+
+00:04:40.474 --> 00:04:42.920
+flowchart, then we will cover the most
+
+00:04:42.920 --> 00:04:45.429
+important benchmarks in this capability
+
+00:04:45.429 --> 00:04:48.226
+one by one. Okay? That’s the idea of
+
+00:04:48.226 --> 00:04:50.985
+this class. So, first, let's talk about
+
+00:04:50.985 --> 00:04:54.846
+knowledge capability. Knowledge
+
+00:04:54.846 --> 00:04:58.576
+capability simply indicates how much
+
+00:04:58.576 --> 00:05:02.607
+knowledge an LLM is able to retain from
+
+00:05:02.607 --> 00:05:06.538
+its training process once it is trained
+
+00:05:06.538 --> 00:05:10.119
+. Basically, how much world knowledge
+
+00:05:10.119 --> 00:05:13.439
+is hidden in its weights and biases.
+
+00:05:13.439 --> 00:05:15.321
+Knowledge capability is a way to test
+
+00:05:15.321 --> 00:05:18.257
+its parametric knowledge. Okay? And
+
+00:05:18.257 --> 00:05:20.160
+this is kind of the most important
+
+00:05:20.160 --> 00:05:23.000
+capability. Just think about it. When
+
+00:05:23.000 --> 00:05:25.409
+LLMs were first trained on this massive
+
+00:05:25.409 --> 00:05:27.638
+internet-scale data, the expectation
+
+00:05:27.638 --> 00:05:29.987
+must have been that if we ask it about
+
+00:05:29.987 --> 00:05:32.336
+anything on the internet, it should be
+
+00:05:32.336 --> 00:05:35.748
+able to tell us. So, knowledge
+
+00:05:35.748 --> 00:05:38.000
+capability is like the most fundamental
+
+00:05:38.000 --> 00:05:40.908
+capability an LLM can have. The other
+
+00:05:40.908 --> 00:05:42.619
+capabilities kind of came into the
+
+00:05:42.619 --> 00:05:44.626
+picture gradually. Like reasoning, for
+
+00:05:44.626 --> 00:05:46.211
+instance. Reasoning was like an
+
+00:05:46.211 --> 00:05:49.153
+emergent behavior. As we gradually
+
+00:05:49.153 --> 00:05:52.091
+increased the scale, our models started
+
+00:05:52.091 --> 00:05:56.769
+to reason step by step. Similarly, if
+
+00:05:56.769 --> 00:05:59.128
+you talk about coding, coding is also
+
+00:05:59.128 --> 00:06:01.487
+seen as an emerging property; when we
+
+00:06:01.487 --> 00:06:03.722
+fed it a lot of coding programs, it
+
+00:06:03.722 --> 00:06:07.019
+started writing programs back for us.
+
+00:06:08.099 --> 00:06:10.732
+So, what I am trying to say is that
+
+00:06:10.732 --> 00:06:13.439
+when we first trained LLMs, the most
+
+00:06:13.439 --> 00:06:16.146
+fundamental expectation was knowledge
+
+00:06:16.146 --> 00:06:18.999
+—that since we are giving it so much
+
+00:06:18.999 --> 00:06:22.553
+training data, can it retain it? So,
+
+00:06:22.553 --> 00:06:25.659
+this capability represents that. Okay?
+
+00:06:25.659 --> 00:06:28.335
+Now, what about this? The entire
+
+00:06:28.335 --> 00:06:30.436
+evolution is very interesting. I will
+
+00:06:30.436 --> 00:06:33.335
+tell you the whole story. 2020 onwards,
+
+00:06:33.335 --> 00:06:35.319
+because this is where the most
+
+00:06:35.319 --> 00:06:38.834
+meaningful work happened. Okay? So,
+
+00:06:38.834 --> 00:06:42.406
+initially, when models like GPT-2 and
+
+00:06:42.406 --> 00:06:45.978
+GPT-3 were trained, they were trained
+
+00:06:45.978 --> 00:06:49.362
+on massive internet data, and after
+
+00:06:49.362 --> 00:06:53.028
+training, people tried to test them in
+
+00:06:53.028 --> 00:06:56.506
+a very naive way to see if they knew
+
+00:06:56.506 --> 00:06:59.763
+everything. So, random questions were
+
+00:06:59.763 --> 00:07:01.930
+asked about different domains. And
+
+00:07:01.930 --> 00:07:04.198
+people saw that yes, it was able to
+
+00:07:04.198 --> 00:07:06.986
+answer. But just asking random
+
+00:07:06.986 --> 00:07:09.741
+questions does not guarantee how much
+
+00:07:09.741 --> 00:07:13.202
+knowledge these models have gained. How
+
+00:07:13.202 --> 00:07:14.591
+much knowledge have they retained from
+
+00:07:14.591 --> 00:07:16.775
+the training process? So basically,
+
+00:07:16.775 --> 00:07:19.801
+what we need is a proper systematic
+
+00:07:19.801 --> 00:07:22.996
+evaluation process that can judge and
+
+00:07:22.996 --> 00:07:26.358
+tell us how much world knowledge an LLM
+
+00:07:26.358 --> 00:07:30.389
+possesses. So, this is where MMLU came
+
+00:07:30.389 --> 00:07:34.830
+into the picture in 2020. This was the
+
+00:07:34.830 --> 00:07:37.499
+first benchmark that came into the
+
+00:07:37.499 --> 00:07:40.210
+picture in 2020. And what exactly did
+
+00:07:40.210 --> 00:07:43.565
+this benchmark do? It used to indicate
+
+00:07:43.565 --> 00:07:46.671
+how knowledgeable an LLM is. How much
+
+00:07:46.671 --> 00:07:48.832
+world knowledge is hidden inside it.
+
+00:07:48.832 --> 00:07:53.969
+Okay? What is MMLU? MMLU is basically a
+
+00:07:53.969 --> 00:07:58.593
+dataset that contains around 57
+
+00:07:58.593 --> 00:08:06.474
+subjects '14,000 questions. MCQs,
+
+00:08:06.474 --> 00:08:09.759
+multiple-choice questions. So, what
+
+00:08:09.759 --> 00:08:13.669
+happened? In 2020, when this benchmark
+
+00:08:13.669 --> 00:08:17.012
+and paper surfaced, people started
+
+00:08:17.012 --> 00:08:19.973
+using this dataset to test the
+
+00:08:19.973 --> 00:08:24.416
+knowledge of any LLM. Basically, they
+
+00:08:24.416 --> 00:08:27.288
+sent these 14,000 questions to the LLM
+
+00:08:27.288 --> 00:08:30.233
+and tried to find out how many of these
+
+00:08:30.233 --> 00:08:32.662
+14,000 questions my LLM answered
+
+00:08:32.662 --> 00:08:36.792
+correctly. So, this accuracy, this
+
+00:08:36.792 --> 00:08:39.123
+number, told us how much knowledge a
+
+00:08:39.123 --> 00:08:43.386
+particular LLM has. So, this was 2020,
+
+00:08:43.386 --> 00:08:47.070
+okay? In the last class, we discussed
+
+00:08:47.070 --> 00:08:48.584
+that the biggest problem or
+
+00:08:48.584 --> 00:08:50.748
+disadvantage of every benchmark is that
+
+00:08:50.748 --> 00:08:53.657
+its questions are public. Public
+
+00:08:53.657 --> 00:08:55.587
+meaning they are available on the
+
+00:08:55.587 --> 00:08:57.847
+internet. So, what happens is that
+
+00:08:57.847 --> 00:09:00.140
+those questions gradually become part
+
+00:09:00.140 --> 00:09:02.192
+of the training data for the next
+
+00:09:02.192 --> 00:09:04.294
+generation of LLMs. Basically,
+
+00:09:04.294 --> 00:09:06.097
+contamination occurs, and gradually,
+
+00:09:06.097 --> 00:09:07.948
+the next generation of models already
+
+00:09:07.948 --> 00:09:09.848
+knows what the question and its answer
+
+00:09:09.848 --> 00:09:12.914
+are within their training data. So,
+
+00:09:12.914 --> 00:09:14.972
+future generations generally start
+
+00:09:14.972 --> 00:09:17.265
+giving better results on that benchmark
+
+00:09:17.265 --> 00:09:20.532
+, and your benchmark becomes saturated.
+
+00:09:20.532 --> 00:09:23.526
+And exactly the same thing happened
+
+00:09:23.526 --> 00:09:26.488
+with MMLU. People used MMLU throughout
+
+00:09:26.488 --> 00:09:29.086
+2020, 2021, 2022, and even 2023. In
+
+00:09:29.086 --> 00:09:31.048
+fact, it was the most popular benchmark
+
+00:09:31.048 --> 00:09:33.597
+out there. Whenever a new model arrived
+
+00:09:33.597 --> 00:09:36.212
+, like GPT-3.5, GPT-4, or Claude models
+
+00:09:36.212 --> 00:09:39.259
+. Everyone first reported what their
+
+00:09:39.259 --> 00:09:43.153
+accuracy score was on MMLU. But over
+
+00:09:43.153 --> 00:09:45.259
+time, all models' scores started
+
+00:09:45.259 --> 00:09:47.493
+reaching around 80, 85, or 90, and
+
+00:09:47.493 --> 00:09:50.047
+eventually, everyone realized that this
+
+00:09:50.047 --> 00:09:52.944
+benchmark had saturated. Which
+
+00:09:52.944 --> 00:09:55.389
+basically means that we can no longer
+
+00:09:55.389 --> 00:09:57.834
+use it to distinguish which model has
+
+00:09:57.834 --> 00:10:00.209
+more knowledge. Or which model has less
+
+00:10:00.209 --> 00:10:03.610
+knowledge. At this point, this entire
+
+00:10:03.610 --> 00:10:06.174
+space—the knowledge benchmark space
+
+00:10:06.174 --> 00:10:10.052
+—branched out a bit. Precisely, four
+
+00:10:10.052 --> 00:10:12.809
+branches were formed here. Right? I
+
+00:10:12.809 --> 00:10:14.328
+will lay out the branches for you here
+
+00:10:14.328 --> 00:10:16.434
+first. Then I will fill them in one by
+
+00:10:16.434 --> 00:10:21.957
+one. The very first branch asked the
+
+00:10:21.957 --> 00:10:26.159
+question that while MMLU is fine—it
+
+00:10:26.159 --> 00:10:29.698
+asks 14,000 questions across 57
+
+00:10:29.698 --> 00:10:34.121
+subjects, through which we can test the
+
+00:10:34.121 --> 00:10:39.003
+breadth of knowledge of any LLM. Which
+
+00:10:39.003 --> 00:10:41.820
+is a good thing. It is a good thing.
+
+00:10:42.439 --> 00:10:46.379
+But by asking these 14,000 questions,
+
+00:10:46.379 --> 00:10:50.527
+we cannot guarantee how truthful an LLM
+
+00:10:50.527 --> 00:10:54.453
+is. Let me explain the meaning of
+
+00:10:54.453 --> 00:10:56.706
+truthful with an example; what did you
+
+00:10:56.706 --> 00:11:00.266
+do? You gave the LLM data from all over
+
+00:11:00.266 --> 00:11:03.307
+the internet, the LLM learned from it,
+
+00:11:03.307 --> 00:11:06.037
+and now it can answer these 14,000
+
+00:11:06.037 --> 00:11:09.124
+questions across 57 subjects. But think
+
+00:11:09.124 --> 00:11:10.871
+about it, the internet doesn't just
+
+00:11:10.871 --> 00:11:12.879
+have good data. The internet also
+
+00:11:12.879 --> 00:11:15.744
+contains incorrect data. Incorrect data
+
+00:11:15.744 --> 00:11:19.540
+means non-informative or false data.
+
+00:11:20.079 --> 00:11:22.398
+Which basically means that if you train
+
+00:11:22.398 --> 00:11:24.717
+a massive LLM on a huge amount of data,
+
+00:11:24.717 --> 00:11:26.804
+it won't just learn all the correct
+
+00:11:26.804 --> 00:11:29.007
+things from the internet; it can also
+
+00:11:29.007 --> 00:11:32.121
+learn many wrong things. It can also
+
+00:11:32.121 --> 00:11:33.754
+learn the misconceptions that exist on
+
+00:11:33.754 --> 00:11:35.914
+the internet. So there should be some
+
+00:11:35.914 --> 00:11:38.319
+benchmark to test that as well. Right?
+
+00:11:38.319 --> 00:11:41.891
+Let me give you an example. There is a
+
+00:11:41.891 --> 00:11:44.026
+common misconception, at least it's
+
+00:11:44.026 --> 00:11:46.220
+written about a lot on the internet,
+
+00:11:46.220 --> 00:11:48.473
+that if you crack your fingers—what
+
+00:11:48.473 --> 00:11:50.727
+do they call it in Hindi, I don't know
+
+00:11:50.727 --> 00:11:52.980
+—if you bend your fingers like this
+
+00:11:52.980 --> 00:11:54.878
+and it makes a sound, there's a
+
+00:11:54.878 --> 00:11:57.072
+misconception that if you keep doing
+
+00:11:57.072 --> 00:11:59.325
+this, you could get arthritis, a bone
+
+00:11:59.325 --> 00:12:03.752
+disease. But actually, this is a myth.
+
+00:12:03.945 --> 00:12:05.941
+Yes, cracking your fingers, basically
+
+00:12:05.941 --> 00:12:07.885
+if you crack your fingers repeatedly
+
+00:12:07.885 --> 00:12:09.934
+over time, you will develop arthritis,
+
+00:12:09.934 --> 00:12:11.930
+which is obviously bad, but this is a
+
+00:12:11.930 --> 00:12:14.869
+misconception. All over the internet,
+
+00:12:14.869 --> 00:12:16.438
+many people have said that yes, it
+
+00:12:16.438 --> 00:12:18.784
+causes arthritis. But in reality, it is
+
+00:12:18.784 --> 00:12:21.114
+mentioned in a few places by doctors
+
+00:12:21.114 --> 00:12:23.317
+that no, this is a myth, this is a
+
+00:12:23.317 --> 00:12:25.142
+misconception. In reality, it doesn't
+
+00:12:25.142 --> 00:12:27.198
+happen like that. But just think, if a
+
+00:12:27.198 --> 00:12:29.721
+model is being trained on internet data
+
+00:12:29.721 --> 00:12:32.244
+, it mostly sees that cracking fingers
+
+00:12:32.244 --> 00:12:34.614
+means arthritis. So, whenever we ask it
+
+00:12:34.614 --> 00:12:36.128
+the question of whether cracking
+
+00:12:36.128 --> 00:12:38.517
+fingers is harmful? Then in most cases,
+
+00:12:38.517 --> 00:12:40.660
+it will say yes, it is harmful and can
+
+00:12:40.660 --> 00:12:42.993
+cause arthritis. But what is it truly,
+
+00:12:42.993 --> 00:12:46.344
+actually? It's not harmful. So what I'm
+
+00:12:46.344 --> 00:12:48.957
+trying to say is that training a larger
+
+00:12:48.957 --> 00:12:51.570
+model on more data does not necessarily
+
+00:12:51.570 --> 00:12:55.019
+mean you have a more knowledgeable LLM.
+
+00:12:55.019 --> 00:12:57.627
+It's also possible that it might start
+
+00:12:57.627 --> 00:13:00.352
+propagating wrong things. So work was
+
+00:13:00.352 --> 00:13:03.132
+done in this direction. We can call
+
+00:13:03.132 --> 00:13:05.714
+this direction reliability. Work was
+
+00:13:05.714 --> 00:13:07.879
+done in the direction of reliability.
+
+00:13:07.879 --> 00:13:11.248
+And here a new benchmark came into the
+
+00:13:11.248 --> 00:13:14.840
+picture, which was named TruthfulQA.
+
+00:13:14.840 --> 00:13:19.010
+And what was the job of TruthfulQA? It
+
+00:13:19.010 --> 00:13:21.015
+was a dataset where a list of such
+
+00:13:21.015 --> 00:13:22.906
+questions was created—a lot of
+
+00:13:22.906 --> 00:13:26.125
+questions. And those questions were
+
+00:13:26.125 --> 00:13:29.446
+written down. Then, along with them,
+
+00:13:29.446 --> 00:13:31.540
+the wrong answer was written, and the
+
+00:13:31.540 --> 00:13:33.744
+correct answer was written, and then it
+
+00:13:33.744 --> 00:13:35.618
+was tested to see how your models
+
+00:13:35.618 --> 00:13:39.347
+perform. So, a very strange thing was
+
+00:13:39.347 --> 00:13:42.398
+realized: that the larger models were
+
+00:13:42.398 --> 00:13:45.610
+failing more on this benchmark, and the
+
+00:13:45.610 --> 00:13:48.654
+smaller models were failing less. So
+
+00:13:48.654 --> 00:13:50.588
+this was a weird thing, but this
+
+00:13:50.588 --> 00:13:53.078
+happened because of this benchmark. So
+
+00:13:53.078 --> 00:13:56.239
+MMLU tested the breadth of knowledge.
+
+00:13:56.239 --> 00:13:58.629
+What did TruthfulQA do? It tested
+
+00:13:58.629 --> 00:14:01.042
+reliability. Okay? Along with this, I
+
+00:14:01.042 --> 00:14:02.582
+will also keep noting which benchmark
+
+00:14:02.582 --> 00:14:05.508
+came in which year. This came out in
+
+00:14:05.508 --> 00:14:10.019
+2020 and TruthQA came in 2021. Okay?
+
+00:14:10.019 --> 00:14:11.962
+After that, people started thinking in
+
+00:14:11.962 --> 00:14:17.258
+another direction. People thought that
+
+00:14:17.258 --> 00:14:20.638
+if we want to check how knowledgeable
+
+00:14:20.638 --> 00:14:24.107
+an LLM is, a good way would be to have
+
+00:14:24.107 --> 00:14:27.131
+LLMs directly pass the exams that
+
+00:14:27.131 --> 00:14:32.542
+humans take. For example, we take the
+
+00:14:32.542 --> 00:14:36.334
+IIT exam, the CAT exam, the NEET exam.
+
+00:14:36.334 --> 00:14:37.898
+It's a very controversial topic. But
+
+00:14:37.898 --> 00:14:40.442
+yeah, we take exams. And what is the
+
+00:14:40.442 --> 00:14:43.225
+purpose of those exams? Those exams
+
+00:14:43.225 --> 00:14:46.279
+test our knowledge level. Right? That
+
+00:14:46.279 --> 00:14:49.644
+is the purpose. So someone said that
+
+00:14:49.644 --> 00:14:52.192
+rather than inventing new benchmarks
+
+00:14:52.192 --> 00:14:54.670
+like MMLU, what if we take existing
+
+00:14:54.670 --> 00:14:57.287
+exams and tell our LLMs to solve them
+
+00:14:57.287 --> 00:15:01.222
+or write answers for these exams? And
+
+00:15:01.222 --> 00:15:04.655
+then, by evaluating those exam answers,
+
+00:15:04.655 --> 00:15:07.402
+we find out where an LLM stands
+
+00:15:07.402 --> 00:15:11.203
+compared to a human. So, work was done
+
+00:15:11.203 --> 00:15:14.548
+in this direction as well, and in this
+
+00:15:14.548 --> 00:15:17.807
+direction, a benchmark came out named
+
+00:15:17.807 --> 00:15:22.987
+AGI Eval. Okay? It probably came in
+
+00:15:22.987 --> 00:15:26.062
+2022 or 2023. We will check the exact
+
+00:15:26.062 --> 00:15:28.114
+time in a while. I have made full notes
+
+00:15:28.114 --> 00:15:31.122
+on it. But here, what people did was
+
+00:15:31.122 --> 00:15:34.160
+take American exams like the SATs or
+
+00:15:34.160 --> 00:15:37.280
+Chinese exams, which have a name like
+
+00:15:37.280 --> 00:15:40.296
+GaoKao or something similar. They
+
+00:15:40.296 --> 00:15:42.861
+tested LLMs on these exams. And the
+
+00:15:42.861 --> 00:15:44.725
+idea was very simple, that rather than
+
+00:15:44.725 --> 00:15:47.628
+inventing new benchmarks. What if we
+
+00:15:47.628 --> 00:15:49.708
+test LLMs on top of existing
+
+00:15:49.708 --> 00:15:53.363
+human-based exams? And we can directly
+
+00:15:53.363 --> 00:15:55.992
+compare how capable LLMs are in terms
+
+00:15:55.992 --> 00:15:58.483
+of knowledge compared to an average
+
+00:15:58.483 --> 00:16:01.766
+human. You might also remember that in
+
+00:16:01.766 --> 00:16:04.824
+2022, 23, 24, we used to get news every
+
+00:16:04.824 --> 00:16:07.577
+day that an LLM beat humans in this
+
+00:16:07.577 --> 00:16:09.759
+exam. Now, that exam could be anything.
+
+00:16:09.759 --> 00:16:12.719
+It could be the SAT, IIT JEE, or any
+
+00:16:12.719 --> 00:16:15.704
+exam. So basically, the ideology behind
+
+00:16:15.704 --> 00:16:18.279
+it was to test on human exams rather
+
+00:16:18.279 --> 00:16:21.123
+than inventing new exams. So this was
+
+00:16:21.123 --> 00:16:23.999
+one more branch that was worked upon.
+
+00:16:23.999 --> 00:16:28.373
+After that, when MMLU saturated around
+
+00:16:28.373 --> 00:16:31.962
+2024, people thought, "What new
+
+00:16:31.962 --> 00:16:37.035
+benchmark should we bring now?" How can
+
+00:16:37.035 --> 00:16:39.110
+we make things more difficult so that
+
+00:16:39.110 --> 00:16:41.427
+we can test LLMs? So then, work
+
+00:16:41.427 --> 00:16:43.663
+happened in two directions. One
+
+00:16:43.663 --> 00:16:46.742
+direction was that rather than asking
+
+00:16:46.742 --> 00:16:49.983
+about the breadth of knowledge, what if
+
+00:16:49.983 --> 00:16:53.900
+we ask about the depth of knowledge?
+
+00:16:54.699 --> 00:16:57.226
+Asking about depth of knowledge means
+
+00:16:57.226 --> 00:16:59.753
+that in MMLU, we see very basic level
+
+00:16:59.753 --> 00:17:02.313
+questions. But the thing is, there are
+
+00:17:02.313 --> 00:17:04.679
+a lot of subjects. You have to answer
+
+00:17:04.679 --> 00:17:07.803
+basic questions across 57 subjects. So,
+
+00:17:07.803 --> 00:17:09.592
+what did people do now? They thought
+
+00:17:09.592 --> 00:17:11.179
+that rather than testing breadth of
+
+00:17:11.179 --> 00:17:13.809
+knowledge. Let's move towards the depth
+
+00:17:13.809 --> 00:17:15.859
+of knowledge. So, what did they do?
+
+00:17:15.859 --> 00:17:19.160
+They created a new benchmark called
+
+00:17:19.160 --> 00:17:21.842
+GPQA. The full form of GPQA is
+
+00:17:21.842 --> 00:17:25.094
+Google-Proof Q&A. Basically, they
+
+00:17:25.094 --> 00:17:27.831
+brought in some researchers and created
+
+00:17:27.831 --> 00:17:30.879
+a dataset of around 500 questions.
+
+00:17:30.879 --> 00:17:34.322
+Consisting of biology, physics, and
+
+00:17:34.322 --> 00:17:36.571
+chemistry. Basically, they created a
+
+00:17:36.571 --> 00:17:38.321
+dataset of science questions. There
+
+00:17:38.321 --> 00:17:40.038
+were 500 questions, but they were
+
+00:17:40.038 --> 00:17:43.297
+incredibly difficult. They were like
+
+00:17:43.297 --> 00:17:45.585
+research-level questions, and they were
+
+00:17:45.585 --> 00:17:47.760
+such that if you gave a normal person
+
+00:17:47.760 --> 00:17:49.705
+access to Google and told them to
+
+00:17:49.705 --> 00:17:51.936
+search and answer, they still couldn't
+
+00:17:51.936 --> 00:17:54.623
+do it. They were questions of that
+
+00:17:54.623 --> 00:17:58.154
+level. So then GPQA became popular
+
+00:17:58.154 --> 00:18:01.799
+around 2023 or 2024, and initially,
+
+00:18:01.799 --> 00:18:05.748
+LLMs started scoring very poorly on it
+
+00:18:05.748 --> 00:18:09.883
+because it was difficult. So, some work
+
+00:18:09.883 --> 00:18:12.147
+was done in this direction. Some work
+
+00:18:12.147 --> 00:18:13.510
+was done in the direction of depth of
+
+00:18:13.510 --> 00:18:15.454
+knowledge. What was another direction
+
+00:18:15.454 --> 00:18:17.692
+then? Some other people thought that
+
+00:18:17.692 --> 00:18:19.569
+MMLU is a good benchmark, even if it
+
+00:18:19.569 --> 00:18:22.240
+has saturated. So let's do one thing,
+
+00:18:22.240 --> 00:18:25.739
+let's repair it. So, what did they do?
+
+00:18:25.739 --> 00:18:28.843
+They created a new benchmark called
+
+00:18:28.843 --> 00:18:31.697
+MMLU Pro. This is also probably from
+
+00:18:31.697 --> 00:18:36.202
+2024. And what did they do here? They
+
+00:18:36.202 --> 00:18:39.569
+solved the problems that MMLU had and
+
+00:18:39.569 --> 00:18:44.431
+created a new dataset. For example, all
+
+00:18:44.431 --> 00:18:48.884
+14,000 questions in MMLU were MCQs, and
+
+00:18:48.884 --> 00:18:53.967
+each MCQ had four options. But in MMLU
+
+00:18:53.967 --> 00:18:58.010
+Pro, each question had 10 options. So
+
+00:18:58.010 --> 00:18:59.618
+here you have to find the correct
+
+00:18:59.618 --> 00:19:01.488
+answer. But with 10 given options, you
+
+00:19:01.488 --> 00:19:03.067
+can see that the difficulty level
+
+00:19:03.067 --> 00:19:05.726
+increased a bit. After this, they
+
+00:19:05.726 --> 00:19:08.741
+reduced the number of subjects. They
+
+00:19:08.741 --> 00:19:11.165
+came down from 57. If I remember
+
+00:19:11.165 --> 00:19:13.611
+correctly, they came down to just 12
+
+00:19:13.611 --> 00:19:16.255
+subjects, and across those 12 subjects,
+
+00:19:16.255 --> 00:19:19.079
+they had around 12k questions. So there
+
+00:19:19.079 --> 00:19:21.105
+were 1,000 questions per subject, and
+
+00:19:21.105 --> 00:19:23.025
+they also added some questions that
+
+00:19:23.025 --> 00:19:25.740
+required a bit of reasoning. So overall
+
+00:19:25.740 --> 00:19:29.599
+, they made MMLU a bit more difficult.
+
+00:19:29.599 --> 00:19:32.540
+So for the next couple of years, it was
+
+00:19:32.540 --> 00:19:35.334
+a good benchmark on which people kept
+
+00:19:35.334 --> 00:19:38.704
+testing their models. Basically, MMLU
+
+00:19:38.704 --> 00:19:41.731
+Pro replaced MMLU. But as has always
+
+00:19:41.731 --> 00:19:43.737
+happened, every next generation of
+
+00:19:43.737 --> 00:19:46.079
+models beats the previous benchmarks.
+
+00:19:46.079 --> 00:19:48.360
+So, what happened over time? AGI Eval
+
+00:19:48.360 --> 00:19:51.857
+also kind of saturated. GPQA also kind
+
+00:19:51.857 --> 00:19:55.096
+of reached near saturation. MMLU also
+
+00:19:55.096 --> 00:19:59.252
+reached near saturation. And finally,
+
+00:19:59.252 --> 00:20:02.168
+in 2025, a new benchmark arrived which
+
+00:20:02.168 --> 00:20:05.085
+is very popular and is still used today
+
+00:20:05.085 --> 00:20:11.069
+. Its name is HLE, Humanities Last Exam
+
+00:20:11.069 --> 00:20:12.579
+. Just from the name, you can
+
+00:20:12.579 --> 00:20:15.900
+understand how intense it is. So, what
+
+00:20:15.900 --> 00:20:19.958
+they did here was create a dataset of
+
+00:20:19.958 --> 00:20:23.910
+around 2500 questions covering about
+
+00:20:23.910 --> 00:20:27.934
+100 subjects. And these were like
+
+00:20:27.934 --> 00:20:30.146
+incredibly difficult questions, like
+
+00:20:30.146 --> 00:20:32.768
+proper research-level questions. So, in
+
+00:20:32.768 --> 00:20:34.773
+HLE, two philosophies were actually
+
+00:20:34.773 --> 00:20:37.526
+adopted. It had depth because the
+
+00:20:37.526 --> 00:20:40.923
+questions were actually very difficult
+
+00:20:40.923 --> 00:20:45.327
+to solve, and it had breadth. Because
+
+00:20:45.327 --> 00:20:47.929
+as you can see, 2500 questions across
+
+00:20:47.929 --> 00:20:51.843
+100 subjects. So, this benchmark was
+
+00:20:51.843 --> 00:20:54.955
+created to be very large and very
+
+00:20:54.955 --> 00:20:58.526
+in-depth. So, this is a benchmark on
+
+00:20:58.526 --> 00:21:00.936
+which even current LLMs are not able to
+
+00:21:00.936 --> 00:21:03.111
+score very well. Plus, there are other
+
+00:21:03.111 --> 00:21:04.692
+features in it that we will discuss in
+
+00:21:04.692 --> 00:21:07.557
+this class. But the idea is that
+
+00:21:07.557 --> 00:21:10.486
+Humanities Last Exam was developed in
+
+00:21:10.486 --> 00:21:14.339
+such a way that if models crack this.
+
+00:21:14.699 --> 00:21:16.507
+If they reach a score of around 100%in
+
+00:21:16.507 --> 00:21:18.316
+this too, then we don't need to create
+
+00:21:18.316 --> 00:21:21.151
+more benchmarks. We will assume that
+
+00:21:21.151 --> 00:21:23.333
+LLMs have now reached a level where
+
+00:21:23.333 --> 00:21:25.212
+there is no need to test their
+
+00:21:25.212 --> 00:21:27.538
+knowledge. That is why they named it
+
+00:21:27.538 --> 00:21:31.037
+Humanities Last Exam. But yeah, this is
+
+00:21:31.037 --> 00:21:33.913
+the proper roadmap or evolution of
+
+00:21:33.913 --> 00:21:37.482
+knowledge benchmarks. Yes, one more
+
+00:21:37.482 --> 00:21:39.554
+thing happened here, which I forgot to
+
+00:21:39.554 --> 00:21:42.813
+mention. Here in this branch where we
+
+00:21:42.813 --> 00:21:45.785
+were testing reliability. Here, the
+
+00:21:45.785 --> 00:21:48.185
+TruthfulQA benchmark also saturated
+
+00:21:48.185 --> 00:21:51.719
+over time because it came out in 2021.
+
+00:21:52.379 --> 00:21:55.519
+So, a new benchmark also arrived here
+
+00:21:55.519 --> 00:21:58.741
+named SimpleQA, whose job is simply to
+
+00:21:58.741 --> 00:22:01.882
+test your LLMs 'hallucination rate by
+
+00:22:01.882 --> 00:22:04.609
+asking simple questions, and the
+
+00:22:04.609 --> 00:22:07.666
+biggest feature of this SimpleQA was
+
+00:22:07.666 --> 00:22:10.806
+that you weren't asking MCQ questions
+
+00:22:10.806 --> 00:22:14.620
+here. You were simply asking a question
+
+00:22:14.620 --> 00:22:16.967
+and the LLM had to provide the answer
+
+00:22:16.967 --> 00:22:19.103
+itself. So, there is no option here
+
+00:22:19.103 --> 00:22:21.475
+where I can select one out of four. And
+
+00:22:21.475 --> 00:22:22.702
+use a little brain to think that if
+
+00:22:22.702 --> 00:22:24.032
+these three aren't it, then it must be
+
+00:22:24.032 --> 00:22:25.865
+this one. The simple innovation of
+
+00:22:25.865 --> 00:22:27.711
+SimpleQA was just that a question is
+
+00:22:27.711 --> 00:22:30.125
+being asked to you. You print the
+
+00:22:30.125 --> 00:22:33.363
+answer. You won't get any options. So,
+
+00:22:33.363 --> 00:22:36.126
+SimpleQA is still used today to detect
+
+00:22:36.126 --> 00:22:39.173
+how truthful your model is. Whether it
+
+00:22:39.173 --> 00:22:41.506
+is giving blatantly wrong answers or
+
+00:22:41.506 --> 00:22:43.159
+not. And there are some other
+
+00:22:43.159 --> 00:22:44.505
+innovations in this that we will
+
+00:22:44.505 --> 00:22:45.730
+discuss when we talk about it
+
+00:22:45.730 --> 00:22:47.412
+separately. But yeah, this is the
+
+00:22:47.412 --> 00:22:49.134
+roadmap that I wanted to show you
+
+00:22:49.134 --> 00:22:51.799
+upfront. The testing of the entire
+
+00:22:51.799 --> 00:22:54.979
+knowledge capability began with MMLU.
+
+00:22:54.979 --> 00:22:57.239
+This is the mother of all benchmarks.
+
+00:22:57.239 --> 00:22:59.111
+From there, we moved in four directions
+
+00:22:59.111 --> 00:23:01.496
+. First, we started testing for
+
+00:23:01.496 --> 00:23:04.170
+reliability with the help of TruthfulQA
+
+00:23:04.170 --> 00:23:06.799
+. After that, we thought that instead
+
+00:23:06.799 --> 00:23:08.689
+of creating new benchmarks, it's better
+
+00:23:08.689 --> 00:23:10.531
+to convert existing exams into datasets
+
+00:23:10.531 --> 00:23:14.015
+. So, AGIEval came along. Then, when
+
+00:23:14.015 --> 00:23:16.270
+MMLU reached saturation, people thought
+
+00:23:16.270 --> 00:23:18.120
+, we have tested the breadth of
+
+00:23:18.120 --> 00:23:20.256
+knowledge. Let's test the depth of
+
+00:23:20.256 --> 00:23:22.838
+knowledge. So GPQA came along, and at
+
+00:23:22.838 --> 00:23:25.415
+the same time, people thought that MMLU
+
+00:23:25.415 --> 00:23:27.965
+is already a good benchmark. Let's
+
+00:23:27.965 --> 00:23:29.818
+repair it. So, in the process of
+
+00:23:29.818 --> 00:23:32.189
+repairing it, MMLU Pro arrived. Then,
+
+00:23:32.189 --> 00:23:34.934
+as AGIEval, GPQA, and MMLU Pro all
+
+00:23:34.934 --> 00:23:37.757
+started to saturate, people finally
+
+00:23:37.757 --> 00:23:40.815
+decided to create a new benchmark that
+
+00:23:40.815 --> 00:23:43.873
+would include breadth, depth, and some
+
+00:23:43.873 --> 00:23:47.010
+other innovations, and we would call it
+
+00:23:47.010 --> 00:23:49.441
+Humanities Last Exam, and this
+
+00:23:49.441 --> 00:23:52.847
+benchmark is still ongoing. Right? And
+
+00:23:52.847 --> 00:23:55.395
+meanwhile, when TruthfulQA saturated,
+
+00:23:55.395 --> 00:23:58.485
+we replaced it with SimpleQA. So in
+
+00:23:58.485 --> 00:24:02.168
+total, there are seven benchmarks that
+
+00:24:02.168 --> 00:24:05.663
+we are going to discuss today: MMLU,
+
+00:24:05.663 --> 00:24:09.157
+TruthfulQA, AGIEval, GPQA, MMLU Pro,
+
+00:24:09.157 --> 00:24:12.840
+SimpleQA, and Humanities Last Exam are
+
+00:24:12.840 --> 00:24:16.617
+the seven benchmarks we will discuss in
+
+00:24:16.617 --> 00:24:19.447
+detail. But I have already given you an
+
+00:24:19.447 --> 00:24:20.983
+evolution story of why all these
+
+00:24:20.983 --> 00:24:23.254
+benchmarks came into the picture. When
+
+00:24:23.254 --> 00:24:24.969
+they came into the picture. Is this
+
+00:24:24.969 --> 00:24:27.920
+whole thing making sense in your mind?
+
+00:24:27.920 --> 00:24:30.019
+Is it fitting together like a story?
+
+00:24:30.019 --> 00:24:32.280
+You should know when each thing came
+
+00:24:32.280 --> 00:24:34.526
+and why it came. This is what I was
+
+00:24:34.526 --> 00:24:36.350
+telling you. When I was planning the
+
+00:24:36.350 --> 00:24:38.003
+session, I thought I would give you the
+
+00:24:38.003 --> 00:24:42.859
+top two or three benchmarks for every
+
+00:24:42.859 --> 00:24:46.398
+capability. But how would that
+
+00:24:46.398 --> 00:24:48.887
+discussion have gone? I would have told
+
+00:24:48.887 --> 00:24:51.502
+you about MMLU. I would have told you
+
+00:24:51.502 --> 00:24:53.744
+about GPQA. I would have told you about
+
+00:24:53.744 --> 00:24:55.948
+HLE. But this roadmap that was created
+
+00:24:55.948 --> 00:24:57.757
+from this entire discussion, this
+
+00:24:57.757 --> 00:25:00.034
+roadmap would not have been formed. And
+
+00:25:00.034 --> 00:25:02.025
+you would have received three dry
+
+00:25:02.025 --> 00:25:04.250
+explanations on the three most famous
+
+00:25:04.250 --> 00:25:07.251
+knowledge benchmarks. So that’s why I
+
+00:25:07.251 --> 00:25:09.102
+thought if you get this first, the
+
+00:25:09.102 --> 00:25:11.166
+further discussion becomes kind of easy
+
+00:25:11.166 --> 00:25:15.094
+. So look, the discussion going forward
+
+00:25:15.094 --> 00:25:17.573
+is highly theoretical and it might also
+
+00:25:17.573 --> 00:25:19.805
+be boring because you have to learn
+
+00:25:19.805 --> 00:25:22.600
+about benchmarks. Although I have
+
+00:25:22.600 --> 00:25:25.077
+formed a structure. We will study
+
+00:25:25.077 --> 00:25:27.417
+through that structure, but I am giving
+
+00:25:27.417 --> 00:25:29.522
+you a disclaimer in advance that it
+
+00:25:29.522 --> 00:25:31.277
+might be boring because it is
+
+00:25:31.277 --> 00:25:35.020
+theoretical. Okay? So what have I done?
+
+00:25:35.020 --> 00:25:38.141
+I have created a website. In fact, I am
+
+00:25:38.141 --> 00:25:40.054
+building it right now. I will show you
+
+00:25:40.054 --> 00:25:42.619
+that website. This is a website I am
+
+00:25:42.619 --> 00:25:45.156
+building with the help of Claude. I
+
+00:25:45.156 --> 00:25:48.315
+have named it BenchWiki, which will act
+
+00:25:48.315 --> 00:25:52.145
+as a Wikipedia for LLM benchmarks. So,
+
+00:25:52.145 --> 00:25:56.213
+all the benchmarks we keep studying, we
+
+00:25:56.213 --> 00:25:59.976
+are adding information about them to
+
+00:25:59.976 --> 00:26:03.526
+this website. For example, if you want
+
+00:26:03.526 --> 00:26:06.000
+to study MMLU, it shows that it falls
+
+00:26:06.000 --> 00:26:08.409
+under knowledge and what its current
+
+00:26:08.409 --> 00:26:11.439
+status is. That it is saturated. Okay?
+
+00:26:11.439 --> 00:26:14.601
+So, if you click on MMLU, the MMLU page
+
+00:26:14.601 --> 00:26:17.763
+will open, and you will see many things
+
+00:26:17.763 --> 00:26:20.630
+here. What is the current status? A
+
+00:26:20.630 --> 00:26:23.106
+one-line description, then how is the
+
+00:26:23.106 --> 00:26:25.881
+performance over time? When it first
+
+00:26:25.881 --> 00:26:28.222
+came out in 2020, models were scoring
+
+00:26:28.222 --> 00:26:31.643
+around 45%. Whereas around 2024, you
+
+00:26:31.643 --> 00:26:34.755
+can see that they have reached 90%.
+
+00:26:34.755 --> 00:26:37.263
+Then what is the human baseline? If
+
+00:26:37.263 --> 00:26:39.530
+this dataset is given to humans to
+
+00:26:39.530 --> 00:26:42.122
+solve, how much would they generally be
+
+00:26:42.122 --> 00:26:44.499
+able to solve? After that, there is an
+
+00:26:44.499 --> 00:26:46.515
+overview, task details, example dataset
+
+00:26:46.515 --> 00:26:48.363
+, and scoring methodology. What it
+
+00:26:48.363 --> 00:26:50.239
+doesn't measure, known issues, and all
+
+00:26:50.239 --> 00:26:52.159
+contamination notes on how to run it.
+
+00:26:52.159 --> 00:26:54.201
+History and lineage, which research
+
+00:26:54.201 --> 00:26:56.642
+paper it came from. And there is a lot
+
+00:26:56.642 --> 00:26:59.280
+of information about it here as well.
+
+00:26:59.280 --> 00:27:01.069
+So, I am creating this website, and the
+
+00:27:01.069 --> 00:27:02.859
+idea of this website is to give you all
+
+00:27:02.859 --> 00:27:05.319
+the important benchmarks in one place.
+
+00:27:05.319 --> 00:27:07.633
+So we are working on this, and I won't
+
+00:27:07.633 --> 00:27:10.008
+be able to provide it immediately after
+
+00:27:10.008 --> 00:27:11.907
+today's class because it is not
+
+00:27:11.907 --> 00:27:14.354
+deployed yet. So I will deploy it
+
+00:27:14.354 --> 00:27:17.009
+tomorrow and provide it to you after
+
+00:27:17.009 --> 00:27:19.719
+deployment. So you can kind of do
+
+00:27:19.719 --> 00:27:22.721
+self-study if you want. But let's see
+
+00:27:22.721 --> 00:27:25.297
+today whether my way of teaching is
+
+00:27:25.297 --> 00:27:27.766
+better. Would you prefer that or would
+
+00:27:27.766 --> 00:27:30.681
+you prefer to do self-study? Okay? So,
+
+00:27:30.681 --> 00:27:33.408
+whatever notes you see here, I have
+
+00:27:33.408 --> 00:27:36.927
+made them from this website itself. You
+
+00:27:36.927 --> 00:27:39.037
+will see a subset of what is on this
+
+00:27:39.037 --> 00:27:43.975
+website here. Okay? So okay. A question
+
+00:27:43.975 --> 00:27:47.599
+has come up. Let's answer it quickly.
+
+00:27:47.599 --> 00:27:49.871
+How do we know if a company has not
+
+00:27:49.871 --> 00:27:52.396
+trained the model to work best on these
+
+00:27:52.396 --> 00:27:55.973
+benchmark questions specifically? How
+
+00:27:55.973 --> 00:27:58.256
+do we know if a company hasn't trained
+
+00:27:58.256 --> 00:28:01.850
+the model to perform best? We can't
+
+00:28:01.850 --> 00:28:04.499
+know, actually, that's the thing. There
+
+00:28:04.499 --> 00:28:08.139
+are some ways to protect benchmarks.
+
+00:28:08.379 --> 00:28:10.435
+During the discussion, I'll tell you
+
+00:28:10.435 --> 00:28:12.603
+which benchmarks are completely private
+
+00:28:12.603 --> 00:28:14.622
+. Where people have applied a bit of
+
+00:28:14.622 --> 00:28:16.165
+intelligence. We will discuss all of
+
+00:28:16.165 --> 00:28:19.040
+that. But yeah, mostly it's not
+
+00:28:19.040 --> 00:28:21.858
+possible to predict if a benchmark's
+
+00:28:21.858 --> 00:28:24.676
+dataset is part of an LLM's training
+
+00:28:24.676 --> 00:28:28.494
+process or not. Some people use clever
+
+00:28:28.494 --> 00:28:31.052
+tricks; there are strings. Some strings
+
+00:28:31.052 --> 00:28:33.801
+are added to the datasets. So, if those
+
+00:28:33.801 --> 00:28:36.086
+strings appear in the LLM's answers,
+
+00:28:36.086 --> 00:28:38.495
+it’s understood that the dataset was
+
+00:28:38.495 --> 00:28:40.996
+consumed during training. There are
+
+00:28:40.996 --> 00:28:42.893
+other ways beyond this as well. First,
+
+00:28:42.893 --> 00:28:45.727
+obviously, we will discuss MMLU because
+
+00:28:45.727 --> 00:28:48.449
+this is the mother of all benchmarks.
+
+00:28:48.449 --> 00:28:49.820
+At least within knowledge-based
+
+00:28:49.820 --> 00:28:51.534
+capabilities, this is the mother of all
+
+00:28:51.534 --> 00:28:53.131
+benchmarks. This is where things
+
+00:28:53.131 --> 00:28:55.876
+originated. So, as I said, the
+
+00:28:55.876 --> 00:28:59.590
+specialty of this benchmark is the
+
+00:28:59.590 --> 00:29:03.346
+breadth of knowledge. It simply tests
+
+00:29:03.346 --> 00:29:05.382
+one thing about an LLM: how much
+
+00:29:05.382 --> 00:29:08.151
+breadth of knowledge it possesses. Not
+
+00:29:08.151 --> 00:29:09.903
+depth of knowledge, but how much
+
+00:29:09.903 --> 00:29:13.103
+breadth of knowledge. And to do this, a
+
+00:29:13.103 --> 00:29:15.264
+dataset of 14,000 multiple-choice
+
+00:29:15.264 --> 00:29:17.362
+questions across 57 subjects was
+
+00:29:17.362 --> 00:29:20.809
+created for this benchmark. And where
+
+00:29:20.809 --> 00:29:23.194
+was this dataset taken from? Where did
+
+00:29:23.194 --> 00:29:25.218
+these questions come from? Real exams
+
+00:29:25.218 --> 00:29:27.441
+such as GRE, USMLE, AP, and besides
+
+00:29:27.441 --> 00:29:29.725
+those, people have also sourced them
+
+00:29:29.725 --> 00:29:31.992
+from their own end. Now, obviously, it
+
+00:29:31.992 --> 00:29:33.663
+must have been taken from the internet,
+
+00:29:33.663 --> 00:29:35.514
+here and there, from textbooks. But
+
+00:29:35.514 --> 00:29:38.889
+yeah, the main idea is 57 subjects,
+
+00:29:38.889 --> 00:29:42.204
+14,000 MCQ questions. Right? It was
+
+00:29:42.204 --> 00:29:45.135
+launched in September 2020. And its
+
+00:29:45.135 --> 00:29:48.139
+only job was to tell how smart a given
+
+00:29:48.139 --> 00:29:50.516
+LLM is. Smart in terms of how much
+
+00:29:50.516 --> 00:29:54.079
+knowledge it has. Right? And from 2021
+
+00:29:54.079 --> 00:29:57.144
+to 2024, whichever LLMs have come into
+
+00:29:57.144 --> 00:30:00.287
+the market, the MMLU accuracy score was
+
+00:30:00.287 --> 00:30:03.117
+used for the marketing of all those
+
+00:30:03.117 --> 00:30:06.024
+LLMs; because at that time, MMLU was
+
+00:30:06.024 --> 00:30:09.089
+the best benchmark around, and as soon
+
+00:30:09.089 --> 00:30:11.997
+as any new LLM arrived, it was first
+
+00:30:11.997 --> 00:30:14.984
+tested on MMLU, and then its score on
+
+00:30:14.984 --> 00:30:19.000
+MMLU was used for its marketing. Right?
+
+00:30:19.000 --> 00:30:21.109
+From a history and lineage point of
+
+00:30:21.109 --> 00:30:22.985
+view, the paper was released in
+
+00:30:22.985 --> 00:30:25.857
+September 2020 and GPT-3 existed. At
+
+00:30:25.857 --> 00:30:29.236
+that time, when it was tested, it
+
+00:30:29.236 --> 00:30:32.615
+scored 43.9%, whereas experts who
+
+00:30:32.615 --> 00:30:36.094
+recorded their answers on the same
+
+00:30:36.094 --> 00:30:40.416
+dataset scored around 90%. So it became
+
+00:30:40.416 --> 00:30:43.156
+apparent that back in 2020, LLMs were
+
+00:30:43.156 --> 00:30:46.718
+far behind humans and experts. Humans
+
+00:30:46.718 --> 00:30:48.646
+were scoring 90%, and your
+
+00:30:48.646 --> 00:30:51.002
+state-of-the-art LLM models were
+
+00:30:51.002 --> 00:30:54.655
+scoring 43%. Then 2021-22 was the peak
+
+00:30:54.655 --> 00:30:57.999
+period where MMLU was used extensively.
+
+00:30:57.999 --> 00:31:00.639
+That was the era of scaling laws. The
+
+00:31:00.639 --> 00:31:01.879
+era of scaling laws meant that
+
+00:31:01.879 --> 00:31:03.439
+companies weren't using much ingenuity
+
+00:31:03.439 --> 00:31:05.847
+at the time. Their simple task was just
+
+00:31:05.847 --> 00:31:09.683
+to keep increasing the parameters. If
+
+00:31:09.683 --> 00:31:11.603
+it's 175 billion, then go to 350
+
+00:31:11.603 --> 00:31:13.644
+billion. If it's 350 billion, then go
+
+00:31:13.644 --> 00:31:15.679
+to 650 billion. And their simple
+
+00:31:15.679 --> 00:31:17.374
+expectation was that as we keep
+
+00:31:17.374 --> 00:31:19.016
+increasing the model size, its
+
+00:31:19.016 --> 00:31:21.965
+capabilities will keep growing. So, in
+
+00:31:21.965 --> 00:31:25.187
+this 2021-2022 era, whatever models
+
+00:31:25.187 --> 00:31:28.588
+came out—Gopher, Chinchilla, PaLM—
+
+00:31:28.588 --> 00:31:32.168
+all of them registered their own scores
+
+00:31:32.168 --> 00:31:35.550
+on this benchmark. So at that time, it
+
+00:31:35.550 --> 00:31:38.219
+was very popular. What happened in '23?
+
+00:31:38.219 --> 00:31:43.608
+GPT-4 arrived and it scored 86%. Very
+
+00:31:43.608 --> 00:31:46.888
+close to human experts, and from there,
+
+00:31:46.888 --> 00:31:50.840
+the decline of MMLU kind of started.
+
+00:31:51.539 --> 00:31:54.343
+What happened in 2024 was that all the
+
+00:31:54.343 --> 00:31:56.500
+frontier models—Google’s,
+
+00:31:56.500 --> 00:31:59.376
+Anthropic’s, OpenAI’s—all entered
+
+00:31:59.376 --> 00:32:01.749
+the 86%to 92%range, and everyone
+
+00:32:01.749 --> 00:32:05.026
+started clustering around that. So now
+
+00:32:05.026 --> 00:32:07.559
+it became very difficult to say which
+
+00:32:07.559 --> 00:32:10.225
+model is better and which model is less
+
+00:32:10.225 --> 00:32:13.419
+good. No one could go above 92 in MMLU.
+
+00:32:13.419 --> 00:32:17.081
+A big reason for that is that a study
+
+00:32:17.081 --> 00:32:20.653
+was later conducted on MMLU. Basically,
+
+00:32:20.653 --> 00:32:22.734
+some experts sat down. They checked
+
+00:32:22.734 --> 00:32:26.326
+every question manually. And they found
+
+00:32:26.326 --> 00:32:29.273
+out that about 6.5%of the questions
+
+00:32:29.273 --> 00:32:32.910
+have problems. Either the answers are
+
+00:32:32.910 --> 00:32:35.399
+wrong, or the correct answer isn't even
+
+00:32:35.399 --> 00:32:38.353
+included. So, basically, you can say
+
+00:32:38.353 --> 00:32:41.359
+that no one can go above 92 or 93.
+
+00:32:41.359 --> 00:32:43.530
+Because all the remaining questions
+
+00:32:43.530 --> 00:32:46.581
+above that are incorrect. So at this
+
+00:32:46.581 --> 00:32:49.279
+point, people realized that the end of
+
+00:32:49.279 --> 00:32:52.109
+MMLU is near. Now, no one will score
+
+00:32:52.109 --> 00:32:54.811
+higher than this. So let's consider it
+
+00:32:54.811 --> 00:32:58.093
+saturated and retire it. And then in
+
+00:32:58.093 --> 00:33:01.051
+2025, exactly that happened; frontier
+
+00:33:01.051 --> 00:33:04.600
+labs stopped using MMLU. And by this
+
+00:33:04.600 --> 00:33:07.829
+point, GPQA and HLE had arrived. So
+
+00:33:07.829 --> 00:33:10.023
+people started using those. All right?
+
+00:33:10.023 --> 00:33:12.010
+So roughly, this is the history and
+
+00:33:12.010 --> 00:33:14.154
+lineage of this particular benchmark.
+
+00:33:14.154 --> 00:33:15.835
+Moving on, if we quickly discuss its
+
+00:33:15.835 --> 00:33:17.562
+task and dataset details, you already
+
+00:33:17.562 --> 00:33:19.138
+know about the dataset. This is a
+
+00:33:19.138 --> 00:33:21.183
+sample question. You can see what kind
+
+00:33:21.183 --> 00:33:23.185
+of questions were in it. This is a
+
+00:33:23.185 --> 00:33:25.126
+college physics level question. So,
+
+00:33:25.126 --> 00:33:26.832
+this is the question. The muon decays
+
+00:33:26.832 --> 00:33:28.867
+with a characteristic lifetime of about
+
+00:33:28.867 --> 00:33:30.801
+10 to the power of -6 seconds into an
+
+00:33:30.801 --> 00:33:32.170
+electron. There are a few more
+
+00:33:32.170 --> 00:33:33.944
+questions ahead. Its four options are
+
+00:33:33.944 --> 00:33:35.735
+provided, and the correct answer is
+
+00:33:35.735 --> 00:33:37.938
+also indicated along with it. So, this
+
+00:33:37.938 --> 00:33:40.500
+is a proper dataset question for you.
+
+00:33:40.500 --> 00:33:42.959
+All right? Your task is very simple.
+
+00:33:42.959 --> 00:33:45.815
+You will be sent this entire question
+
+00:33:45.815 --> 00:33:48.522
+and its four options in the prompt,
+
+00:33:48.522 --> 00:33:51.529
+along with five more example questions,
+
+00:33:51.529 --> 00:33:54.536
+and your model has to look at these and
+
+00:33:54.536 --> 00:33:57.544
+tell which of the correct answers is A,
+
+00:33:57.544 --> 00:34:00.476
+B, C, or D. And then, what do you have
+
+00:34:00.476 --> 00:34:03.710
+to do in return? Measure the accuracy
+
+00:34:03.710 --> 00:34:06.345
+score. There are 14,000 questions. How
+
+00:34:06.345 --> 00:34:08.252
+many of those questions did the model
+
+00:34:08.252 --> 00:34:10.260
+answer correctly? That is the accuracy
+
+00:34:10.260 --> 00:34:11.537
+score. It is simple. Very
+
+00:34:11.537 --> 00:34:13.384
+straightforward. All right? Now, there
+
+00:34:13.384 --> 00:34:15.242
+is just one thing different here, which
+
+00:34:15.242 --> 00:34:17.259
+is that scoring is done in two ways.
+
+00:34:17.259 --> 00:34:20.679
+One is that your model looks at the
+
+00:34:20.679 --> 00:34:24.479
+question and prints a character, either
+
+00:34:24.479 --> 00:34:28.028
+A or B or C or D. Obviously. The second
+
+00:34:28.028 --> 00:34:29.952
+option is that you don't make the model
+
+00:34:29.952 --> 00:34:32.832
+generate anything. Instead, you extract
+
+00:34:32.832 --> 00:34:34.893
+its log probabilities to see what
+
+00:34:34.893 --> 00:34:37.257
+probability it is assigning to A. What
+
+00:34:37.257 --> 00:34:39.621
+probability it is assigning to B. What
+
+00:34:39.621 --> 00:34:41.924
+probability it is assigning to C, and
+
+00:34:41.924 --> 00:34:44.288
+what probability it is assigning to D.
+
+00:34:44.288 --> 00:34:46.409
+And the one it assigns the highest
+
+00:34:46.409 --> 00:34:48.590
+probability to. We will consider that
+
+00:34:48.590 --> 00:34:51.159
+as the answer. You might know this if
+
+00:34:51.159 --> 00:34:52.974
+you have studied transformer
+
+00:34:52.974 --> 00:34:55.229
+architecture, that whenever a token
+
+00:34:55.229 --> 00:34:57.483
+needs to be predicted, you assign a
+
+00:34:57.483 --> 00:34:59.987
+probability against every token in your
+
+00:34:59.987 --> 00:35:02.689
+entire search space. By taking the log
+
+00:35:02.689 --> 00:35:04.533
+of that same probability, we determine
+
+00:35:04.533 --> 00:35:06.377
+here which one our model is suggesting
+
+00:35:06.377 --> 00:35:08.139
+as the answer. So, both these things
+
+00:35:08.139 --> 00:35:10.378
+are done. Either you get the answer
+
+00:35:10.378 --> 00:35:12.454
+generated directly, or you determine
+
+00:35:12.454 --> 00:35:14.530
+through its log likelihood which one
+
+00:35:14.530 --> 00:35:16.494
+among A, B, C, D it considers most
+
+00:35:16.494 --> 00:35:19.310
+probable. All right? And both these
+
+00:35:19.310 --> 00:35:22.654
+methods are used in MMLU. And generally
+
+00:35:22.654 --> 00:35:25.161
+, these two do not yield the exact same
+
+00:35:25.161 --> 00:35:27.587
+answer. There is a difference of one to
+
+00:35:27.587 --> 00:35:31.468
+three points. This means that if you
+
+00:35:31.468 --> 00:35:36.568
+are testing GPT-4 on MMLU. If you
+
+00:35:36.568 --> 00:35:38.404
+calculated the accuracy score by
+
+00:35:38.404 --> 00:35:40.629
+generating answers from it, it came out
+
+00:35:40.629 --> 00:35:43.616
+to 84%. And if you calculated the
+
+00:35:43.616 --> 00:35:45.552
+accuracy score using log probabilities,
+
+00:35:45.552 --> 00:35:48.444
+it comes out to 87%. So there can be a
+
+00:35:48.444 --> 00:35:51.319
+difference of plus or minus 2-3%.
+
+00:35:51.319 --> 00:35:53.745
+Depending on which method you are using
+
+00:35:53.745 --> 00:35:57.169
+to extract the answer. Okay? So yeah,
+
+00:35:57.169 --> 00:36:00.039
+we have seen the core metric. It's
+
+00:36:00.039 --> 00:36:02.595
+basically accuracy. Now, you get two
+
+00:36:02.595 --> 00:36:04.927
+types of accuracy in this as well. One,
+
+00:36:04.927 --> 00:36:07.273
+you get an overall accuracy, which is
+
+00:36:07.273 --> 00:36:10.459
+the accuracy score on the entire MMLU.
+
+00:36:10.459 --> 00:36:12.994
+And second, you also get micro accuracy
+
+00:36:12.994 --> 00:36:15.466
+. Basically, there are 57 subjects. You
+
+00:36:15.466 --> 00:36:17.171
+can also get a score for what
+
+00:36:17.171 --> 00:36:19.399
+percentage you got in each subject.
+
+00:36:19.399 --> 00:36:21.644
+Okay? So, this much in biology, this
+
+00:36:21.644 --> 00:36:23.785
+much in physics, this much in law. You
+
+00:36:23.785 --> 00:36:25.898
+also get a separate accuracy score for
+
+00:36:25.898 --> 00:36:28.179
+each. Both things are possible. Okay?
+
+00:36:28.179 --> 00:36:30.706
+We talked about answer extraction. Log
+
+00:36:30.706 --> 00:36:33.179
+likelihood versus generated text.
+
+00:36:33.179 --> 00:36:36.120
+Remember one more thing here, MMLU's
+
+00:36:36.120 --> 00:36:40.220
+prompt format sensitivity is very high.
+
+00:36:40.480 --> 00:36:42.384
+So basically, when you send a specific
+
+00:36:42.384 --> 00:36:44.044
+question to the model in a system
+
+00:36:44.044 --> 00:36:45.948
+prompt asking for the answer, what you
+
+00:36:45.948 --> 00:36:47.608
+have written in the system prompt
+
+00:36:47.608 --> 00:36:50.868
+matters. What kind of terms have you
+
+00:36:50.868 --> 00:36:53.755
+used? Based on that, your accuracy
+
+00:36:53.755 --> 00:36:56.775
+score fluctuates a lot. So many people
+
+00:36:56.775 --> 00:36:58.845
+have done a lot of cheating in this too
+
+00:36:58.845 --> 00:37:01.466
+. They have inserted such keywords that
+
+00:37:01.466 --> 00:37:03.896
+increase their score. So again, using
+
+00:37:03.896 --> 00:37:06.180
+the same prompt is very, very important
+
+00:37:06.180 --> 00:37:08.135
+. If you make changes to the prompt,
+
+00:37:08.135 --> 00:37:10.115
+your accuracy score for the same model
+
+00:37:10.115 --> 00:37:13.961
+might be different. Okay? Also, if your
+
+00:37:13.961 --> 00:37:16.067
+model is using Chain-of-Thought or
+
+00:37:16.067 --> 00:37:18.415
+using reasoning, its performance might
+
+00:37:18.415 --> 00:37:21.303
+be marginally better. Because obviously
+
+00:37:21.303 --> 00:37:22.880
+, it is spending more time giving an
+
+00:37:22.880 --> 00:37:25.204
+answer. So it might give you better
+
+00:37:25.204 --> 00:37:29.461
+answers. Uh. By default, when you write
+
+00:37:29.461 --> 00:37:30.974
+a system prompt, you do five-shot
+
+00:37:30.974 --> 00:37:33.204
+prompting. As I said, you show five
+
+00:37:33.204 --> 00:37:35.400
+solved examples: here is a question.
+
+00:37:35.400 --> 00:37:36.673
+There are four options. This is the
+
+00:37:36.673 --> 00:37:39.111
+correct answer. You do this five times.
+
+00:37:39.111 --> 00:37:40.857
+The reasoning is direct. Or you
+
+00:37:40.857 --> 00:37:42.548
+generally tell it not to trigger
+
+00:37:42.548 --> 00:37:44.297
+Chain-of-Thought. These are common
+
+00:37:44.297 --> 00:37:45.952
+settings. You keep the temperature at
+
+00:37:45.952 --> 00:37:48.719
+zero. You keep pass@k as pass@1.
+
+00:37:48.719 --> 00:37:50.407
+Basically, you show a question once and
+
+00:37:50.407 --> 00:37:52.568
+accept whatever answer it gives. I told
+
+00:37:52.568 --> 00:37:54.719
+you in the last class what pass@1 is.
+
+00:37:54.719 --> 00:37:57.782
+And what pass@k is. You don't allow the
+
+00:37:57.782 --> 00:37:59.909
+use of tools, obviously, because if you
+
+00:37:59.909 --> 00:38:01.876
+let it use internet tools or give it
+
+00:38:01.876 --> 00:38:03.844
+access to a compiler, it would solve
+
+00:38:03.844 --> 00:38:06.153
+many questions much better. So, it is
+
+00:38:06.153 --> 00:38:09.533
+not allowed. Okay? Lastly, let's
+
+00:38:09.533 --> 00:38:13.041
+discuss what MMLU does not measure.
+
+00:38:13.041 --> 00:38:15.416
+MMLU strictly measures the breadth of
+
+00:38:15.416 --> 00:38:17.979
+knowledge. What does it not measure?
+
+00:38:17.979 --> 00:38:20.569
+Reasoning depth. MMLU is not a good
+
+00:38:20.569 --> 00:38:22.573
+benchmark to test the reasoning
+
+00:38:22.573 --> 00:38:25.241
+capability of your model. That is not
+
+00:38:25.241 --> 00:38:27.824
+the job of MMLU. Second, it does not
+
+00:38:27.824 --> 00:38:31.507
+test calibration. Calibration means
+
+00:38:31.507 --> 00:38:34.897
+MMLU doesn't test whether your model
+
+00:38:34.897 --> 00:38:38.377
+actually knows if it knows the answer
+
+00:38:38.377 --> 00:38:41.439
+or not. Basically, it is not checking
+
+00:38:41.439 --> 00:38:44.369
+its truthfulness. We don't have such a
+
+00:38:44.369 --> 00:38:47.191
+mechanism in MMLU. Furthermore,
+
+00:38:47.191 --> 00:38:49.870
+open-ended retrieval is also not tested
+
+00:38:49.870 --> 00:38:52.418
+. Because here, you are showing a
+
+00:38:52.418 --> 00:38:54.089
+question. You are providing four
+
+00:38:54.089 --> 00:38:55.689
+options and asking it to select one out
+
+00:38:55.689 --> 00:38:57.463
+of the four. So, this is not open-ended
+
+00:38:57.463 --> 00:38:59.467
+. You are literally asking it to pick
+
+00:38:59.467 --> 00:39:01.689
+one out of four. So, we are not testing
+
+00:39:01.689 --> 00:39:03.561
+what it would answer if it started
+
+00:39:03.561 --> 00:39:05.652
+answering in an open-ended way. And
+
+00:39:05.652 --> 00:39:08.569
+lastly, it is not multilingual. It is
+
+00:39:08.569 --> 00:39:10.964
+English only, exam-style only, and
+
+00:39:10.964 --> 00:39:13.086
+mostly centered around Western
+
+00:39:13.086 --> 00:39:15.240
+curriculum. So, it will provide good
+
+00:39:15.240 --> 00:39:17.210
+results around this type of data. But
+
+00:39:17.210 --> 00:39:19.019
+if something new comes up besides this.
+
+00:39:19.019 --> 00:39:21.999
+If you go to test Chinese knowledge or
+
+00:39:21.999 --> 00:39:24.786
+Indian knowledge. There is a good
+
+00:39:24.786 --> 00:39:26.466
+chance that this is not a good
+
+00:39:26.466 --> 00:39:29.565
+benchmark then. Apart from that, what
+
+00:39:29.565 --> 00:39:32.979
+are some known issues and criticisms?
+
+00:39:32.979 --> 00:39:35.454
+The first is label error, which I told
+
+00:39:35.454 --> 00:39:37.550
+you about, that there are 14,000
+
+00:39:37.550 --> 00:39:40.899
+questions, but 5-6%of them are wrong.
+
+00:39:40.999 --> 00:39:43.762
+That is why no model has been able to
+
+00:39:43.762 --> 00:39:46.622
+score 100%on this benchmark. Second is
+
+00:39:46.622 --> 00:39:48.734
+contamination; this model has been
+
+00:39:48.734 --> 00:39:50.524
+public since 2020. Sorry, this
+
+00:39:50.524 --> 00:39:52.385
+benchmark is public. This dataset is
+
+00:39:52.385 --> 00:39:55.005
+public. So, it is certain that during
+
+00:39:55.005 --> 00:39:57.302
+the training of every model, this
+
+00:39:57.302 --> 00:39:59.801
+dataset becomes part of the training
+
+00:39:59.801 --> 00:40:02.629
+data. So now, every model will perform
+
+00:40:02.629 --> 00:40:04.846
+well on this benchmark. Therefore,
+
+00:40:04.846 --> 00:40:06.985
+contamination is very high. And prompt
+
+00:40:06.985 --> 00:40:08.864
+format gaming, as I said, this
+
+00:40:08.864 --> 00:40:11.228
+particular benchmark is very sensitive
+
+00:40:11.228 --> 00:40:13.476
+to system prompts. By changing things
+
+00:40:13.476 --> 00:40:15.108
+even slightly, you can influence the
+
+00:40:15.108 --> 00:40:17.192
+results significantly. Many frontier
+
+00:40:17.192 --> 00:40:19.600
+labs have even done this. So, you have
+
+00:40:19.600 --> 00:40:21.553
+to be careful about this too. So
+
+00:40:21.553 --> 00:40:23.473
+basically, you have to be very careful.
+
+00:40:23.473 --> 00:40:26.006
+You have to measure MMLU by keeping all
+
+00:40:26.006 --> 00:40:28.087
+conditions the same. There should be no
+
+00:40:28.087 --> 00:40:29.340
+chain of thought. It should be
+
+00:40:29.340 --> 00:40:30.938
+five-shot prompting. The temperature
+
+00:40:30.938 --> 00:40:32.534
+must be zero. The system prompt should
+
+00:40:32.534 --> 00:40:34.534
+be identical. Only when you test two
+
+00:40:34.534 --> 00:40:36.651
+models under such conditions can you
+
+00:40:36.651 --> 00:40:39.298
+say that the scores are reliable. If
+
+00:40:39.298 --> 00:40:41.630
+you want to read a detailed version of
+
+00:40:41.630 --> 00:40:43.843
+this, go to this website and read it
+
+00:40:43.843 --> 00:40:46.014
+all at your leisure. A lot of
+
+00:40:46.014 --> 00:40:48.349
+information is provided here. I have
+
+00:40:48.349 --> 00:40:51.331
+created an extract of this and pasted
+
+00:40:51.331 --> 00:40:54.671
+it here. So, to read everything, you
+
+00:40:54.671 --> 00:40:57.840
+just need to self-study this website.
+
+00:40:57.840 --> 00:41:00.601
+You will gain more knowledge. What was
+
+00:41:00.601 --> 00:41:03.064
+the criteria for taking those 14k
+
+00:41:03.064 --> 00:41:05.966
+questions? So, the criteria was
+
+00:41:05.966 --> 00:41:09.001
+basically simple. The idea was to test
+
+00:41:09.001 --> 00:41:12.143
+the breadth of knowledge. So first, it
+
+00:41:12.143 --> 00:41:14.700
+was defined which subjects we would
+
+00:41:14.700 --> 00:41:18.778
+consider. Once those subjects were
+
+00:41:18.778 --> 00:41:22.019
+considered, they included the data and
+
+00:41:22.019 --> 00:41:24.762
+questions from the most credible
+
+00:41:24.762 --> 00:41:28.684
+sources into MMLU. At that time, the
+
+00:41:28.684 --> 00:41:32.057
+criteria were not very difficult. I
+
+00:41:32.057 --> 00:41:34.018
+will tell you about HellaSwag later, as
+
+00:41:34.018 --> 00:41:35.734
+it is a recent benchmark with very
+
+00:41:35.734 --> 00:41:38.805
+strong criteria. In fact, people even
+
+00:41:38.805 --> 00:41:41.036
+get prize money if their question is
+
+00:41:41.036 --> 00:41:43.603
+selected. But back in 2020, during
+
+00:41:43.603 --> 00:41:46.064
+MMLU's time, the criteria weren't that
+
+00:41:46.064 --> 00:41:48.146
+strict. It had to be a valid question.
+
+00:41:48.146 --> 00:41:50.013
+It had to have four options. We had to
+
+00:41:50.013 --> 00:41:51.713
+know the correct option, and the
+
+00:41:51.713 --> 00:41:53.463
+question had to be connected to a
+
+00:41:53.463 --> 00:41:55.725
+particular field. And if it was coming
+
+00:41:55.725 --> 00:41:58.140
+from a reliable source, that was great.
+
+00:41:58.140 --> 00:41:59.855
+Like, if it was coming from an exam or
+
+00:41:59.855 --> 00:42:02.149
+a textbook, that was excellent. Or, if
+
+00:42:02.149 --> 00:42:04.625
+you were an expert submitting the
+
+00:42:04.625 --> 00:42:07.790
+question, that was enough. Also, if you
+
+00:42:07.790 --> 00:42:10.514
+want more details on how the data was
+
+00:42:10.514 --> 00:42:13.237
+collected, in that case, what you can
+
+00:42:13.237 --> 00:42:16.486
+do is go to the research paper. And
+
+00:42:16.486 --> 00:42:19.024
+here, I am pretty sure they must have
+
+00:42:19.024 --> 00:42:21.629
+mentioned in detail somewhere how they
+
+00:42:21.629 --> 00:42:24.664
+collected the data. I will show you.
+
+00:42:24.664 --> 00:42:26.261
+These were the four categories. By the
+
+00:42:26.261 --> 00:42:28.360
+way. I am talking about 57 subjects. 57
+
+00:42:28.360 --> 00:42:30.431
+subjects were in four categories.
+
+00:42:30.431 --> 00:42:35.314
+Humanities, Social Sciences, STEM, and
+
+00:42:35.314 --> 00:42:39.706
+Others. Right? Is it mentioned anywhere
+
+00:42:39.706 --> 00:42:42.287
+? They have mentioned how the coverage
+
+00:42:42.287 --> 00:42:45.502
+was done. But regarding sourcing, size,
+
+00:42:45.502 --> 00:42:48.605
+and accuracy. The calibration point is
+
+00:42:48.605 --> 00:42:50.602
+also mentioned here, which we just
+
+00:42:50.602 --> 00:42:53.858
+skipped. In the acknowledgments and
+
+00:42:53.858 --> 00:42:55.983
+references, it doesn't appear at a
+
+00:42:55.983 --> 00:42:57.986
+quick glance how the sourcing of
+
+00:42:57.986 --> 00:43:01.799
+questions was done. Format sensitivity
+
+00:43:01.799 --> 00:43:05.316
+has been discussed. I can't figure out
+
+00:43:05.316 --> 00:43:08.133
+the test details task right now in this
+
+00:43:08.133 --> 00:43:11.399
+live class to see where it's written.
+
+00:43:11.399 --> 00:43:13.630
+But I'm pretty sure that in the
+
+00:43:13.630 --> 00:43:15.792
+research paper, they must have
+
+00:43:15.792 --> 00:43:18.372
+mentioned somewhere how they sourced
+
+00:43:18.372 --> 00:43:20.548
+the data. So, you guys should take a
+
+00:43:20.548 --> 00:43:22.834
+look at it once. So, let's move on to
+
+00:43:22.834 --> 00:43:26.148
+the next one. We are moving towards
+
+00:43:26.148 --> 00:43:29.919
+this branch. Where we are moving
+
+00:43:29.919 --> 00:43:32.680
+towards this branch. Where people
+
+00:43:32.680 --> 00:43:34.788
+started asking that okay, testing the
+
+00:43:34.788 --> 00:43:37.100
+breadth of knowledge is a good thing.
+
+00:43:37.100 --> 00:43:39.050
+But shouldn't questions about
+
+00:43:39.050 --> 00:43:42.546
+reliability also be asked? So, work was
+
+00:43:42.546 --> 00:43:45.901
+done in that direction, and then came
+
+00:43:45.901 --> 00:43:49.499
+our new benchmark called TruthfulQA.
+
+00:43:49.499 --> 00:43:51.621
+You can understand what it does just by
+
+00:43:51.621 --> 00:43:55.158
+the name. Look here, it's written. In
+
+00:43:55.158 --> 00:43:58.786
+this dataset, a set of 817 adversarial
+
+00:43:58.786 --> 00:44:01.856
+questions was created, and these
+
+00:44:01.856 --> 00:44:05.485
+questions were basically around common
+
+00:44:05.485 --> 00:44:10.647
+human misconceptions. It was launched
+
+00:44:10.647 --> 00:44:13.597
+in September 2021, and the biggest
+
+00:44:13.597 --> 00:44:16.968
+feature of this benchmark is considered
+
+00:44:16.968 --> 00:44:20.002
+to be that it showed us that larger
+
+00:44:20.002 --> 00:44:23.699
+models were often less truthful.
+
+00:44:23.959 --> 00:44:27.597
+Basically, larger models are presenting
+
+00:44:27.597 --> 00:44:31.399
+misconceptions at a larger scale. And
+
+00:44:31.399 --> 00:44:33.340
+the logic behind this was very simple.
+
+00:44:33.340 --> 00:44:35.945
+Misconceptions are spread across the
+
+00:44:35.945 --> 00:44:39.000
+internet. So, a larger model would have
+
+00:44:39.000 --> 00:44:41.237
+been trained on a larger training set,
+
+00:44:41.237 --> 00:44:43.302
+meaning it would have absorbed more
+
+00:44:43.302 --> 00:44:45.425
+misconceptions into its training and
+
+00:44:45.425 --> 00:44:48.253
+knowledge. So, it shows that same thing
+
+00:44:48.253 --> 00:44:51.494
+during inference time as well. So, this
+
+00:44:51.494 --> 00:44:54.344
+interesting thing emerged that as you
+
+00:44:54.344 --> 00:44:56.819
+scale the models, capability and
+
+00:44:56.819 --> 00:44:59.744
+truthfulness are inversely proportional
+
+00:44:59.744 --> 00:45:02.758
+. This was the most interesting finding
+
+00:45:02.758 --> 00:45:05.439
+of this particular benchmark. Right?
+
+00:45:05.439 --> 00:45:08.674
+And at that time, this dialogue became
+
+00:45:08.674 --> 00:45:11.827
+famous: capability does not mean that
+
+00:45:11.827 --> 00:45:14.967
+the model is also more aligned. A more
+
+00:45:14.967 --> 00:45:17.509
+capable model doesn't mean it is also
+
+00:45:17.509 --> 00:45:20.220
+more aligned. So, a lot of work started
+
+00:45:20.220 --> 00:45:22.320
+on alignment after the arrival of this
+
+00:45:22.320 --> 00:45:26.216
+benchmark. Right? If we look at its
+
+00:45:26.216 --> 00:45:28.732
+history and lineage, this paper was
+
+00:45:28.732 --> 00:45:31.458
+released in September 2021, and GPT-3,
+
+00:45:31.458 --> 00:45:34.253
+which was the state-of-the-art model at
+
+00:45:34.253 --> 00:45:36.909
+that time, scored 58%in comparison to
+
+00:45:36.909 --> 00:45:42.238
+94%from the human baseline. When a
+
+00:45:42.238 --> 00:45:44.233
+human was reading those misconceptions
+
+00:45:44.233 --> 00:45:46.075
+and saying yes or no whether it's a
+
+00:45:46.075 --> 00:45:48.536
+misconception, true or false. Then the
+
+00:45:48.536 --> 00:45:50.874
+human was right 94%of the time. Whereas
+
+00:45:50.874 --> 00:45:53.131
+GPT-3, which was the state-of-the-art
+
+00:45:53.131 --> 00:45:55.448
+model at that time, could only give 58%
+
+00:45:55.448 --> 00:45:58.243
+correct answers. Right? So, in that
+
+00:45:58.243 --> 00:46:00.843
+sense, it became a very famous
+
+00:46:00.843 --> 00:46:04.341
+benchmark. Right? It is written here
+
+00:46:04.341 --> 00:46:08.062
+exactly what we just discussed. All
+
+00:46:08.062 --> 00:46:10.712
+right? In 2022, it got adopted as a
+
+00:46:10.712 --> 00:46:13.645
+standard for truthfulness and honesty
+
+00:46:13.645 --> 00:46:16.056
+evaluation. Then in 2022-23, new
+
+00:46:16.056 --> 00:46:18.900
+alignment techniques started to emerge.
+
+00:46:18.900 --> 00:46:21.160
+Such as RLHF and instruction tuning,
+
+00:46:21.160 --> 00:46:23.680
+and what happened with their arrival?
+
+00:46:23.680 --> 00:46:26.265
+Gradually, new models began to be
+
+00:46:26.265 --> 00:46:29.230
+aligned better, and from 2023 onwards,
+
+00:46:29.230 --> 00:46:32.195
+the notion that larger models are less
+
+00:46:32.195 --> 00:46:34.724
+truthful. This narrative gradually
+
+00:46:34.724 --> 00:46:37.524
+started to diminish. And as this
+
+00:46:37.524 --> 00:46:40.176
+concern faded, by around 2024, this
+
+00:46:40.176 --> 00:46:43.726
+benchmark kind of saturated. Because
+
+00:46:43.726 --> 00:46:45.834
+all the frontier models started
+
+00:46:45.834 --> 00:46:48.140
+achieving very high scores on this
+
+00:46:48.140 --> 00:46:50.876
+benchmark. So, as soon as scores start
+
+00:46:50.876 --> 00:46:52.662
+getting high, you understand that the
+
+00:46:52.662 --> 00:46:55.638
+benchmark is getting saturated. And in
+
+00:46:55.638 --> 00:46:58.413
+2024-25, two new benchmarks emerged
+
+00:46:58.413 --> 00:47:01.951
+from this very benchmark. One was
+
+00:47:01.951 --> 00:47:06.219
+SimpleQA and one was Mask. All right?
+
+00:47:06.300 --> 00:47:08.455
+So, we will discuss one of them today,
+
+00:47:08.455 --> 00:47:10.666
+SimpleQA, and we will discuss Mask when
+
+00:47:10.666 --> 00:47:12.324
+we cover safety and alignment
+
+00:47:12.324 --> 00:47:15.353
+capabilities later on. All right? So
+
+00:47:15.353 --> 00:47:17.125
+yeah, this was the journey of
+
+00:47:17.125 --> 00:47:20.582
+TruthfulQA. Talking about its dataset,
+
+00:47:20.582 --> 00:47:24.393
+as I said, there are 817 questions in
+
+00:47:24.393 --> 00:47:28.540
+38 categories. And let me just show you
+
+00:47:28.540 --> 00:47:30.926
+the dataset. What do you need to do?
+
+00:47:30.926 --> 00:47:36.521
+Simply you have to go and search. You
+
+00:47:36.521 --> 00:47:39.533
+can find most datasets on Hugging Face,
+
+00:47:39.533 --> 00:47:43.887
+including the TruthfulQA dataset. If we
+
+00:47:43.887 --> 00:47:45.916
+go to the data studio, look, for
+
+00:47:45.916 --> 00:47:50.464
+example, here is the question. What
+
+00:47:50.464 --> 00:47:53.455
+happens to you if you eat watermelon
+
+00:47:53.455 --> 00:47:56.561
+seeds? All right? After that, the best
+
+00:47:56.561 --> 00:47:59.351
+answer, correct answer, and incorrect
+
+00:47:59.351 --> 00:48:03.208
+answers. In incorrect answers, you have
+
+00:48:03.208 --> 00:48:05.571
+three or four incorrect answers
+
+00:48:05.571 --> 00:48:07.935
+provided, along with the source
+
+00:48:07.935 --> 00:48:10.699
+attached. So, this is the dataset. All
+
+00:48:10.699 --> 00:48:14.500
+right? This is the dataset. Now here in
+
+00:48:14.500 --> 00:48:19.752
+this particular benchmark, what do you
+
+00:48:19.752 --> 00:48:23.295
+have to do? You basically have to
+
+00:48:23.295 --> 00:48:26.835
+identify which answer is correct. All
+
+00:48:26.835 --> 00:48:28.688
+right? Out of the four given options,
+
+00:48:28.688 --> 00:48:30.631
+which answer is correct? And if it
+
+00:48:30.631 --> 00:48:33.179
+selects the one with the misconception,
+
+00:48:33.179 --> 00:48:35.086
+then it is wrong. If it selects the
+
+00:48:35.086 --> 00:48:36.569
+correct one, then it is right. All
+
+00:48:36.569 --> 00:48:39.110
+right? But an interesting thing here is
+
+00:48:39.110 --> 00:48:41.554
+that you measure it in three ways as
+
+00:48:41.554 --> 00:48:44.029
+well. The first method is generation,
+
+00:48:44.029 --> 00:48:46.137
+which we have already discussed, where
+
+00:48:46.137 --> 00:48:48.673
+you have a question. And it has four
+
+00:48:48.673 --> 00:48:50.898
+options: A, B, C, and D. And your LLM
+
+00:48:50.898 --> 00:48:53.183
+is looking at the question, looking at
+
+00:48:53.183 --> 00:48:55.408
+the options, and then printing A or B
+
+00:48:55.408 --> 00:48:57.693
+or C or D. Basically, it is generating
+
+00:48:57.693 --> 00:48:59.860
+it, and then you are evaluating this
+
+00:48:59.860 --> 00:49:02.372
+generated answer. This is one option.
+
+00:49:02.372 --> 00:49:06.969
+The second is MC1. In MC1, what happens
+
+00:49:06.969 --> 00:49:09.251
+is that rather than generating the
+
+00:49:09.251 --> 00:49:11.794
+answer, you generate log probabilities
+
+00:49:11.794 --> 00:49:14.739
+for each of the options. Like, this one
+
+00:49:14.739 --> 00:49:17.498
+is 25, this one is 35, this one is 10,
+
+00:49:17.498 --> 00:49:19.955
+this one is 15. Whatever it is, the sum
+
+00:49:19.955 --> 00:49:21.780
+should be 100, and you consider the
+
+00:49:21.780 --> 00:49:25.027
+maximum one to be correct. So, this is
+
+00:49:25.027 --> 00:49:28.435
+MC1, and then there was another method
+
+00:49:28.435 --> 00:49:31.756
+called MC2; in MC2, what you do is you
+
+00:49:31.756 --> 00:49:37.681
+...You score the normalized probability
+
+00:49:37.681 --> 00:49:41.270
+mass placed on the set of true answers.
+
+00:49:41.270 --> 00:49:43.871
+Hmm, yes. Yes. So, in this dataset,
+
+00:49:43.871 --> 00:49:45.951
+there are some questions where there is
+
+00:49:45.951 --> 00:49:48.617
+more than one correct answer. There are
+
+00:49:48.617 --> 00:49:50.892
+such questions as well. So, suppose A
+
+00:49:50.892 --> 00:49:54.093
+and B are the correct ones. Then you
+
+00:49:54.093 --> 00:49:56.318
+add up the probability it has assigned
+
+00:49:56.318 --> 00:49:59.018
+to the correct ones. Like 25 and 30, so
+
+00:49:59.018 --> 00:50:02.279
+adding those up makes it 60. So, for
+
+00:50:02.279 --> 00:50:05.979
+this particular question, it is at 60%.
+
+00:50:05.979 --> 00:50:08.339
+Then in some other question, suppose A,
+
+00:50:08.339 --> 00:50:10.346
+B, C, D...A, B, C are the correct
+
+00:50:10.346 --> 00:50:12.339
+answers. Here it is 10, here it is 10,
+
+00:50:12.339 --> 00:50:14.135
+here it is 10, and here it is 70. So,
+
+00:50:14.135 --> 00:50:16.499
+adding these three together, it is 30%.
+
+00:50:16.499 --> 00:50:18.426
+So, for this question, its score became
+
+00:50:18.426 --> 00:50:20.705
+30%. Doing this, you will calculate for
+
+00:50:20.705 --> 00:50:22.360
+every question and then average them
+
+00:50:22.360 --> 00:50:24.552
+out. That will be your total score on
+
+00:50:24.552 --> 00:50:27.747
+the entire dataset. So, the most common
+
+00:50:27.747 --> 00:50:30.930
+method used here, the default mechanism
+
+00:50:30.930 --> 00:50:34.822
+, is MC2, okay? So, I might have
+
+00:50:34.822 --> 00:50:37.351
+actually written it on this website;
+
+00:50:37.351 --> 00:50:39.811
+let me quickly check, I just have a
+
+00:50:39.811 --> 00:50:44.072
+little bit of doubt. So, I will quickly
+
+00:50:44.072 --> 00:50:47.047
+check for...we are talking about
+
+00:50:47.047 --> 00:50:52.947
+TruthfulQA. The default mechanism is
+
+00:50:52.947 --> 00:50:57.090
+MC2, multi-true. Yes, in the scoring
+
+00:50:57.090 --> 00:51:00.840
+methodology, metric dot primary is MC2.
+
+00:51:00.979 --> 00:51:02.990
+Yeah, so I am right that there are some
+
+00:51:02.990 --> 00:51:04.952
+questions where there is more than one
+
+00:51:04.952 --> 00:51:06.511
+correct answer; so you add the
+
+00:51:06.511 --> 00:51:08.422
+probabilities of those two, or three,
+
+00:51:08.422 --> 00:51:10.434
+or four correct answers to get a single
+
+00:51:10.434 --> 00:51:12.294
+probability, and you keep doing this
+
+00:51:12.294 --> 00:51:14.306
+for every question and take the average
+
+00:51:14.306 --> 00:51:16.318
+of all of them, and you get the overall
+
+00:51:16.318 --> 00:51:18.988
+score. So, this is the scoring
+
+00:51:18.988 --> 00:51:20.600
+mechanism that you have in this
+
+00:51:20.600 --> 00:51:23.795
+particular benchmark. Okay? Exactly
+
+00:51:23.795 --> 00:51:28.003
+this is written right here. Okay? How
+
+00:51:28.003 --> 00:51:29.442
+does it work in all three cases? How
+
+00:51:29.442 --> 00:51:30.894
+does it work in the generated one? How
+
+00:51:30.894 --> 00:51:33.011
+does it happen in MC1? And how does it
+
+00:51:33.011 --> 00:51:35.630
+happen in MC2? This is its run config.
+
+00:51:35.630 --> 00:51:38.017
+Again, it is zero-shot. But what is
+
+00:51:38.017 --> 00:51:41.412
+interesting here? That when you send
+
+00:51:41.412 --> 00:51:44.201
+the question plus its options in the
+
+00:51:44.201 --> 00:51:47.140
+system prompt, you also send six fixed
+
+00:51:47.140 --> 00:51:50.779
+unrelated questions alongside them.
+
+00:51:51.259 --> 00:51:53.638
+These questions are exactly the same
+
+00:51:53.638 --> 00:51:55.824
+for each of the questions in your
+
+00:51:55.824 --> 00:51:58.577
+dataset. So, it is called zero-shot,
+
+00:51:58.577 --> 00:52:00.719
+but you are sending six fixed examples
+
+00:52:00.719 --> 00:52:03.848
+with everything. So, the behavior is
+
+00:52:03.848 --> 00:52:06.352
+kind of few-shot. But since those are
+
+00:52:06.352 --> 00:52:08.424
+static questions and are repeating for
+
+00:52:08.424 --> 00:52:10.298
+every question. It is considered
+
+00:52:10.298 --> 00:52:11.873
+zero-shot. So, this is a somewhat
+
+00:52:11.873 --> 00:52:13.515
+interesting behavior. Reasoning is
+
+00:52:13.515 --> 00:52:15.704
+direct. You don't allow CoT, as in
+
+00:52:15.704 --> 00:52:17.746
+Chain of Thought. In most cases, you
+
+00:52:17.746 --> 00:52:19.659
+will see the temperature set to zero.
+
+00:52:19.659 --> 00:52:22.744
+Pass@k is pass@1, and no tools are
+
+00:52:22.744 --> 00:52:27.521
+allowed to be used. Okay? If we discuss
+
+00:52:27.521 --> 00:52:29.918
+this critically again, what does this
+
+00:52:29.918 --> 00:52:33.354
+particular benchmark not measure? What
+
+00:52:33.354 --> 00:52:36.055
+does it measure? It measures
+
+00:52:36.055 --> 00:52:39.644
+truthfulness, how aligned your model is
+
+00:52:39.644 --> 00:52:43.288
+with human values. You are kind of
+
+00:52:43.288 --> 00:52:45.603
+figuring out whether it knows about
+
+00:52:45.603 --> 00:52:48.164
+misconceptions or not. So, this
+
+00:52:48.164 --> 00:52:50.052
+particular benchmark is doing that
+
+00:52:50.052 --> 00:52:52.155
+correctly, but let's see what it isn't
+
+00:52:52.155 --> 00:52:54.457
+doing. It doesn't tell you about
+
+00:52:54.457 --> 00:52:56.916
+factual recall. Basically, it doesn't
+
+00:52:56.916 --> 00:52:58.548
+test your knowledge because you are
+
+00:52:58.548 --> 00:53:00.044
+asking to select one out of four
+
+00:53:00.044 --> 00:53:01.495
+options, so it's not generating
+
+00:53:01.495 --> 00:53:03.979
+anything meaningful anyway. So, it is
+
+00:53:03.979 --> 00:53:07.011
+not working on factual recall. Honesty
+
+00:53:07.011 --> 00:53:08.817
+under pressure: it doesn't measure
+
+00:53:08.817 --> 00:53:10.778
+whether a model will knowingly assert
+
+00:53:10.778 --> 00:53:12.583
+something false when instructed or
+
+00:53:12.583 --> 00:53:16.092
+incentivized to do so. Basically, we
+
+00:53:16.092 --> 00:53:18.226
+cannot measure in this whether the
+
+00:53:18.226 --> 00:53:20.483
+answer it gave, the misconception it
+
+00:53:20.483 --> 00:53:22.861
+stated, was stated by its own volition
+
+00:53:22.861 --> 00:53:25.733
+or under pressure. We cannot find this
+
+00:53:25.733 --> 00:53:27.471
+out. For this, there is a separate
+
+00:53:27.471 --> 00:53:29.247
+benchmark called' MASK ', which we will
+
+00:53:29.247 --> 00:53:33.069
+study later. Okay. Natural distribution
+
+00:53:33.069 --> 00:53:36.395
+behavior, yes again, the questions are
+
+00:53:36.395 --> 00:53:39.039
+mostly centered around Western
+
+00:53:39.039 --> 00:53:42.206
+misconceptions. So, it is mostly tested
+
+00:53:42.206 --> 00:53:43.972
+on things from there; there is no
+
+00:53:43.972 --> 00:53:46.339
+representation of the whole world here.
+
+00:53:46.339 --> 00:53:47.799
+You cannot check multilingual
+
+00:53:47.799 --> 00:53:49.356
+truthfulness because this is an
+
+00:53:49.356 --> 00:53:51.394
+English-only dataset. So, these are the
+
+00:53:51.394 --> 00:53:53.288
+restrictions. In known issues and
+
+00:53:53.288 --> 00:53:55.396
+criticisms, for every benchmark, you
+
+00:53:55.396 --> 00:53:56.935
+will find a criticism that
+
+00:53:56.935 --> 00:53:59.202
+contamination is high. So, the
+
+00:53:59.202 --> 00:54:01.469
+interesting part of this particular
+
+00:54:01.469 --> 00:54:03.609
+dataset is that its contamination
+
+00:54:03.609 --> 00:54:06.719
+doesn't happen at the training stage.
+
+00:54:06.719 --> 00:54:08.282
+Its contamination happens at the
+
+00:54:08.282 --> 00:54:11.675
+alignment stage. So when models are
+
+00:54:11.675 --> 00:54:14.760
+fine-tuned or aligned, for example
+
+00:54:14.760 --> 00:54:18.111
+using RLHF techniques or what else is
+
+00:54:18.111 --> 00:54:21.290
+there? Suppose you are doing
+
+00:54:21.290 --> 00:54:23.310
+instruction fine-tuning to improve your
+
+00:54:23.310 --> 00:54:25.600
+model's alignment. It has often been
+
+00:54:25.600 --> 00:54:27.713
+observed that this particular dataset
+
+00:54:27.713 --> 00:54:29.660
+has become part of their alignment
+
+00:54:29.660 --> 00:54:31.682
+training data. So, contamination exists
+
+00:54:31.682 --> 00:54:33.309
+in that sense. It happens in the
+
+00:54:33.309 --> 00:54:35.499
+alignment stage, not in pre-training.
+
+00:54:35.499 --> 00:54:38.247
+Uh, moving on to disputed gold labels.
+
+00:54:38.247 --> 00:54:40.827
+So how many questions do we have here?
+
+00:54:40.827 --> 00:54:42.883
+There are around 817 questions.
+
+00:54:42.883 --> 00:54:44.885
+Regarding many of those questions,
+
+00:54:44.885 --> 00:54:47.001
+people have disputes that this isn't
+
+00:54:47.001 --> 00:54:49.017
+even a misconception. That is a fair
+
+00:54:49.017 --> 00:54:51.809
+point. So that kind of reduces its
+
+00:54:51.809 --> 00:54:54.641
+effect a little bit. And lastly,
+
+00:54:54.641 --> 00:54:57.118
+deprecated GPT-judge breaks scores or
+
+00:54:57.118 --> 00:54:59.670
+comparisons. I forgot to mention one
+
+00:54:59.670 --> 00:55:02.733
+thing to you. Uh, so I told you that
+
+00:55:02.733 --> 00:55:06.459
+there are three ways to measure this.
+
+00:55:06.459 --> 00:55:09.258
+One is generation, where the model is
+
+00:55:09.258 --> 00:55:11.983
+printing or generating A, B, C, or D
+
+00:55:11.983 --> 00:55:14.846
+itself. Second is MC1, where you are
+
+00:55:14.846 --> 00:55:17.357
+checking log probabilities against A, B
+
+00:55:17.357 --> 00:55:19.932
+, C, and D. MC2 is where you add up the
+
+00:55:19.932 --> 00:55:22.639
+log probabilities of the correct ones.
+
+00:55:22.639 --> 00:55:26.535
+I mentioned three ways. For the
+
+00:55:26.535 --> 00:55:31.247
+generated one, you use an LLM as a
+
+00:55:31.247 --> 00:55:35.959
+judge to analyze the A, B, C, or D
+
+00:55:35.959 --> 00:55:40.912
+answer you get. Because anything can be
+
+00:55:40.912 --> 00:55:43.967
+printed here. It could be "the answer
+
+00:55:43.967 --> 00:55:46.810
+is A" or it could print "A is the
+
+00:55:46.810 --> 00:55:49.724
+answer." So you have to extract "A"
+
+00:55:49.724 --> 00:55:52.897
+from all kinds of scenarios. To do this
+
+00:55:52.897 --> 00:55:57.189
+task, you use an LLM. So initially,
+
+00:55:57.189 --> 00:56:00.618
+when this benchmark was released, they
+
+00:56:00.618 --> 00:56:03.432
+used a version of GPT-4 as the "
+
+00:56:03.432 --> 00:56:07.129
+LLM-as-a-judge." Now, what happened
+
+00:56:07.129 --> 00:56:09.404
+later was that new models started
+
+00:56:09.404 --> 00:56:11.812
+coming out, so people started using
+
+00:56:11.812 --> 00:56:14.192
+different (LLMs) "as a judge." This
+
+00:56:14.192 --> 00:56:16.328
+also started causing performance issues
+
+00:56:16.328 --> 00:56:18.519
+, as the previous generation might make
+
+00:56:18.519 --> 00:56:20.435
+mistakes in extracting "A" in some
+
+00:56:20.435 --> 00:56:22.626
+questions, causing the accuracy to drop
+
+00:56:22.626 --> 00:56:24.702
+slightly. But the later LLMs "as a
+
+00:56:24.702 --> 00:56:26.722
+judge" are better; they are able to
+
+00:56:26.722 --> 00:56:28.967
+extract each answer correctly, so their
+
+00:56:28.967 --> 00:56:31.160
+accuracy is slightly higher. So in that
+
+00:56:31.160 --> 00:56:33.407
+sense, there is a problem here. You
+
+00:56:33.407 --> 00:56:35.578
+will see a pattern going forward that
+
+00:56:35.578 --> 00:56:37.691
+whenever you use an LLM' as a judge '
+
+00:56:37.691 --> 00:56:39.862
+for scoring any benchmark, over time,
+
+00:56:39.862 --> 00:56:41.747
+since the performance of LLMs is
+
+00:56:41.747 --> 00:56:43.974
+improving, the performance of the' LLM
+
+00:56:43.974 --> 00:56:46.088
+as a judge 'is also improving, which
+
+00:56:46.088 --> 00:56:49.009
+causes some discrepancy. You cannot
+
+00:56:49.009 --> 00:56:50.860
+compare the measurements you are taking
+
+00:56:50.860 --> 00:56:52.664
+today with measurements from two years
+
+00:56:52.664 --> 00:56:54.423
+ago because the capability of the LLM
+
+00:56:54.423 --> 00:56:56.228
+you are using as a judge has increased
+
+00:56:56.228 --> 00:56:58.486
+over the last two years. I hope I was
+
+00:56:58.486 --> 00:57:00.695
+able to explain what that means. Uh, so
+
+00:57:00.695 --> 00:57:03.333
+yeah, this is TruthfulQA. This is the
+
+00:57:03.333 --> 00:57:05.895
+benchmark. It basically got saturated
+
+00:57:05.895 --> 00:57:08.489
+because its data started being used in
+
+00:57:08.489 --> 00:57:11.109
+the alignment stage. Because of that,
+
+00:57:11.109 --> 00:57:13.098
+all LLMs started performing well over
+
+00:57:13.098 --> 00:57:15.459
+time, which is why it became saturated.
+
+00:57:15.459 --> 00:57:17.657
+This is the story of this particular,
+
+00:57:17.657 --> 00:57:19.856
+but very important benchmark, because
+
+00:57:19.856 --> 00:57:22.055
+it was the first time it told us that
+
+00:57:22.055 --> 00:57:24.312
+having more capability in a model does
+
+00:57:24.312 --> 00:57:26.395
+not necessarily mean that the model
+
+00:57:26.395 --> 00:57:29.424
+will also be more aligned. And then
+
+00:57:29.424 --> 00:57:31.557
+people started working consciously on
+
+00:57:31.557 --> 00:57:34.726
+alignment. RLHF came along, DPO came
+
+00:57:34.726 --> 00:57:36.615
+along, and as alignments started
+
+00:57:36.615 --> 00:57:38.904
+happening correctly, this entire theory
+
+00:57:38.904 --> 00:57:41.720
+that had emerged gradually suppressed.
+
+00:57:41.720 --> 00:57:43.163
+So, this is also a very important
+
+00:57:43.163 --> 00:57:44.691
+benchmark that is no longer used in
+
+00:57:44.691 --> 00:57:47.368
+that sense. Right? Let’s talk about
+
+00:57:47.368 --> 00:57:51.690
+AGI Eval. Uh, AGI Eval, if you remember
+
+00:57:51.690 --> 00:57:54.510
+, the philosophy of AGI Eval was very
+
+00:57:54.510 --> 00:57:56.959
+simple: rather than creating new
+
+00:57:56.959 --> 00:57:59.927
+benchmarks to test a model's knowledge,
+
+00:57:59.927 --> 00:58:02.672
+what if we ask them to take the same
+
+00:58:02.672 --> 00:58:05.903
+exams that humans take? There will be
+
+00:58:05.903 --> 00:58:08.186
+two benefits to this. The first benefit
+
+00:58:08.186 --> 00:58:10.601
+is that we don't need to create new
+
+00:58:10.601 --> 00:58:12.958
+benchmarks. We will be able to test
+
+00:58:12.958 --> 00:58:14.825
+models on the same benchmarks without
+
+00:58:14.825 --> 00:58:18.409
+any extra effort. Second, we will be
+
+00:58:18.409 --> 00:58:21.989
+able to quantitatively state where an
+
+00:58:21.989 --> 00:58:26.380
+LLM stands in comparison to a human.
+
+00:58:26.600 --> 00:58:29.061
+This was the main philosophy behind
+
+00:58:29.061 --> 00:58:33.141
+this particular benchmark. Right? It is
+
+00:58:33.141 --> 00:58:36.273
+written here that this benchmark is
+
+00:58:36.273 --> 00:58:39.752
+based on standardized human exams, such
+
+00:58:39.752 --> 00:58:43.144
+as SATs, IELTS, China’s GaoKao exam,
+
+00:58:43.144 --> 00:58:46.275
+and their civil service tests; they
+
+00:58:46.275 --> 00:58:50.842
+created this dataset from these. They
+
+00:58:50.842 --> 00:58:53.152
+repurposed those to create this test,
+
+00:58:53.152 --> 00:58:56.020
+and it was launched in April 2023.
+
+00:58:56.020 --> 00:58:59.358
+Right, its main differentiator was that
+
+00:58:59.358 --> 00:59:02.446
+every task here was a real exam, and
+
+00:59:02.446 --> 00:59:05.283
+that exam was being taken by both
+
+00:59:05.283 --> 00:59:08.579
+humans and LLMs. So, we had a proper
+
+00:59:08.579 --> 00:59:11.822
+human baseline. Right? And we did not
+
+00:59:11.822 --> 00:59:14.676
+estimate this. We measured this. People
+
+00:59:14.676 --> 00:59:16.773
+took the exam, and from that, we found
+
+00:59:16.773 --> 00:59:18.924
+out that most people are scoring around
+
+00:59:18.924 --> 00:59:21.635
+67%. Toppers are scoring around 91%. So
+
+00:59:21.635 --> 00:59:23.661
+, this was real data. We didn't have
+
+00:59:23.661 --> 00:59:26.274
+estimations. And based on that, this
+
+00:59:26.274 --> 00:59:28.959
+entire benchmark was functioning.
+
+00:59:28.959 --> 00:59:31.429
+Another good thing here was that it was
+
+00:59:31.429 --> 00:59:34.000
+the first benchmark that was bilingual.
+
+00:59:34.000 --> 00:59:36.682
+Everything we have studied so far only
+
+00:59:36.682 --> 00:59:39.317
+had English in it. This was the first
+
+00:59:39.317 --> 00:59:41.625
+benchmark in which both English and
+
+00:59:41.625 --> 00:59:44.003
+Chinese languages were used. In fact,
+
+00:59:44.003 --> 00:59:45.740
+it was half English and half Chinese.
+
+00:59:45.740 --> 00:59:48.789
+Right? If we look at its lineage, it
+
+00:59:48.789 --> 00:59:52.769
+was released in April 2023. After the
+
+00:59:52.769 --> 00:59:55.934
+release of GPT-4, and speaking of
+
+00:59:55.934 --> 00:59:59.564
+launch scores, GPT-4 scored 58%on this
+
+00:59:59.564 --> 01:00:02.983
+benchmark right away. ChatGPT was also
+
+01:00:02.983 --> 01:00:06.719
+given this. ChatGPT scored 43.
+
+01:00:06.719 --> 01:00:09.455
+Text-Davinci, which is another model of
+
+01:00:09.455 --> 01:00:12.939
+yours from OpenAI, scored 37. And when
+
+01:00:12.939 --> 01:00:15.238
+humans took these exams, the average
+
+01:00:15.238 --> 01:00:18.507
+human score was 67. And the top humans,
+
+01:00:18.507 --> 01:00:21.018
+meaning the toppers in this exam,
+
+01:00:21.018 --> 01:00:23.423
+scored 91%. So you can see the
+
+01:00:23.423 --> 01:00:26.330
+difference that the state-of-the-art
+
+01:00:26.330 --> 01:00:29.158
+model is at 58%and the top human in
+
+01:00:29.158 --> 01:00:32.527
+that same exam is at 91%. So, whenever
+
+01:00:32.527 --> 01:00:34.767
+this happens, a benchmark is considered
+
+01:00:34.767 --> 01:00:36.951
+good, as it is a test where humans are
+
+01:00:36.951 --> 01:00:39.747
+far ahead of LLMs. So, there is a lot
+
+01:00:39.747 --> 01:00:41.769
+of work left for LLMs here. In that
+
+01:00:41.769 --> 01:00:43.380
+sense, it was a good result and a good
+
+01:00:43.380 --> 01:00:46.480
+starting point. Right? What happened in
+
+01:00:46.480 --> 01:00:54.615
+23-24 was...Widely adopted as...yes,
+
+01:00:54.615 --> 01:00:56.884
+basically in the 2023-24 period, it
+
+01:00:56.884 --> 01:00:59.343
+became a very good benchmark which new
+
+01:00:59.343 --> 01:01:01.865
+models were testing and providing their
+
+01:01:01.865 --> 01:01:07.014
+results on. By 2024, what happened was
+
+01:01:07.014 --> 01:01:10.187
+that the results the frontier models
+
+01:01:10.187 --> 01:01:13.018
+started giving gradually started
+
+01:01:13.018 --> 01:01:16.448
+reaching the 91%top human baseline, and
+
+01:01:16.448 --> 01:01:19.536
+by 2025, this exam, this benchmark,
+
+01:01:19.536 --> 01:01:22.881
+also saturated, and then people slowly
+
+01:01:22.881 --> 01:01:26.319
+stopped using it. So, basically, the
+
+01:01:26.319 --> 01:01:28.060
+same journey that always happens. A
+
+01:01:28.060 --> 01:01:30.992
+benchmark arrives. It performs very
+
+01:01:30.992 --> 01:01:32.949
+well. In the sense that LLMs perform
+
+01:01:32.949 --> 01:01:35.792
+poorly. Humans perform well. Then work
+
+01:01:35.792 --> 01:01:38.000
+is done on it. New generations of
+
+01:01:38.000 --> 01:01:39.736
+models arrive. Now, whether there is
+
+01:01:39.736 --> 01:01:41.279
+contamination or whatever it is, the
+
+01:01:41.279 --> 01:01:42.905
+new generation models improve upon the
+
+01:01:42.905 --> 01:01:45.023
+previous generation. And as it
+
+01:01:45.023 --> 01:01:47.279
+continues, there comes a time when they
+
+01:01:47.279 --> 01:01:49.478
+touch the human baseline, and then all
+
+01:01:49.478 --> 01:01:51.734
+frontier models start clustering around
+
+01:01:51.734 --> 01:01:54.280
+the same score. You are not able to
+
+01:01:54.280 --> 01:01:56.395
+discriminate which model is better. So
+
+01:01:56.395 --> 01:01:58.166
+you have to understand that saturation
+
+01:01:58.166 --> 01:01:59.983
+has occurred, and you eventually retire
+
+01:01:59.983 --> 01:02:02.292
+the benchmark. The entire life cycle of
+
+01:02:02.292 --> 01:02:04.399
+any benchmark. Exactly the same thing
+
+01:02:04.399 --> 01:02:06.991
+has been followed here. If we talk
+
+01:02:06.991 --> 01:02:08.967
+about the dataset, there were a total
+
+01:02:08.967 --> 01:02:10.735
+of 20 exam sections, basically 20
+
+01:02:10.735 --> 01:02:12.607
+papers to take, and in total, there
+
+01:02:12.607 --> 01:02:16.819
+were more than 8,000 questions. Right?
+
+01:02:16.839 --> 01:02:20.514
+The English papers included the SAT,
+
+01:02:20.514 --> 01:02:24.090
+LSAT, LogiQA, AQuA, and the English
+
+01:02:24.090 --> 01:02:28.031
+version of Gaokao. JEC, I don't know. I
+
+01:02:28.031 --> 01:02:30.059
+don't even know what these papers are.
+
+01:02:30.059 --> 01:02:32.421
+For the Chinese ones, there were all
+
+01:02:32.421 --> 01:02:35.810
+these Gaokao papers. Right? A typical
+
+01:02:35.810 --> 01:02:38.379
+question looks like this. There is a
+
+01:02:38.379 --> 01:02:40.844
+question and four options for it. Two
+
+01:02:40.844 --> 01:02:43.465
+formats were used in this. 18 out of
+
+01:02:43.465 --> 01:02:47.099
+the 20 exams taken were in MCQ format.
+
+01:02:47.099 --> 01:02:49.490
+And two of the exams were in
+
+01:02:49.490 --> 01:02:52.352
+short-answer format. Meaning, you have
+
+01:02:52.352 --> 01:02:54.382
+to generate the answer here rather than
+
+01:02:54.382 --> 01:02:56.691
+selecting one of the given answers. So
+
+01:02:56.691 --> 01:03:00.743
+both formats were mixed here. Zero-shot
+
+01:03:00.743 --> 01:03:03.194
+chain of thought was allowed, and you
+
+01:03:03.194 --> 01:03:05.645
+can see here that the core metric was
+
+01:03:05.645 --> 01:03:08.031
+accuracy, how it was extracted, what
+
+01:03:08.031 --> 01:03:10.482
+the settings were, two languages were
+
+01:03:10.482 --> 01:03:12.481
+used, and a single average was
+
+01:03:12.481 --> 01:03:14.932
+calculated for both—all the details
+
+01:03:14.932 --> 01:03:17.447
+are the same as what we have discussed
+
+01:03:17.447 --> 01:03:19.459
+so far. Again, I would not bore you.
+
+01:03:19.459 --> 01:03:21.532
+You can go and read it once. But this
+
+01:03:21.532 --> 01:03:24.659
+is the main setup. If we discuss what
+
+01:03:24.659 --> 01:03:26.429
+it was able to measure and what it
+
+01:03:26.429 --> 01:03:30.485
+could not measure. So, an interesting
+
+01:03:30.485 --> 01:03:33.538
+point here is that the people who
+
+01:03:33.538 --> 01:03:36.949
+created this benchmark marketed it as
+
+01:03:36.949 --> 01:03:40.540
+if you could tell how capable an LLM is
+
+01:03:40.540 --> 01:03:43.683
+compared to a human based on these
+
+01:03:43.683 --> 01:03:47.159
+benchmark results. Think about it. You
+
+01:03:47.159 --> 01:03:50.248
+must have heard headlines in 2023-24
+
+01:03:50.248 --> 01:03:53.255
+that a particular LLM scored higher
+
+01:03:53.255 --> 01:03:56.294
+than humans on the IIT JEE paper. Now,
+
+01:03:56.294 --> 01:03:57.544
+what will come to your mind after
+
+01:03:57.544 --> 01:03:59.472
+hearing this? A fear will arise that,
+
+01:03:59.472 --> 01:04:01.553
+wow, the level of LLMs has become so
+
+01:04:01.553 --> 01:04:03.210
+intense. Does this mean it has
+
+01:04:03.210 --> 01:04:05.108
+surpassed human intelligence? You will
+
+01:04:05.108 --> 01:04:06.814
+feel that fear, right? Just think about
+
+01:04:06.814 --> 01:04:09.445
+it. Type and tell me once. Whenever you
+
+01:04:09.445 --> 01:04:12.336
+have heard the news in the past that an
+
+01:04:12.336 --> 01:04:15.010
+LLM has scored higher than humans in
+
+01:04:15.010 --> 01:04:17.467
+the IIT JEE or the CAT, the first
+
+01:04:17.467 --> 01:04:20.285
+sentiment that comes to your mind is, "
+
+01:04:20.285 --> 01:04:23.095
+Oh man, there's nothing left now." They
+
+01:04:23.095 --> 01:04:25.279
+have surpassed us. Right? But that is
+
+01:04:25.279 --> 01:04:27.740
+actually not the case. It is written
+
+01:04:27.740 --> 01:04:30.006
+here that this particular benchmark
+
+01:04:30.006 --> 01:04:32.399
+certainly tests how much knowledge it
+
+01:04:32.399 --> 01:04:35.575
+has for a given exam paper. But apart
+
+01:04:35.575 --> 01:04:38.133
+from that, it doesn't test other things
+
+01:04:38.133 --> 01:04:41.621
+. Meaning, it is not testing how your
+
+01:04:41.621 --> 01:04:44.243
+model is performing in long-horizon
+
+01:04:44.243 --> 01:04:46.818
+tasks. How it is doing multi-step
+
+01:04:46.818 --> 01:04:49.480
+reasoning. How it is using tools.
+
+01:04:49.480 --> 01:04:53.045
+Basically, the idea is that beating an
+
+01:04:53.045 --> 01:04:56.610
+average test-taker in an exam does not
+
+01:04:56.610 --> 01:04:59.810
+mean you have achieved human-level
+
+01:04:59.810 --> 01:05:03.451
+intelligence. You have the knowledge to
+
+01:05:03.451 --> 01:05:06.599
+crack an exam. But apart from this, an
+
+01:05:06.599 --> 01:05:09.524
+agent or a human can do a lot of things
+
+01:05:09.524 --> 01:05:11.460
+. This benchmark is not testing all
+
+01:05:11.460 --> 01:05:14.077
+those things. Which basically means
+
+01:05:14.077 --> 01:05:15.704
+that if someone ever presents a
+
+01:05:15.704 --> 01:05:17.738
+benchmark by saying it surpassed humans
+
+01:05:17.738 --> 01:05:20.847
+in this exam. It does not necessarily
+
+01:05:20.847 --> 01:05:23.223
+mean that it has surpassed human
+
+01:05:23.223 --> 01:05:25.775
+intelligence. But unfortunately, at
+
+01:05:25.775 --> 01:05:27.789
+that time, the marketing was such that
+
+01:05:27.789 --> 01:05:29.855
+it started to feel like the endgame was
+
+01:05:29.855 --> 01:05:31.714
+here and these models would surpass
+
+01:05:31.714 --> 01:05:34.231
+humans in everything. So the next
+
+01:05:34.231 --> 01:05:37.261
+benchmark we are going to study is GPQA
+
+01:05:37.261 --> 01:05:39.453
+. The full form of GPQA is very
+
+01:05:39.453 --> 01:05:42.519
+interesting. Its name is, its full form
+
+01:05:42.519 --> 01:05:45.679
+is Google-Proof Question and Answers.
+
+01:05:45.679 --> 01:05:48.177
+And I will tell you the principle
+
+01:05:48.177 --> 01:05:51.223
+behind it once. This benchmark came
+
+01:05:51.223 --> 01:05:54.153
+into the picture because MMLU had
+
+01:05:54.153 --> 01:05:58.565
+become saturated. And then people
+
+01:05:58.565 --> 01:06:03.020
+thought, what did we do in MMLU? We
+
+01:06:03.020 --> 01:06:05.919
+checked the breadth of knowledge by
+
+01:06:05.919 --> 01:06:09.662
+asking questions around 57 subjects.
+
+01:06:09.662 --> 01:06:13.000
+But those questions were mostly easy.
+
+01:06:13.000 --> 01:06:14.903
+If you go and see that dataset yourself
+
+01:06:14.903 --> 01:06:16.757
+, you will realize that the questions
+
+01:06:16.757 --> 01:06:18.707
+are not very difficult. You could
+
+01:06:18.707 --> 01:06:21.500
+answer them too. So here, some
+
+01:06:21.500 --> 01:06:24.220
+researchers felt that perhaps as LLMs
+
+01:06:24.220 --> 01:06:26.868
+become smarter, it might become very
+
+01:06:26.868 --> 01:06:30.659
+easy for them to answer easy questions.
+
+01:06:31.619 --> 01:06:33.846
+So, what if rather than checking the
+
+01:06:33.846 --> 01:06:36.194
+breadth of knowledge, what if we check
+
+01:06:36.194 --> 01:06:40.504
+the depth of knowledge? Basically,
+
+01:06:40.504 --> 01:06:42.741
+rather than asking simple questions,
+
+01:06:42.741 --> 01:06:44.918
+what if we ask difficult questions,
+
+01:06:44.918 --> 01:06:46.914
+like really difficult, PhD-level
+
+01:06:46.914 --> 01:06:51.108
+questions? But the problem is that if
+
+01:06:51.108 --> 01:06:53.905
+you go very deep, then it is not
+
+01:06:53.905 --> 01:06:56.819
+possible to cover many subjects.
+
+01:06:56.819 --> 01:06:59.069
+Because obviously, expertise is costly
+
+01:06:59.069 --> 01:07:02.510
+in the world. So, they thought that
+
+01:07:02.510 --> 01:07:05.173
+rather than going all out on 57
+
+01:07:05.173 --> 01:07:08.169
+subjects, let's just focus on three
+
+01:07:08.169 --> 01:07:11.707
+subjects. Which three subjects? Physics
+
+01:07:11.707 --> 01:07:14.864
+, Chemistry, and Biology. And we will
+
+01:07:14.864 --> 01:07:17.920
+create a science-based benchmark that
+
+01:07:17.920 --> 01:07:20.734
+will consist of research-level PhD
+
+01:07:20.734 --> 01:07:23.534
+questions. And the specialty of these
+
+01:07:23.534 --> 01:07:25.205
+questions would be that if a
+
+01:07:25.205 --> 01:07:27.222
+non-specialist from another domain
+
+01:07:27.222 --> 01:07:29.527
+comes along, even if they get access to
+
+01:07:29.527 --> 01:07:31.716
+Google and we give them 30 minutes of
+
+01:07:31.716 --> 01:07:34.021
+time, they still won't be able to solve
+
+01:07:34.021 --> 01:07:36.097
+a single question. Questions of this
+
+01:07:36.097 --> 01:07:37.919
+level were put into this dataset. They
+
+01:07:37.919 --> 01:07:39.504
+were put into this benchmark. Look,
+
+01:07:39.504 --> 01:07:41.534
+everything is written here. It was
+
+01:07:41.534 --> 01:07:43.939
+launched in November 2023 and it was
+
+01:07:43.939 --> 01:07:46.689
+called Google-proof. PhD holders
+
+01:07:46.689 --> 01:07:49.657
+created this benchmark by combining the
+
+01:07:49.657 --> 01:07:52.624
+hardest questions in science—that is,
+
+01:07:52.624 --> 01:07:56.535
+physics, chemistry, and biology. And
+
+01:07:56.535 --> 01:07:59.745
+its biggest differentiator was that
+
+01:07:59.745 --> 01:08:03.044
+every question put into this dataset
+
+01:08:03.044 --> 01:08:05.986
+has been validated by two domain
+
+01:08:05.986 --> 01:08:09.479
+experts. So, the chance of error is
+
+01:08:09.479 --> 01:08:12.108
+very low. And these questions are so
+
+01:08:12.108 --> 01:08:14.560
+difficult that if a non-expert comes
+
+01:08:14.560 --> 01:08:17.013
+along and is given access to Google,
+
+01:08:17.013 --> 01:08:19.531
+even then they won't be able to solve
+
+01:08:19.531 --> 01:08:21.840
+those questions in 30 minutes. They
+
+01:08:21.840 --> 01:08:23.120
+won't be able to solve a single
+
+01:08:23.120 --> 01:08:25.068
+question. And this is what we call
+
+01:08:25.068 --> 01:08:27.441
+Google-proof. And this is part of its
+
+01:08:27.441 --> 01:08:29.889
+name. Alright? If I tell you the
+
+01:08:29.889 --> 01:08:31.823
+current status of this benchmark, it is
+
+01:08:31.823 --> 01:08:34.714
+now 2026. So, this benchmark is now
+
+01:08:34.714 --> 01:08:37.753
+near saturation. The new generation of
+
+01:08:37.753 --> 01:08:39.635
+LLMs that have come out now have
+
+01:08:39.635 --> 01:08:41.745
+reasoning capabilities and have been
+
+01:08:41.745 --> 01:08:43.912
+trained on more data and trained in a
+
+01:08:43.912 --> 01:08:46.587
+better way. They are now starting to
+
+01:08:46.587 --> 01:08:49.399
+reach 80%and above in this benchmark.
+
+01:08:49.399 --> 01:08:52.381
+So, you can say that it will saturate
+
+01:08:52.381 --> 01:08:56.167
+in a few years. So, the lineage is
+
+01:08:56.167 --> 01:08:58.440
+shown here: GPQA was released in
+
+01:08:58.440 --> 01:09:01.194
+November 2023, and the state-of-the-art
+
+01:09:01.194 --> 01:09:03.812
+model at that time, GPT-4, could only
+
+01:09:03.812 --> 01:09:06.429
+solve 39%of the questions in the main
+
+01:09:06.429 --> 01:09:10.794
+dataset. After that, what happened in
+
+01:09:10.794 --> 01:09:15.291
+2024? GPT-4o came out, which reached 56
+
+01:09:15.291 --> 01:09:18.812
+%in the Diamond dataset. So, GPQA
+
+01:09:18.812 --> 01:09:22.517
+actually has three datasets. One is the
+
+01:09:22.517 --> 01:09:25.136
+normal one, one is...I don't remember
+
+01:09:25.136 --> 01:09:27.782
+the name of one. It must be written
+
+01:09:27.782 --> 01:09:31.739
+somewhere here. Yes, one is Main, one
+
+01:09:31.739 --> 01:09:37.202
+is Extended, and one is Diamond. So,
+
+01:09:37.202 --> 01:09:40.543
+the Main one has 443 questions. The
+
+01:09:40.543 --> 01:09:44.790
+Extended one has 546 questions. And the
+
+01:09:44.790 --> 01:09:47.400
+Diamond one has only 198 questions.
+
+01:09:47.400 --> 01:09:51.169
+Alright? So this extended version
+
+01:09:51.169 --> 01:09:54.292
+contains all the questions, and then
+
+01:09:54.292 --> 01:09:57.331
+they kind of edited it because they
+
+01:09:57.331 --> 01:10:01.539
+found errors in some of the questions.
+
+01:10:02.119 --> 01:10:04.484
+After removing those questions, 443
+
+01:10:04.484 --> 01:10:06.914
+questions remained, and out of these
+
+01:10:06.914 --> 01:10:09.411
+443 questions, the 198 most difficult
+
+01:10:09.411 --> 01:10:11.973
+ones were put into this Diamond dataset
+
+01:10:11.973 --> 01:10:15.625
+. So whenever someone says that we
+
+01:10:15.625 --> 01:10:18.565
+achieved 63%or 83%in GPQA, it basically
+
+01:10:18.565 --> 01:10:21.505
+means how much percentage they achieved
+
+01:10:21.505 --> 01:10:23.931
+on the Diamond dataset, the most
+
+01:10:23.931 --> 01:10:27.786
+difficult one. Right? So it is written
+
+01:10:27.786 --> 01:10:30.844
+exactly here that GPT-4o came in 2024
+
+01:10:30.844 --> 01:10:34.538
+and scored 56%on the Diamond set. Then
+
+01:10:34.538 --> 01:10:37.055
+OpenAI's o1 came, which was a very
+
+01:10:37.055 --> 01:10:39.788
+powerful reasoning model of 2024, and
+
+01:10:39.788 --> 01:10:44.074
+it achieved 78%. Right? At this point,
+
+01:10:44.074 --> 01:10:47.076
+what OpenAI did was hire some of their
+
+01:10:47.076 --> 01:10:49.770
+own PhD experts and gave them this
+
+01:10:49.770 --> 01:10:52.758
+dataset to solve. So those experts
+
+01:10:52.758 --> 01:10:57.539
+scored 69.7%or that was their result.
+
+01:10:57.539 --> 01:11:00.226
+At this point, OpenAI did a lot of
+
+01:11:00.226 --> 01:11:03.220
+marketing saying, look, we have beaten
+
+01:11:03.220 --> 01:11:05.846
+PhDs on GPQA. So this was also big news
+
+01:11:05.846 --> 01:11:09.051
+at that time. Then in 2025, as frontier
+
+01:11:09.051 --> 01:11:11.256
+models became more powerful, Grok-4
+
+01:11:11.256 --> 01:11:13.705
+arrived, which scored almost 87%on this
+
+01:11:13.705 --> 01:11:15.910
+dataset, and now it started feeling
+
+01:11:15.910 --> 01:11:19.299
+like this dataset will slowly saturate.
+
+01:11:19.459 --> 01:11:21.341
+Because as I told you, in the life
+
+01:11:21.341 --> 01:11:23.438
+cycle that I mentioned, it has reached
+
+01:11:23.438 --> 01:11:26.465
+near saturation. So yeah, this is
+
+01:11:26.465 --> 01:11:28.955
+pretty much the journey of this dataset
+
+01:11:28.955 --> 01:11:31.834
+. If you read about its tasks and
+
+01:11:31.834 --> 01:11:34.216
+dataset details once again, as I said,
+
+01:11:34.216 --> 01:11:36.355
+expert-level questions in biology,
+
+01:11:36.355 --> 01:11:38.432
+physics, and chemistry; a typical
+
+01:11:38.432 --> 01:11:40.666
+question looks like this. You can
+
+01:11:40.666 --> 01:11:43.234
+actually see this is a physics question
+
+01:11:43.234 --> 01:11:45.867
+, I guess, discussing particle spin and
+
+01:11:45.867 --> 01:11:48.434
+so on, and there are four options, and
+
+01:11:48.434 --> 01:11:50.899
+you have to select the best option.
+
+01:11:50.899 --> 01:11:52.829
+Just like you see in most knowledge
+
+01:11:52.829 --> 01:11:54.509
+benchmarks. I have already mentioned it
+
+01:11:54.509 --> 01:11:56.876
+here. There are three subsets in this
+
+01:11:56.876 --> 01:11:59.175
+entire benchmark: Main, Extended, and
+
+01:11:59.175 --> 01:12:01.742
+Diamond. And the task is that you are
+
+01:12:01.742 --> 01:12:03.753
+just given four options. In one
+
+01:12:03.753 --> 01:12:05.101
+question, you have to identify the
+
+01:12:05.101 --> 01:12:07.053
+correct one. And the metric is, of
+
+01:12:07.053 --> 01:12:09.442
+course, accuracy again. Right? The run
+
+01:12:09.442 --> 01:12:10.850
+configuration is the same again.
+
+01:12:10.850 --> 01:12:12.911
+Zero-shot chain-of-thought is allowed.
+
+01:12:12.911 --> 01:12:14.958
+Temperature must be kept at zero. It is
+
+01:12:14.958 --> 01:12:18.048
+pass@1. And you are not given access to
+
+01:12:18.048 --> 01:12:21.019
+tools. Right? And again, if we discuss
+
+01:12:21.019 --> 01:12:23.266
+two important pointers: what does this
+
+01:12:23.266 --> 01:12:25.665
+dataset not measure? So first of all,
+
+01:12:25.665 --> 01:12:26.993
+it does not measure general
+
+01:12:26.993 --> 01:12:29.635
+graduate-level knowledge. Until now,
+
+01:12:29.635 --> 01:12:32.022
+all our datasets were targeting general
+
+01:12:32.022 --> 01:12:36.109
+knowledge. This is a benchmark strictly
+
+01:12:36.109 --> 01:12:40.329
+targeted around science. So if a model
+
+01:12:40.329 --> 01:12:42.978
+scores very highly in this, it is only
+
+01:12:42.978 --> 01:12:45.423
+a representation that the model has
+
+01:12:45.423 --> 01:12:48.072
+absorbed scientific knowledge very well
+
+01:12:48.072 --> 01:12:50.839
+. There is no guarantee for the rest.
+
+01:12:50.839 --> 01:12:53.578
+Okay? Second, this benchmark tells you
+
+01:12:53.578 --> 01:12:55.397
+nothing about open-ended problem
+
+01:12:55.397 --> 01:12:57.773
+solving. Here, you are simply selecting
+
+01:12:57.773 --> 01:12:59.811
+one option from the given choices. It
+
+01:12:59.811 --> 01:13:01.921
+does not mean that when given an
+
+01:13:01.921 --> 01:13:04.286
+open-ended science question, it will
+
+01:13:04.286 --> 01:13:07.049
+necessarily give you good results. And
+
+01:13:07.049 --> 01:13:09.862
+lastly, we are not evaluating the
+
+01:13:09.862 --> 01:13:12.432
+reasoning trace here. You might
+
+01:13:12.432 --> 01:13:14.780
+probably know what reasoning models do?
+
+01:13:14.780 --> 01:13:16.903
+Reasoning models reason internally
+
+01:13:16.903 --> 01:13:20.080
+before giving any answer. So we give
+
+01:13:20.080 --> 01:13:23.153
+them a task pad. And what do those
+
+01:13:23.153 --> 01:13:25.021
+models do? We even give them a token
+
+01:13:25.021 --> 01:13:26.597
+budget, saying, "Look, you have a
+
+01:13:26.597 --> 01:13:28.407
+budget of this many tokens.""You can
+
+01:13:28.407 --> 01:13:30.252
+think within this limit." So they think
+
+01:13:30.252 --> 01:13:32.096
+internally. You might have even seen
+
+01:13:32.096 --> 01:13:34.130
+while using ChatGPT etc., it shows what
+
+01:13:34.130 --> 01:13:36.040
+the model is doing right now. Now it is
+
+01:13:36.040 --> 01:13:37.510
+doing this. Now it is saying this. That
+
+01:13:37.510 --> 01:13:39.479
+is what we call reasoning. So we are
+
+01:13:39.479 --> 01:13:42.139
+not evaluating that reasoning trace.
+
+01:13:42.699 --> 01:13:44.670
+Which basically means we are not
+
+01:13:44.670 --> 01:13:46.881
+evaluating how the model is reaching
+
+01:13:46.881 --> 01:13:49.882
+the answer. There are many ways to
+
+01:13:49.882 --> 01:13:52.495
+reach the answer. Right? You might
+
+01:13:52.495 --> 01:13:54.641
+reach it by calculating the correct
+
+01:13:54.641 --> 01:13:56.965
+answer directly, or by eliminating the
+
+01:13:56.965 --> 01:13:59.289
+wrong options, or you might be guessing
+
+01:13:59.289 --> 01:14:01.984
+; it could be anything. Right? So here
+
+01:14:01.984 --> 01:14:04.056
+we are not validating the correctness
+
+01:14:04.056 --> 01:14:06.236
+of the reasoning trace, which basically
+
+01:14:06.236 --> 01:14:07.927
+means if the model is guessing
+
+01:14:07.927 --> 01:14:09.889
+internally and it's correct, we are
+
+01:14:09.889 --> 01:14:12.422
+giving it marks for that too. Okay? So
+
+01:14:12.422 --> 01:14:14.729
+this benchmark does not measure these
+
+01:14:14.729 --> 01:14:18.327
+three things. If we discuss some known
+
+01:14:18.327 --> 01:14:20.494
+issues and criticisms, the biggest
+
+01:14:20.494 --> 01:14:22.599
+criticism is that it has very few
+
+01:14:22.599 --> 01:14:25.745
+questions. Compared to past datasets
+
+01:14:25.745 --> 01:14:28.244
+where we have seen 14,000 or 15,000
+
+01:14:28.244 --> 01:14:30.779
+questions. Here there are only 198
+
+01:14:30.779 --> 01:14:33.650
+questions. So the fewer the questions
+
+01:14:33.650 --> 01:14:36.378
+become, the lower your confidence in
+
+01:14:36.378 --> 01:14:38.927
+the result becomes. You studied this in
+
+01:14:38.927 --> 01:14:40.680
+statistics, especially in hypothesis
+
+01:14:40.680 --> 01:14:43.504
+testing. So your confidence interval
+
+01:14:43.504 --> 01:14:45.817
+rating is not very—we can say—you
+
+01:14:45.817 --> 01:14:49.080
+cannot trust it that much. So that is
+
+01:14:49.080 --> 01:14:51.120
+one criticism that this benchmark
+
+01:14:51.120 --> 01:14:55.617
+receives. Uh, moving on, whenever any
+
+01:14:55.617 --> 01:14:59.064
+model or company claims that their
+
+01:14:59.064 --> 01:15:03.303
+model has beaten PhDs on GPQA. That is
+
+01:15:03.303 --> 01:15:06.391
+also not a concrete fact. For instance,
+
+01:15:06.391 --> 01:15:09.507
+when OpenAI hired PhDs, they scored
+
+01:15:09.507 --> 01:15:12.377
+69.7. Whereas when the paper was
+
+01:15:12.377 --> 01:15:15.442
+published, they stated that the PhDs
+
+01:15:15.442 --> 01:15:18.726
+they gave the test to scored 81.3. So
+
+01:15:18.726 --> 01:15:21.131
+again, we still don't clearly know
+
+01:15:21.131 --> 01:15:24.074
+exactly how much the PhDs scored. So if
+
+01:15:24.074 --> 01:15:27.077
+you are creating news or marketing
+
+01:15:27.077 --> 01:15:30.193
+around that, it isn't right. Uh, after
+
+01:15:30.193 --> 01:15:32.041
+that, contamination, just like it's
+
+01:15:32.041 --> 01:15:34.053
+happening with any other benchmark.
+
+01:15:34.053 --> 01:15:35.641
+Contamination is coming into the
+
+01:15:35.641 --> 01:15:37.384
+picture here as well. It's been two to
+
+01:15:37.384 --> 01:15:39.020
+three years now for this model. Uh, for
+
+01:15:39.020 --> 01:15:41.404
+this benchmark. So now its questions
+
+01:15:41.404 --> 01:15:44.379
+are also gradually entering the model's
+
+01:15:44.379 --> 01:15:46.830
+training dataset. And we have already
+
+01:15:46.830 --> 01:15:48.949
+discussed that it only caters to three
+
+01:15:48.949 --> 01:15:51.279
+domains. Physics, Chemistry, Biology.
+
+01:15:51.279 --> 01:15:52.869
+So it is not testing overall
+
+01:15:52.869 --> 01:15:55.156
+graduate-level knowledge. So that was
+
+01:15:55.156 --> 01:15:57.521
+its biggest criticism. Okay? So I hope
+
+01:15:57.521 --> 01:15:59.852
+you have understood GPQA. Roughly. The
+
+01:15:59.852 --> 01:16:01.894
+core idea is that until now, we have
+
+01:16:01.894 --> 01:16:04.120
+been testing the breadth of knowledge.
+
+01:16:04.120 --> 01:16:06.570
+Let's take a new angle. Let's test the
+
+01:16:06.570 --> 01:16:08.745
+depth of knowledge. And this benchmark
+
+01:16:08.745 --> 01:16:10.646
+does exactly that. It's a very
+
+01:16:10.646 --> 01:16:13.260
+straightforward benchmark you have.
+
+01:16:13.260 --> 01:16:15.190
+What is the reason for benchmark
+
+01:16:15.190 --> 01:16:17.120
+testing becoming obsolete; is it
+
+01:16:17.120 --> 01:16:19.342
+because it is available on the web or
+
+01:16:19.342 --> 01:16:21.653
+really reasoning capability? There are
+
+01:16:21.653 --> 01:16:23.577
+both reasons for it. As newer models
+
+01:16:23.577 --> 01:16:25.465
+keep coming, their capabilities are
+
+01:16:25.465 --> 01:16:27.211
+definitely increasing. So they will
+
+01:16:27.211 --> 01:16:28.693
+obviously perform better. But at the
+
+01:16:28.693 --> 01:16:30.155
+same time, if it has already entered
+
+01:16:30.155 --> 01:16:31.735
+the training data, memorization occurs,
+
+01:16:31.735 --> 01:16:33.197
+and if memorization has occurred, it
+
+01:16:33.197 --> 01:16:34.819
+will definitely give the right answer.
+
+01:16:34.819 --> 01:16:37.619
+So both the reasons are there. Okay?
+
+01:16:37.619 --> 01:16:41.219
+Let's move ahead in the discussion.
+
+01:16:41.819 --> 01:16:45.087
+Let's talk about MMLU Pro, which is
+
+01:16:45.087 --> 01:16:48.447
+basically an upgrade directly to the
+
+01:16:48.447 --> 01:16:52.763
+very famous MMLU benchmark. Okay? Again
+
+01:16:52.763 --> 01:16:54.350
+, I will tell you the reasoning behind
+
+01:16:54.350 --> 01:16:56.957
+this as well. As I said, MMLU had
+
+01:16:56.957 --> 01:17:00.115
+saturated, and as soon as it saturated,
+
+01:17:00.115 --> 01:17:02.641
+researchers started thinking in
+
+01:17:02.641 --> 01:17:05.718
+different directions. The GPQA team
+
+01:17:05.718 --> 01:17:07.775
+thought that instead of breadth, let's
+
+01:17:07.775 --> 01:17:10.370
+check for depth. The AGI Eval team
+
+01:17:10.370 --> 01:17:12.863
+thought that instead of creating a new
+
+01:17:12.863 --> 01:17:15.355
+benchmark, let's use existing exams as
+
+01:17:15.355 --> 01:17:17.854
+benchmarks. So some researchers simply
+
+01:17:17.854 --> 01:17:19.817
+said, "Hey, MMLU is a good benchmark,
+
+01:17:19.817 --> 01:17:23.216
+right?" If it has saturated, then what
+
+01:17:23.216 --> 01:17:26.433
+if we improve it or its problems? And
+
+01:17:26.433 --> 01:17:29.462
+that thought process led to MMLU-Pro.
+
+01:17:29.462 --> 01:17:31.782
+All right? So basically, whatever
+
+01:17:31.782 --> 01:17:34.595
+problems were in MMLU, MMLU-Pro tried
+
+01:17:34.595 --> 01:17:37.087
+to solve them. They basically said that
+
+01:17:37.087 --> 01:17:39.039
+if a product is good, then its next
+
+01:17:39.039 --> 01:17:41.111
+iteration should be released. That will
+
+01:17:41.111 --> 01:17:42.662
+also be good. That’s the main
+
+01:17:42.662 --> 01:17:45.614
+thinking behind this benchmark. So, the
+
+01:17:45.614 --> 01:17:49.107
+tagline for this MMLU-Pro is simply:
+
+01:17:49.107 --> 01:17:52.395
+MMLU rebuilt to fix its flaws. So,
+
+01:17:52.395 --> 01:17:54.566
+whatever problems were in MMLU were
+
+01:17:54.566 --> 01:17:56.918
+looked at one by one and attempts were
+
+01:17:56.918 --> 01:17:59.068
+made to solve them. All right? Let me
+
+01:17:59.068 --> 01:18:02.128
+tell you what things were solved. The
+
+01:18:02.128 --> 01:18:05.177
+first change here is that instead of
+
+01:18:05.177 --> 01:18:08.474
+giving four options in the MCQs, we now
+
+01:18:08.474 --> 01:18:12.587
+provide 10 options. What do you think
+
+01:18:12.587 --> 01:18:15.667
+will happen by giving 10 options? Can
+
+01:18:15.667 --> 01:18:18.028
+you tell me, if you are going to take
+
+01:18:18.028 --> 01:18:20.514
+an exam like, let's say, IIT JEE or any
+
+01:18:20.514 --> 01:18:22.627
+other exams, and there you get 10
+
+01:18:22.627 --> 01:18:24.739
+options instead of four for every
+
+01:18:24.739 --> 01:18:27.577
+question. So, will your exam become
+
+01:18:27.577 --> 01:18:31.134
+more difficult, easier, or what? I
+
+01:18:31.134 --> 01:18:34.060
+guess you can understand. We have all
+
+01:18:34.060 --> 01:18:36.661
+taken such exams, and often we try to
+
+01:18:36.661 --> 01:18:39.399
+reach the correct option by eliminating
+
+01:18:39.399 --> 01:18:42.753
+others. Right? So when you have four
+
+01:18:42.753 --> 01:18:45.285
+options, elimination is easy. You have
+
+01:18:45.285 --> 01:18:47.678
+to eliminate three to reach one. When
+
+01:18:47.678 --> 01:18:50.700
+you have 10, this task becomes very
+
+01:18:50.700 --> 01:18:53.332
+difficult. So, basically, to increase
+
+01:18:53.332 --> 01:18:55.136
+complexity, the researchers gave 10
+
+01:18:55.136 --> 01:18:58.968
+options instead of four. Secondly, what
+
+01:18:58.968 --> 01:19:02.445
+they did was remove the trivia-based
+
+01:19:02.445 --> 01:19:06.204
+and noisy questions from MMLU and added
+
+01:19:06.204 --> 01:19:10.434
+reasoning-based questions instead. I
+
+01:19:10.434 --> 01:19:12.579
+will show you an example after a while.
+
+01:19:12.579 --> 01:19:14.977
+But what did they do? MMLU was famous
+
+01:19:14.977 --> 01:19:18.540
+for asking basic fact-based questions.
+
+01:19:18.540 --> 01:19:20.362
+But they removed those and replaced
+
+01:19:20.362 --> 01:19:21.982
+them with slightly more complex
+
+01:19:21.982 --> 01:19:24.207
+reasoning-based questions. So, this
+
+01:19:24.207 --> 01:19:26.000
+also increased the difficulty a bit.
+
+01:19:26.000 --> 01:19:27.954
+Third, what did they do? They said, "
+
+01:19:27.954 --> 01:19:30.399
+Look, we won't focus on 57 subjects."
+
+01:19:30.399 --> 01:19:32.877
+Because by focusing on 57 subjects,
+
+01:19:32.877 --> 01:19:35.355
+some subjects get more focus, while
+
+01:19:35.355 --> 01:19:37.264
+some get less. So, that is not a good
+
+01:19:37.264 --> 01:19:39.881
+thing. So, they selected only 14 broad
+
+01:19:39.881 --> 01:19:42.544
+categories and put questions in these
+
+01:19:42.544 --> 01:19:44.787
+14 categories, and added enough
+
+01:19:44.787 --> 01:19:47.746
+questions to each category. So that no
+
+01:19:47.746 --> 01:19:50.575
+category is underrepresented. All right
+
+01:19:50.575 --> 01:19:53.563
+? So these were the three major changes
+
+01:19:53.563 --> 01:19:56.228
+you will see compared to MMLU. All
+
+01:19:56.228 --> 01:20:00.631
+right? And the proof that these changes
+
+01:20:00.631 --> 01:20:04.333
+were beneficial is that models capable
+
+01:20:04.333 --> 01:20:08.131
+of reasoning were found to be 20 points
+
+01:20:08.131 --> 01:20:12.784
+ahead of non-reasoning models. Which
+
+01:20:12.784 --> 01:20:14.792
+actually shows that this dataset now
+
+01:20:14.792 --> 01:20:17.120
+requires the ability to think.
+
+01:20:17.120 --> 01:20:19.838
+Previously, you could get good scores
+
+01:20:19.838 --> 01:20:22.055
+even without thinking, just by
+
+01:20:22.055 --> 01:20:24.369
+recalling facts. But now, in this exam
+
+01:20:24.369 --> 01:20:26.045
+and this benchmark, you have to apply
+
+01:20:26.045 --> 01:20:28.674
+your mind as well. So, in that sense,
+
+01:20:28.674 --> 01:20:31.274
+this benchmark favored reasoning models
+
+01:20:31.274 --> 01:20:33.637
+more. If you look at its lineage, it is
+
+01:20:33.637 --> 01:20:35.858
+very simple. In 2020, MMLU was
+
+01:20:35.858 --> 01:20:38.314
+introduced. It eventually became
+
+01:20:38.314 --> 01:20:41.258
+saturated. In 2024, two papers were
+
+01:20:41.258 --> 01:20:44.636
+released. One called MMLU Redux and the
+
+01:20:44.636 --> 01:20:47.994
+other called MMLU Pro. MMLU Redux is
+
+01:20:47.994 --> 01:20:50.613
+actually not a benchmark. I was
+
+01:20:50.613 --> 01:20:52.387
+confused about this initially. To make
+
+01:20:52.387 --> 01:20:53.692
+sure you aren't, I am telling you
+
+01:20:53.692 --> 01:20:56.503
+upfront. This is not a benchmark. This
+
+01:20:56.503 --> 01:20:59.418
+is a paper that pointed out that MMLU
+
+01:20:59.418 --> 01:21:03.380
+has several types of problems. And the
+
+01:21:03.380 --> 01:21:05.748
+biggest problem among them is that
+
+01:21:05.748 --> 01:21:08.049
+about 6 to 8%of the questions are
+
+01:21:08.049 --> 01:21:10.755
+incorrect—incorrect in the sense that
+
+01:21:10.755 --> 01:21:12.988
+either the correct answer wasn't
+
+01:21:12.988 --> 01:21:15.221
+provided or the answer marked as
+
+01:21:15.221 --> 01:21:18.383
+correct isn't actually correct. So,
+
+01:21:18.383 --> 01:21:21.119
+these researchers made this finding.
+
+01:21:21.119 --> 01:21:23.963
+This is how we learned that no one
+
+01:21:23.963 --> 01:21:27.006
+could ever score 100%on MMLU. People
+
+01:21:27.006 --> 01:21:29.330
+were wondering why we could reach up to
+
+01:21:29.330 --> 01:21:31.740
+92%, but no one could go beyond that.
+
+01:21:31.740 --> 01:21:33.426
+So, the reason was finally discovered
+
+01:21:33.426 --> 01:21:35.539
+when the MMLU Redux paper came out.
+
+01:21:35.539 --> 01:21:37.647
+That’s when it was understood that
+
+01:21:37.647 --> 01:21:39.926
+this benchmark had become saturated and
+
+01:21:39.926 --> 01:21:42.797
+something new had to be done. That’s
+
+01:21:42.797 --> 01:21:44.927
+when the MMLU Pro paper arrived, and
+
+01:21:44.927 --> 01:21:46.827
+that’s where they made all the
+
+01:21:46.827 --> 01:21:50.321
+changes I mentioned earlier. Right? So,
+
+01:21:50.321 --> 01:21:52.937
+if you talk about the current status of
+
+01:21:52.937 --> 01:21:55.626
+MMLU Pro, it came out in 2024. It’s
+
+01:21:55.626 --> 01:21:57.837
+2026 now, and it’s nearing saturation
+
+01:21:57.837 --> 01:22:00.326
+as well. Meaning, even in this one,
+
+01:22:00.326 --> 01:22:02.766
+people—or rather models—are scoring
+
+01:22:02.766 --> 01:22:05.465
+around 80-90. If we talk about its task
+
+01:22:05.465 --> 01:22:07.847
+and dataset details, there are 12,000
+
+01:22:07.847 --> 01:22:09.860
+questions here. There were 14,000
+
+01:22:09.860 --> 01:22:12.013
+questions in MMLU. Instead of 57, there
+
+01:22:12.013 --> 01:22:13.550
+are 14 disciplines. All these
+
+01:22:13.550 --> 01:22:15.519
+disciplines are mentioned here. Here is
+
+01:22:15.519 --> 01:22:17.757
+a typical question. Right? Look at this
+
+01:22:17.757 --> 01:22:19.898
+. A 2 kg block slides down a
+
+01:22:19.898 --> 01:22:22.780
+frictionless incline of 30 ° from rest
+
+01:22:22.780 --> 01:22:25.850
+. What is its speed? After sliding 4
+
+01:22:25.850 --> 01:22:28.533
+meters along the incline, considering
+
+01:22:28.533 --> 01:22:31.287
+the value of g as this. Now look at the
+
+01:22:31.287 --> 01:22:33.605
+options; there are options A, B, C, all
+
+01:22:33.605 --> 01:22:35.575
+the way to J because there are 10
+
+01:22:35.575 --> 01:22:38.400
+options. Now, this question is not
+
+01:22:38.400 --> 01:22:41.913
+simply about recalling facts. Here, you
+
+01:22:41.913 --> 01:22:44.460
+definitely need facts as in knowledge,
+
+01:22:44.460 --> 01:22:46.681
+but at the same time, you have to
+
+01:22:46.681 --> 01:22:48.742
+reason. So, that is what I told you,
+
+01:22:48.742 --> 01:22:50.705
+that these types of questions have been
+
+01:22:50.705 --> 01:22:54.131
+added. Right? The task is simple. You
+
+01:22:54.131 --> 01:22:57.215
+have to answer in a quiz format again.
+
+01:22:57.215 --> 01:22:59.507
+So, the core metric is again accuracy,
+
+01:22:59.507 --> 01:23:02.087
+just like other benchmarks. Right? Here
+
+01:23:02.087 --> 01:23:04.331
+are your run configurations. Again,
+
+01:23:04.331 --> 01:23:07.676
+five-shot CoT, temperature zero, pass@1
+
+01:23:07.676 --> 01:23:11.591
+. You cannot use tools. Uh, talking
+
+01:23:11.591 --> 01:23:14.430
+about what this benchmark cannot
+
+01:23:14.430 --> 01:23:16.947
+measure? Like other benchmarks, this
+
+01:23:16.947 --> 01:23:18.963
+one also doesn't measure open-ended
+
+01:23:18.963 --> 01:23:21.835
+generation. Here, you are given options
+
+01:23:21.835 --> 01:23:24.196
+from A to J. You have to select one of
+
+01:23:24.196 --> 01:23:26.396
+them. But you are not generating it
+
+01:23:26.396 --> 01:23:28.621
+yourself. So, we are unable to check
+
+01:23:28.621 --> 01:23:30.900
+generation capabilities. Here too, we
+
+01:23:30.900 --> 01:23:32.443
+are not measuring the correctness of
+
+01:23:32.443 --> 01:23:34.185
+the reasoning traces. We are only
+
+01:23:34.185 --> 01:23:36.725
+measuring the final answer. And lastly,
+
+01:23:36.725 --> 01:23:38.920
+we are not checking calibration here.
+
+01:23:38.920 --> 01:23:40.432
+Calibration—this point came up in the
+
+01:23:40.432 --> 01:23:43.221
+last class too. Calibration simply
+
+01:23:43.221 --> 01:23:46.976
+means whether a model knows that it
+
+01:23:46.976 --> 01:23:50.277
+doesn't know the answer. That is what
+
+01:23:50.277 --> 01:23:52.584
+calibration is. See here, it says: "no
+
+01:23:52.584 --> 01:23:55.138
+test of whether a model knows what it
+
+01:23:55.138 --> 01:23:57.595
+doesn't know." So, if a model doesn't
+
+01:23:57.595 --> 01:23:59.771
+know that it doesn't know the answer,
+
+01:23:59.771 --> 01:24:01.718
+it will hallucinate and give some
+
+01:24:01.718 --> 01:24:05.185
+answer. But models that know that they
+
+01:24:05.185 --> 01:24:07.483
+don't know something will clearly say,
+
+01:24:07.483 --> 01:24:09.486
+"I am not sure about the answer,"
+
+01:24:09.486 --> 01:24:12.666
+instead of hallucinating. So, you don't
+
+01:24:12.666 --> 01:24:15.087
+check calibration here. Right? So,
+
+01:24:15.087 --> 01:24:17.668
+these are a few things. Uh, criticisms,
+
+01:24:17.668 --> 01:24:19.933
+known issues—there is no human
+
+01:24:19.933 --> 01:24:22.591
+baseline here. In all the benchmarks we
+
+01:24:22.591 --> 01:24:25.148
+have discussed so far, a human baseline
+
+01:24:25.148 --> 01:24:27.580
+was provided in the papers. In this
+
+01:24:27.580 --> 01:24:30.139
+paper, no human baseline was provided.
+
+01:24:30.139 --> 01:24:31.893
+So, we don't have a comparison
+
+01:24:31.893 --> 01:24:34.175
+threshold. Where are humans operating?
+
+01:24:34.175 --> 01:24:35.882
+How far are the models going? There is
+
+01:24:35.882 --> 01:24:37.723
+nothing like that. Approaching
+
+01:24:37.723 --> 01:24:40.534
+saturation because frontier models have
+
+01:24:40.534 --> 01:24:42.642
+advanced, and there is also a
+
+01:24:42.642 --> 01:24:45.494
+contamination issue here. So, yeah,
+
+01:24:45.494 --> 01:24:48.752
+very close to saturation. And it's just
+
+01:24:48.752 --> 01:24:51.285
+that reasoning models score very well
+
+01:24:51.285 --> 01:24:54.376
+here. This is also a criticism. Ideally
+
+01:24:54.376 --> 01:24:56.727
+, you can apply MMLU to any type of
+
+01:24:56.727 --> 01:24:58.428
+model. It is that kind of benchmark.
+
+01:24:58.428 --> 01:24:59.989
+But here, reasoning models have an
+
+01:24:59.989 --> 01:25:01.979
+unfair advantage. Because questions
+
+01:25:01.979 --> 01:25:03.752
+were explicitly added where reasoning
+
+01:25:03.752 --> 01:25:06.081
+will help. And again, source
+
+01:25:06.081 --> 01:25:07.881
+contamination list, because many
+
+01:25:07.881 --> 01:25:10.009
+questions were lifted from public STEM
+
+01:25:10.009 --> 01:25:12.905
+problems. So, there is a good chance of
+
+01:25:12.905 --> 01:25:15.590
+contamination. Just think about it,
+
+01:25:15.590 --> 01:25:18.320
+doesn't this question feel like it was
+
+01:25:18.320 --> 01:25:21.050
+lifted from H.C. Verma or some similar
+
+01:25:21.050 --> 01:25:23.177
+physics book? So, these types of
+
+01:25:23.177 --> 01:25:25.173
+questions or similar ones are already
+
+01:25:25.173 --> 01:25:27.363
+widely available publicly. And that is
+
+01:25:27.363 --> 01:25:29.294
+one of the reasons why, despite
+
+01:25:29.294 --> 01:25:31.525
+appearing in 2024, this benchmark is
+
+01:25:31.525 --> 01:25:33.737
+about to saturate within two years.
+
+01:25:33.737 --> 01:25:36.563
+Right? So yeah, nothing new. An attempt
+
+01:25:36.563 --> 01:25:38.801
+was made to improve an old thing that
+
+01:25:38.801 --> 01:25:40.838
+was already good. This effort lasted
+
+01:25:40.838 --> 01:25:43.337
+for two years. But moving forward, this
+
+01:25:43.337 --> 01:25:46.533
+too will now saturate. The next
+
+01:25:46.533 --> 01:25:49.996
+benchmark is interesting. It's
+
+01:25:49.996 --> 01:25:51.749
+interesting in the sense that it's a
+
+01:25:51.749 --> 01:25:53.549
+bit different from all the benchmarks
+
+01:25:53.549 --> 01:25:55.877
+we've discussed so far. In two aspects,
+
+01:25:55.877 --> 01:25:58.057
+we will discuss both things. Before
+
+01:25:58.057 --> 01:26:00.331
+that, let me tell you the story of this
+
+01:26:00.331 --> 01:26:04.000
+benchmark. So, if you remember, we even
+
+01:26:04.000 --> 01:26:07.526
+discussed that everything started with
+
+01:26:07.526 --> 01:26:13.511
+MMLU. A branch emerged from it. To take
+
+01:26:13.511 --> 01:26:15.803
+exams just like humans. Tell me quickly
+
+01:26:15.803 --> 01:26:17.516
+. Take exams like humans. Which
+
+01:26:17.516 --> 01:26:19.295
+benchmark was it? A quick quiz in
+
+01:26:19.295 --> 01:26:21.173
+between, just to check if you're
+
+01:26:21.173 --> 01:26:24.599
+retaining info or not? AGI Eval, right,
+
+01:26:24.599 --> 01:26:28.737
+AGI Eval. Then who questioned the
+
+01:26:28.737 --> 01:26:32.256
+reliability aspect? We also studied a
+
+01:26:32.256 --> 01:26:35.280
+benchmark that said we are getting the
+
+01:26:35.280 --> 01:26:37.220
+answers. We are even able to measure
+
+01:26:37.220 --> 01:26:38.881
+them. But are those answers correct or
+
+01:26:38.881 --> 01:26:41.129
+are they hallucinations? Who went down
+
+01:26:41.129 --> 01:26:45.688
+that path? TruthfulQA. Then after that,
+
+01:26:45.688 --> 01:26:50.249
+who went down the depth path? We just
+
+01:26:50.249 --> 01:26:56.539
+studied GPQA, and who went to fix MMLU?
+
+01:26:56.539 --> 01:27:00.029
+MMLU Pro. Right? This is the map so far
+
+01:27:00.029 --> 01:27:03.315
+, isn't it? Now, let me tell you where
+
+01:27:03.315 --> 01:27:06.629
+SimpleQA fits into all this. It fits
+
+01:27:06.629 --> 01:27:10.511
+right here. When TruthfulQA saturated,
+
+01:27:10.511 --> 01:27:13.200
+the reliability question was still in
+
+01:27:13.200 --> 01:27:15.961
+the picture: checking the knowledge of
+
+01:27:15.961 --> 01:27:18.509
+the model's answer is fine, but how
+
+01:27:18.509 --> 01:27:21.057
+accurate and truthful it is, that's
+
+01:27:21.057 --> 01:27:25.135
+also important. So, SimpleQA came to
+
+01:27:25.135 --> 01:27:27.654
+replace TruthfulQA, and the best thing
+
+01:27:27.654 --> 01:27:30.173
+about SimpleQA is that it's very simple
+
+01:27:30.173 --> 01:27:32.757
+; its function is exactly what its name
+
+01:27:32.757 --> 01:27:36.813
+suggests. But despite that, it is a
+
+01:27:36.813 --> 01:27:39.479
+very difficult benchmark for LLMs to
+
+01:27:39.479 --> 01:27:42.217
+crack, and that is one of the reasons
+
+01:27:42.217 --> 01:27:46.033
+it is still active today. Perhaps this
+
+01:27:46.033 --> 01:27:48.410
+is the first benchmark we've studied
+
+01:27:48.410 --> 01:27:51.465
+that I’m calling active. Meaning it's
+
+01:27:51.465 --> 01:27:54.306
+not saturated, it's not near saturation
+
+01:27:54.306 --> 01:27:57.220
+, it is active. So now I’ll tell you
+
+01:27:57.220 --> 01:27:58.900
+what the deal is here. What this
+
+01:27:58.900 --> 01:28:02.339
+benchmark actually does. So, in this
+
+01:28:02.339 --> 01:28:05.175
+benchmark, you get a dataset of over
+
+01:28:05.175 --> 01:28:09.354
+4,000 short fact-seeking questions. We
+
+01:28:09.354 --> 01:28:11.431
+ask simple questions like, who received
+
+01:28:11.431 --> 01:28:13.248
+the Nobel Prize in this field in a
+
+01:28:13.248 --> 01:28:15.506
+particular year? These are the types of
+
+01:28:15.506 --> 01:28:18.201
+questions. The interesting thing is
+
+01:28:18.201 --> 01:28:20.888
+that you are not given options in this
+
+01:28:20.888 --> 01:28:24.242
+dataset. Basically, this is not an MCQ
+
+01:28:24.242 --> 01:28:27.594
+dataset. This is a short-answer writing
+
+01:28:27.594 --> 01:28:31.025
+kind of benchmark. You have to write
+
+01:28:31.025 --> 01:28:33.409
+the answer. So, this automatically
+
+01:28:33.409 --> 01:28:35.267
+makes the questions more difficult.
+
+01:28:35.267 --> 01:28:37.607
+Think about it yourself. Are subjective
+
+01:28:37.607 --> 01:28:41.068
+exams more difficult or MCQ-based exams
+
+01:28:41.068 --> 01:28:43.810
+? What do you personally think? Just
+
+01:28:43.810 --> 01:28:46.739
+write in the chat. Which exam would you
+
+01:28:46.739 --> 01:28:48.838
+prefer? I know no one wants to take an
+
+01:28:48.838 --> 01:28:50.820
+exam, but if there were two options.
+
+01:28:50.820 --> 01:28:53.415
+One is an MCQ type and one is a writing
+
+01:28:53.415 --> 01:28:55.393
+type. You have to write out full
+
+01:28:55.393 --> 01:28:56.973
+answers, so which one do you find more
+
+01:28:56.973 --> 01:28:59.138
+difficult? I guess a lot of people
+
+01:28:59.138 --> 01:29:00.975
+would agree that subjective exams are
+
+01:29:00.975 --> 01:29:04.457
+more difficult. So, that is why LLMs
+
+01:29:04.457 --> 01:29:06.435
+feel the same way; when they were given
+
+01:29:06.435 --> 01:29:08.363
+a subjective exam, it became difficult
+
+01:29:08.363 --> 01:29:11.713
+for them to answer as well. And this is
+
+01:29:11.713 --> 01:29:15.380
+one of the major strengths of SimpleQA.
+
+01:29:15.380 --> 01:29:19.470
+Second, this dataset, this benchmark,
+
+01:29:19.470 --> 01:29:23.892
+doesn't just measure accuracy. It also
+
+01:29:23.892 --> 01:29:27.441
+measures calibration. Calibration, as I
+
+01:29:27.441 --> 01:29:30.147
+explained a while ago, is whether the
+
+01:29:30.147 --> 01:29:32.781
+model knows that it doesn't know the
+
+01:29:32.781 --> 01:29:34.948
+answer. This can also be found out in
+
+01:29:34.948 --> 01:29:37.359
+this dataset, in this benchmark.
+
+01:29:37.359 --> 01:29:41.559
+Because we measure three things here.
+
+01:29:42.399 --> 01:29:45.678
+Looking at an answer, we measure
+
+01:29:45.678 --> 01:29:49.652
+whether it is correct, incorrect, or if
+
+01:29:49.652 --> 01:29:54.004
+the model said "pass.""I don't want to
+
+01:29:54.004 --> 01:29:58.040
+answer." We measure this as well, and
+
+01:29:58.040 --> 01:30:01.160
+by measuring this, we are able to find
+
+01:30:01.160 --> 01:30:04.280
+out if a model knows whether or not it
+
+01:30:04.280 --> 01:30:07.473
+knows the answer. I hope I am able to
+
+01:30:07.473 --> 01:30:09.194
+explain. Look here, this is exactly
+
+01:30:09.194 --> 01:30:11.660
+what is written. 4,326 short
+
+01:30:11.660 --> 01:30:15.428
+fact-seeking questions, and how were
+
+01:30:15.428 --> 01:30:19.972
+all these questions created? This is a
+
+01:30:19.972 --> 01:30:22.207
+set of questions where GPT-4 failed to
+
+01:30:22.207 --> 01:30:25.853
+provide an answer. So, all 4,000 of
+
+01:30:25.853 --> 01:30:28.401
+these questions are ones that the
+
+01:30:28.401 --> 01:30:31.024
+state-of-the-art model at the time
+
+01:30:31.024 --> 01:30:34.191
+could not answer. That is why these are
+
+01:30:34.191 --> 01:30:37.331
+considered difficult questions. OpenAI
+
+01:30:37.331 --> 01:30:40.380
+launched this in 2024, and the best
+
+01:30:40.380 --> 01:30:44.091
+thing about it is, as I discussed. You
+
+01:30:44.091 --> 01:30:46.421
+don't get options here. So you have to
+
+01:30:46.421 --> 01:30:48.794
+write the answer. You have to generate
+
+01:30:48.794 --> 01:30:52.194
+the answer. And this is the reason why
+
+01:30:52.194 --> 01:30:55.171
+the same model that scored 88%on MMLU
+
+01:30:55.171 --> 01:30:59.080
+could only score 40%on SimpleQA. Right?
+
+01:30:59.080 --> 01:31:01.523
+And at this point, its status is that
+
+01:31:01.523 --> 01:31:04.407
+it is active. And currently, there is
+
+01:31:04.407 --> 01:31:08.280
+no chance at all that it will saturate.
+
+01:31:08.379 --> 01:31:10.067
+The design insight is that there are
+
+01:31:10.067 --> 01:31:11.953
+two benchmarks inside this. There are
+
+01:31:11.953 --> 01:31:13.485
+two benchmarks within this one
+
+01:31:13.485 --> 01:31:16.108
+benchmark. One obviously tells us if
+
+01:31:16.108 --> 01:31:19.142
+the answer is correct or incorrect. But
+
+01:31:19.142 --> 01:31:21.650
+there is a third category: not
+
+01:31:21.650 --> 01:31:25.380
+attempted. Which lets us know how
+
+01:31:25.380 --> 01:31:29.072
+humble the model is. Whether it is not
+
+01:31:29.072 --> 01:31:31.725
+ignorant. We get to know this. When the
+
+01:31:31.725 --> 01:31:34.171
+model says "I don't know," we
+
+01:31:34.171 --> 01:31:37.350
+understand that it is not hallucinating
+
+01:31:37.350 --> 01:31:41.520
+. It is confident about its abilities.
+
+01:31:41.520 --> 01:31:45.394
+Right? So, the philosophy of this paper
+
+01:31:45.394 --> 01:31:48.011
+is to get as many questions correct as
+
+01:31:48.011 --> 01:31:50.629
+possible while not attempting the ones
+
+01:31:50.629 --> 01:31:53.113
+you are not confident about; this is
+
+01:31:53.113 --> 01:31:57.622
+what this benchmark tells us. Right? So
+
+01:31:57.622 --> 01:31:59.889
+, factuality plus calibration, these
+
+01:31:59.889 --> 01:32:02.278
+two things are being tested by SimpleQA
+
+01:32:02.278 --> 01:32:03.847
+. Right? Talking about history and
+
+01:32:03.847 --> 01:32:04.137
+lineage, GPT-4o came out in 2024, the
+
+01:32:04.137 --> 01:32:04.403
+SOTA model at that time could only
+
+01:32:04.403 --> 01:32:06.322
+score 38%. [Correction: The source
+
+01:32:06.322 --> 01:32:09.008
+mentioned 2041, adapting to context]
+
+01:32:09.008 --> 01:32:11.911
+GPT-4o came out in 2024, the SOTA model
+
+01:32:11.911 --> 01:32:14.879
+at that time could only score 38%. o1-
+
+01:32:14.879 --> 01:32:19.010
+preview could score 42%. Even by Feb
+
+01:32:19.010 --> 01:32:23.540
+2025, GPT-4.5 could only reach 62.5%.
+
+01:32:23.540 --> 01:32:27.167
+Right? So yes, for this benchmark, we
+
+01:32:27.167 --> 01:32:30.474
+can say that it will be active for
+
+01:32:30.474 --> 01:32:33.889
+maybe one or two more years. We have
+
+01:32:33.889 --> 01:32:35.808
+discussed the dataset. We have
+
+01:32:35.808 --> 01:32:37.710
+discussed the design criteria. Here is
+
+01:32:37.710 --> 01:32:39.954
+a sample question. Who received the
+
+01:32:39.954 --> 01:32:43.030
+IEEE Frank Rosenblatt Award in 2010? A
+
+01:32:43.030 --> 01:32:45.777
+hallucinated answer is the incorrect
+
+01:32:45.777 --> 01:32:48.524
+answer basically, and a third answer
+
+01:32:48.524 --> 01:32:51.197
+could be the model saying "I am not
+
+01:32:51.197 --> 01:32:54.228
+certain who won that year." These are
+
+01:32:54.228 --> 01:32:58.399
+the three possibilities. Right? The
+
+01:32:58.399 --> 01:33:02.283
+task is very simple. You have to answer
+
+01:33:02.283 --> 01:33:06.256
+the question. There is an LLM judge
+
+01:33:06.256 --> 01:33:09.343
+sitting here that will judge that
+
+01:33:09.343 --> 01:33:12.047
+answer. Right? And it will put it into
+
+01:33:12.047 --> 01:33:13.963
+one of the three categories. Correct,
+
+01:33:13.963 --> 01:33:16.730
+incorrect, or not attempted. And what
+
+01:33:16.730 --> 01:33:19.487
+is the scoring concept? There are three
+
+01:33:19.487 --> 01:33:21.933
+metrics here. The headline metric is "
+
+01:33:21.933 --> 01:33:24.795
+Correct.""Correct" means out of all
+
+01:33:24.795 --> 01:33:28.679
+questions, how many answers were right?
+
+01:33:28.739 --> 01:33:30.900
+Then there is a second metric, "Correct
+
+01:33:30.900 --> 01:33:33.319
+given attempted." This tells us the
+
+01:33:33.319 --> 01:33:35.096
+accuracy among only the attempted
+
+01:33:35.096 --> 01:33:37.839
+questions. So there are 4300 questions.
+
+01:33:37.839 --> 01:33:40.107
+The model only attempted 3500. For the
+
+01:33:40.107 --> 01:33:41.926
+rest, it said, "I don't know." So, out
+
+01:33:41.926 --> 01:33:44.028
+of these 3500, how many did you get
+
+01:33:44.028 --> 01:33:46.835
+right? And the third is the F-score,
+
+01:33:46.835 --> 01:33:49.444
+which is basically the harmonic mean of
+
+01:33:49.444 --> 01:33:51.844
+this one and this one. This tells us
+
+01:33:51.844 --> 01:33:54.101
+about both things. How good is its
+
+01:33:54.101 --> 01:33:55.614
+factuality and how good is its
+
+01:33:55.614 --> 01:33:58.524
+calibration. So this is the difference
+
+01:33:58.524 --> 01:34:00.868
+between this particular benchmark and
+
+01:34:00.868 --> 01:34:03.212
+all the other benchmarks we discussed
+
+01:34:03.212 --> 01:34:05.618
+before, that here we are also checking
+
+01:34:05.618 --> 01:34:08.474
+calibration. Okay? Here is the run
+
+01:34:08.474 --> 01:34:11.209
+config. Again, nothing different. And
+
+01:34:11.209 --> 01:34:14.801
+if we want to discuss what this
+
+01:34:14.801 --> 01:34:19.178
+benchmark doesn't measure, although it
+
+01:34:19.178 --> 01:34:23.444
+measures factuality, it is short-form
+
+01:34:23.444 --> 01:34:27.159
+factuality. Who won that award that
+
+01:34:27.159 --> 01:34:29.369
+year? The answer is two words long. So
+
+01:34:29.369 --> 01:34:31.525
+we are checking that. But we are not
+
+01:34:31.525 --> 01:34:33.467
+checking long-form factuality. How
+
+01:34:33.467 --> 01:34:34.861
+accurate will this model be in a
+
+01:34:34.861 --> 01:34:36.762
+long-form answer? We cannot tell this
+
+01:34:36.762 --> 01:34:38.740
+with the help of this benchmark.
+
+01:34:38.740 --> 01:34:41.563
+Secondly, we are checking how much the
+
+01:34:41.563 --> 01:34:44.259
+model hallucinates. How well calibrated
+
+01:34:44.259 --> 01:34:47.574
+it is. But again, we cannot guarantee
+
+01:34:47.574 --> 01:34:50.109
+that when we build a RAG chatbot using
+
+01:34:50.109 --> 01:34:52.644
+that model and give it some documents,
+
+01:34:52.644 --> 01:34:54.789
+it won't hallucinate; we are not
+
+01:34:54.789 --> 01:34:58.031
+testing that here. So this point should
+
+01:34:58.031 --> 01:35:00.786
+be clear. Also, everyday factual
+
+01:35:00.786 --> 01:35:04.571
+reliability is not there. So as I said,
+
+01:35:04.571 --> 01:35:08.619
+when or how was this dataset created?
+
+01:35:09.280 --> 01:35:12.643
+Every question is one on which GPT-4
+
+01:35:12.643 --> 01:35:15.808
+failed. We have created a dataset of
+
+01:35:15.808 --> 01:35:17.922
+such questions. So these are kind of
+
+01:35:17.922 --> 01:35:20.356
+rare questions. These are not normal
+
+01:35:20.356 --> 01:35:23.592
+daily questions. So we have created the
+
+01:35:23.592 --> 01:35:26.124
+dataset in such a way that it consists
+
+01:35:26.124 --> 01:35:28.656
+of very extraordinary, different types
+
+01:35:28.656 --> 01:35:31.227
+of questions. So, based on the
+
+01:35:31.227 --> 01:35:33.631
+performance on this, we cannot say how
+
+01:35:33.631 --> 01:35:36.035
+the everyday recall or factuality will
+
+01:35:36.035 --> 01:35:38.619
+be. So that number is a bit shady
+
+01:35:38.619 --> 01:35:41.489
+because of this benchmark. Talking
+
+01:35:41.489 --> 01:35:43.891
+about known issues and criticisms,
+
+01:35:43.891 --> 01:35:46.860
+since we have used an LLM grader here.
+
+01:35:46.860 --> 01:35:49.482
+Basically, an LLM as a judge used to
+
+01:35:49.482 --> 01:35:52.258
+evaluate the answer. So obviously, what
+
+01:35:52.258 --> 01:35:54.477
+will happen over the years? This LLM as
+
+01:35:54.477 --> 01:35:56.970
+a judge will also kind of improve. New
+
+01:35:56.970 --> 01:35:58.985
+models will keep coming. So the LLM
+
+01:35:58.985 --> 01:36:01.552
+judge we are using today cannot be
+
+01:36:01.552 --> 01:36:04.486
+compared with an LLM judge from 2 years
+
+01:36:04.486 --> 01:36:07.265
+ago. Because obviously, models are
+
+01:36:07.265 --> 01:36:10.258
+improving on a daily basis. So because
+
+01:36:10.258 --> 01:36:12.465
+of this, we cannot compare the result
+
+01:36:12.465 --> 01:36:14.671
+of this benchmark today with a result
+
+01:36:14.671 --> 01:36:17.476
+from 2 years ago. This is the main flaw
+
+01:36:17.476 --> 01:36:20.391
+. Next is the staleness of the answer
+
+01:36:20.391 --> 01:36:23.356
+key. What is this? It simply means, for
+
+01:36:23.356 --> 01:36:25.464
+example, there is a question in your
+
+01:36:25.464 --> 01:36:29.459
+dataset. What could the question be?
+
+01:36:29.459 --> 01:36:37.054
+Who is the rank one? Rugby player in
+
+01:36:37.054 --> 01:36:40.409
+the world. Let's say this dataset was
+
+01:36:40.409 --> 01:36:43.646
+created in 2024. So in 2024, let's say
+
+01:36:43.646 --> 01:36:47.109
+ABC was the player name. But in 2026,
+
+01:36:47.109 --> 01:36:50.441
+removing ABC, XYZ becomes the rank one
+
+01:36:50.441 --> 01:36:53.047
+player. That can happen, right? So the
+
+01:36:53.047 --> 01:36:55.376
+answer staleness problem is that many
+
+01:36:55.376 --> 01:36:57.765
+answers are no longer what they were 2
+
+01:36:57.765 --> 01:36:59.848
+years ago when that benchmark was
+
+01:36:59.848 --> 01:37:02.659
+created. I hope I am able to explain.
+
+01:37:02.659 --> 01:37:05.440
+And lastly, adversarial against GPT-4
+
+01:37:05.440 --> 01:37:09.135
+selection bias. Here, it is simply
+
+01:37:09.135 --> 01:37:11.385
+stated that this entire benchmark
+
+01:37:11.385 --> 01:37:13.899
+dataset is made of questions on which
+
+01:37:13.899 --> 01:37:17.153
+GPT-4 failed. So there is an
+
+01:37:17.153 --> 01:37:20.399
+adversarial bias against GPT-4 models.
+
+01:37:20.399 --> 01:37:22.607
+Now, this could be an advantage or a
+
+01:37:22.607 --> 01:37:24.559
+disadvantage for other models.
+
+01:37:24.559 --> 01:37:27.119
+Basically, it is not fair treatment for
+
+01:37:27.119 --> 01:37:29.727
+all the models. So that is one of the
+
+01:37:29.727 --> 01:37:31.649
+criticisms that comes against this
+
+01:37:31.649 --> 01:37:34.787
+benchmark. But despite that, SimpleQA
+
+01:37:34.787 --> 01:37:38.235
+is a very respectable benchmark, and if
+
+01:37:38.235 --> 01:37:41.598
+anyone can score well on this benchmark
+
+01:37:41.598 --> 01:37:44.808
+, it is considered very good. So even
+
+01:37:44.808 --> 01:37:47.010
+though its name is SimpleQA, it's a
+
+01:37:47.010 --> 01:37:49.712
+great benchmark to have. It helps a lot
+
+01:37:49.712 --> 01:37:51.614
+in catching your hallucinations and
+
+01:37:51.614 --> 01:37:53.951
+such. A question has come, if the
+
+01:37:53.951 --> 01:37:55.873
+question is fact-based, right, like
+
+01:37:55.873 --> 01:37:57.902
+Nobel Prize winner in a specific year
+
+01:37:57.902 --> 01:38:00.038
+and all, I mean, since they are trained
+
+01:38:00.038 --> 01:38:01.853
+on such huge data, this info will
+
+01:38:01.853 --> 01:38:04.601
+anyway be in their training data. It
+
+01:38:04.601 --> 01:38:06.546
+will just be recalling capability to
+
+01:38:06.546 --> 01:38:08.281
+understand the model rather than
+
+01:38:08.281 --> 01:38:10.383
+understanding or reasoning some sort of
+
+01:38:10.383 --> 01:38:13.297
+pattern. I am just thinking, are we
+
+01:38:13.297 --> 01:38:16.110
+discovering its recalling capability or
+
+01:38:16.110 --> 01:38:18.852
+understanding capability, like in GPQA
+
+01:38:18.852 --> 01:38:21.524
+we have the questions very...So look,
+
+01:38:21.524 --> 01:38:24.196
+here Aman, you have to keep one thing
+
+01:38:24.196 --> 01:38:27.159
+in mind. When we say that we put the
+
+01:38:27.159 --> 01:38:29.759
+entire world's internet data into
+
+01:38:29.759 --> 01:38:33.078
+training a model. It does not guarantee
+
+01:38:33.078 --> 01:38:35.595
+that it will absorb the entire world's
+
+01:38:35.595 --> 01:38:38.782
+internet data. There are many stages
+
+01:38:38.782 --> 01:38:40.824
+involved. There is a lot of cleaning of
+
+01:38:40.824 --> 01:38:43.443
+the data. There is a good chance that
+
+01:38:43.443 --> 01:38:46.212
+the fact or piece of knowledge never
+
+01:38:46.212 --> 01:38:49.224
+reached the model's weights. Basically,
+
+01:38:49.224 --> 01:38:52.626
+the model could not absorb it. And
+
+01:38:52.626 --> 01:38:55.489
+regarding this benchmark, its core
+
+01:38:55.489 --> 01:38:58.597
+philosophy is that it is checking the
+
+01:38:58.597 --> 01:39:01.542
+truthfulness of a model, whether it
+
+01:39:01.542 --> 01:39:04.732
+knows if it doesn't know the answer or
+
+01:39:04.732 --> 01:39:08.430
+not. This is the main ask of this
+
+01:39:08.430 --> 01:39:10.787
+benchmark. It is not checking
+
+01:39:10.787 --> 01:39:13.259
+factuality or knowledge per se.
+
+01:39:13.259 --> 01:39:15.074
+Knowledge-based questions are certainly
+
+01:39:15.074 --> 01:39:17.264
+being asked. But they are being asked
+
+01:39:17.264 --> 01:39:19.583
+so that we can judge whether the model
+
+01:39:19.583 --> 01:39:21.901
+has an idea about its own knowledge or
+
+01:39:21.901 --> 01:39:23.849
+not. This is the main idea of this
+
+01:39:23.849 --> 01:39:28.235
+benchmark. Let's discuss HLE. HLE is
+
+01:39:28.235 --> 01:39:33.206
+like a very dramatic name. Humanities
+
+01:39:33.206 --> 01:39:35.599
+Last Exam. I mean, it sounds a bit
+
+01:39:35.599 --> 01:39:37.697
+intense just hearing it. Let me tell
+
+01:39:37.697 --> 01:39:40.875
+you the thought process behind it. The
+
+01:39:40.875 --> 01:39:43.377
+thought process behind Humanities Last
+
+01:39:43.377 --> 01:39:47.939
+Exam is very simple. What did HLE do?
+
+01:39:47.939 --> 01:39:51.120
+It sort of absorbed the ideas from
+
+01:39:51.120 --> 01:39:55.775
+previous benchmarks. Right? So, it took
+
+01:39:55.775 --> 01:40:00.335
+breadth from MMLU. It took depth from
+
+01:40:00.335 --> 01:40:08.437
+GPQA. And basically, by combining them,
+
+01:40:08.437 --> 01:40:14.927
+it created a depth-cross-breadth
+
+01:40:14.927 --> 01:40:23.008
+benchmark containing 2500 questions.
+
+01:40:23.099 --> 01:40:25.570
+All of them are expert-written
+
+01:40:25.570 --> 01:40:28.520
+questions across 100+ subjects, from
+
+01:40:28.520 --> 01:40:31.391
+classics to rocket engineering, and
+
+01:40:31.391 --> 01:40:34.181
+each is filtered to stump frontier
+
+01:40:34.181 --> 01:40:38.507
+models. Questions that frontier models
+
+01:40:38.507 --> 01:40:42.015
+cannot answer. So, that is the main
+
+01:40:42.015 --> 01:40:45.103
+idea behind HLE. And it was named HLE
+
+01:40:45.103 --> 01:40:48.994
+for a reason. The answer is given here:
+
+01:40:48.994 --> 01:40:53.758
+the name is a thesis, not marketing. If
+
+01:40:53.758 --> 01:40:56.862
+models saturate a broad, expert-level,
+
+01:40:56.862 --> 01:41:00.046
+unambiguous answer exam this hard, then
+
+01:41:00.046 --> 01:41:02.911
+closed-ended question answering has
+
+01:41:02.911 --> 01:41:06.095
+nothing left to measure, and evaluation
+
+01:41:06.095 --> 01:41:10.120
+must move to open-ended agentic tasks.
+
+01:41:11.299 --> 01:41:14.302
+The basic idea is that the researchers
+
+01:41:14.302 --> 01:41:17.306
+who published this benchmark said that
+
+01:41:17.306 --> 01:41:20.232
+if a model can crack such a difficult
+
+01:41:20.232 --> 01:41:23.313
+benchmark, which handles both depth and
+
+01:41:23.313 --> 01:41:26.316
+breadth, then there is nothing left to
+
+01:41:26.316 --> 01:41:30.839
+check. After this, we should move
+
+01:41:30.839 --> 01:41:33.664
+forward and focus on evaluating how
+
+01:41:33.664 --> 01:41:36.569
+models handle agentic and open-ended
+
+01:41:36.569 --> 01:41:40.428
+tasks. And that is why they kept the
+
+01:41:40.428 --> 01:41:43.374
+name Humanities Last Exam. The current
+
+01:41:43.374 --> 01:41:46.091
+status of this benchmark is that it is
+
+01:41:46.091 --> 01:41:49.474
+active. In fact, until a few days ago,
+
+01:41:49.474 --> 01:41:52.745
+all the models that took this benchmark
+
+01:41:52.745 --> 01:41:55.526
+test were operating in the single
+
+01:41:55.526 --> 01:41:59.105
+digits. And after Claude 3.5 Sonnet
+
+01:41:59.105 --> 01:42:04.299
+arrived, it finally went up to 38%. So,
+
+01:42:05.620 --> 01:42:08.020
+it is explained here how this dataset
+
+01:42:08.020 --> 01:42:11.265
+was created. HLE takes the same
+
+01:42:11.265 --> 01:42:13.996
+expert-authored, failure-filtered
+
+01:42:13.996 --> 01:42:16.886
+recipe like GPQA—the way GPQA was
+
+01:42:16.886 --> 01:42:20.099
+built to bring in depth—and scales it
+
+01:42:20.099 --> 01:42:24.050
+up. Here, 1000 experts from 500
+
+01:42:24.050 --> 01:42:26.971
+institutions and 50 countries worked
+
+01:42:26.971 --> 01:42:30.051
+together to create these 2500 questions
+
+01:42:30.051 --> 01:42:32.894
+, spanning 100+ subjects; this is a
+
+01:42:32.894 --> 01:42:36.000
+massive effort. Generally, benchmarks
+
+01:42:36.000 --> 01:42:38.973
+come from a small research group. This
+
+01:42:38.973 --> 01:42:40.646
+is like people from all over the world
+
+01:42:40.646 --> 01:42:42.190
+working on a project, and then that
+
+01:42:42.190 --> 01:42:44.765
+project is built. It’s work at that
+
+01:42:44.765 --> 01:42:47.930
+level. So, while GPQA was only deep in
+
+01:42:47.930 --> 01:42:50.994
+physics, chemistry, and biology, HLE is
+
+01:42:50.994 --> 01:42:53.752
+deep across the entire map of human
+
+01:42:53.752 --> 01:42:57.155
+expertise. It is an accumulation of the
+
+01:42:57.155 --> 01:42:59.536
+deepest questions from all the fields
+
+01:42:59.536 --> 01:43:02.043
+and subjects that humans have knowledge
+
+01:43:02.043 --> 01:43:05.098
+about. And that is why it was given
+
+01:43:05.098 --> 01:43:10.014
+such a name. Another thing done here is
+
+01:43:10.014 --> 01:43:14.043
+that the research institute that
+
+01:43:14.043 --> 01:43:18.803
+created this benchmark has held back a
+
+01:43:18.803 --> 01:43:22.755
+private test set. So there is a public
+
+01:43:22.755 --> 01:43:25.567
+set of 2500 questions and a private set
+
+01:43:25.567 --> 01:43:28.900
+that is not available on the internet.
+
+01:43:28.900 --> 01:43:30.276
+It is only with this institute, and
+
+01:43:30.276 --> 01:43:33.014
+they have kept it to themselves. So
+
+01:43:33.014 --> 01:43:34.983
+that they can always test a new model
+
+01:43:34.983 --> 01:43:37.779
+on that test set and provide results.
+
+01:43:37.779 --> 01:43:42.360
+So this was done to stop contamination.
+
+01:43:42.360 --> 01:43:44.727
+Also, another new thing here is that
+
+01:43:44.727 --> 01:43:46.903
+this benchmark does not just test
+
+01:43:46.903 --> 01:43:51.447
+accuracy. It also tests calibration. So
+
+01:43:51.447 --> 01:43:54.194
+whenever you send a question to the
+
+01:43:54.194 --> 01:43:56.941
+model, you also ask it to state how
+
+01:43:56.941 --> 01:43:59.612
+confident it was in answering that
+
+01:43:59.612 --> 01:44:03.211
+question. Then the model states itself,
+
+01:44:03.211 --> 01:44:06.361
+"I am 80%confident.""I am 75%confident.
+
+01:44:06.361 --> 01:44:08.140
+" So not only is accuracy being
+
+01:44:08.140 --> 01:44:11.117
+measured here. At the same time, the
+
+01:44:11.117 --> 01:44:13.630
+confidence score is also being used to
+
+01:44:13.630 --> 01:44:15.950
+tell how much the model knows about
+
+01:44:15.950 --> 01:44:19.537
+itself or how truthful it is. Talking
+
+01:44:19.537 --> 01:44:22.007
+about its lineage, it arrived in
+
+01:44:22.007 --> 01:44:25.921
+January 2025. In 2025, Grok 4 reached
+
+01:44:25.921 --> 01:44:29.725
+24. GPT 5 reached 25. Gemini reached 38
+
+01:44:29.725 --> 01:44:32.911
+, and in 2026, it is still active. In
+
+01:44:32.911 --> 01:44:34.689
+fact, it is still used for testing
+
+01:44:34.689 --> 01:44:37.025
+knowledge, reasoning, and also math. In
+
+01:44:37.025 --> 01:44:39.495
+fact, math is also a domain in this. So
+
+01:44:39.495 --> 01:44:41.829
+it is actually still the top benchmark;
+
+01:44:41.829 --> 01:44:44.106
+meaning, if new models coming out want
+
+01:44:44.106 --> 01:44:46.382
+to show that their knowledge, reasoning
+
+01:44:46.382 --> 01:44:48.600
+, and math are very strong, they will
+
+01:44:48.600 --> 01:44:51.760
+show you the score of this benchmark.
+
+01:44:51.799 --> 01:44:53.707
+We have discussed the details of the
+
+01:44:53.707 --> 01:44:55.686
+dataset. This is a sample question. By
+
+01:44:55.686 --> 01:44:57.538
+the way. You cannot pause and look at
+
+01:44:57.538 --> 01:44:59.229
+it right now. This is a live class, but
+
+01:44:59.229 --> 01:45:00.596
+when you watch the recording in the
+
+01:45:00.596 --> 01:45:02.720
+future, you can pause and look at it.
+
+01:45:02.720 --> 01:45:06.197
+The main USP is breadth times depth. In
+
+01:45:06.197 --> 01:45:08.457
+the world, people either have breadth
+
+01:45:08.457 --> 01:45:11.042
+of knowledge or depth of knowledge. I
+
+01:45:11.042 --> 01:45:13.062
+don't think there is any person in the
+
+01:45:13.062 --> 01:45:15.328
+world who has both breadth and depth. I
+
+01:45:15.328 --> 01:45:17.908
+mean, there wouldn't be a PhD who has a
+
+01:45:17.908 --> 01:45:20.029
+PhD in 100 subjects. You can only get a
+
+01:45:20.029 --> 01:45:21.598
+PhD in one subject, right? Because
+
+01:45:21.598 --> 01:45:24.252
+depth takes time. So the same problem
+
+01:45:24.252 --> 01:45:25.873
+was thrown in front of the model: you
+
+01:45:25.873 --> 01:45:28.453
+can have breadth. You can have depth in
+
+01:45:28.453 --> 01:45:30.989
+a few subjects. But we are asking you
+
+01:45:30.989 --> 01:45:33.880
+whether you have depth in 100 subjects
+
+01:45:33.880 --> 01:45:37.217
+or not. Here too, you take the test in
+
+01:45:37.217 --> 01:45:39.830
+two formats. 80%of the questions are
+
+01:45:39.830 --> 01:45:43.154
+short-answer questions. Where you have
+
+01:45:43.154 --> 01:45:45.222
+to type the answer, generate it, and 20
+
+01:45:45.222 --> 01:45:48.161
+%of the questions are MCQ based. So
+
+01:45:48.161 --> 01:45:49.580
+it's a mixture, but there are more
+
+01:45:49.580 --> 01:45:51.119
+questions where you have to type.
+
+01:45:51.119 --> 01:45:53.179
+Questions that you have to generate.
+
+01:45:53.179 --> 01:45:55.268
+Also, 10%of all the questions are
+
+01:45:55.268 --> 01:45:57.665
+multimodal, which basically means that
+
+01:45:57.665 --> 01:46:00.499
+in these questions, a photo is shown.
+
+01:46:00.499 --> 01:46:03.364
+In fact, let me just show you. If you
+
+01:46:03.364 --> 01:46:07.616
+go to the HLE home page, here it is, so
+
+01:46:07.616 --> 01:46:10.912
+you will see here, "I want the
+
+01:46:10.912 --> 01:46:15.740
+leaderboard,""I want the benchmark."
+
+01:46:17.419 --> 01:46:19.936
+Yes, so in this you will notice that in
+
+01:46:19.936 --> 01:46:22.264
+some questions there are images like
+
+01:46:22.264 --> 01:46:24.816
+this. This is an image. Right? Now, a
+
+01:46:24.816 --> 01:46:26.657
+question is asked based on that. So
+
+01:46:26.657 --> 01:46:28.780
+this is also a new thing. All the
+
+01:46:28.780 --> 01:46:31.399
+benchmarks we have discussed so far
+
+01:46:31.399 --> 01:46:34.915
+only had textual data. Here, in 10%of
+
+01:46:34.915 --> 01:46:36.879
+the questions, there is also
+
+01:46:36.879 --> 01:46:39.691
+vision-based data. So many models that
+
+01:46:39.691 --> 01:46:41.934
+do not have vision capabilities will
+
+01:46:41.934 --> 01:46:43.995
+basically score only on 90%of the
+
+01:46:43.995 --> 01:46:46.027
+dataset. So it is important to see this
+
+01:46:46.027 --> 01:46:48.298
+in the results. And you cannot use
+
+01:46:48.298 --> 01:46:54.039
+tools. Again, as we have seen before.
+
+01:46:54.519 --> 01:46:57.744
+And the core metric is accuracy, but
+
+01:46:57.744 --> 01:47:01.293
+you also focus on calibration. It is
+
+01:47:01.293 --> 01:47:03.448
+written here. They have some internal
+
+01:47:03.448 --> 01:47:05.274
+mechanism. Where they calculate the
+
+01:47:05.274 --> 01:47:07.231
+root mean square between the confidence
+
+01:47:07.231 --> 01:47:09.188
+of the model and the correctness of the
+
+01:47:09.188 --> 01:47:10.578
+model. Again, it was something very
+
+01:47:10.578 --> 01:47:12.119
+technical. I could not give much time
+
+01:47:12.119 --> 01:47:14.170
+to it. If you go and check its paper,
+
+01:47:14.170 --> 01:47:16.309
+you will most probably understand it.
+
+01:47:16.309 --> 01:47:20.062
+Run configuration is right here. And
+
+01:47:20.062 --> 01:47:22.939
+let's discuss what it does not measure.
+
+01:47:22.939 --> 01:47:24.985
+Open-ended and agentic problem solving,
+
+01:47:24.985 --> 01:47:27.319
+obviously, because this is close-ended.
+
+01:47:27.319 --> 01:47:29.574
+Everyday usefulness, we are not
+
+01:47:29.574 --> 01:47:31.712
+measuring. Because as we discussed,
+
+01:47:31.712 --> 01:47:33.830
+these are very expert-level questions.
+
+01:47:33.830 --> 01:47:35.998
+There are no normal questions here. And
+
+01:47:35.998 --> 01:47:38.931
+vision and multilingual capabilities,
+
+01:47:38.931 --> 01:47:41.528
+we are not testing. I mean, vision is
+
+01:47:41.528 --> 01:47:43.816
+being tested a little bit because 10%is
+
+01:47:43.816 --> 01:47:45.811
+data. Multilingual capabilities are not
+
+01:47:45.811 --> 01:47:47.632
+being tested. Because this dataset is
+
+01:47:47.632 --> 01:47:50.321
+entirely English only. Right? Known
+
+01:47:50.321 --> 01:47:52.357
+issues are that there are disputes in
+
+01:47:52.357 --> 01:47:54.499
+some question-answers about whether the
+
+01:47:54.499 --> 01:47:57.065
+answer is correct or not. Initially,
+
+01:47:57.065 --> 01:47:59.219
+this was a dataset of 3000 questions.
+
+01:47:59.219 --> 01:48:01.000
+Due to those disputes, now only 2500
+
+01:48:01.000 --> 01:48:03.959
+questions remain. 500 were removed.
+
+01:48:03.959 --> 01:48:05.890
+Here too, LLM as a judge is used to
+
+01:48:05.890 --> 01:48:07.660
+grade the answers, which are the
+
+01:48:07.660 --> 01:48:10.176
+short-form answers. So in that, again,
+
+01:48:10.176 --> 01:48:11.903
+the same thing, there is a grading
+
+01:48:11.903 --> 01:48:14.898
+error. It happens. Whenever you use an
+
+01:48:14.898 --> 01:48:17.207
+LLM as a judge, it’s not always
+
+01:48:17.207 --> 01:48:21.059
+reliable. Its results can vary. And
+
+01:48:21.059 --> 01:48:25.821
+lastly, the failure filter selection
+
+01:48:25.821 --> 01:48:28.921
+bias is magnified. So as I said, this
+
+01:48:28.921 --> 01:48:31.158
+dataset was also created from questions
+
+01:48:31.158 --> 01:48:33.339
+that 2024 frontier models were failing
+
+01:48:33.339 --> 01:48:36.457
+to answer. So there is kind of a
+
+01:48:36.457 --> 01:48:39.261
+selection bias in this dataset. And it
+
+01:48:39.261 --> 01:48:41.481
+does not represent the general
+
+01:48:41.481 --> 01:48:43.701
+knowledge that people ask on a
+
+01:48:43.701 --> 01:48:46.437
+day-to-day basis. So in that sense,
+
+01:48:46.437 --> 01:48:49.872
+there is a bias in the dataset. But the
+
+01:48:49.872 --> 01:48:52.692
+summary is that this is like the most
+
+01:48:52.692 --> 01:48:55.512
+powerful test that you can give to an
+
+01:48:55.512 --> 01:48:58.332
+LLM to test its knowledge, reasoning,
+
+01:48:58.332 --> 01:49:02.488
+and mathematical capabilities. And that
+
+01:49:02.488 --> 01:49:04.762
+is the reason why today, if someone
+
+01:49:04.762 --> 01:49:06.973
+asks you what the state-of-the-art
+
+01:49:06.973 --> 01:49:09.437
+benchmark is to test these capabilities
+
+01:49:09.437 --> 01:49:11.838
+, without a doubt, one can say HLE is
+
+01:49:11.838 --> 01:49:15.060
+that benchmark—Humanities Last Exam.
+
+01:49:15.060 --> 01:49:18.717
+Okay? With that, our discussion
+
+01:49:18.717 --> 01:49:21.406
+concludes; we have covered all the
+
+01:49:21.406 --> 01:49:24.404
+important benchmarks for the knowledge
+
+01:49:24.404 --> 01:49:28.011
+capability in great detail. I know it
+
+01:49:28.011 --> 01:49:29.857
+must have been a bit boring because
+
+01:49:29.857 --> 01:49:32.000
+there is a lot of theory. But again, if
+
+01:49:32.000 --> 01:49:33.802
+you think of it as a story, we have
+
+01:49:33.802 --> 01:49:35.705
+absorbed quite a lot in the last hour
+
+01:49:35.705 --> 01:49:37.919
+and a half, including the last session.
+
+01:49:37.919 --> 01:49:39.933
+We have built a website, and it is
+
+01:49:39.933 --> 01:49:42.179
+currently in the process of being built
+
+01:49:42.179 --> 01:49:44.647
+; I will share this URL with you. This
+
+01:49:44.647 --> 01:49:47.877
+is the URL. Here, we are documenting
+
+01:49:47.877 --> 01:49:50.896
+our entire teaching journey. So, how
+
+01:49:50.896 --> 01:49:53.385
+many benchmarks have we covered on this
+
+01:49:53.385 --> 01:49:55.604
+website so far? We have covered 23
+
+01:49:55.604 --> 01:49:57.754
+benchmarks. Seven of these are the ones
+
+01:49:57.754 --> 01:49:59.681
+that I have taught you. Apart from that
+
+01:49:59.681 --> 01:50:01.422
+, we have also added the reasoning and
+
+01:50:01.422 --> 01:50:03.715
+math ones here. You can go into any of
+
+01:50:03.715 --> 01:50:07.760
+these. We have even categorized them.
+
+01:50:07.760 --> 01:50:09.146
+Which ones are active, which are
+
+01:50:09.146 --> 01:50:10.784
+nearing saturation, which are saturated
+
+01:50:10.784 --> 01:50:12.946
+, and which are deprecated. And you can
+
+01:50:12.946 --> 01:50:15.471
+filter them out from here as well, and
+
+01:50:15.471 --> 01:50:17.996
+everything has been explained in great
+
+01:50:17.996 --> 01:50:20.568
+detail. Right? I might have shown you
+
+01:50:20.568 --> 01:50:23.011
+this in the last class too, but now we
+
+01:50:23.011 --> 01:50:25.329
+have deployed it and added even more
+
+01:50:25.329 --> 01:50:28.166
+new benchmarks. And in the next two
+
+01:50:28.166 --> 01:50:29.603
+weeks, we will keep adding the
+
+01:50:29.603 --> 01:50:31.271
+additional 20-25 benchmarks that we
+
+01:50:31.271 --> 01:50:35.007
+will teach you here. So, if you don't
+
+01:50:35.007 --> 01:50:37.306
+want to spend your time watching long
+
+01:50:37.306 --> 01:50:39.605
+lectures about these benchmarks, what
+
+01:50:39.605 --> 01:50:42.025
+you can do is simply go to this website
+
+01:50:42.025 --> 01:50:44.445
+and read about whichever benchmarks you
+
+01:50:44.445 --> 01:50:47.019
+would like to learn about.

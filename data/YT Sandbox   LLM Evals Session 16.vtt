@@ -1,0 +1,6670 @@
+WEBVTT
+
+00:00:00.721 --> 00:00:02.873
+Alright guys? So let's start the
+
+00:00:02.873 --> 00:00:06.145
+session. So today's session is totally
+
+00:00:06.145 --> 00:00:10.209
+connected to the previous session. If
+
+00:00:10.209 --> 00:00:12.367
+you remember the previous session, we
+
+00:00:12.367 --> 00:00:14.469
+discussed there that we are going to
+
+00:00:14.469 --> 00:00:18.113
+start RAG evaluations. You can call it
+
+00:00:18.113 --> 00:00:21.960
+RAG eval. And in the last session, we
+
+00:00:21.960 --> 00:00:24.914
+set a complete roadmap for how we will
+
+00:00:24.914 --> 00:00:29.245
+evaluate a RAG application. First, I
+
+00:00:29.245 --> 00:00:30.997
+told you the problem statement, what
+
+00:00:30.997 --> 00:00:32.845
+kind of RAG application we will build,
+
+00:00:32.845 --> 00:00:34.740
+and then I shared a roadmap with you on
+
+00:00:34.740 --> 00:00:37.540
+how you will evaluate it step-by-step.
+
+00:00:37.559 --> 00:00:40.659
+Okay? So our class today is starting
+
+00:00:40.659 --> 00:00:43.604
+right from there. Now, going forward in
+
+00:00:43.604 --> 00:00:45.812
+the next three classes, including this
+
+00:00:45.812 --> 00:00:53.032
+one. Our goal is that we want to build
+
+00:00:53.032 --> 00:00:59.912
+a RAG eval suite. Basically, we will
+
+00:00:59.912 --> 00:01:02.738
+evaluate our RAG application at three
+
+00:01:02.738 --> 00:01:07.024
+levels. The first one is at the
+
+00:01:07.024 --> 00:01:13.547
+component level, second is pipeline or
+
+00:01:13.547 --> 00:01:16.600
+workflow level, and the third one is at
+
+00:01:16.600 --> 00:01:20.675
+the application level. So when we build
+
+00:01:20.675 --> 00:01:23.336
+all these evaluations or evaluation
+
+00:01:23.336 --> 00:01:26.071
+pipelines, we will collectively call
+
+00:01:26.071 --> 00:01:28.953
+this our eval suite, which we will use
+
+00:01:28.953 --> 00:01:32.332
+in regression testing. Okay? So the
+
+00:01:32.332 --> 00:01:36.305
+goal of today's video or session is to
+
+00:01:36.305 --> 00:01:40.176
+complete the first part, which is the
+
+00:01:40.176 --> 00:01:43.795
+component part of the eval suite. So
+
+00:01:43.795 --> 00:01:46.605
+what are we going to do today? We are
+
+00:01:46.605 --> 00:01:49.940
+going to learn how to evaluate the
+
+00:01:49.940 --> 00:01:53.967
+components of our RAG application. Okay
+
+00:01:53.967 --> 00:01:57.640
+? So I guess you already know that the
+
+00:01:57.640 --> 00:02:00.142
+two most important components in any
+
+00:02:00.142 --> 00:02:02.712
+RAG application are the retriever and
+
+00:02:02.712 --> 00:02:06.879
+the generator. The retriever's job is
+
+00:02:06.879 --> 00:02:09.192
+to fetch relevant context from the
+
+00:02:09.192 --> 00:02:13.049
+vector database for a given query. And
+
+00:02:13.049 --> 00:02:15.740
+the generator's job is to produce an
+
+00:02:15.740 --> 00:02:18.577
+answer that is relevant to the question
+
+00:02:18.577 --> 00:02:20.977
+, given a query and the relevant
+
+00:02:20.977 --> 00:02:24.523
+context. Right? So today, how do we
+
+00:02:24.523 --> 00:02:27.524
+evaluate these two components? We have
+
+00:02:27.524 --> 00:02:29.526
+certainly built them in the past. But
+
+00:02:29.526 --> 00:02:31.440
+we never learned how to evaluate them.
+
+00:02:31.440 --> 00:02:33.477
+Today we will learn how to evaluate
+
+00:02:33.477 --> 00:02:36.152
+them. Okay? So first we will start with
+
+00:02:36.152 --> 00:02:38.455
+the retriever and then we will move on
+
+00:02:38.455 --> 00:02:40.870
+to the generator. These are the two
+
+00:02:40.870 --> 00:02:42.731
+components we need to evaluate, and
+
+00:02:42.731 --> 00:02:45.202
+that is our plan for today's class. So
+
+00:02:45.202 --> 00:02:49.824
+first, let's do one thing. Let's set up
+
+00:02:49.824 --> 00:02:53.458
+our project. We will run this project
+
+00:02:53.458 --> 00:02:56.106
+for the next two-three classes. So
+
+00:02:56.106 --> 00:02:58.415
+setting up the project properly is a
+
+00:02:58.415 --> 00:03:04.239
+good idea. Okay? So what I will do is,
+
+00:03:04.239 --> 00:03:10.984
+I will quickly create a new folder
+
+00:03:10.984 --> 00:03:18.500
+named RAG Eval Project and I will open
+
+00:03:18.500 --> 00:03:24.299
+it in VS Code. So this is in Documents,
+
+00:03:24.299 --> 00:03:28.556
+under Work, in RAG Eval Project; we are
+
+00:03:28.556 --> 00:03:32.068
+going to do all our work in this
+
+00:03:32.068 --> 00:03:35.135
+project. Okay? So here I have written
+
+00:03:35.135 --> 00:03:37.099
+down some setup instructions. We will
+
+00:03:37.099 --> 00:03:39.125
+carry these out one by one. These are
+
+00:03:39.125 --> 00:03:40.745
+completely standardized project setup
+
+00:03:40.745 --> 00:03:42.888
+instructions. First of all, we have
+
+00:03:42.888 --> 00:03:45.351
+created a folder. Inside that, we will
+
+00:03:45.351 --> 00:03:47.747
+create a directory structure. Okay? So
+
+00:03:47.747 --> 00:03:50.074
+it won't be like we will keep creating
+
+00:03:50.074 --> 00:03:52.087
+files randomly. We will follow a
+
+00:03:52.087 --> 00:03:55.558
+structure. So first of all, in our
+
+00:03:55.558 --> 00:03:58.945
+folder, there will be a folder called
+
+00:03:58.945 --> 00:04:02.243
+data where we will store the data of
+
+00:04:02.243 --> 00:04:06.355
+all our lecture transcripts. So you
+
+00:04:06.355 --> 00:04:08.733
+know that for every lecture we provide,
+
+00:04:08.733 --> 00:04:10.815
+we generate a transcript, and that
+
+00:04:10.815 --> 00:04:13.134
+transcript will serve as the knowledge
+
+00:04:13.134 --> 00:04:16.012
+base for our RAG application. So we
+
+00:04:16.012 --> 00:04:17.791
+will store all those transcripts right
+
+00:04:17.791 --> 00:04:21.933
+here. After that, for all the files we
+
+00:04:21.933 --> 00:04:25.029
+create in this application, in this RAG
+
+00:04:25.029 --> 00:04:28.126
+application to build it, we will create
+
+00:04:28.126 --> 00:04:32.052
+an 'src' or source folder. So when we
+
+00:04:32.052 --> 00:04:34.211
+build the retriever, the generator, the
+
+00:04:34.211 --> 00:04:36.370
+RAG pipeline, or tomorrow if we build a
+
+00:04:36.370 --> 00:04:38.529
+Streamlit application, you will see all
+
+00:04:38.529 --> 00:04:42.031
+that code here. After that, there will
+
+00:04:42.031 --> 00:04:45.289
+be a folder called 'evals', and this is
+
+00:04:45.289 --> 00:04:48.464
+where we will store all our evaluation
+
+00:04:48.464 --> 00:04:50.916
+pipelines. The pipeline to evaluate the
+
+00:04:50.916 --> 00:04:53.364
+retriever. The pipeline to evaluate the
+
+00:04:53.364 --> 00:04:56.151
+generator. The code to evaluate the
+
+00:04:56.151 --> 00:04:59.248
+entire RAG pipeline. Everything will go
+
+00:04:59.248 --> 00:05:02.756
+in here. And we can have one more
+
+00:05:02.756 --> 00:05:05.565
+folder named 'goldens' where we will
+
+00:05:05.565 --> 00:05:09.732
+store our golden datasets. So for now,
+
+00:05:09.732 --> 00:05:12.781
+I think these folders are enough. If we
+
+00:05:12.781 --> 00:05:14.748
+need more later on, we will create them
+
+00:05:14.748 --> 00:05:16.618
+. But this is going to be the structure
+
+00:05:16.618 --> 00:05:20.087
+. Okay? So we have created our
+
+00:05:20.087 --> 00:05:22.889
+directories. Now what do we have to do?
+
+00:05:22.889 --> 00:05:26.343
+We need to add the transcripts. So to
+
+00:05:26.343 --> 00:05:28.969
+add the transcripts, what I will do is
+
+00:05:28.969 --> 00:05:32.453
+I will go back. I have actually already
+
+00:05:32.453 --> 00:05:34.360
+built this project entirely in another
+
+00:05:34.360 --> 00:05:37.387
+location. I am copying it from there as
+
+00:05:37.387 --> 00:05:40.324
+is. So we have perhaps had eight
+
+00:05:40.324 --> 00:05:42.715
+lectures so far, and I am copying the
+
+00:05:42.715 --> 00:05:45.233
+transcripts of those eight lectures and
+
+00:05:45.233 --> 00:05:49.281
+pasting them inside our data folder. So
+
+00:05:49.281 --> 00:05:51.290
+that you can see here that these are
+
+00:05:51.290 --> 00:05:54.691
+our transcripts. Okay? From session one
+
+00:05:54.691 --> 00:05:56.627
+to eight. This is the ninth session I
+
+00:05:56.627 --> 00:05:58.240
+guess, or maybe I don't know, I might
+
+00:05:58.240 --> 00:06:00.131
+have missed one or two sessions. But no
+
+00:06:00.131 --> 00:06:02.126
+worries. These are the transcripts of
+
+00:06:02.126 --> 00:06:05.091
+our first eight sessions. Okay? So, the
+
+00:06:05.091 --> 00:06:07.279
+transcripts look something like this.
+
+00:06:07.279 --> 00:06:09.238
+Maybe you have used them or seen them
+
+00:06:09.238 --> 00:06:11.526
+before. It's just like movie subtitles,
+
+00:06:11.526 --> 00:06:14.008
+exactly the same. There's a timestamp
+
+00:06:14.008 --> 00:06:16.112
+provided, and the information about
+
+00:06:16.112 --> 00:06:18.275
+what the teacher or students said at
+
+00:06:18.275 --> 00:06:20.699
+that given timestamp is in this file.
+
+00:06:20.699 --> 00:06:22.510
+So it's a long file, obviously, because
+
+00:06:22.510 --> 00:06:25.112
+these are two-hour lectures. But yeah,
+
+00:06:25.112 --> 00:06:27.528
+this is our knowledge base, based on
+
+00:06:27.528 --> 00:06:30.881
+which our RAG chatbot will work. So
+
+00:06:30.881 --> 00:06:33.624
+this is also done. Next is creating a
+
+00:06:33.624 --> 00:06:36.257
+virtual environment because it's a new
+
+00:06:36.257 --> 00:06:38.922
+project, so it will have dependencies.
+
+00:06:38.922 --> 00:06:40.707
+Instead of installing them globally, we
+
+00:06:40.707 --> 00:06:42.460
+will install them inside the project.
+
+00:06:42.460 --> 00:06:44.794
+So what will we do for that? We will
+
+00:06:44.794 --> 00:06:47.145
+use UV. I guess you already know about
+
+00:06:47.145 --> 00:06:50.667
+UV. So what do we do? First, we
+
+00:06:50.667 --> 00:06:54.053
+initialize UV and we are taking Python
+
+00:06:54.053 --> 00:06:57.264
+version 3.11, and along with that, I
+
+00:06:57.264 --> 00:06:59.694
+also have a list of all our
+
+00:06:59.694 --> 00:07:04.080
+dependencies and the libraries we need.
+
+00:07:04.080 --> 00:07:06.740
+I will install them all together. What
+
+00:07:06.740 --> 00:07:08.849
+libraries do we need? LangChain is
+
+00:07:08.849 --> 00:07:10.974
+needed, obviously. Because a lot of the
+
+00:07:10.974 --> 00:07:12.840
+work will be done through LangChain. We
+
+00:07:12.840 --> 00:07:14.810
+are also installing the OpenAI library.
+
+00:07:14.810 --> 00:07:17.146
+DeepEval, obviously, because we will do
+
+00:07:17.146 --> 00:07:19.590
+our testing through it. I am also doing
+
+00:07:19.590 --> 00:07:22.012
+Pytest. Because I guess it's a
+
+00:07:22.012 --> 00:07:23.732
+dependency of DeepEval, and
+
+00:07:23.732 --> 00:07:26.067
+python-dotenv because we need to work
+
+00:07:26.067 --> 00:07:29.449
+with environment files. So what we will
+
+00:07:29.449 --> 00:07:32.544
+do is we will run this command as well.
+
+00:07:32.544 --> 00:07:34.732
+What will this command do? It will
+
+00:07:34.732 --> 00:07:39.032
+install all these libraries. So look,
+
+00:07:39.032 --> 00:07:42.125
+this is our current state. The
+
+00:07:42.125 --> 00:07:44.842
+pyproject.toml file is here, and your
+
+00:07:44.842 --> 00:07:48.090
+.gitignore file is here. Basically, the
+
+00:07:48.090 --> 00:07:50.408
+way UV works, it has set up the entire
+
+00:07:50.408 --> 00:07:52.974
+project quickly. So at this point, we
+
+00:07:52.974 --> 00:07:56.886
+are kind of ready. Just one last thing
+
+00:07:56.886 --> 00:08:02.179
+is left, and that is I have to create a
+
+00:08:02.179 --> 00:08:05.827
+.env file. Because that's where we will
+
+00:08:05.827 --> 00:08:08.318
+put our OpenAI API key. So let's do
+
+00:08:08.318 --> 00:08:11.608
+that quickly too. So, I will quickly
+
+00:08:11.608 --> 00:08:14.662
+create a .env file, and what I will do
+
+00:08:14.662 --> 00:08:17.795
+is: I'm stopping the screen sharing for
+
+00:08:17.795 --> 00:08:20.693
+a while, and I will quickly copy the
+
+00:08:20.693 --> 00:08:24.971
+API key. Look guys, I have created a
+
+00:08:24.971 --> 00:08:28.581
+file, a .env file, and I have put my
+
+00:08:28.581 --> 00:08:32.154
+OpenAI key in it. Okay, so this setup
+
+00:08:32.154 --> 00:08:34.543
+is also done. So we are done with all
+
+00:08:34.543 --> 00:08:36.301
+the steps. We have completed all these
+
+00:08:36.301 --> 00:08:38.560
+steps. Okay, they were very basic steps
+
+00:08:38.560 --> 00:08:40.710
+, you must have definitely done them in
+
+00:08:40.710 --> 00:08:42.646
+the past, and our session for today
+
+00:08:42.646 --> 00:08:46.155
+starts from here. Okay? So what do we
+
+00:08:46.155 --> 00:08:49.311
+need to do first? We need to build our
+
+00:08:49.311 --> 00:08:52.674
+retriever. I told you in the last
+
+00:08:52.674 --> 00:08:54.919
+session that you never evaluate by
+
+00:08:54.919 --> 00:08:57.356
+building the entire application first
+
+00:08:57.356 --> 00:09:01.092
+and then testing it. No, you operate
+
+00:09:01.092 --> 00:09:03.024
+exactly like software where you build a
+
+00:09:03.024 --> 00:09:04.859
+new module, write a new function, and
+
+00:09:04.859 --> 00:09:07.348
+then you test it. Then you move forward
+
+00:09:07.348 --> 00:09:09.528
+. Then you test that new thing, move
+
+00:09:09.528 --> 00:09:11.194
+forward, and that's how your
+
+00:09:11.194 --> 00:09:13.657
+application is built. So similarly,
+
+00:09:13.657 --> 00:09:15.111
+here too, when we are building an
+
+00:09:15.111 --> 00:09:17.499
+LLM-based application, what will we do?
+
+00:09:17.499 --> 00:09:19.960
+We will first build the first component
+
+00:09:19.960 --> 00:09:22.621
+, which is our retriever. Then we will
+
+00:09:22.621 --> 00:09:25.070
+evaluate that retriever. When we are
+
+00:09:25.070 --> 00:09:27.113
+satisfied with it, then we will move
+
+00:09:27.113 --> 00:09:29.212
+forward and build our generator. Then
+
+00:09:29.212 --> 00:09:30.796
+we will evaluate that. Then we will
+
+00:09:30.796 --> 00:09:32.478
+build the pipeline. We will evaluate
+
+00:09:32.478 --> 00:09:34.407
+that. Once the application is built, we
+
+00:09:34.407 --> 00:09:36.299
+will do application-level evaluation.
+
+00:09:36.299 --> 00:09:38.262
+This is how you develop an LLM-based
+
+00:09:38.262 --> 00:09:40.418
+application. So obviously, since this
+
+00:09:40.418 --> 00:09:42.201
+is the start, what do we need to do
+
+00:09:42.201 --> 00:09:45.186
+first? Build our first component. Which
+
+00:09:45.186 --> 00:09:48.261
+is our retriever. Okay? Now what is a
+
+00:09:48.261 --> 00:09:50.349
+retriever? How does it work? I guess
+
+00:09:50.349 --> 00:09:52.366
+you already know. It is basically a
+
+00:09:52.366 --> 00:09:55.820
+component. It is basically a component
+
+00:09:55.820 --> 00:09:59.582
+that receives a query as input. And
+
+00:09:59.582 --> 00:10:03.426
+what does the retriever do? It converts
+
+00:10:03.426 --> 00:10:06.826
+that query into a vector with the help
+
+00:10:06.826 --> 00:10:10.314
+of an embedding model and then searches
+
+00:10:10.314 --> 00:10:14.540
+for that vector in a vector database.
+
+00:10:14.780 --> 00:10:17.850
+Our chunks are already stored here in
+
+00:10:17.850 --> 00:10:22.078
+vector form. So it fetches the five or
+
+00:10:22.078 --> 00:10:25.733
+ten nearest vectors. That is what we
+
+00:10:25.733 --> 00:10:28.102
+call our context. So we need to create
+
+00:10:28.102 --> 00:10:30.208
+this entire setup right now. Okay? So
+
+00:10:30.208 --> 00:10:33.552
+this will include everything. First, we
+
+00:10:33.552 --> 00:10:36.622
+will fetch our documents, which are
+
+00:10:36.622 --> 00:10:40.679
+currently in the form of transcripts.
+
+00:10:40.679 --> 00:10:44.656
+Then we will chunk them. Then we will
+
+00:10:44.656 --> 00:10:47.862
+embed them, and once the embedding is
+
+00:10:47.862 --> 00:10:50.815
+done, we will create our retriever
+
+00:10:50.815 --> 00:10:54.682
+object that we will use. Whenever we
+
+00:10:54.682 --> 00:10:56.653
+need to run the retriever or evaluate
+
+00:10:56.653 --> 00:10:59.852
+the retriever. Okay? Okay? So this is
+
+00:10:59.852 --> 00:11:01.616
+the code. Look here, it is the exact
+
+00:11:01.616 --> 00:11:03.766
+same folder structure. Data, evals,
+
+00:11:03.766 --> 00:11:06.855
+golds, src that we have created. So I
+
+00:11:06.855 --> 00:11:10.048
+am going into src. And in src, you can
+
+00:11:10.048 --> 00:11:13.434
+see retriever.py. I am going into this
+
+00:11:13.434 --> 00:11:16.010
+file. And what am I doing for now? I am
+
+00:11:16.010 --> 00:11:18.909
+just copying it comfortably. Because I
+
+00:11:18.909 --> 00:11:21.525
+will need exactly this code. So now
+
+00:11:21.525 --> 00:11:25.653
+what I will do is, I will come to my
+
+00:11:25.653 --> 00:11:29.781
+project, inside src, I will create a
+
+00:11:29.781 --> 00:11:34.021
+new file by the name of retriever.py,
+
+00:11:34.021 --> 00:11:37.815
+paste it here, wrap the text, and
+
+00:11:37.815 --> 00:11:41.086
+explain it to you. Okay? Because it is
+
+00:11:41.086 --> 00:11:42.567
+a very simple thing. You will
+
+00:11:42.567 --> 00:11:44.940
+understand it instantly. So, the code
+
+00:11:44.940 --> 00:11:47.988
+up to here is self-explanatory. We have
+
+00:11:47.988 --> 00:11:51.801
+imported all our dependencies. Load ENV
+
+00:11:51.801 --> 00:11:54.212
+because we are importing our OpenAI key
+
+00:11:54.212 --> 00:11:58.033
+from the environment file. Here we have
+
+00:11:58.033 --> 00:12:00.120
+set up our data directory, which is '
+
+00:12:00.120 --> 00:12:03.131
+data'. I have specified this and
+
+00:12:03.131 --> 00:12:05.765
+created a database directory for the
+
+00:12:05.765 --> 00:12:08.619
+vector database named 'chroma_store'.
+
+00:12:08.619 --> 00:12:10.509
+So, if you look now, you won't see this
+
+00:12:10.509 --> 00:12:12.528
+directory here. But as soon as you run
+
+00:12:12.528 --> 00:12:14.053
+this code, a directory named '
+
+00:12:14.053 --> 00:12:16.087
+chroma_store' will be created, and this
+
+00:12:16.087 --> 00:12:18.198
+will be our vector store. All our
+
+00:12:18.198 --> 00:12:21.166
+chunks in vector form will exist in
+
+00:12:21.166 --> 00:12:24.549
+this. Okay? The main code is right here
+
+00:12:24.549 --> 00:12:26.919
+. So you can read the code from here.
+
+00:12:26.919 --> 00:12:28.500
+So, what do we need to do first? We
+
+00:12:28.500 --> 00:12:30.693
+need to build a retriever. Obviously,
+
+00:12:30.693 --> 00:12:32.586
+we have to create the retriever before
+
+00:12:32.586 --> 00:12:34.590
+running it. So, we are creating the
+
+00:12:34.590 --> 00:12:36.977
+retriever here. And to create the
+
+00:12:36.977 --> 00:12:39.072
+retriever, we have a function called
+
+00:12:39.072 --> 00:12:41.336
+build_retriever, which is written right
+
+00:12:41.336 --> 00:12:45.157
+above here. Okay? Now, the code inside
+
+00:12:45.157 --> 00:12:47.705
+this function is that we first call the
+
+00:12:47.705 --> 00:12:50.195
+load_store function. Now, where is the
+
+00:12:50.195 --> 00:12:52.619
+load_store function? It is just above.
+
+00:12:52.619 --> 00:12:54.700
+What does the load_store function do?
+
+00:12:54.700 --> 00:12:58.406
+It basically first brings in an
+
+00:12:58.406 --> 00:13:02.014
+embedding model. The embedding model we
+
+00:13:02.014 --> 00:13:04.384
+will use is called text-embedding-3-
+
+00:13:04.384 --> 00:13:08.291
+small. This is OpenAI's embedding model
+
+00:13:08.291 --> 00:13:10.917
+, and it simply checks if your vector
+
+00:13:10.917 --> 00:13:14.693
+database currently exists or not. If it
+
+00:13:14.693 --> 00:13:17.300
+doesn't exist, it will create a new
+
+00:13:17.300 --> 00:13:20.140
+vector database. If the vector database
+
+00:13:20.140 --> 00:13:22.453
+is already created, it won't create a
+
+00:13:22.453 --> 00:13:25.297
+new one. Okay? So, we are basically
+
+00:13:25.297 --> 00:13:27.698
+checking that here. And if it's not
+
+00:13:27.698 --> 00:13:31.010
+created, what do we do? First, we load
+
+00:13:31.010 --> 00:13:32.949
+all our transcripts in the form of
+
+00:13:32.949 --> 00:13:34.722
+documents with the help of this
+
+00:13:34.722 --> 00:13:37.655
+function, load_transcripts. So if you
+
+00:13:37.655 --> 00:13:39.430
+come here, this is the load transcript
+
+00:13:39.430 --> 00:13:41.560
+function. What is this function doing?
+
+00:13:41.560 --> 00:13:43.468
+It might look complex to you. But its
+
+00:13:43.468 --> 00:13:46.250
+simple job is that it is entering this
+
+00:13:46.250 --> 00:13:49.000
+directory inside the data directory.
+
+00:13:49.000 --> 00:13:51.962
+And all the .vtt files, which are
+
+00:13:51.962 --> 00:13:55.632
+basically these files. All our files
+
+00:13:55.632 --> 00:13:58.490
+have the vtt extension, so it is
+
+00:13:58.490 --> 00:14:01.781
+loading all the vtt files and reading
+
+00:14:01.781 --> 00:14:05.162
+them line by line. Okay? And after
+
+00:14:05.162 --> 00:14:07.859
+reading line by line, it asks a
+
+00:14:07.859 --> 00:14:11.231
+question: does the current line contain
+
+00:14:11.231 --> 00:14:14.066
+timestamps? If there are timestamps,
+
+00:14:14.066 --> 00:14:17.345
+then ignore them. And if there are no
+
+00:14:17.345 --> 00:14:19.694
+timestamps, then take that and keep
+
+00:14:19.694 --> 00:14:23.464
+adding it to a text. So basically our
+
+00:14:23.464 --> 00:14:26.919
+strategy is this: we are not going to
+
+00:14:26.919 --> 00:14:30.886
+use the entire document as it is. We
+
+00:14:30.886 --> 00:14:35.212
+will only use the text. We are ignoring
+
+00:14:35.212 --> 00:14:38.462
+these timestamps. Obviously, if we keep
+
+00:14:38.462 --> 00:14:40.471
+the timestamps, the quality of our
+
+00:14:40.471 --> 00:14:42.918
+retriever will be very poor. Because
+
+00:14:42.918 --> 00:14:44.524
+there is text, and suddenly there is a
+
+00:14:44.524 --> 00:14:46.026
+timestamp in between. Then there is
+
+00:14:46.026 --> 00:14:47.743
+text, with a timestamp in between. So
+
+00:14:47.743 --> 00:14:49.423
+the task of capturing the semantic
+
+00:14:49.423 --> 00:14:52.787
+meaning won't be done well. That is why
+
+00:14:52.787 --> 00:14:55.282
+what we are doing is we are basically
+
+00:14:55.282 --> 00:14:57.776
+creating a filter where we remove the
+
+00:14:57.776 --> 00:14:59.811
+lines with timestamps and keep
+
+00:14:59.811 --> 00:15:02.109
+extracting the normal text, and we
+
+00:15:02.109 --> 00:15:05.222
+store those inside a document. We are
+
+00:15:05.222 --> 00:15:06.609
+storing them inside a LangChain
+
+00:15:06.609 --> 00:15:09.429
+document. Also, in the document's
+
+00:15:09.429 --> 00:15:11.694
+metadata, we are specifying in which
+
+00:15:11.694 --> 00:15:14.959
+session a particular line was spoken.
+
+00:15:15.220 --> 00:15:17.082
+So that later on, we can provide a
+
+00:15:17.082 --> 00:15:18.786
+citation that the answer to the
+
+00:15:18.786 --> 00:15:20.755
+question you asked was taught by the
+
+00:15:20.755 --> 00:15:23.877
+sir in this session. So, that is why we
+
+00:15:23.877 --> 00:15:25.576
+are also extracting the session and
+
+00:15:25.576 --> 00:15:27.370
+from here we are sending back all the
+
+00:15:27.370 --> 00:15:29.211
+documents, which we are retrieving here
+
+00:15:29.211 --> 00:15:32.929
+. And once we have all the documents,
+
+00:15:32.929 --> 00:15:35.605
+we are performing chunking in this step
+
+00:15:35.605 --> 00:15:38.075
+, and for chunking, our chunk size,
+
+00:15:38.075 --> 00:15:40.819
+let's assume for a moment that we start
+
+00:15:40.819 --> 00:15:43.832
+with something small. Our chunk size
+
+00:15:43.832 --> 00:15:46.747
+will be 750, and the chunk overlap will
+
+00:15:46.747 --> 00:15:50.181
+be 100, let's say. Okay? And then what
+
+00:15:50.181 --> 00:15:53.610
+are we doing? We are using a Chroma
+
+00:15:53.610 --> 00:15:56.649
+database, sending chunks and embeddings
+
+00:15:56.649 --> 00:15:59.233
+into the from_documents function,
+
+00:15:59.233 --> 00:16:02.196
+loading that into the retriever builder
+
+00:16:02.196 --> 00:16:04.931
+, and then calling the as_retriever
+
+00:16:04.931 --> 00:16:08.100
+function to create a retriever object.
+
+00:16:08.100 --> 00:16:10.212
+That same retriever object is what you
+
+00:16:10.212 --> 00:16:13.619
+see here. Once you have the retriever,
+
+00:16:13.619 --> 00:16:15.767
+you can invoke it by giving it any
+
+00:16:15.767 --> 00:16:19.124
+question. And as soon as you invoke it,
+
+00:16:19.124 --> 00:16:21.845
+what will the retriever do? It will
+
+00:16:21.845 --> 00:16:23.974
+convert your current question into
+
+00:16:23.974 --> 00:16:26.285
+vectors, go to the vector database to
+
+00:16:26.285 --> 00:16:28.596
+fetch the five nearest vectors, store
+
+00:16:28.596 --> 00:16:30.907
+them in a result variable, and we are
+
+00:16:30.907 --> 00:16:33.800
+looping through that result to view it.
+
+00:16:33.800 --> 00:16:35.445
+This is how this entire code is
+
+00:16:35.445 --> 00:16:37.813
+organized. In very simple words, if I
+
+00:16:37.813 --> 00:16:39.257
+give a quick one-minute review, what
+
+00:16:39.257 --> 00:16:42.279
+are we doing here? We are loading all
+
+00:16:42.279 --> 00:16:45.178
+of our transcripts. We are removing the
+
+00:16:45.178 --> 00:16:47.433
+lines with timestamps and converting
+
+00:16:47.433 --> 00:16:50.534
+them into document objects. And at the
+
+00:16:50.534 --> 00:16:52.658
+same time, we are storing information
+
+00:16:52.658 --> 00:16:54.559
+about which session that line was
+
+00:16:54.559 --> 00:16:58.368
+spoken in. Then, we take these
+
+00:16:58.368 --> 00:17:01.411
+documents and perform chunking. The
+
+00:17:01.411 --> 00:17:04.186
+chunking setup is a chunk size of 750
+
+00:17:04.186 --> 00:17:07.519
+and a chunk overlap of 100. And then,
+
+00:17:07.519 --> 00:17:10.319
+with this setup, we are creating a
+
+00:17:10.319 --> 00:17:13.161
+vector database. And from that vector
+
+00:17:13.161 --> 00:17:15.826
+database, we are creating a retriever.
+
+00:17:15.826 --> 00:17:17.811
+In which we have set the value of K to
+
+00:17:17.811 --> 00:17:19.849
+five. And then we are performing a
+
+00:17:19.849 --> 00:17:22.214
+query using that same retriever object.
+
+00:17:22.214 --> 00:17:23.574
+And we are showing the results of that
+
+00:17:23.574 --> 00:17:25.039
+query right here. So, it's a very
+
+00:17:25.039 --> 00:17:26.872
+straightforward code if you have done
+
+00:17:26.872 --> 00:17:28.831
+RAG before. Okay? So, let's do one
+
+00:17:28.831 --> 00:17:30.831
+thing. Let's quickly check if this
+
+00:17:30.831 --> 00:17:33.419
+entire setup is working or not. Okay?
+
+00:17:33.419 --> 00:17:36.157
+So, what we will do is, we will quickly
+
+00:17:36.157 --> 00:17:39.316
+run this code here. The name of this
+
+00:17:39.316 --> 00:17:43.474
+file is retriever.py. So, we have asked
+
+00:17:43.474 --> 00:17:45.517
+this question. What is regression
+
+00:17:45.517 --> 00:17:47.516
+testing? So, if you remember, we
+
+00:17:47.516 --> 00:17:49.552
+discussed this in the last session
+
+00:17:49.552 --> 00:17:52.085
+itself. In the previous session, I
+
+00:17:52.085 --> 00:17:53.776
+explained to you in detail what
+
+00:17:53.776 --> 00:17:57.694
+regression testing is. Let's see if our
+
+00:17:57.694 --> 00:18:01.141
+retriever is able to extract the
+
+00:18:01.141 --> 00:18:06.298
+correct chunks or not. So, it will take
+
+00:18:06.298 --> 00:18:07.680
+some time the first time because your
+
+00:18:07.680 --> 00:18:10.469
+vector database is being created. Since
+
+00:18:10.469 --> 00:18:12.539
+the vector database does not exist yet,
+
+00:18:12.539 --> 00:18:14.505
+it will take a little time to create,
+
+00:18:14.505 --> 00:18:16.471
+and then the query will be performed,
+
+00:18:16.471 --> 00:18:19.640
+and the results will appear. So, let's
+
+00:18:19.640 --> 00:18:22.616
+just wait. First of all, a vector
+
+00:18:22.616 --> 00:18:25.090
+database named Chroma Store has been
+
+00:18:25.090 --> 00:18:29.931
+created here. Okay? And now, here is
+
+00:18:29.931 --> 00:18:34.768
+our output. So you can see these five
+
+00:18:34.768 --> 00:18:39.482
+chunks of yours have been retrieved.
+
+00:18:39.482 --> 00:18:40.895
+Here, you can see you get into
+
+00:18:40.895 --> 00:18:42.693
+regression testing. So there is nothing
+
+00:18:42.693 --> 00:18:44.040
+special in regression testing.
+
+00:18:44.040 --> 00:18:45.857
+Basically the eval suite you have made.
+
+00:18:45.857 --> 00:18:48.882
+Run it once. You can see that we are
+
+00:18:48.882 --> 00:18:51.783
+able to fetch relevant context. So at
+
+00:18:51.783 --> 00:18:54.686
+this point, we can say that we have
+
+00:18:54.686 --> 00:18:57.304
+built our retriever. I mean, it is
+
+00:18:57.304 --> 00:18:59.433
+working. How well it is working, we
+
+00:18:59.433 --> 00:19:01.536
+haven't evaluated that yet, but it is
+
+00:19:01.536 --> 00:19:04.621
+working. We have built one component of
+
+00:19:04.621 --> 00:19:07.202
+our entire RAG application, which is
+
+00:19:07.202 --> 00:19:10.916
+our retriever. Now, let's talk about
+
+00:19:10.916 --> 00:19:14.435
+how to evaluate the retriever. Just one
+
+00:19:14.435 --> 00:19:16.823
+second. There is one question. How do
+
+00:19:16.823 --> 00:19:19.828
+we handle changes to the document? So
+
+00:19:19.828 --> 00:19:22.212
+let's say we conducted a new session,
+
+00:19:22.212 --> 00:19:24.345
+so now the transcript for session
+
+00:19:24.345 --> 00:19:26.608
+number 10 has also arrived. So what
+
+00:19:26.608 --> 00:19:29.525
+will you do? You will bring its
+
+00:19:29.525 --> 00:19:32.491
+transcript and paste it here in the
+
+00:19:32.491 --> 00:19:36.038
+data folder. Okay? And what will you
+
+00:19:36.038 --> 00:19:39.078
+have to do? After that, our current
+
+00:19:39.078 --> 00:19:42.654
+setup is such that you first have to
+
+00:19:42.654 --> 00:19:46.133
+delete this Chroma store folder and
+
+00:19:46.133 --> 00:19:49.446
+then run retriever.py again. So
+
+00:19:49.446 --> 00:19:52.387
+basically, you will perform embeddings
+
+00:19:52.387 --> 00:19:55.177
+again and convert the documents back
+
+00:19:55.177 --> 00:19:58.060
+into vector form. So you will have to
+
+00:19:58.060 --> 00:19:59.446
+do this every time there are any
+
+00:19:59.446 --> 00:20:01.809
+changes to your documents. You will
+
+00:20:01.809 --> 00:20:05.439
+have to repeat this step over and over.
+
+00:20:05.439 --> 00:20:08.931
+Is it clear? Ideally, data ingestion
+
+00:20:08.931 --> 00:20:11.020
+and retrieval should be decoupled. Is
+
+00:20:11.020 --> 00:20:13.640
+that correct, Saurav? It's just that
+
+00:20:13.640 --> 00:20:17.391
+right now we are not focusing much on
+
+00:20:17.391 --> 00:20:20.364
+application development. We are
+
+00:20:20.364 --> 00:20:22.850
+focusing more on the evaluation side of
+
+00:20:22.850 --> 00:20:25.899
+things. Okay? That is why don't expect
+
+00:20:25.899 --> 00:20:28.344
+much production-grade code. I am
+
+00:20:28.344 --> 00:20:30.643
+simplifying it on purpose. If I write
+
+00:20:30.643 --> 00:20:32.744
+too much production-grade code here,
+
+00:20:32.744 --> 00:20:34.448
+then I will spend all my time
+
+00:20:34.448 --> 00:20:37.107
+explaining what is happening here. That
+
+00:20:37.107 --> 00:20:39.302
+is why when I had Claude generate the
+
+00:20:39.302 --> 00:20:41.380
+code, my instruction was to include
+
+00:20:41.380 --> 00:20:43.690
+very basic level code that anyone could
+
+00:20:43.690 --> 00:20:45.987
+understand at a glance. So it's a
+
+00:20:45.987 --> 00:20:49.220
+conscious choice on my part. So now
+
+00:20:49.220 --> 00:20:52.654
+that we have our retriever. Now comes
+
+00:20:52.654 --> 00:20:55.435
+the question: is the retriever we built
+
+00:20:55.435 --> 00:20:58.660
+actually working correctly or not? We
+
+00:20:58.660 --> 00:21:01.296
+need to answer this question. Basically
+
+00:21:01.296 --> 00:21:04.061
+, we need to evaluate our retriever in
+
+00:21:04.061 --> 00:21:07.471
+some way. Okay? So we will need a bit
+
+00:21:07.471 --> 00:21:09.834
+of a discussion here. From that
+
+00:21:09.834 --> 00:21:11.366
+discussion, we will be able to
+
+00:21:11.366 --> 00:21:12.948
+understand exactly what kind of
+
+00:21:12.948 --> 00:21:15.369
+evaluation code we need to write. Okay?
+
+00:21:15.369 --> 00:21:16.704
+So I have written three or four
+
+00:21:16.704 --> 00:21:20.275
+pointers here. Let's discuss these once
+
+00:21:20.275 --> 00:21:27.719
+. So first, you have to understand how
+
+00:21:27.719 --> 00:21:33.371
+a retriever fails. I mean, what is a
+
+00:21:33.371 --> 00:21:38.010
+retriever? A retriever is basically a
+
+00:21:38.010 --> 00:21:42.058
+function to which you give a query, and
+
+00:21:42.058 --> 00:21:45.903
+in output, it gives you five relevant
+
+00:21:45.903 --> 00:21:50.420
+contexts related to that query. Five or
+
+00:21:50.420 --> 00:21:52.560
+ten, whatever you have set as the case.
+
+00:21:52.560 --> 00:21:55.114
+That is what a retriever is, right? So
+
+00:21:55.114 --> 00:21:57.547
+if someone asks you, what are the
+
+00:21:57.547 --> 00:22:00.806
+scenarios where a retriever fails? Then
+
+00:22:00.806 --> 00:22:03.350
+ideally, there are two scenarios where
+
+00:22:03.350 --> 00:22:07.776
+a retriever can fail. The first is that
+
+00:22:07.776 --> 00:22:11.700
+the retriever could not fetch the
+
+00:22:11.700 --> 00:22:15.740
+correct context needed to answer a
+
+00:22:15.740 --> 00:22:20.976
+question. What I am trying to say is,
+
+00:22:20.976 --> 00:22:24.039
+suppose there is a question A B C and
+
+00:22:24.039 --> 00:22:27.103
+you have chunks stored in your vector
+
+00:22:27.103 --> 00:22:32.879
+database from one to 100. Okay? And to
+
+00:22:32.879 --> 00:22:36.655
+answer A B C correctly, we needed these
+
+00:22:36.655 --> 00:22:40.654
+three chunks: 1, 15, and 13. Because
+
+00:22:40.654 --> 00:22:42.851
+the correct answer was hidden within
+
+00:22:42.851 --> 00:22:46.579
+these three chunks. But our retriever
+
+00:22:46.579 --> 00:22:50.506
+is not good. Because for the A B C
+
+00:22:50.506 --> 00:22:56.031
+question, it fetched these chunks. 27,
+
+00:22:56.031 --> 00:22:59.961
+28, 29, so basically, it couldn't fetch
+
+00:22:59.961 --> 00:23:04.867
+a single relevant context or chunk. So
+
+00:23:04.867 --> 00:23:06.840
+this kind of retriever is obviously not
+
+00:23:06.840 --> 00:23:10.608
+a good retriever. Right? So if a
+
+00:23:10.608 --> 00:23:13.539
+retriever misses or if it does not
+
+00:23:13.539 --> 00:23:16.387
+bring relevant context out of the
+
+00:23:16.387 --> 00:23:19.234
+vector database, then it is a bad
+
+00:23:19.234 --> 00:23:22.416
+retriever, and the second scenario is
+
+00:23:22.416 --> 00:23:25.599
+that it is bringing the right context
+
+00:23:25.599 --> 00:23:31.095
+but it is noisy. Which basically means,
+
+00:23:31.095 --> 00:23:34.844
+suppose your correct context was 1, 15,
+
+00:23:34.844 --> 00:23:38.405
+and 13, and your retriever brought 1,
+
+00:23:38.405 --> 00:23:42.154
+15, 27, 28, 29. Ideally, it should have
+
+00:23:42.154 --> 00:23:45.809
+brought those three; it brought two of
+
+00:23:45.809 --> 00:23:49.276
+them, but the other three it brought
+
+00:23:49.276 --> 00:23:52.650
+were not the right ones, so you can
+
+00:23:52.650 --> 00:23:57.551
+consider these as noise. Now, if you
+
+00:23:57.551 --> 00:23:59.671
+send all five things to the generator,
+
+00:23:59.671 --> 00:24:01.465
+you are giving the generator two
+
+00:24:01.465 --> 00:24:03.586
+correct contexts, but along with them,
+
+00:24:03.586 --> 00:24:07.563
+three useless ones. So, it is receiving
+
+00:24:07.563 --> 00:24:09.873
+information as well as noise, so there
+
+00:24:09.873 --> 00:24:12.123
+is a good chance that the answer that
+
+00:24:12.123 --> 00:24:15.633
+finally comes out won't be good. So
+
+00:24:15.633 --> 00:24:18.157
+this is the second failure mode, where
+
+00:24:18.157 --> 00:24:20.293
+your retriever is bringing noisy
+
+00:24:20.293 --> 00:24:23.556
+context along with the correct one. So
+
+00:24:23.556 --> 00:24:25.607
+these are the two failure modes. And
+
+00:24:25.607 --> 00:24:27.794
+around these two failure modes, we have
+
+00:24:27.794 --> 00:24:29.795
+one metric each. We have discussed this
+
+00:24:29.795 --> 00:24:32.842
+in the past as well. So, if you want to
+
+00:24:32.842 --> 00:24:35.768
+measure how many correct contexts my
+
+00:24:35.768 --> 00:24:38.852
+retriever was able to bring, we have a
+
+00:24:38.852 --> 00:24:42.540
+metric for that which we call recall.
+
+00:24:42.540 --> 00:24:46.008
+And if you want to measure how many of
+
+00:24:46.008 --> 00:24:49.298
+the contexts it brought are actually
+
+00:24:49.298 --> 00:24:52.410
+useful, the way to measure that is
+
+00:24:52.410 --> 00:24:56.625
+precision. And we will use both of
+
+00:24:56.625 --> 00:24:59.422
+these metrics today to evaluate our
+
+00:24:59.422 --> 00:25:01.992
+retriever. Okay? So, let me tell you
+
+00:25:01.992 --> 00:25:04.233
+the formal definition of recall. The
+
+00:25:04.233 --> 00:25:07.374
+formal definition of recall is that out
+
+00:25:07.374 --> 00:25:10.280
+of all the correct contexts that are
+
+00:25:10.280 --> 00:25:13.264
+available in our vector database, how
+
+00:25:13.264 --> 00:25:16.327
+many of them was the retriever able to
+
+00:25:16.327 --> 00:25:19.353
+bring? Okay? There were five correct
+
+00:25:19.353 --> 00:25:22.063
+ones. If it was able to bring three out
+
+00:25:22.063 --> 00:25:24.208
+of them, then your recall is 3/5,
+
+00:25:24.208 --> 00:25:27.028
+because five correct contexts exist. My
+
+00:25:27.028 --> 00:25:28.870
+retriever was able to bring three of
+
+00:25:28.870 --> 00:25:31.680
+them. That is recall. What is precision
+
+00:25:31.680 --> 00:25:34.713
+? Out of the contexts it brought, how
+
+00:25:34.713 --> 00:25:37.980
+many were correct? So if you brought
+
+00:25:37.980 --> 00:25:41.628
+five and only two are useful, then your
+
+00:25:41.628 --> 00:25:46.870
+precision is 2/5. That is the concept.
+
+00:25:46.870 --> 00:25:50.927
+Okay? Is it clear, guys? You have
+
+00:25:50.927 --> 00:25:53.605
+understood the two core evaluation
+
+00:25:53.605 --> 00:25:56.513
+metrics of a retriever and where they
+
+00:25:56.513 --> 00:25:58.499
+came from. They emerged from the two
+
+00:25:58.499 --> 00:26:00.284
+failure modes of a retriever. The first
+
+00:26:00.284 --> 00:26:01.749
+failure mode is that it's not able to
+
+00:26:01.749 --> 00:26:03.291
+bring the correct thing, and the second
+
+00:26:03.291 --> 00:26:04.794
+is it's bringing the correct thing but
+
+00:26:04.794 --> 00:26:06.676
+with noise. Both of these things should
+
+00:26:06.676 --> 00:26:08.727
+not happen. That is what an ideal
+
+00:26:08.727 --> 00:26:11.596
+retriever is. So, ideally, your recall
+
+00:26:11.596 --> 00:26:14.041
+should be high and your precision
+
+00:26:14.041 --> 00:26:16.648
+should also be high. This is the ideal
+
+00:26:16.648 --> 00:26:18.663
+case. The closer the recall and
+
+00:26:18.663 --> 00:26:21.018
+precision are to one, the better the
+
+00:26:21.018 --> 00:26:23.736
+retriever you have built. You will know
+
+00:26:23.736 --> 00:26:26.122
+it in very simple mathematical numbers.
+
+00:26:26.122 --> 00:26:28.979
+But there is a problem. The problem is
+
+00:26:28.979 --> 00:26:32.093
+that there is a tension between recall
+
+00:26:32.093 --> 00:26:34.610
+and precision. Or you can say that
+
+00:26:34.610 --> 00:26:36.930
+there is a trade-off. How? Let me
+
+00:26:36.930 --> 00:26:39.239
+explain it to you through an example.
+
+00:26:39.239 --> 00:26:44.546
+So, suppose your recall is coming out
+
+00:26:44.546 --> 00:26:51.935
+to be 0.6 or say 3/5. This means that
+
+00:26:51.935 --> 00:26:55.948
+out of the five correct contexts, my
+
+00:26:55.948 --> 00:27:00.070
+retriever is only able to fetch three
+
+00:27:00.070 --> 00:27:05.010
+correct ones. Now, if I ask you what is
+
+00:27:05.010 --> 00:27:07.607
+the way to improve recall, what is the
+
+00:27:07.607 --> 00:27:10.270
+way to ensure that my retriever fetches
+
+00:27:10.270 --> 00:27:13.573
+all five contexts, what would you say?
+
+00:27:13.573 --> 00:27:16.554
+What is a quick hack to do it? How can
+
+00:27:16.554 --> 00:27:19.818
+we increase the recall? It's very
+
+00:27:19.818 --> 00:27:22.014
+simple. You increase K. What have you
+
+00:27:22.014 --> 00:27:24.623
+set K to right now? Five. So you are
+
+00:27:24.623 --> 00:27:26.486
+able to retrieve three out of five.
+
+00:27:26.486 --> 00:27:29.779
+Make K equal to 10. There is a good
+
+00:27:29.779 --> 00:27:31.351
+chance that you will also get the
+
+00:27:31.351 --> 00:27:36.099
+remaining two. Right? So increasing K
+
+00:27:36.099 --> 00:27:39.700
+always increases recall. But the
+
+00:27:39.700 --> 00:27:42.310
+problem is that as soon as you increase
+
+00:27:42.310 --> 00:27:45.479
+K to 10, your precision takes a hit.
+
+00:27:45.479 --> 00:27:48.472
+Because now out of 10, you have five
+
+00:27:48.472 --> 00:27:51.547
+correct ones but five noisy ones have
+
+00:27:51.547 --> 00:27:54.533
+also come in. So as soon as you move
+
+00:27:54.533 --> 00:27:57.020
+recall towards 100, your precision
+
+00:27:57.020 --> 00:27:59.780
+starts moving towards zero. And that is
+
+00:27:59.780 --> 00:28:01.538
+why there is a trade-off between these
+
+00:28:01.538 --> 00:28:03.641
+two. And taking both of them up is a
+
+00:28:03.641 --> 00:28:05.501
+bit of a tricky task. You have to use
+
+00:28:05.501 --> 00:28:07.157
+your brain a bit. So you have to
+
+00:28:07.157 --> 00:28:09.499
+understand this statement that there is
+
+00:28:09.499 --> 00:28:11.549
+some tension between precision and
+
+00:28:11.549 --> 00:28:13.534
+recall. A bit of a trade-off,
+
+00:28:13.534 --> 00:28:17.554
+especially if you talk about K. The
+
+00:28:17.554 --> 00:28:19.989
+number itself trades off between
+
+00:28:19.989 --> 00:28:22.975
+precision and recall. Okay? So I hope
+
+00:28:22.975 --> 00:28:24.521
+you have understood the two points
+
+00:28:24.521 --> 00:28:26.155
+above regarding what the retriever's
+
+00:28:26.155 --> 00:28:28.538
+two failure modes are. And from those
+
+00:28:28.538 --> 00:28:31.598
+two failure modes, one metric each
+
+00:28:31.598 --> 00:28:35.095
+emerged, and there is a tension between
+
+00:28:35.095 --> 00:28:38.504
+those two metrics if you talk about K.
+
+00:28:38.504 --> 00:28:41.826
+Now let's talk about the third thing:
+
+00:28:41.826 --> 00:28:44.362
+we need to evaluate both the
+
+00:28:44.362 --> 00:28:47.521
+retriever's recall and precision. This
+
+00:28:47.521 --> 00:28:49.631
+is our goal moving forward. Right? Now
+
+00:28:49.631 --> 00:28:51.559
+I am going to make a statement here.
+
+00:28:51.559 --> 00:28:52.923
+You have to tell me whether that
+
+00:28:52.923 --> 00:28:57.370
+statement is true or false. So the
+
+00:28:57.370 --> 00:29:00.828
+statement is that both recall and
+
+00:29:00.828 --> 00:29:03.879
+precision are reference-based
+
+00:29:03.879 --> 00:29:08.676
+evaluations. So if you remember
+
+00:29:08.676 --> 00:29:10.890
+previous classes, there we discussed
+
+00:29:10.890 --> 00:29:13.224
+what reference-based evaluation is and
+
+00:29:13.224 --> 00:29:16.459
+what reference-free evaluation is. So
+
+00:29:16.459 --> 00:29:18.235
+if you remember that, you simply have
+
+00:29:18.235 --> 00:29:20.058
+to tell whether this statement is true
+
+00:29:20.058 --> 00:29:25.039
+or false. I am saying that the process
+
+00:29:25.039 --> 00:29:29.039
+of evaluating recall and precision is a
+
+00:29:29.039 --> 00:29:33.143
+reference-based eval. Is it true or
+
+00:29:33.143 --> 00:29:38.310
+false? So the answer is yes. If you
+
+00:29:38.310 --> 00:29:40.282
+remember, I explained that
+
+00:29:40.282 --> 00:29:42.985
+reference-based eval means that when
+
+00:29:42.985 --> 00:29:45.906
+you need to perform evaluation, at that
+
+00:29:45.906 --> 00:29:48.536
+time you need a golden dataset or a
+
+00:29:48.536 --> 00:29:52.401
+golden answer. And for reference-free
+
+00:29:52.401 --> 00:29:55.395
+evals, you don't really need any golden
+
+00:29:55.395 --> 00:30:00.368
+answer as such. Okay? So here you see,
+
+00:30:00.368 --> 00:30:04.201
+if you want to tell whether your recall
+
+00:30:04.201 --> 00:30:08.034
+is low or high, then you must know what
+
+00:30:08.034 --> 00:30:11.389
+the correct context looks like for
+
+00:30:11.389 --> 00:30:16.603
+every query. Right? And since we have
+
+00:30:16.603 --> 00:30:18.452
+to specify what the correct context
+
+00:30:18.452 --> 00:30:21.011
+looks like for every query. So this is
+
+00:30:21.011 --> 00:30:23.891
+where we need a golden dataset and this
+
+00:30:23.891 --> 00:30:27.300
+is where we need a golden context.
+
+00:30:27.300 --> 00:30:29.380
+Since we have to state what the correct
+
+00:30:29.380 --> 00:30:31.689
+answer is. This becomes a
+
+00:30:31.689 --> 00:30:34.085
+reference-based eval. Right? I could
+
+00:30:34.085 --> 00:30:36.067
+have skipped this point if I wanted to.
+
+00:30:36.067 --> 00:30:38.606
+But it is very important. To really
+
+00:30:38.606 --> 00:30:40.503
+understand the many evaluations you
+
+00:30:40.503 --> 00:30:43.059
+will perform in the next three classes.
+
+00:30:43.059 --> 00:30:44.741
+You must have clarity in your mind
+
+00:30:44.741 --> 00:30:46.183
+regarding which evaluation is
+
+00:30:46.183 --> 00:30:47.577
+reference-based and which is
+
+00:30:47.577 --> 00:30:50.674
+reference-free. So, these two metrics
+
+00:30:50.674 --> 00:30:53.610
+today, these two evaluations, these are
+
+00:30:53.610 --> 00:30:56.032
+reference-based evals because to
+
+00:30:56.032 --> 00:30:58.969
+perform them, to evaluate them, we will
+
+00:30:58.969 --> 00:31:01.391
+need a golden dataset and golden
+
+00:31:01.391 --> 00:31:04.518
+context. Now, let's talk about how
+
+00:31:04.518 --> 00:31:07.034
+exactly we will evaluate these two
+
+00:31:07.034 --> 00:31:08.999
+metrics. How will we calculate them?
+
+00:31:08.999 --> 00:31:12.590
+How will I calculate a recall number or
+
+00:31:12.590 --> 00:31:15.463
+a precision number against this
+
+00:31:15.463 --> 00:31:18.546
+retriever of mine? Right? So, let me
+
+00:31:18.546 --> 00:31:20.848
+tell you the step-by-step process. So,
+
+00:31:20.848 --> 00:31:24.074
+first of all, what will you need? You
+
+00:31:24.074 --> 00:31:27.647
+will need a golden dataset. What will
+
+00:31:27.647 --> 00:31:29.658
+that golden dataset look like? I will
+
+00:31:29.658 --> 00:31:31.769
+tell you. That golden dataset will have
+
+00:31:31.769 --> 00:31:35.551
+two columns. The first column will be
+
+00:31:35.551 --> 00:31:40.179
+the question and the second column will
+
+00:31:40.179 --> 00:31:46.282
+be the document or chunk ID. Right? So,
+
+00:31:46.282 --> 00:31:48.206
+what will I do? For now, don't think
+
+00:31:48.206 --> 00:31:50.188
+about how this dataset will be created.
+
+00:31:50.188 --> 00:31:51.628
+Where will it come from? Just think
+
+00:31:51.628 --> 00:31:53.892
+that I have this dataset for now. Right
+
+00:31:53.892 --> 00:31:55.792
+? I am just telling you what it looks
+
+00:31:55.792 --> 00:31:58.888
+like. So, assume there is a question
+
+00:31:58.888 --> 00:32:05.979
+here: What is regression testing? This
+
+00:32:05.979 --> 00:32:09.178
+is the question. And we will state here
+
+00:32:09.178 --> 00:32:12.292
+that out of all the chunks that we have
+
+00:32:12.292 --> 00:32:16.516
+stored in our vector database. Which of
+
+00:32:16.516 --> 00:32:20.145
+those chunks mention regression testing
+
+00:32:20.145 --> 00:32:24.613
+? After studying all the chunks, it
+
+00:32:24.613 --> 00:32:28.437
+turns out that 72, 89, and 100 are the
+
+00:32:28.437 --> 00:32:32.164
+three chunks where regression testing
+
+00:32:32.164 --> 00:32:35.741
+is discussed. Apart from this, none of
+
+00:32:35.741 --> 00:32:37.984
+the other chunks in our vector database
+
+00:32:37.984 --> 00:32:41.361
+mention regression testing. Right? Then
+
+00:32:41.361 --> 00:32:43.406
+we will have another question like this
+
+00:32:43.406 --> 00:32:49.804
+. Suppose the question is: What is RAG
+
+00:32:49.804 --> 00:32:53.817
+Triad? We discussed this in the last
+
+00:32:53.817 --> 00:32:56.331
+session too, and it turns out the
+
+00:32:56.331 --> 00:32:58.920
+related context is stored in chunk
+
+00:32:58.920 --> 00:33:01.368
+numbers 120 and 111. There will be
+
+00:33:01.368 --> 00:33:04.730
+another similar question. Suppose the
+
+00:33:04.730 --> 00:33:11.431
+question is: What are online evals? And
+
+00:33:11.431 --> 00:33:17.375
+this is stored in 151, 121, and 130. So
+
+00:33:17.375 --> 00:33:21.840
+, in this way, we have around 50 There
+
+00:33:21.840 --> 00:33:24.611
+will be a dataset of questions, and
+
+00:33:24.611 --> 00:33:27.613
+against each question, we will add the
+
+00:33:27.613 --> 00:33:30.614
+IDs of the documents where the context
+
+00:33:30.614 --> 00:33:33.966
+for that question exists. Now, what
+
+00:33:33.966 --> 00:33:38.699
+will we do? We will run our retriever
+
+00:33:38.699 --> 00:33:44.379
+and first feed it the initial question.
+
+00:33:44.379 --> 00:33:45.808
+As soon as we feed the first question
+
+00:33:45.808 --> 00:33:46.937
+to the retriever, what is the
+
+00:33:46.937 --> 00:33:49.394
+retriever's job? To take the question
+
+00:33:49.394 --> 00:33:52.643
+and fetch its nearest chunks. So, it
+
+00:33:52.643 --> 00:33:54.668
+turns out our retriever says these are
+
+00:33:54.668 --> 00:34:01.514
+the chunks. 72, 81, 89, 99, and 100; we
+
+00:34:01.514 --> 00:34:05.805
+have set k = 5. So, only five chunks
+
+00:34:05.805 --> 00:34:08.981
+will come. Now, what will we do? Simply
+
+00:34:08.981 --> 00:34:11.848
+calculate the recall for this question:
+
+00:34:11.848 --> 00:34:14.715
+out of those that should have come, how
+
+00:34:14.715 --> 00:34:18.531
+many did? It turns out 72 came, 89 came
+
+00:34:18.531 --> 00:34:21.119
+, and 100 also came. So, out of the
+
+00:34:21.119 --> 00:34:22.679
+three that should have come, all three
+
+00:34:22.679 --> 00:34:24.945
+arrived. It means, for this particular
+
+00:34:24.945 --> 00:34:28.329
+question, what is our recall? One. For
+
+00:34:28.329 --> 00:34:29.841
+this question, our retriever is
+
+00:34:29.841 --> 00:34:32.119
+behaving perfectly. After that, what
+
+00:34:32.119 --> 00:34:33.613
+will we do? We will feed the second
+
+00:34:33.613 --> 00:34:35.453
+question into this same retriever. What
+
+00:34:35.453 --> 00:34:38.123
+is RAG Triad? So, for this, which five
+
+00:34:38.123 --> 00:34:40.703
+chunks did our retriever provide? 1, 2,
+
+00:34:40.703 --> 00:34:44.057
+3, 120, and 5; so again, we will see
+
+00:34:44.057 --> 00:34:47.231
+how many arrived out of those that
+
+00:34:47.231 --> 00:34:50.543
+should have. 120 and 111 should have
+
+00:34:50.543 --> 00:34:52.959
+arrived, but only 120 did. So,
+
+00:34:52.959 --> 00:34:57.529
+basically 1/2 = 0.5. In this way, we
+
+00:34:57.529 --> 00:34:59.942
+will keep calculating recall for every
+
+00:34:59.942 --> 00:35:02.778
+question. So, we will calculate recall
+
+00:35:02.778 --> 00:35:05.063
+for 50 questions and then what will we
+
+00:35:05.063 --> 00:35:07.570
+do? We will calculate the average of
+
+00:35:07.570 --> 00:35:09.877
+all the questions, and that will be our
+
+00:35:09.877 --> 00:35:12.945
+recall value. Average recall value. I
+
+00:35:12.945 --> 00:35:15.505
+hope you understand how we will
+
+00:35:15.505 --> 00:35:18.976
+calculate recall. Right? Similarly, we
+
+00:35:18.976 --> 00:35:20.994
+will calculate precision in the same
+
+00:35:20.994 --> 00:35:24.206
+way. How? Pay attention. So, for
+
+00:35:24.206 --> 00:35:26.794
+precision, we did the same thing. Sent
+
+00:35:26.794 --> 00:35:28.630
+this question to the retriever, the
+
+00:35:28.630 --> 00:35:33.699
+first one. These five chunks came out.
+
+00:35:33.699 --> 00:35:37.638
+Out of these five, three chunks were
+
+00:35:37.638 --> 00:35:41.677
+correct, but two were noisy. Which
+
+00:35:41.677 --> 00:35:42.968
+basically means that for this
+
+00:35:42.968 --> 00:35:44.388
+particular question, what is our
+
+00:35:44.388 --> 00:35:48.395
+precision? 3/5. Similarly, for this
+
+00:35:48.395 --> 00:35:52.542
+question, these five chunks came. Out
+
+00:35:52.542 --> 00:35:55.843
+of these, only one is correct. Four are
+
+00:35:55.843 --> 00:36:00.542
+noise. So, this becomes 1/5. And in the
+
+00:36:00.542 --> 00:36:02.967
+same way, we will calculate precision
+
+00:36:02.967 --> 00:36:05.456
+for every row and then find the average
+
+00:36:05.456 --> 00:36:09.459
+. That will be our average precision.
+
+00:36:09.459 --> 00:36:11.859
+And these two numbers together will
+
+00:36:11.859 --> 00:36:14.125
+tell us how well our retriever is
+
+00:36:14.125 --> 00:36:19.111
+performing. This is our strategy. This
+
+00:36:19.111 --> 00:36:20.949
+is the strategy we are going to follow.
+
+00:36:20.949 --> 00:36:23.088
+You all have understood the basic
+
+00:36:23.088 --> 00:36:25.038
+concept of how we are going to
+
+00:36:25.038 --> 00:36:27.506
+calculate recall and precision. Now
+
+00:36:27.506 --> 00:36:32.681
+here, I’ll uh I want to say something
+
+00:36:32.681 --> 00:36:35.903
+important, and that important thing is
+
+00:36:35.903 --> 00:36:38.878
+that this method we just discussed,
+
+00:36:38.878 --> 00:36:44.141
+where we are using this dataset to
+
+00:36:44.141 --> 00:36:48.071
+calculate precision and recall. Where
+
+00:36:48.071 --> 00:36:50.750
+we have the IDs of the correct contexts
+
+00:36:50.750 --> 00:36:55.210
+. You cannot use this method for your
+
+00:36:55.210 --> 00:36:58.465
+application. In fact, for many types of
+
+00:36:58.465 --> 00:37:01.230
+RAG applications, you cannot use this
+
+00:37:01.230 --> 00:37:04.095
+method. Where you have written down the
+
+00:37:04.095 --> 00:37:06.665
+document IDs. Written down the correct
+
+00:37:06.665 --> 00:37:09.187
+document IDs. And based on that, you
+
+00:37:09.187 --> 00:37:12.260
+are calculating recall and precision.
+
+00:37:12.260 --> 00:37:14.941
+Can you tell me why? This is not the
+
+00:37:14.941 --> 00:37:17.705
+correct way. The method we will use
+
+00:37:17.705 --> 00:37:19.734
+today to calculate recall and precision
+
+00:37:19.734 --> 00:37:22.759
+is completely different from this. This
+
+00:37:22.759 --> 00:37:24.475
+method is actually wrong for our
+
+00:37:24.475 --> 00:37:26.843
+application. We won't do the evaluation
+
+00:37:26.843 --> 00:37:29.016
+of recall and precision this way; can
+
+00:37:29.016 --> 00:37:31.304
+you think of any reason why this method
+
+00:37:31.304 --> 00:37:33.887
+is wrong? Although it might seem very
+
+00:37:33.887 --> 00:37:36.436
+logical to think and understand that
+
+00:37:36.436 --> 00:37:38.916
+yes, this is how we would calculate
+
+00:37:38.916 --> 00:37:43.272
+recall. But actually, when you go to do
+
+00:37:43.272 --> 00:37:46.392
+this, it’s not the correct way to
+
+00:37:46.392 --> 00:37:49.339
+find recall and precision for our
+
+00:37:49.339 --> 00:37:51.514
+application. I will wait for your
+
+00:37:51.514 --> 00:37:53.022
+answers because I really want you to
+
+00:37:53.022 --> 00:37:54.530
+think about what the problem is with
+
+00:37:54.530 --> 00:37:56.825
+this method. Why can't we use this
+
+00:37:56.825 --> 00:37:59.619
+method? This method is not wrong. In
+
+00:37:59.619 --> 00:38:01.426
+many books, YouTube channels, and
+
+00:38:01.426 --> 00:38:03.839
+videos, you will be taught this method.
+
+00:38:03.839 --> 00:38:06.271
+And this method works in some places,
+
+00:38:06.271 --> 00:38:09.609
+but it will fail in many others. We
+
+00:38:09.609 --> 00:38:11.309
+should look at the content of the
+
+00:38:11.309 --> 00:38:15.055
+chunks. Not necessarily. Actually, I
+
+00:38:15.055 --> 00:38:17.060
+mean, just think about it. It's not
+
+00:38:17.060 --> 00:38:19.327
+necessary. If you are putting its
+
+00:38:19.327 --> 00:38:22.001
+number here, then what does this number
+
+00:38:22.001 --> 00:38:25.364
+represent? It represents the content of
+
+00:38:25.364 --> 00:38:28.536
+the chunk itself, right? So actually,
+
+00:38:28.536 --> 00:38:31.117
+it's not necessary. Whoever is saying
+
+00:38:31.117 --> 00:38:32.736
+that we should look at the actual
+
+00:38:32.736 --> 00:38:35.302
+transcript. The reason for that is not
+
+00:38:35.302 --> 00:38:37.181
+that we used numbers here. The reason
+
+00:38:37.181 --> 00:38:39.692
+is something else. Think a little. It's
+
+00:38:39.692 --> 00:38:42.829
+a very good exercise. If anyone can
+
+00:38:42.829 --> 00:38:45.541
+provide the correct answer here, I will
+
+00:38:45.541 --> 00:38:47.981
+be happy that you are able to think
+
+00:38:47.981 --> 00:38:50.394
+along with what is going on. I will
+
+00:38:50.394 --> 00:38:53.320
+give you one more minute. It's okay.
+
+00:38:53.320 --> 00:38:56.098
+Then I will tell you the exact reason
+
+00:38:56.098 --> 00:38:59.789
+why we will not use this method. The
+
+00:38:59.789 --> 00:39:01.789
+answer may exist in any of the chunks
+
+00:39:01.789 --> 00:39:04.559
+but not in all. Uh, not really Shruti,
+
+00:39:04.559 --> 00:39:06.313
+actually it can happen that a given
+
+00:39:06.313 --> 00:39:08.164
+question might have been discussed in
+
+00:39:08.164 --> 00:39:09.966
+three different places, and we might
+
+00:39:09.966 --> 00:39:11.817
+need to combine all three to form the
+
+00:39:11.817 --> 00:39:15.030
+answer. So whoever created this dataset
+
+00:39:15.030 --> 00:39:17.208
+, whoever created this golden dataset,
+
+00:39:17.208 --> 00:39:19.108
+must obviously be a knowledgeable
+
+00:39:19.108 --> 00:39:21.386
+person. They will look at everything
+
+00:39:21.386 --> 00:39:22.791
+and manually create the dataset
+
+00:39:22.791 --> 00:39:24.232
+themselves. So they won't put any
+
+00:39:24.232 --> 00:39:26.067
+useless stuff in here. That is our
+
+00:39:26.067 --> 00:39:29.109
+assumption. 30 more seconds if you can
+
+00:39:29.109 --> 00:39:33.303
+think. Yes, finally someone gave the
+
+00:39:33.303 --> 00:39:36.690
+right answer. Sorry, I am unable to
+
+00:39:36.690 --> 00:39:38.840
+pronounce your name correctly. Is it
+
+00:39:38.840 --> 00:39:41.074
+your real name? Because it looks like
+
+00:39:41.074 --> 00:39:44.190
+both names are the same. Patalay, I
+
+00:39:44.190 --> 00:39:45.965
+don't know if that's the correct
+
+00:39:45.965 --> 00:39:48.140
+pronunciation. But whatever it is, you
+
+00:39:48.140 --> 00:39:50.527
+wrote the right answer. Change in the
+
+00:39:50.527 --> 00:39:53.740
+document's content will change the IDs.
+
+00:39:53.740 --> 00:39:55.468
+At least it's not entirely correct, but
+
+00:39:55.468 --> 00:39:57.259
+you are speaking in that direction.
+
+00:39:57.259 --> 00:40:00.168
+Okay, Rupesh, that's fine. Rupesh, you
+
+00:40:00.168 --> 00:40:02.527
+have said it somewhat correctly. I will
+
+00:40:02.527 --> 00:40:04.667
+give you the exact reason. I will give
+
+00:40:04.667 --> 00:40:07.081
+you a very logical reason why this
+
+00:40:07.081 --> 00:40:09.771
+method is not right for our application
+
+00:40:09.771 --> 00:40:12.996
+. First of all, tell me, whoever we
+
+00:40:12.996 --> 00:40:15.721
+give this job to—the job of creating
+
+00:40:15.721 --> 00:40:18.167
+this golden dataset—Will they be
+
+00:40:18.167 --> 00:40:20.822
+happy in their life or will they feel
+
+00:40:20.822 --> 00:40:23.721
+like committing suicide? What kind of
+
+00:40:23.721 --> 00:40:25.332
+work have we given them? Just think
+
+00:40:25.332 --> 00:40:27.332
+about it. We told them that this
+
+00:40:27.332 --> 00:40:30.459
+question was taught in class. Now what
+
+00:40:30.459 --> 00:40:33.735
+do you have to do? You have to manually
+
+00:40:33.735 --> 00:40:36.214
+study all the chunks and tell me which
+
+00:40:36.214 --> 00:40:38.630
+chunks contain information related to
+
+00:40:38.630 --> 00:40:41.775
+this question. By the way, I'll show
+
+00:40:41.775 --> 00:40:44.746
+you how many such chunks we have. So
+
+00:40:44.746 --> 00:40:51.249
+what we will do is, if we can print the
+
+00:40:51.249 --> 00:40:57.600
+length of the chunks anywhere here.
+
+00:40:57.600 --> 00:40:59.365
+Then I guess I will be able to explain
+
+00:40:59.365 --> 00:41:01.220
+to you how many total chunks we have.
+
+00:41:01.220 --> 00:41:03.825
+Let's run this code once again. I have
+
+00:41:03.825 --> 00:41:06.283
+just printed how many chunks we have
+
+00:41:06.283 --> 00:41:09.330
+after chunking. So we have...did it not
+
+00:41:09.330 --> 00:41:11.719
+trigger anywhere? Alright, that's fine.
+
+00:41:11.719 --> 00:41:15.439
+No problem. I will tell you. Currently,
+
+00:41:15.439 --> 00:41:21.369
+we have roughly 800+ chunks. So
+
+00:41:21.369 --> 00:41:24.182
+basically, the person we gave this task
+
+00:41:24.182 --> 00:41:26.853
+of creating the dataset to, their job
+
+00:41:26.853 --> 00:41:29.525
+is to read one question and then read
+
+00:41:29.525 --> 00:41:32.266
+800 chunks to decide, "Okay, this chunk
+
+00:41:32.266 --> 00:41:34.657
+, this chunk, and this chunk have
+
+00:41:34.657 --> 00:41:38.399
+content worth answering this question."
+
+00:41:38.839 --> 00:41:40.498
+Then they will repeat this work for the
+
+00:41:40.498 --> 00:41:42.723
+next question. They will look at that
+
+00:41:42.723 --> 00:41:44.755
+question and then go through all 800
+
+00:41:44.755 --> 00:41:46.897
+chunks to say, "Okay, these two chunks
+
+00:41:46.897 --> 00:41:48.709
+have information related to this
+
+00:41:48.709 --> 00:41:50.984
+question." Right? And how many times
+
+00:41:50.984 --> 00:41:53.670
+will they do this? 50 times. Because we
+
+00:41:53.670 --> 00:41:56.177
+have 50 questions in our dataset. Would
+
+00:41:56.177 --> 00:41:58.509
+you really like to do this job? Would
+
+00:41:58.509 --> 00:42:01.896
+you be given this task? So, would you
+
+00:42:01.896 --> 00:42:05.006
+run it or do this work? Obviously, no.
+
+00:42:05.006 --> 00:42:07.297
+Right? Now look, suppose someone
+
+00:42:07.297 --> 00:42:09.524
+actually did this work. You are that
+
+00:42:09.524 --> 00:42:11.316
+person. You were given this task. You
+
+00:42:11.316 --> 00:42:14.766
+sat all night and finished it. Now, the
+
+00:42:14.766 --> 00:42:17.652
+next day, when we ran the retriever on
+
+00:42:17.652 --> 00:42:20.538
+this golden dataset, we found that our
+
+00:42:20.538 --> 00:42:24.819
+recall is 65. Obviously, it's not good.
+
+00:42:24.819 --> 00:42:28.097
+So, we should improve this. A simple
+
+00:42:28.097 --> 00:42:32.333
+way to improve it is to increase K.
+
+00:42:32.333 --> 00:42:37.076
+Right? So, you said, let's change K
+
+00:42:37.076 --> 00:42:41.267
+from 5 to 8. Just look yourself, as
+
+00:42:41.267 --> 00:42:43.317
+soon as you change K from five to eight
+
+00:42:43.317 --> 00:42:45.210
+, not really, I'm sorry, I actually
+
+00:42:45.210 --> 00:42:48.182
+went in the wrong flow. Just one second
+
+00:42:48.182 --> 00:42:51.371
+, uh yeah, sorry! Actually, what I
+
+00:42:51.371 --> 00:42:53.576
+wanted to say is that as soon as you
+
+00:42:53.576 --> 00:42:55.959
+ran the retriever for recall, you found
+
+00:42:55.959 --> 00:42:58.343
+that your recall value is coming out to
+
+00:42:58.343 --> 00:43:00.726
+be 65, so now you would like to improve
+
+00:43:00.726 --> 00:43:03.377
+your recall value. Now, there are many
+
+00:43:03.377 --> 00:43:06.608
+ways to increase recall. Okay? Such as
+
+00:43:06.608 --> 00:43:10.163
+increasing K, or what you can do is
+
+00:43:10.163 --> 00:43:14.013
+adjust your chunking parameters, which
+
+00:43:14.013 --> 00:43:17.864
+are basically currently set at 750 and
+
+00:43:17.864 --> 00:43:22.215
+100. So, you thought that instead of
+
+00:43:22.215 --> 00:43:25.877
+750 and 100, let's increase them to
+
+00:43:25.877 --> 00:43:29.439
+1000 and 150. Let's set chunk size to
+
+00:43:29.439 --> 00:43:32.038
+1000 and overlap to 150. Who knows,
+
+00:43:32.038 --> 00:43:34.540
+maybe this will increase our recall.
+
+00:43:34.560 --> 00:43:36.778
+But the problem is that as soon as you
+
+00:43:36.778 --> 00:43:38.939
+change your chunking parameters, your
+
+00:43:38.939 --> 00:43:41.157
+chunk size changes, and so your chunks
+
+00:43:41.157 --> 00:43:43.925
+also change. So, as soon as the chunks
+
+00:43:43.925 --> 00:43:46.557
+change, what will you have to do? You
+
+00:43:46.557 --> 00:43:48.914
+will have to recreate your entire
+
+00:43:48.914 --> 00:43:52.594
+vector database again. And now you will
+
+00:43:52.594 --> 00:43:55.370
+have new chunks. So, where you
+
+00:43:55.370 --> 00:43:56.725
+previously had 800 chunks, by
+
+00:43:56.725 --> 00:43:58.440
+increasing the chunk size, they might
+
+00:43:58.440 --> 00:44:01.950
+have reduced to 700 chunks. And as soon
+
+00:44:01.950 --> 00:44:05.047
+as the new chunks arrive, this golden
+
+00:44:05.047 --> 00:44:08.178
+dataset of yours becomes void. Now this
+
+00:44:08.178 --> 00:44:10.293
+chunk has no meaning. Because this
+
+00:44:10.293 --> 00:44:12.230
+chunk was valid for the previous chunk
+
+00:44:12.230 --> 00:44:14.087
+size. Now what will you have to do? You
+
+00:44:14.087 --> 00:44:16.253
+will have to create this golden dataset
+
+00:44:16.253 --> 00:44:18.482
+all over again. Because you changed the
+
+00:44:18.482 --> 00:44:21.095
+chunk size. So, every time you change
+
+00:44:21.095 --> 00:44:23.940
+the chunk size, what are you forced to
+
+00:44:23.940 --> 00:44:26.210
+do? You have to create your golden
+
+00:44:26.210 --> 00:44:28.618
+dataset again. Is it a good thing or a
+
+00:44:28.618 --> 00:44:31.070
+bad thing? Think and tell me. This
+
+00:44:31.070 --> 00:44:33.055
+golden dataset was already such a
+
+00:44:33.055 --> 00:44:35.782
+hectic task to create. And now we are
+
+00:44:35.782 --> 00:44:38.137
+being told that every time we tweak our
+
+00:44:38.137 --> 00:44:40.375
+parameters, we must also create a new
+
+00:44:40.375 --> 00:44:44.039
+golden dataset. So this won't work.
+
+00:44:44.039 --> 00:44:47.625
+This will not work. This is a very bad
+
+00:44:47.625 --> 00:44:50.715
+example of engineering. There are
+
+00:44:50.715 --> 00:44:53.432
+certain applications where this method
+
+00:44:53.432 --> 00:44:56.612
+can work. For example, if you are
+
+00:44:56.612 --> 00:45:00.242
+building your RAG chatbot on documents
+
+00:45:00.242 --> 00:45:04.120
+that are cleanly separated themselves.
+
+00:45:04.120 --> 00:45:06.580
+So document one is very different from
+
+00:45:06.580 --> 00:45:08.911
+document two. Document two is very
+
+00:45:08.911 --> 00:45:11.273
+different from document three. So in
+
+00:45:11.273 --> 00:45:13.966
+that case, you won't be tampering with
+
+00:45:13.966 --> 00:45:17.159
+document one and document two together.
+
+00:45:17.159 --> 00:45:18.948
+Basically, you won't be tinkering with
+
+00:45:18.948 --> 00:45:20.719
+your chunking parameters much there.
+
+00:45:20.719 --> 00:45:23.119
+Whatever you set in the beginning, you
+
+00:45:23.119 --> 00:45:25.986
+will keep that throughout. So if your
+
+00:45:25.986 --> 00:45:28.299
+chunking parameters are not changing
+
+00:45:28.299 --> 00:45:30.737
+and your chunk sizes are not changing,
+
+00:45:30.737 --> 00:45:32.988
+in that situation, you can use this
+
+00:45:32.988 --> 00:45:35.301
+type of golden dataset and calculate
+
+00:45:35.301 --> 00:45:38.283
+recall and precision using this method.
+
+00:45:38.283 --> 00:45:41.675
+But that is not the case for us. In our
+
+00:45:41.675 --> 00:45:43.854
+case, documents are related and
+
+00:45:43.854 --> 00:45:46.237
+information can be spread from one
+
+00:45:46.237 --> 00:45:49.173
+document to another. Meaning, there
+
+00:45:49.173 --> 00:45:51.666
+could be a question whose answer I gave
+
+00:45:51.666 --> 00:45:54.096
+in session one and also in session five
+
+00:45:54.096 --> 00:45:56.461
+. So that is why we will tweak the
+
+00:45:56.461 --> 00:45:58.362
+chunking parameters, and because of
+
+00:45:58.362 --> 00:46:00.263
+that tweaking, each time the golden
+
+00:46:00.263 --> 00:46:02.269
+dataset will be void and we will have
+
+00:46:02.269 --> 00:46:04.275
+to create a new golden dataset, which
+
+00:46:04.275 --> 00:46:07.532
+is too much effort. And that is why we
+
+00:46:07.532 --> 00:46:11.160
+cannot use this method. So now the
+
+00:46:11.160 --> 00:46:13.138
+question arises, how to calculate
+
+00:46:13.138 --> 00:46:16.476
+precision and recall? This method
+
+00:46:16.476 --> 00:46:19.450
+failed. What is the method then? So now
+
+00:46:19.450 --> 00:46:22.159
+let's discuss the real method. Okay?
+
+00:46:22.159 --> 00:46:24.458
+With which you will actually be able to
+
+00:46:24.458 --> 00:46:27.486
+calculate precision and recall. So what
+
+00:46:27.486 --> 00:46:31.725
+will we need? We need a new type of
+
+00:46:31.725 --> 00:46:36.038
+golden dataset. This particular golden
+
+00:46:36.038 --> 00:46:39.979
+dataset will also have two columns. The
+
+00:46:39.979 --> 00:46:43.970
+first column will again be the question
+
+00:46:43.970 --> 00:46:47.961
+and the second column will be the ideal
+
+00:46:47.961 --> 00:46:52.990
+answer. This time there are no context
+
+00:46:52.990 --> 00:46:55.879
+or document IDs. The second column is
+
+00:46:55.879 --> 00:46:59.049
+the ideal answer. Let me explain with
+
+00:46:59.049 --> 00:47:02.776
+an example. For example, the first
+
+00:47:02.776 --> 00:47:06.366
+question is, what is regression testing
+
+00:47:06.366 --> 00:47:11.092
+? Now, what will we write here? We will
+
+00:47:11.092 --> 00:47:14.090
+write the actual definition of
+
+00:47:14.090 --> 00:47:17.958
+regression testing, the one I taught in
+
+00:47:17.958 --> 00:47:21.167
+class, here. Keep one very important
+
+00:47:21.167 --> 00:47:23.563
+thing in mind. Ideal answer does not
+
+00:47:23.563 --> 00:47:27.038
+mean what we found on Google. Ideal
+
+00:47:27.038 --> 00:47:29.366
+answer means the answer we created
+
+00:47:29.366 --> 00:47:31.960
+based on what was taught in our vector
+
+00:47:31.960 --> 00:47:37.746
+database. So we actually went to these
+
+00:47:37.746 --> 00:47:41.951
+three document IDs and by combining
+
+00:47:41.951 --> 00:47:47.039
+them, our person created an answer.
+
+00:47:47.059 --> 00:47:49.562
+That answer is right here. It is not
+
+00:47:49.562 --> 00:47:51.739
+necessary that this answer is correct.
+
+00:47:51.739 --> 00:47:54.195
+But this is the answer that I taught
+
+00:47:54.195 --> 00:47:57.595
+you in class. Is it clear? Similarly,
+
+00:47:57.595 --> 00:48:05.259
+the next question is what is RAG Triad?
+
+00:48:05.460 --> 00:48:08.367
+Now again, the person will go and see
+
+00:48:08.367 --> 00:48:10.815
+if these two chunks contain the
+
+00:48:10.815 --> 00:48:14.679
+material to answer this question. They
+
+00:48:14.679 --> 00:48:17.331
+will combine both of them to create an
+
+00:48:17.331 --> 00:48:19.643
+answer, and that same answer will
+
+00:48:19.643 --> 00:48:22.767
+appear here. And similarly, you will do
+
+00:48:22.767 --> 00:48:25.061
+this for 50 questions, or 100 questions
+
+00:48:25.061 --> 00:48:28.759
+, or 500 questions. But this is going
+
+00:48:28.759 --> 00:48:33.083
+to be your golden dataset. This is
+
+00:48:33.083 --> 00:48:35.606
+going to be your golden dataset. So
+
+00:48:35.606 --> 00:48:37.339
+first of all, tell me, did you
+
+00:48:37.339 --> 00:48:40.497
+understand what this golden dataset is?
+
+00:48:40.497 --> 00:48:42.793
+Do not focus right now on how we will
+
+00:48:42.793 --> 00:48:44.733
+build it. I will tell you the methods.
+
+00:48:44.733 --> 00:48:46.442
+The next question, the next section is
+
+00:48:46.442 --> 00:48:48.106
+exactly that. How will this golden
+
+00:48:48.106 --> 00:48:50.617
+dataset be built? But before that, is
+
+00:48:50.617 --> 00:48:53.079
+it clear what this is? What is inside
+
+00:48:53.079 --> 00:48:55.500
+it? It contains questions and it
+
+00:48:55.500 --> 00:48:58.383
+contains answers. The ideal answer, but
+
+00:48:58.383 --> 00:49:00.975
+the ideal answer is not one fetched
+
+00:49:00.975 --> 00:49:04.027
+from Google. The answer created based
+
+00:49:04.027 --> 00:49:06.536
+on what was discussed and explained in
+
+00:49:06.536 --> 00:49:09.045
+our transcripts is what we are calling
+
+00:49:09.045 --> 00:49:13.100
+the ideal answer. Is it clear so far?
+
+00:49:13.280 --> 00:49:16.716
+Okay? Now let's discuss how we will
+
+00:49:16.716 --> 00:49:19.204
+calculate recall and precision using
+
+00:49:19.204 --> 00:49:22.171
+this new golden dataset. Okay? First,
+
+00:49:22.171 --> 00:49:24.477
+let's talk about recall. So first of
+
+00:49:24.477 --> 00:49:27.095
+all, what will you do? You will bring
+
+00:49:27.095 --> 00:49:29.365
+in your retriever and give this first
+
+00:49:29.365 --> 00:49:33.479
+question to the retriever. Okay? So the
+
+00:49:33.479 --> 00:49:35.936
+question is, what is regression testing
+
+00:49:35.936 --> 00:49:39.106
+? The retriever will take this question
+
+00:49:39.106 --> 00:49:40.919
+and go into the vector database to
+
+00:49:40.919 --> 00:49:43.939
+search for which contexts are relevant.
+
+00:49:44.199 --> 00:49:47.239
+So it turns out it fetched these five
+
+00:49:47.239 --> 00:49:54.692
+contexts. 72, 81, 89, 99 and 100 72, 81
+
+00:49:54.692 --> 00:50:03.634
+, 89, 99 and 100. Okay? Now here comes
+
+00:50:03.634 --> 00:50:06.710
+the main step. Now what will we do here
+
+00:50:06.710 --> 00:50:10.032
+? We will bring in an LLM. We will
+
+00:50:10.032 --> 00:50:13.577
+bring in an LLM. You can call it an LLM
+
+00:50:13.577 --> 00:50:18.267
+as a judge. And we will tell this LLM
+
+00:50:18.267 --> 00:50:24.299
+that this is our ideal answer. First,
+
+00:50:24.299 --> 00:50:32.342
+break this down into claims. So suppose
+
+00:50:32.342 --> 00:50:34.972
+here I have written that regression
+
+00:50:34.972 --> 00:50:37.529
+testing is basically a way to test
+
+00:50:37.529 --> 00:50:40.451
+whether your new version is better than
+
+00:50:40.451 --> 00:50:45.173
+your previous version. In the second
+
+00:50:45.173 --> 00:50:48.115
+sentence, I had mentioned it runs an
+
+00:50:48.115 --> 00:50:52.415
+eval suite against your software. And
+
+00:50:52.415 --> 00:50:56.259
+third, it can be used for CI as well.
+
+00:50:56.259 --> 00:50:57.909
+So, basically, three claims will be
+
+00:50:57.909 --> 00:50:59.963
+formed here. In the first claim, what
+
+00:50:59.963 --> 00:51:02.380
+is regression testing? In the second,
+
+00:51:02.380 --> 00:51:04.734
+whatever sentence I just said, I forgot
+
+00:51:04.734 --> 00:51:07.309
+. And in the third, it is used for CI.
+
+00:51:07.309 --> 00:51:09.133
+So, three claims were formed. So, what
+
+00:51:09.133 --> 00:51:12.310
+did this LLM do? It read this question
+
+00:51:12.310 --> 00:51:16.080
+and broke it down into three claims.
+
+00:51:16.080 --> 00:51:18.178
+Because there are three claims that
+
+00:51:18.178 --> 00:51:20.942
+exist in this question. Now, what are
+
+00:51:20.942 --> 00:51:23.324
+we saying? What are we telling this
+
+00:51:23.324 --> 00:51:26.763
+same LLM again? To now go into all
+
+00:51:26.763 --> 00:51:33.415
+these contexts one by one And tell how
+
+00:51:33.415 --> 00:51:38.388
+many of these three claims exist in
+
+00:51:38.388 --> 00:51:42.950
+these contexts. So, it was found that
+
+00:51:42.950 --> 00:51:47.434
+the first claim was in 72. Then there
+
+00:51:47.434 --> 00:51:50.525
+was no claim in the 81 one. The second
+
+00:51:50.525 --> 00:51:52.963
+claim was in the 89 one. There was no
+
+00:51:52.963 --> 00:51:55.231
+claim in the 99 one. And the third
+
+00:51:55.231 --> 00:51:58.313
+claim was in the 100 one. Which
+
+00:51:58.313 --> 00:52:01.953
+basically means that the three claims
+
+00:52:01.953 --> 00:52:05.018
+in your ideal answer were found
+
+00:52:05.018 --> 00:52:10.249
+somewhere in these five contexts. Which
+
+00:52:10.249 --> 00:52:13.929
+basically means that my retriever
+
+00:52:13.929 --> 00:52:18.042
+retrieved 100%of the context required
+
+00:52:18.042 --> 00:52:22.079
+to answer this question. So that is why
+
+00:52:22.079 --> 00:52:24.799
+the calculation here will be 3/3,
+
+00:52:24.799 --> 00:52:28.416
+meaning one. Now let's repeat this
+
+00:52:28.416 --> 00:52:32.039
+process again. The next question is,
+
+00:52:32.039 --> 00:52:36.221
+what is RAG Triad? So, we sent this
+
+00:52:36.221 --> 00:52:41.457
+question to the retriever too, and the
+
+00:52:41.457 --> 00:52:46.693
+retriever produced these 1, 2, 3, 120,
+
+00:52:46.693 --> 00:52:50.135
+and 5. Now, what will we do again? We
+
+00:52:50.135 --> 00:52:52.889
+will bring this LLM as a judge and
+
+00:52:52.889 --> 00:52:55.801
+first tell it to break this question
+
+00:52:55.801 --> 00:53:00.371
+down into claims. So again, I am giving
+
+00:53:00.371 --> 00:53:04.150
+you an example that the first sentence
+
+00:53:04.150 --> 00:53:07.348
+says: A RAG Triad is basically a
+
+00:53:07.348 --> 00:53:12.577
+combination of three metrics. And the
+
+00:53:12.577 --> 00:53:14.843
+second statement says: It includes
+
+00:53:14.843 --> 00:53:17.173
+answer relevance, faithfulness, and
+
+00:53:17.173 --> 00:53:21.352
+context relevance. Okay? So, claim one
+
+00:53:21.352 --> 00:53:24.394
+is that it contains three metrics, and
+
+00:53:24.394 --> 00:53:27.436
+in claim two...We have named all three
+
+00:53:27.436 --> 00:53:31.359
+metrics. Okay? Once we have broken the
+
+00:53:31.359 --> 00:53:33.984
+answer down into claims. Then what will
+
+00:53:33.984 --> 00:53:37.657
+we do? We will tell the LLM to now dive
+
+00:53:37.657 --> 00:53:40.902
+into these five contexts and tell which
+
+00:53:40.902 --> 00:53:44.584
+of these claims are covered here. So,
+
+00:53:44.584 --> 00:53:47.040
+no claim was covered in one. No claim
+
+00:53:47.040 --> 00:53:49.188
+was covered in two. No claim was
+
+00:53:49.188 --> 00:53:51.964
+covered in three. The second claim was
+
+00:53:51.964 --> 00:53:54.754
+covered in the fourth one. No claim was
+
+00:53:54.754 --> 00:53:58.547
+covered in the fifth one. So basically,
+
+00:53:58.547 --> 00:54:01.370
+I found one of the two claims somewhere
+
+00:54:01.370 --> 00:54:05.479
+in these five. So that is why 1/2 will
+
+00:54:05.479 --> 00:54:08.483
+be the recall for this particular
+
+00:54:08.483 --> 00:54:11.369
+question. And we will keep repeating
+
+00:54:11.369 --> 00:54:14.122
+this process. Then for all our
+
+00:54:14.122 --> 00:54:17.838
+questions in our golden dataset. Now
+
+00:54:17.838 --> 00:54:21.953
+think, what is the benefit of this? The
+
+00:54:21.953 --> 00:54:24.617
+benefit of doing this whole process is
+
+00:54:24.617 --> 00:54:27.350
+that, let's say your recall came out to
+
+00:54:27.350 --> 00:54:31.123
+be 65. You said that this should be
+
+00:54:31.123 --> 00:54:34.338
+improved. Increase the chunk size. You
+
+00:54:34.338 --> 00:54:37.105
+increased the chunk size from 750 to
+
+00:54:37.105 --> 00:54:41.361
+1000. But now think and tell me quickly
+
+00:54:41.361 --> 00:54:44.326
+. As soon as we increase the chunk size
+
+00:54:44.326 --> 00:54:46.409
+, do we need to change our golden
+
+00:54:46.409 --> 00:54:50.466
+dataset? Considering we wrote the ideal
+
+00:54:50.466 --> 00:54:54.645
+answer once in the beginning. Now, if
+
+00:54:54.645 --> 00:54:57.077
+the chunks change, will there be any
+
+00:54:57.077 --> 00:54:59.982
+change to this ideal answer? Will there
+
+00:54:59.982 --> 00:55:01.813
+be, or will there not be? This ideal
+
+00:55:01.813 --> 00:55:03.892
+answer will remain the same, right?
+
+00:55:03.892 --> 00:55:05.748
+Even if the chunks shift around. This
+
+00:55:05.748 --> 00:55:07.509
+information was in this chunk now. It
+
+00:55:07.509 --> 00:55:09.146
+moves and goes into another chunk. What
+
+00:55:09.146 --> 00:55:10.481
+difference does it make? The ideal
+
+00:55:10.481 --> 00:55:12.361
+answer is still the same, right? The
+
+00:55:12.361 --> 00:55:14.916
+effort that we put in once. That will
+
+00:55:14.916 --> 00:55:16.448
+not change just because the chunks
+
+00:55:16.448 --> 00:55:18.668
+changed. An ideal answer is an ideal
+
+00:55:18.668 --> 00:55:21.569
+answer. And in this way, we saved
+
+00:55:21.569 --> 00:55:24.434
+ourselves from the process of creating
+
+00:55:24.434 --> 00:55:27.979
+the golden dataset over and over again.
+
+00:55:27.979 --> 00:55:30.079
+And this is why we will use this
+
+00:55:30.079 --> 00:55:33.379
+technique instead of the previous one.
+
+00:55:33.379 --> 00:55:36.741
+So the technique I just told you about,
+
+00:55:36.741 --> 00:55:39.935
+this is the technique RAGAS uses, and
+
+00:55:39.935 --> 00:55:42.625
+in RAGAS language, we call this
+
+00:55:42.625 --> 00:55:47.459
+Contextual Recall. So what I taught you
+
+00:55:47.459 --> 00:55:51.209
+before was called Recall@K. We are not
+
+00:55:51.209 --> 00:55:54.919
+using that. We are using this one.
+
+00:55:54.919 --> 00:55:57.899
+Contextual Recall. The metric we are
+
+00:55:57.899 --> 00:55:59.666
+using is indeed recall, but it has a
+
+00:55:59.666 --> 00:56:01.843
+different flavor. It has an
+
+00:56:01.843 --> 00:56:04.215
+LLM-as-a-judge flavor, and we call it
+
+00:56:04.215 --> 00:56:06.306
+Contextual Recall. So I really hope you
+
+00:56:06.306 --> 00:56:07.450
+will be able to tell the difference
+
+00:56:07.450 --> 00:56:10.011
+between the two. One question, what
+
+00:56:10.011 --> 00:56:11.761
+chances are there that the
+
+00:56:11.761 --> 00:56:14.161
+LLM-as-a-judge will combine multiple
+
+00:56:14.161 --> 00:56:16.560
+claims into one and in our retrieved
+
+00:56:16.560 --> 00:56:18.765
+context that comes into different
+
+00:56:18.765 --> 00:56:24.787
+chunks? What chances are there? What
+
+00:56:24.787 --> 00:56:26.553
+chances are there that the
+
+00:56:26.553 --> 00:56:28.974
+LLM-as-a-judge will combine multiple
+
+00:56:28.974 --> 00:56:31.395
+claims into one and in our retrieved
+
+00:56:31.395 --> 00:56:33.881
+context that will come into different
+
+00:56:33.881 --> 00:56:36.338
+chunks? Obviously there are chances,
+
+00:56:36.338 --> 00:56:38.619
+but there are two things involved.
+
+00:56:38.619 --> 00:56:40.973
+There are two nuances. The first nuance
+
+00:56:40.973 --> 00:56:44.136
+is that the person creating the golden
+
+00:56:44.136 --> 00:56:47.136
+dataset will create it in such a way
+
+00:56:47.136 --> 00:56:50.299
+that the answer is formed by combining
+
+00:56:50.299 --> 00:56:52.864
+atomic claims. That is the first
+
+00:56:52.864 --> 00:56:56.315
+deliberate choice, design choice. You
+
+00:56:56.315 --> 00:56:58.549
+are constructing the answer in such a
+
+00:56:58.549 --> 00:57:00.725
+way that when an LLM sees it, it can
+
+00:57:00.725 --> 00:57:03.960
+break it down into claims very easily.
+
+00:57:05.119 --> 00:57:07.376
+And the second thing is that you use a
+
+00:57:07.376 --> 00:57:09.345
+good quality LLM as a judge whose
+
+00:57:09.345 --> 00:57:11.487
+system instructions are written very
+
+00:57:11.487 --> 00:57:13.224
+well and it is following them
+
+00:57:13.224 --> 00:57:15.723
+effectively. These are the only two
+
+00:57:15.723 --> 00:57:18.969
+design choices. So, yeah, let's discuss
+
+00:57:18.969 --> 00:57:21.853
+how you would calculate precision using
+
+00:57:21.853 --> 00:57:25.828
+this same method. Okay? So, for
+
+00:57:25.828 --> 00:57:27.738
+precision, you also use a similar
+
+00:57:27.738 --> 00:57:31.939
+technique. What you do is take a
+
+00:57:31.939 --> 00:57:36.880
+question again, the first question "
+
+00:57:36.880 --> 00:57:42.095
+What is regression testing," and send
+
+00:57:42.095 --> 00:57:46.434
+it to the retriever. The retriever
+
+00:57:46.434 --> 00:57:48.146
+again provides you with chunks against
+
+00:57:48.146 --> 00:57:53.280
+the first question. The chunks were 72,
+
+00:57:53.280 --> 00:57:59.423
+81, 89, 99, and 100. Now, what happens
+
+00:57:59.423 --> 00:58:03.435
+next? You will have an LLM. LLM as a
+
+00:58:03.435 --> 00:58:11.367
+judge. And again, what you will do is
+
+00:58:11.367 --> 00:58:19.073
+take this ideal answer and you actually
+
+00:58:19.073 --> 00:58:20.822
+don't need to convert it into claims
+
+00:58:20.822 --> 00:58:24.186
+here. What will you do? You will simply
+
+00:58:24.186 --> 00:58:28.539
+give a prompt to your LLM as a judge.
+
+00:58:28.539 --> 00:58:32.713
+You will say that against this
+
+00:58:32.713 --> 00:58:36.657
+particular question, this is our answer
+
+00:58:36.657 --> 00:58:40.219
+. What does the LLM have to do? What
+
+00:58:40.219 --> 00:58:43.353
+does this LLM have to do? It has to
+
+00:58:43.353 --> 00:58:49.251
+take every chunk and see if the content
+
+00:58:49.251 --> 00:58:54.854
+of this chunk helps in providing this
+
+00:58:54.854 --> 00:59:00.015
+answer or not. If it does, we will
+
+00:59:00.015 --> 00:59:03.679
+consider it helpful, and if not, we
+
+00:59:03.679 --> 00:59:07.692
+will consider it noise. So, I didn't
+
+00:59:07.692 --> 00:59:09.239
+actually explain it well here.
+
+00:59:09.239 --> 00:59:11.519
+Somewhere here, I have written a very
+
+00:59:11.519 --> 00:59:13.658
+good sentence. You will understand from
+
+00:59:13.658 --> 00:59:15.566
+that sentence. You have to read this
+
+00:59:15.566 --> 00:59:17.564
+sentence. This sentence will be the
+
+00:59:17.564 --> 00:59:19.700
+system prompt for your LLM as a judge.
+
+00:59:19.700 --> 00:59:21.885
+Look at what is written here. So, we
+
+00:59:21.885 --> 00:59:24.763
+will tell our LLM as a judge. Here is
+
+00:59:24.763 --> 00:59:28.581
+the question. Here is the ideal answer.
+
+00:59:28.581 --> 00:59:31.678
+Here is one retrieved chunk. Suppose
+
+00:59:31.678 --> 00:59:34.006
+chunk number 72. So, we have the
+
+00:59:34.006 --> 00:59:36.874
+question, we have the ideal answer, and
+
+00:59:36.874 --> 00:59:40.637
+we have the current chunk. We will tell
+
+00:59:40.637 --> 00:59:45.675
+our LLM, "Is this chunk relevant?""Does
+
+00:59:45.675 --> 00:59:47.922
+it contain information that helps
+
+00:59:47.922 --> 00:59:51.295
+produce the expected answer?""Answer
+
+00:59:51.295 --> 00:59:53.946
+yes or no and give a reason." This is
+
+00:59:53.946 --> 00:59:55.994
+going to be our system prompt. Did you
+
+00:59:55.994 --> 00:59:59.795
+understand? I will explain it again. We
+
+00:59:59.795 --> 01:00:02.765
+took this first question. Sent it to
+
+01:00:02.765 --> 01:00:05.093
+the retriever. The retriever provided
+
+01:00:05.093 --> 01:00:08.015
+these five chunks. Now we bring in an
+
+01:00:08.015 --> 01:00:11.246
+LLM as a judge. We showed it the
+
+01:00:11.246 --> 01:00:13.633
+question, the ideal answer, and the
+
+01:00:13.633 --> 01:00:16.966
+first chunk, number 72. And we said,
+
+01:00:16.966 --> 01:00:20.054
+look at this question. Look at this
+
+01:00:20.054 --> 01:00:22.829
+answer and by looking at this chunk,
+
+01:00:22.829 --> 01:00:25.529
+tell me if this chunk is helping to
+
+01:00:25.529 --> 01:00:29.111
+create this answer or not? If it is,
+
+01:00:29.111 --> 01:00:31.989
+then say yes. Otherwise, no. So, what
+
+01:00:31.989 --> 01:00:34.447
+can we do with this method? We can
+
+01:00:34.447 --> 01:00:37.420
+label every chunk as either a correct
+
+01:00:37.420 --> 01:00:39.921
+chunk or a noisy chunk. Is the way
+
+01:00:39.921 --> 01:00:41.498
+precision works becoming clear? Do you
+
+01:00:41.498 --> 01:00:43.444
+understand? This is a correct chunk.
+
+01:00:43.444 --> 01:00:44.988
+This is a correct chunk. This is a
+
+01:00:44.988 --> 01:00:47.513
+correct chunk. And this one and this
+
+01:00:47.513 --> 01:00:50.234
+one are noisy chunks. So now, what will
+
+01:00:50.234 --> 01:00:52.435
+you simply do? You will calculate
+
+01:00:52.435 --> 01:00:55.678
+precision by doing 3/5. And you will
+
+01:00:55.678 --> 01:00:57.726
+repeat it for all the questions and
+
+01:00:57.726 --> 01:00:59.945
+then you will calculate the average of
+
+01:00:59.945 --> 01:01:02.894
+all the question precisions. You will
+
+01:01:02.894 --> 01:01:05.681
+get the precision from that. There is
+
+01:01:05.681 --> 01:01:09.557
+just one more nuance here. There is one
+
+01:01:09.557 --> 01:01:12.909
+more minute detail that I would like to
+
+01:01:12.909 --> 01:01:16.623
+clarify as well. So, precision also
+
+01:01:16.623 --> 01:01:20.269
+considers the rank of the retrieved
+
+01:01:20.269 --> 01:01:22.917
+chunks. Think a little before answering
+
+01:01:22.917 --> 01:01:29.021
+. 1, 2, 3, 4, 5 and 1, 2, 3, 4, 5—I
+
+01:01:29.021 --> 01:01:34.084
+am showing you two cases. This is case
+
+01:01:34.084 --> 01:01:36.439
+A and this is case B. Understand that
+
+01:01:36.439 --> 01:01:39.127
+there are two cases. In the first case,
+
+01:01:39.127 --> 01:01:41.603
+there are three noisy chunks. In the
+
+01:01:41.603 --> 01:01:43.914
+second case, there are also three noisy
+
+01:01:43.914 --> 01:01:46.571
+chunks. And in both, there are two
+
+01:01:46.571 --> 01:01:49.925
+correct chunks. So can you tell me if
+
+01:01:49.925 --> 01:01:52.913
+the precision of both will be equal or
+
+01:01:52.913 --> 01:01:55.592
+different? This is my question. First
+
+01:01:55.592 --> 01:01:58.988
+of all. We have discussed so far that
+
+01:01:58.988 --> 01:02:01.520
+precision is calculated by how many
+
+01:02:01.520 --> 01:02:04.333
+chunks are useful out of all the chunks
+
+01:02:04.333 --> 01:02:08.859
+you have received. That is it, right?
+
+01:02:09.119 --> 01:02:11.628
+So based on that formula, will it be
+
+01:02:11.628 --> 01:02:14.154
+the same? Will the precision of both be
+
+01:02:14.154 --> 01:02:15.864
+the same or different, guys? Listen a
+
+01:02:15.864 --> 01:02:18.633
+little carefully and answer. According
+
+01:02:18.633 --> 01:02:20.591
+to the precision formula we discussed:
+
+01:02:20.591 --> 01:02:22.498
+how many chunks are useful out of all
+
+01:02:22.498 --> 01:02:24.640
+the chunks? So will the precision be
+
+01:02:24.640 --> 01:02:26.562
+the same or different? The answer is,
+
+01:02:26.562 --> 01:02:29.288
+it will be the same. Right? There are
+
+01:02:29.288 --> 01:02:31.084
+five chunks total, out of which two are
+
+01:02:31.084 --> 01:02:33.100
+useful. There are five chunks total,
+
+01:02:33.100 --> 01:02:35.694
+out of which two are useful. Both will
+
+01:02:35.694 --> 01:02:39.134
+be the same, right? Are we agreeing on
+
+01:02:39.134 --> 01:02:41.623
+this? Precision is same for both the
+
+01:02:41.623 --> 01:02:44.868
+cases. But what do you think? Which of
+
+01:02:44.868 --> 01:02:48.354
+these two is the better case? Meaning,
+
+01:02:48.354 --> 01:02:50.586
+if you are asked to select only one of
+
+01:02:50.586 --> 01:02:52.360
+these two cases to send to the
+
+01:02:52.360 --> 01:02:54.592
+generator, which one would you want to
+
+01:02:54.592 --> 01:02:57.755
+send? Obviously, you would want to send
+
+01:02:57.755 --> 01:03:01.088
+Case A. Right? What did Case A do? It
+
+01:03:01.088 --> 01:03:04.325
+brought the two correct context chunks
+
+01:03:04.325 --> 01:03:07.682
+to the top. It kept them higher in
+
+01:03:07.682 --> 01:03:09.811
+ranking versus the second one, which
+
+01:03:09.811 --> 01:03:12.031
+kept them at the very bottom. So
+
+01:03:12.031 --> 01:03:15.314
+obviously, this is a better retriever,
+
+01:03:15.314 --> 01:03:18.284
+right? This is a better retriever than
+
+01:03:18.284 --> 01:03:21.616
+this one. But if you only talk about
+
+01:03:21.616 --> 01:03:23.744
+precision, then based on precision, you
+
+01:03:23.744 --> 01:03:26.499
+can't differentiate between the two.
+
+01:03:26.499 --> 01:03:29.332
+Right? Because the precision for both
+
+01:03:29.332 --> 01:03:31.190
+comes out to 2/5; ideally, A is a
+
+01:03:31.190 --> 01:03:34.319
+better retriever. So, there is a way to
+
+01:03:34.319 --> 01:03:37.899
+consider this as well. So, in DeepEval,
+
+01:03:37.899 --> 01:03:41.161
+the precision—the precision in
+
+01:03:41.161 --> 01:03:44.423
+DeepEval—is what we first call
+
+01:03:44.423 --> 01:03:49.161
+contextual precision. Okay? So, how is
+
+01:03:49.161 --> 01:03:51.454
+that calculated? Let me tell you. I'll
+
+01:03:51.454 --> 01:03:52.651
+explain it to you with the help of
+
+01:03:52.651 --> 01:03:58.263
+these two cases. So, 1, 2, 3, 4, 5. And
+
+01:03:58.263 --> 01:04:01.684
+the first two are correct. The next
+
+01:04:01.684 --> 01:04:06.165
+three are wrong. Okay? So basically, in
+
+01:04:06.165 --> 01:04:08.459
+this case, your precision will be
+
+01:04:08.459 --> 01:04:10.955
+calculated by looking at what you've
+
+01:04:10.955 --> 01:04:14.159
+seen so far, and it's correct. So
+
+01:04:14.159 --> 01:04:17.021
+basically, it is one by one. At this
+
+01:04:17.021 --> 01:04:18.606
+point, your precision will be
+
+01:04:18.606 --> 01:04:23.445
+considered one. Then you saw two. And
+
+01:04:23.445 --> 01:04:26.566
+both of them are correct. So again, 2/2
+
+01:04:26.566 --> 01:04:30.341
+, so again, precision is one. After
+
+01:04:30.341 --> 01:04:35.878
+that, here you saw three, so out of
+
+01:04:35.878 --> 01:04:41.714
+that, two are correct so far. You saw
+
+01:04:41.714 --> 01:04:44.445
+four, I'm sorry, out of which two are
+
+01:04:44.445 --> 01:04:47.033
+correct. You saw five, out of which two
+
+01:04:47.033 --> 01:04:51.749
+are correct. So you will calculate 2/3,
+
+01:04:51.749 --> 01:04:55.988
+2/4, and 2/5. So, this will be 2/3,
+
+01:04:55.988 --> 01:04:58.264
+whatever that is. Basically, you will
+
+01:04:58.264 --> 01:04:59.668
+now take the average of all these
+
+01:04:59.668 --> 01:05:03.870
+numbers. Versus, in this case, what you
+
+01:05:03.870 --> 01:05:07.575
+will do: 1, 2, 3, 4, 5, the second case
+
+01:05:07.575 --> 01:05:10.817
+was: wrong, wrong, wrong, correct,
+
+01:05:10.817 --> 01:05:20.055
+correct. So here you have...Zero
+
+01:05:20.055 --> 01:05:23.462
+correct out of one, this will be zero,
+
+01:05:23.462 --> 01:05:27.011
+zero. Zero correct out of two, this
+
+01:05:27.011 --> 01:05:30.233
+will be zero, basically zero by one,
+
+01:05:30.233 --> 01:05:33.536
+zero by two. Zero correct out of three,
+
+01:05:33.536 --> 01:05:35.984
+this will be zero again. Now one
+
+01:05:35.984 --> 01:05:38.416
+correct out of four, so this will be
+
+01:05:38.416 --> 01:05:42.164
+1/4, so this will be .25. And two
+
+01:05:42.164 --> 01:05:45.058
+correct out of five, so this will be
+
+01:05:45.058 --> 01:05:48.881
+2/5, this will be .40. Now you will
+
+01:05:48.881 --> 01:05:50.860
+take the average of these five numbers,
+
+01:05:50.860 --> 01:05:52.739
+and here you will take the average of
+
+01:05:52.739 --> 01:05:54.930
+these five numbers. This is case A,
+
+01:05:54.930 --> 01:05:56.966
+this is case B. Think and tell me,
+
+01:05:56.966 --> 01:05:59.300
+which one will have a higher average?
+
+01:05:59.300 --> 01:06:03.212
+Obviously this one. So this is how you
+
+01:06:03.212 --> 01:06:06.038
+calculate contextual precision, which
+
+01:06:06.038 --> 01:06:08.619
+is rank-aware. You understood this part
+
+01:06:08.619 --> 01:06:11.745
+, right? How I calculated it. We saw
+
+01:06:11.745 --> 01:06:14.753
+that we have seen one chunk so far, and
+
+01:06:14.753 --> 01:06:17.778
+it turned out to be correct. So that
+
+01:06:17.778 --> 01:06:20.072
+became one by one. Then we saw that we
+
+01:06:20.072 --> 01:06:21.922
+have seen two chunks so far, and both
+
+01:06:21.922 --> 01:06:23.975
+turned out to be correct. So this
+
+01:06:23.975 --> 01:06:26.441
+becomes 2/2. Then we saw that we have
+
+01:06:26.441 --> 01:06:28.242
+looked at three chunks so far. Out of
+
+01:06:28.242 --> 01:06:30.332
+those, two are correct. So this becomes
+
+01:06:30.332 --> 01:06:31.910
+2/3. Then we said we have looked at
+
+01:06:31.910 --> 01:06:33.266
+four chunks. Out of those, two are
+
+01:06:33.266 --> 01:06:35.343
+correct so far. So this becomes 2/4.
+
+01:06:35.343 --> 01:06:36.618
+Then we said that we have looked at
+
+01:06:36.618 --> 01:06:38.322
+five chunks so far. Out of those, two
+
+01:06:38.322 --> 01:06:40.816
+are correct. So this becomes 2/5. So we
+
+01:06:40.816 --> 01:06:42.874
+got the individual numbers for everyone
+
+01:06:42.874 --> 01:06:46.632
+. Okay? So this will be 6, this will be
+
+01:06:46.632 --> 01:06:48.984
+5, and this will be 4, so if you add
+
+01:06:48.984 --> 01:06:51.336
+all these up, whatever average comes
+
+01:06:51.336 --> 01:06:53.815
+here, that will be your total precision
+
+01:06:53.815 --> 01:06:57.474
+. In this case, what we said is that so
+
+01:06:57.474 --> 01:06:59.904
+far we have seen one chunk and it is
+
+01:06:59.904 --> 01:07:02.238
+noise. We have seen two chunks and both
+
+01:07:02.238 --> 01:07:04.278
+are noise. We have seen three chunks
+
+01:07:04.278 --> 01:07:06.507
+and all three are noise. We have seen
+
+01:07:06.507 --> 01:07:08.609
+four chunks and the first one is
+
+01:07:08.609 --> 01:07:10.488
+correct. We have seen five chunks and
+
+01:07:10.488 --> 01:07:12.213
+two are correct. So this is how we
+
+01:07:12.213 --> 01:07:14.324
+calculated it. So an average emerged
+
+01:07:14.324 --> 01:07:16.919
+here. So this method of calculating
+
+01:07:16.919 --> 01:07:19.568
+precision while being rank-aware is
+
+01:07:19.568 --> 01:07:21.812
+used in DeepEval. The concept of
+
+01:07:21.812 --> 01:07:23.955
+precision is there, that out of all
+
+01:07:23.955 --> 01:07:26.212
+that came, how many are correct? We are
+
+01:07:26.212 --> 01:07:27.942
+already looking at that. But at the
+
+01:07:27.942 --> 01:07:30.114
+same time, we have incorporated one
+
+01:07:30.114 --> 01:07:32.528
+more concept in it, whether the correct
+
+01:07:32.528 --> 01:07:35.107
+ones are ranking higher or not. We are
+
+01:07:35.107 --> 01:07:36.717
+also considering this with the help of
+
+01:07:36.717 --> 01:07:38.337
+this calculation. You understood this
+
+01:07:38.337 --> 01:07:40.285
+calculation, right? I showed it in a
+
+01:07:40.285 --> 01:07:43.930
+very informal way. In a hurry, but is
+
+01:07:43.930 --> 01:07:47.458
+it clear? You can clearly see how the
+
+01:07:47.458 --> 01:07:50.142
+first one gets higher precision and the
+
+01:07:50.142 --> 01:07:53.984
+second one gets lower. This method is
+
+01:07:53.984 --> 01:07:57.341
+what is used in DeepEval. So, the
+
+01:07:57.341 --> 01:07:59.755
+discussion we had for the last 15-20
+
+01:07:59.755 --> 01:08:02.235
+minutes, where we took a new approach
+
+01:08:02.235 --> 01:08:04.714
+with golden data, a new approach with
+
+01:08:04.714 --> 01:08:07.129
+the ideal answer, and the recall and
+
+01:08:07.129 --> 01:08:09.674
+precision calculated from that, is the
+
+01:08:09.674 --> 01:08:12.219
+method we will follow to calculate the
+
+01:08:12.219 --> 01:08:15.699
+precision and recall of our retriever.
+
+01:08:15.739 --> 01:08:17.776
+So this was all the theory that was
+
+01:08:17.776 --> 01:08:19.869
+needed in order to understand how we
+
+01:08:19.869 --> 01:08:22.199
+are going to carry out the evaluation.
+
+01:08:22.199 --> 01:08:24.637
+The important thing is that we are
+
+01:08:24.637 --> 01:08:27.214
+going to use LLM as a judge for both
+
+01:08:27.214 --> 01:08:29.235
+calculations. This is not a
+
+01:08:29.235 --> 01:08:32.059
+programmatic evaluation anymore.
+
+01:08:32.059 --> 01:08:34.260
+According to the initial plan, it was a
+
+01:08:34.260 --> 01:08:36.406
+programmatic evaluation, but a problem
+
+01:08:36.406 --> 01:08:38.553
+emerged in it because of which we have
+
+01:08:38.553 --> 01:08:42.936
+now changed it. Before moving forward,
+
+01:08:42.936 --> 01:08:45.541
+the most important thing is, how will
+
+01:08:45.541 --> 01:08:48.010
+this golden dataset we discussed be
+
+01:08:48.010 --> 01:08:50.952
+created? This is the biggest question
+
+01:08:50.952 --> 01:08:53.311
+that arises. How will you create it? So
+
+01:08:53.311 --> 01:08:54.744
+there are three or four ways. I am
+
+01:08:54.744 --> 01:08:56.295
+telling you about these three or four
+
+01:08:56.295 --> 01:09:00.946
+ways. The first and best way is for you
+
+01:09:00.946 --> 01:09:05.412
+to create this dataset by hand. It
+
+01:09:05.412 --> 01:09:08.033
+should be hand-authored. But for this,
+
+01:09:08.033 --> 01:09:10.247
+it is important that you have knowledge
+
+01:09:10.247 --> 01:09:13.009
+of the entire data. For instance, I am
+
+01:09:13.009 --> 01:09:15.076
+in a very good position to actually
+
+01:09:15.076 --> 01:09:17.570
+create this dataset on my own. Because
+
+01:09:17.570 --> 01:09:19.967
+I have taken all these classes, I know
+
+01:09:19.967 --> 01:09:22.484
+what I taught and in which session. So
+
+01:09:22.484 --> 01:09:24.714
+what can I do in my mind? I can think
+
+01:09:24.714 --> 01:09:26.535
+of a question that, hey, I will add a
+
+01:09:26.535 --> 01:09:28.868
+question to the golden dataset. What is
+
+01:09:28.868 --> 01:09:31.765
+the RAG Triad? And the fun part is that
+
+01:09:31.765 --> 01:09:33.385
+I know I taught the RAG Triad in
+
+01:09:33.385 --> 01:09:35.929
+session number eight, the last session.
+
+01:09:35.929 --> 01:09:38.848
+So now I will go to the chunks of the
+
+01:09:38.848 --> 01:09:41.921
+last session, wherever session eight is
+
+01:09:41.921 --> 01:09:44.763
+written, and in those chunks—let's
+
+01:09:44.763 --> 01:09:47.682
+say there are 15, 20, 25, or 30 chunks
+
+01:09:47.682 --> 01:09:50.755
+—I will go there and see which chunks
+
+01:09:50.755 --> 01:09:53.828
+mention the RAG Triad, then I will take
+
+01:09:53.828 --> 01:09:56.901
+those chunks that discuss the RAG Triad
+
+01:09:56.901 --> 01:09:59.974
+and use them to construct an answer, or
+
+01:09:59.974 --> 01:10:02.970
+I will get it done with the help of an
+
+01:10:02.970 --> 01:10:05.659
+LLM, but yes, I will repeat this
+
+01:10:05.659 --> 01:10:08.483
+process 15, 20, 25, or 50 times. But I
+
+01:10:08.483 --> 01:10:10.475
+can do it because I am in control of
+
+01:10:10.475 --> 01:10:12.464
+the data. Because I am the one who
+
+01:10:12.464 --> 01:10:15.285
+taught this. So this is the best way
+
+01:10:15.285 --> 01:10:17.729
+because human judgment is being used
+
+01:10:17.729 --> 01:10:20.080
+here. The chance of error is low. The
+
+01:10:20.080 --> 01:10:22.420
+only problem is that it is not scalable
+
+01:10:22.420 --> 01:10:25.225
+. I mean, even though I taught it, I
+
+01:10:25.225 --> 01:10:27.306
+will get tired after creating 50
+
+01:10:27.306 --> 01:10:29.828
+questions, or if I hire someone, I will
+
+01:10:29.828 --> 01:10:31.842
+have to pay them. So that is the
+
+01:10:31.842 --> 01:10:34.240
+problem with it being hand-authored.
+
+01:10:34.240 --> 01:10:36.834
+The second is what I have done, the
+
+01:10:36.834 --> 01:10:39.717
+dataset I have brought for you for this
+
+01:10:39.717 --> 01:10:42.311
+session is that you do LLM-assisted
+
+01:10:42.311 --> 01:10:46.184
+drafting. In this, you just upload your
+
+01:10:46.184 --> 01:10:48.518
+dataset to Claude and explain to it
+
+01:10:48.518 --> 01:10:50.722
+that you want it to create such a
+
+01:10:50.722 --> 01:10:54.428
+dataset for you. And when the dataset
+
+01:10:54.428 --> 01:10:56.878
+is created, then you review it very
+
+01:10:56.878 --> 01:10:59.442
+carefully. So here, the job of creating
+
+01:10:59.442 --> 01:11:01.530
+it is not yours. It is not the human's,
+
+01:11:01.530 --> 01:11:03.960
+but the job of reviewing it is yours.
+
+01:11:03.960 --> 01:11:06.333
+So, suppose Claude created a dataset of
+
+01:11:06.333 --> 01:11:08.706
+15-20 questions for me, I will actually
+
+01:11:08.706 --> 01:11:10.960
+read the first question and its ideal
+
+01:11:10.960 --> 01:11:13.096
+answer, and by looking at the ideal
+
+01:11:13.096 --> 01:11:15.232
+answer, I will understand whether I
+
+01:11:15.232 --> 01:11:17.734
+taught this or not. So, human review is
+
+01:11:17.734 --> 01:11:19.681
+very important because you are doing it
+
+01:11:19.681 --> 01:11:21.614
+in an LLM-assisted way. The benefit of
+
+01:11:21.614 --> 01:11:23.469
+this is that costs will decrease, time
+
+01:11:23.469 --> 01:11:25.324
+will decrease, and effort will decrease
+
+01:11:25.324 --> 01:11:27.508
+. But the chances of errors could
+
+01:11:27.508 --> 01:11:30.052
+increase. Okay? The LLM might include
+
+01:11:30.052 --> 01:11:32.291
+something in the answer that perhaps I
+
+01:11:32.291 --> 01:11:34.849
+haven't taught in class. Regarding RAG
+
+01:11:34.849 --> 01:11:36.827
+triad, it might write something it
+
+01:11:36.827 --> 01:11:39.087
+learned on the internet, not through my
+
+01:11:39.087 --> 01:11:41.280
+classes. So that could be an error.
+
+01:11:41.280 --> 01:11:43.265
+That is where human review is important
+
+01:11:43.265 --> 01:11:45.200
+, for me to go in and manually remove
+
+01:11:45.200 --> 01:11:49.589
+that point. Third is that you can use
+
+01:11:49.589 --> 01:11:53.911
+the DeepEval library. So, inside that,
+
+01:11:53.911 --> 01:11:57.207
+there is a synthesizer module. With its
+
+01:11:57.207 --> 01:12:00.335
+help, you can also create a dataset.
+
+01:12:00.335 --> 01:12:02.049
+You can create a golden dataset.
+
+01:12:02.049 --> 01:12:03.876
+Honestly, I haven't used it much. I
+
+01:12:03.876 --> 01:12:05.667
+only used it for this project. And my
+
+01:12:05.667 --> 01:12:07.720
+experience was not that great. So, I
+
+01:12:07.720 --> 01:12:11.019
+will quickly show you how it is done.
+
+01:12:11.019 --> 01:12:12.887
+Whether we use it later or not, you
+
+01:12:12.887 --> 01:12:14.653
+should know that with the help of
+
+01:12:14.653 --> 01:12:16.677
+DeepEval's synthesizer module, you can
+
+01:12:16.677 --> 01:12:19.548
+perform golden dataset creation. And
+
+01:12:19.548 --> 01:12:22.175
+even here, after the dataset is created
+
+01:12:22.175 --> 01:12:24.701
+, human review is very important. You
+
+01:12:24.701 --> 01:12:26.469
+will check it again because, at the end
+
+01:12:26.469 --> 01:12:28.146
+, you are getting it done through an
+
+01:12:28.146 --> 01:12:30.979
+LLM again. So, I will show you quickly.
+
+01:12:30.979 --> 01:12:39.254
+Uh, so here If I go into goldens, there
+
+01:12:39.254 --> 01:12:44.400
+is a file here named generate_gold.py.
+
+01:12:44.800 --> 01:12:49.334
+Now, the code inside this I will not
+
+01:12:49.334 --> 01:12:51.607
+explain much right now. One reason for
+
+01:12:51.607 --> 01:12:53.657
+that is that the output it produced was
+
+01:12:53.657 --> 01:12:55.065
+not good. That is why I am not
+
+01:12:55.065 --> 01:12:56.700
+explaining much of the code right now.
+
+01:12:56.700 --> 01:12:58.558
+Just roughly understand what we are
+
+01:12:58.558 --> 01:13:02.508
+doing in this code. We are loading all
+
+01:13:02.508 --> 01:13:06.165
+our transcripts, chunking them, and
+
+01:13:06.165 --> 01:13:10.024
+picking some random chunks to send to
+
+01:13:10.024 --> 01:13:14.408
+DeepEval. This synthesizer is a class
+
+01:13:14.408 --> 01:13:18.301
+within DeepEval. We have placed an LLM
+
+01:13:18.301 --> 01:13:20.493
+there, and we have given it some
+
+01:13:20.493 --> 01:13:23.151
+instructions to create a golden dataset
+
+01:13:23.151 --> 01:13:26.623
+in a particular format. Here, we have
+
+01:13:26.623 --> 01:13:28.431
+provided an instruction for formatting.
+
+01:13:28.431 --> 01:13:31.169
+So, what will we do? We will take this
+
+01:13:31.169 --> 01:13:37.669
+code exactly as it is and copy it, then
+
+01:13:37.669 --> 01:13:43.494
+go into goldens, create a new file
+
+01:13:43.494 --> 01:13:49.485
+called goldens_generator, and paste
+
+01:13:49.485 --> 01:13:56.589
+this file here as is. Okay? And now
+
+01:13:56.589 --> 01:14:00.380
+what will I do? I will run this file.
+
+01:14:00.380 --> 01:14:07.260
+Uh, so I would write python goldens
+
+01:14:08.039 --> 01:14:16.898
+goldens_generator dot py, so as soon as
+
+01:14:16.898 --> 01:14:19.791
+I run this file, what will happen is
+
+01:14:19.791 --> 01:14:22.683
+that this particular file's DeepEval
+
+01:14:22.683 --> 01:14:25.419
+synthesizer module will generate a
+
+01:14:25.419 --> 01:14:28.192
+golden dataset for me. I have written
+
+01:14:28.192 --> 01:14:30.030
+all the instructions here. It's just
+
+01:14:30.030 --> 01:14:32.359
+that the output I got wasn't very good.
+
+01:14:32.359 --> 01:14:34.001
+That is why I am not asking you to
+
+01:14:34.001 --> 01:14:35.919
+focus on it much. I just want to show
+
+01:14:35.919 --> 01:14:38.241
+you how this whole thing works. So, I
+
+01:14:38.241 --> 01:14:42.845
+hit enter and something happened. Look,
+
+01:14:42.845 --> 01:14:45.032
+these verbose statements that are
+
+01:14:45.032 --> 01:14:48.981
+appearing are DeepEval statements. It
+
+01:14:48.981 --> 01:14:51.196
+is telling me here that it is
+
+01:14:51.196 --> 01:14:53.929
+generating a golden dataset from the
+
+01:14:53.929 --> 01:14:56.235
+context. We will discuss its mechanics
+
+01:14:56.235 --> 01:14:57.938
+some other time. That is not the main
+
+01:14:57.938 --> 01:15:00.132
+agenda of today's class. I just wanted
+
+01:15:00.132 --> 01:15:03.651
+to show you. Look, the code has
+
+01:15:03.651 --> 01:15:07.204
+finished its job. And now if you go to
+
+01:15:07.204 --> 01:15:09.461
+the golden folder, you will see that we
+
+01:15:09.461 --> 01:15:13.439
+have a file. The name of this file is
+
+01:15:13.439 --> 01:15:17.476
+retriever_dp_golden.json. Let's open
+
+01:15:17.476 --> 01:15:20.222
+this file and try to manually review
+
+01:15:20.222 --> 01:15:22.968
+the kind of question-answers we have
+
+01:15:22.968 --> 01:15:26.930
+here. So, there is an ID, the question,
+
+01:15:26.930 --> 01:15:30.047
+the ideal answer, and in the source, we
+
+01:15:30.047 --> 01:15:32.775
+have to state which session it was
+
+01:15:32.775 --> 01:15:35.815
+taken from because DeepEval can't tell
+
+01:15:35.815 --> 01:15:38.009
+us that. It doesn't have that
+
+01:15:38.009 --> 01:15:40.028
+information. So look here, what query
+
+01:15:40.028 --> 01:15:41.597
+did it fetch, and it created the
+
+01:15:41.597 --> 01:15:44.748
+question itself. What specific grade
+
+01:15:44.748 --> 01:15:46.852
+school math problems does the GSM8K
+
+01:15:46.852 --> 01:15:50.884
+dataset contain for model training? If
+
+01:15:50.884 --> 01:15:53.499
+you remember, we had a class on
+
+01:15:53.499 --> 01:15:57.920
+benchmarks. Maybe we taught about GSM8K
+
+01:15:57.920 --> 01:16:01.681
+there. So it gathered this answer from
+
+01:16:01.681 --> 01:16:04.574
+there. Okay? This seems like a good
+
+01:16:04.574 --> 01:16:06.596
+question-answer. After that, look at
+
+01:16:06.596 --> 01:16:09.173
+the next question. Access methodologies
+
+01:16:09.173 --> 01:16:11.970
+to validate LLMs 'robustness against
+
+01:16:11.970 --> 01:16:14.994
+adversarial exploits and misinformation
+
+01:16:14.994 --> 01:16:17.620
+generation. Now, first think for
+
+01:16:17.620 --> 01:16:20.363
+yourself, do you ever feel that a
+
+01:16:20.363 --> 01:16:23.509
+student would come to our doubt solver
+
+01:16:23.509 --> 01:16:26.233
+and ask a question like this? This
+
+01:16:26.233 --> 01:16:28.428
+cannot be their language at all. So,
+
+01:16:28.428 --> 01:16:30.869
+DeepEval kind of over-optimized and
+
+01:16:30.869 --> 01:16:33.717
+generated the question. But this does
+
+01:16:33.717 --> 01:16:36.772
+not seem like a good golden dataset
+
+01:16:36.772 --> 01:16:38.326
+entry. After that, look at the next
+
+01:16:38.326 --> 01:16:40.527
+question. Is the platform's success
+
+01:16:40.527 --> 01:16:42.525
+criteria to evaluate UPSC answers
+
+01:16:42.525 --> 01:16:44.464
+exactly as human experts do with
+
+01:16:44.464 --> 01:16:47.275
+consistent accuracy? So if you remember
+
+01:16:47.275 --> 01:16:49.279
+, a long time ago in some session, I
+
+01:16:49.279 --> 01:16:51.633
+gave you a UPSC example. So it asked a
+
+01:16:51.633 --> 01:16:53.904
+question based on the mechanics of that
+
+01:16:53.904 --> 01:16:56.452
+example. Which isn't exactly useful
+
+01:16:56.452 --> 01:16:58.881
+because our course is more about LLM
+
+01:16:58.881 --> 01:17:01.443
+evals rather than the specifics of how
+
+01:17:01.443 --> 01:17:04.843
+that UPSC application is built. So
+
+01:17:04.843 --> 01:17:06.377
+again, DeepEval has no idea where to
+
+01:17:06.377 --> 01:17:07.869
+give importance, where to focus, or
+
+01:17:07.869 --> 01:17:09.486
+what kind of questions people will ask
+
+01:17:09.486 --> 01:17:12.076
+when they have doubts. It is just
+
+01:17:12.076 --> 01:17:14.125
+fetching and extracting questions from
+
+01:17:14.125 --> 01:17:16.423
+whatever transcripts it received. If
+
+01:17:16.423 --> 01:17:18.502
+schema details are omitted, how might
+
+01:17:18.502 --> 01:17:20.636
+adding descriptive prompts aid LLMs in
+
+01:17:20.636 --> 01:17:23.462
+parsing technical columns? So, when you
+
+01:17:23.462 --> 01:17:25.194
+study this whole thing—I will give it
+
+01:17:25.194 --> 01:17:26.926
+to you, this file is actually on GitHub
+
+01:17:26.926 --> 01:17:30.865
+too. The questions in it might be
+
+01:17:30.865 --> 01:17:33.631
+different, but you will understand what
+
+01:17:33.631 --> 01:17:35.844
+I am saying: the quality of the
+
+01:17:35.844 --> 01:17:38.611
+questions didn't seem sufficient for me
+
+01:17:38.611 --> 01:17:41.893
+to evaluate my retriever. So, this
+
+01:17:41.893 --> 01:17:44.133
+method might have more nuances to it. I
+
+01:17:44.133 --> 01:17:45.983
+will figure that out going forward. But
+
+01:17:45.983 --> 01:17:48.654
+my first interaction with DeepEval’s
+
+01:17:48.654 --> 01:17:51.120
+synthesizer didn't yield impressive
+
+01:17:51.120 --> 01:17:53.900
+results. At least for my application.
+
+01:17:53.900 --> 01:17:56.140
+So that’s why for our current
+
+01:17:56.140 --> 01:17:58.730
+application, we are not going to use
+
+01:17:58.730 --> 01:18:01.685
+this technique. Although this is a
+
+01:18:01.685 --> 01:18:04.359
+technique that people do use. Okay?
+
+01:18:04.359 --> 01:18:06.352
+DeepEval gives you the option, but
+
+01:18:06.352 --> 01:18:09.220
+currently, we are not using it. And the
+
+01:18:09.220 --> 01:18:12.152
+fourth technique is to fetch logs from
+
+01:18:12.152 --> 01:18:15.703
+production. What should you do? Once
+
+01:18:15.703 --> 01:18:18.068
+your app is deployed, people will come
+
+01:18:18.068 --> 01:18:21.441
+and ask questions. Sometimes your app
+
+01:18:21.441 --> 01:18:23.647
+will give wrong answers, sometimes it
+
+01:18:23.647 --> 01:18:26.122
+will give the right ones. So, in any
+
+01:18:26.122 --> 01:18:28.350
+interactions where you are receiving
+
+01:18:28.350 --> 01:18:30.699
+positive signals, like a thumbs up and
+
+01:18:30.699 --> 01:18:33.704
+all. You can take those and make them
+
+01:18:33.704 --> 01:18:36.455
+entries in your golden dataset. Because
+
+01:18:36.455 --> 01:18:38.421
+there, our retriever and the entire
+
+01:18:38.421 --> 01:18:40.737
+chatbot are working correctly. So that
+
+01:18:40.737 --> 01:18:42.380
+is also a way to create a golden
+
+01:18:42.380 --> 01:18:44.437
+dataset. But obviously, that cannot be
+
+01:18:44.437 --> 01:18:46.212
+the first way because you need some
+
+01:18:46.212 --> 01:18:48.249
+entries in the beginning as well. So
+
+01:18:48.249 --> 01:18:50.352
+these are the three or four methods. Do
+
+01:18:50.352 --> 01:18:52.232
+it manually yourself, do it with the
+
+01:18:52.232 --> 01:18:54.214
+help of an LLM, do it with the help of
+
+01:18:54.214 --> 01:18:56.247
+DeepEval, or fetch them from production
+
+01:18:56.247 --> 01:18:58.229
+and keep adding them to your data space
+
+01:18:58.229 --> 01:19:00.295
+. So these are the three-four ways to
+
+01:19:00.295 --> 01:19:02.425
+create a golden dataset. Which method
+
+01:19:02.425 --> 01:19:06.738
+did I use? I used this method. I used
+
+01:19:06.738 --> 01:19:09.978
+this method. The second one. I took all
+
+01:19:09.978 --> 01:19:12.780
+the transcripts. Put them on Claude.
+
+01:19:12.780 --> 01:19:15.829
+Gave it very clear instructions that I
+
+01:19:15.829 --> 01:19:18.927
+want to build a RAG chatbot. I need to
+
+01:19:18.927 --> 01:19:22.339
+evaluate its retriever. To evaluate its
+
+01:19:22.339 --> 01:19:24.539
+retriever, I need to measure contextual
+
+01:19:24.539 --> 01:19:27.411
+precision and contextual recall. For
+
+01:19:27.411 --> 01:19:31.234
+that, I need a golden dataset. In which
+
+01:19:31.234 --> 01:19:33.452
+this will be column one, and this will
+
+01:19:33.452 --> 01:19:35.759
+be column two. Can you create it for me
+
+01:19:35.759 --> 01:19:37.097
+? And I didn't create too many
+
+01:19:37.097 --> 01:19:39.389
+questions at once. I had 15 questions
+
+01:19:39.389 --> 01:19:42.520
+created one by one. First the first
+
+01:19:42.520 --> 01:19:45.711
+question, then the second, third,
+
+01:19:45.711 --> 01:19:49.371
+fourth, and that's how I created a set
+
+01:19:49.371 --> 01:19:52.843
+of 15 questions, and those questions
+
+01:19:52.843 --> 01:19:56.355
+are here, called retriever_golds. So
+
+01:19:56.355 --> 01:19:58.122
+you can see here, if you read the
+
+01:19:58.122 --> 01:20:00.044
+questions, you will feel that yes, a
+
+01:20:00.044 --> 01:20:02.208
+student could ask this. What is an
+
+01:20:02.208 --> 01:20:04.002
+online eval and how is it different
+
+01:20:04.002 --> 01:20:06.328
+from offline eval? This seems like a
+
+01:20:06.328 --> 01:20:08.348
+student's language. What is
+
+01:20:08.348 --> 01:20:12.013
+faithfulness versus groundedness? How
+
+01:20:12.013 --> 01:20:14.362
+do I know if my eval is reference-based
+
+01:20:14.362 --> 01:20:17.379
+or reference-free? Why can't we test
+
+01:20:17.379 --> 01:20:20.343
+LLM apps? Why can't we test LLM apps
+
+01:20:20.343 --> 01:20:23.540
+the same way we test normal software?
+
+01:20:23.560 --> 01:20:25.685
+So here you will understand that the
+
+01:20:25.685 --> 01:20:27.637
+language is student-like, and the
+
+01:20:27.637 --> 01:20:29.648
+answer is obviously taken from our
+
+01:20:29.648 --> 01:20:31.860
+transcript. I have checked this
+
+01:20:31.860 --> 01:20:33.788
+manually for these 15 questions at
+
+01:20:33.788 --> 01:20:36.121
+least. So you can also create it this
+
+01:20:36.121 --> 01:20:40.280
+way. So what I will do is I will copy
+
+01:20:40.280 --> 01:20:44.255
+this, and in golds, I will create a new
+
+01:20:44.255 --> 01:20:46.243
+file by the name of
+
+01:20:46.243 --> 01:20:50.740
+retriever_golds.json and paste it here.
+
+01:20:50.740 --> 01:20:53.472
+So this is my golden dataset. So is it
+
+01:20:53.472 --> 01:20:56.555
+clear? How we are operating? How we are
+
+01:20:56.555 --> 01:21:00.379
+creating our golden dataset? We started
+
+01:21:00.379 --> 01:21:06.634
+with the fact that we will evaluate the
+
+01:21:06.634 --> 01:21:09.099
+components first. And among those, we
+
+01:21:09.099 --> 01:21:11.052
+will evaluate the retriever first. Then
+
+01:21:11.052 --> 01:21:14.237
+we built the retriever. Then, how to
+
+01:21:14.237 --> 01:21:17.022
+evaluate the retriever? We had a very
+
+01:21:17.022 --> 01:21:18.916
+detailed discussion on that. First, we
+
+01:21:18.916 --> 01:21:21.452
+learned the wrong way. Then we learned
+
+01:21:21.452 --> 01:21:23.670
+why it was wrong, and then we learned
+
+01:21:23.670 --> 01:21:25.946
+the right way, and then we learned how
+
+01:21:25.946 --> 01:21:28.699
+to create our golden dataset. So we are
+
+01:21:28.699 --> 01:21:33.159
+currently here. Existing at this point.
+
+01:21:33.200 --> 01:21:35.949
+So now we are basically ready to carry
+
+01:21:35.949 --> 01:21:39.343
+out the evaluations. We know what we
+
+01:21:39.343 --> 01:21:41.918
+have to do, and we also have a golden
+
+01:21:41.918 --> 01:21:43.839
+dataset. So now what simply needs to be
+
+01:21:43.839 --> 01:21:46.780
+done? Use DeepEval to calculate our
+
+01:21:46.780 --> 01:21:49.542
+contextual precision and contextual
+
+01:21:49.542 --> 01:21:54.588
+recall. So before showing you that code
+
+01:21:54.588 --> 01:21:58.529
+directly, I would like to give you a
+
+01:21:58.529 --> 01:22:02.919
+kind of short intro. About DeepEval.
+
+01:22:02.919 --> 01:22:05.087
+What is the basic philosophy of
+
+01:22:05.087 --> 01:22:07.731
+DeepEval and what is the common pattern
+
+01:22:07.731 --> 01:22:10.346
+? When you use the DeepEval library, I
+
+01:22:10.346 --> 01:22:12.799
+would like to quickly tell you that.
+
+01:22:12.799 --> 01:22:17.716
+Whenever you perform an evaluation
+
+01:22:17.716 --> 01:22:23.335
+using DeepEval, you primarily use three
+
+01:22:23.335 --> 01:22:25.786
+things. There are primarily three
+
+01:22:25.786 --> 01:22:29.549
+components in DeepEval. Okay? The first
+
+01:22:29.549 --> 01:22:34.880
+thing is what we call an LLM Test Case.
+
+01:22:35.280 --> 01:22:37.805
+The first thing you will see in
+
+01:22:37.805 --> 01:22:40.725
+DeepEval is what we call an LLM Test
+
+01:22:40.725 --> 01:22:45.764
+Case. So, an LLM Test Case basically
+
+01:22:45.764 --> 01:22:49.937
+represents one row of your golden
+
+01:22:49.937 --> 01:22:53.299
+dataset. I hope you understood.
+
+01:22:53.299 --> 01:22:56.439
+Whenever you see the term LLM Test Case
+
+01:22:56.439 --> 01:22:59.344
+in DeepEval code, it simply means we
+
+01:22:59.344 --> 01:23:02.407
+are currently talking about one row of
+
+01:23:02.407 --> 01:23:07.271
+our golden dataset. So, if you look at
+
+01:23:07.271 --> 01:23:10.996
+this code here, in this code, we are
+
+01:23:10.996 --> 01:23:14.922
+testing the answer relevancy metric of
+
+01:23:14.922 --> 01:23:18.810
+a particular application. Answer
+
+01:23:18.810 --> 01:23:20.821
+Relevancy is also a metric that falls
+
+01:23:20.821 --> 01:23:23.145
+under the RAG Triad. So, we are testing
+
+01:23:23.145 --> 01:23:26.289
+this metric. To test this metric, we
+
+01:23:26.289 --> 01:23:29.609
+first need some golden dataset. Our
+
+01:23:29.609 --> 01:23:32.806
+golden dataset has two rows. You can
+
+01:23:32.806 --> 01:23:37.233
+see those two rows right here. Okay? So
+
+01:23:37.233 --> 01:23:42.317
+, LLM Test Case first, LLM Test Case
+
+01:23:42.317 --> 01:23:45.693
+second. Okay? And inside every LLM Test
+
+01:23:45.693 --> 01:23:48.156
+Case, there are some fields. Such as
+
+01:23:48.156 --> 01:23:50.149
+input. Input represents what the
+
+01:23:50.149 --> 01:23:52.313
+question is. Here, the question is, "
+
+01:23:52.313 --> 01:23:54.223
+What is the capital of France?" And
+
+01:23:54.223 --> 01:23:56.835
+then, what is its actual output? "The
+
+01:23:56.835 --> 01:23:59.370
+capital of France is Paris." Then, in
+
+01:23:59.370 --> 01:24:01.538
+the second one, there is also a
+
+01:24:01.538 --> 01:24:04.841
+question and its actual output. So,
+
+01:24:04.841 --> 01:24:07.501
+this is the first thing. The first
+
+01:24:07.501 --> 01:24:09.349
+thing you will see in any DeepEval code
+
+01:24:09.349 --> 01:24:11.564
+is the LLM Test Case. Which is
+
+01:24:11.564 --> 01:24:13.122
+basically one row of your golden
+
+01:24:13.122 --> 01:24:15.477
+dataset. If you have multiple rows,
+
+01:24:15.477 --> 01:24:17.991
+then you represent each row with an LLM
+
+01:24:17.991 --> 01:24:21.532
+Test Case. The second thing you will
+
+01:24:21.532 --> 01:24:24.906
+see is the metric, meaning which metric
+
+01:24:24.906 --> 01:24:27.773
+you want to evaluate that code or
+
+01:24:27.773 --> 01:24:31.422
+application against. So, in this case,
+
+01:24:31.422 --> 01:24:34.215
+the metric we are using is called the
+
+01:24:34.215 --> 01:24:37.264
+Answer Relevancy metric. Similarly, you
+
+01:24:37.264 --> 01:24:39.160
+will also see Contextual Precision.
+
+01:24:39.160 --> 01:24:42.019
+Similarly, you will also see Contextual
+
+01:24:42.019 --> 01:24:44.264
+Recall. And inside every metric, you
+
+01:24:44.264 --> 01:24:46.579
+have some parameters that you can set.
+
+01:24:46.579 --> 01:24:49.137
+Like, which LLM do you want to use to
+
+01:24:49.137 --> 01:24:51.633
+calculate that metric? The LLM will act
+
+01:24:51.633 --> 01:24:53.768
+as a judge. So, which LLM do you want
+
+01:24:53.768 --> 01:24:56.527
+to use? Let's say we want to use 4.1
+
+01:24:56.527 --> 01:24:58.944
+for this. Then you can set a threshold,
+
+01:24:58.944 --> 01:25:01.004
+so if it scores below this threshold,
+
+01:25:01.004 --> 01:25:02.746
+we consider it a failure. We will
+
+01:25:02.746 --> 01:25:04.078
+consider that particular test case a
+
+01:25:04.078 --> 01:25:05.577
+failure. If it scores higher than that,
+
+01:25:05.577 --> 01:25:07.965
+we will consider it a pass. For example
+
+01:25:07.965 --> 01:25:13.258
+, look here, if we assume we were
+
+01:25:13.258 --> 01:25:16.638
+calculating precision. Right? If we
+
+01:25:16.638 --> 01:25:18.910
+were calculating precision, then what
+
+01:25:18.910 --> 01:25:20.763
+would our precision be in this
+
+01:25:20.763 --> 01:25:24.501
+particular case? 1/2, meaning 0.5; if
+
+01:25:24.501 --> 01:25:28.667
+we had set that as the threshold, then
+
+01:25:28.667 --> 01:25:33.619
+this particular test case would fail.
+
+01:25:33.760 --> 01:25:36.014
+So, basically, whether a test case
+
+01:25:36.014 --> 01:25:38.074
+passes or fails depends on this
+
+01:25:38.074 --> 01:25:42.225
+threshold. Right? And lastly,'
+
+01:25:42.225 --> 01:25:44.513
+include_reason = True 'tells us the
+
+01:25:44.513 --> 01:25:47.055
+reason why that test case was passed or
+
+01:25:47.055 --> 01:25:50.394
+why it was failed. Basically, a reason
+
+01:25:50.394 --> 01:25:52.782
+is provided. So, there have been two
+
+01:25:52.782 --> 01:25:55.203
+things so far. First, an LLM test case,
+
+01:25:55.203 --> 01:25:57.660
+and second, a metric. The third thing
+
+01:25:57.660 --> 01:26:00.368
+is a function that we call' evaluate '.
+
+01:26:00.368 --> 01:26:03.243
+What does' evaluate 'do?' Evaluate '
+
+01:26:03.243 --> 01:26:06.703
+simply runs this metric on this test
+
+01:26:06.703 --> 01:26:10.379
+case and gives you a score. That's it.
+
+01:26:10.379 --> 01:26:12.657
+So, if you look at this code, we are
+
+01:26:12.657 --> 01:26:14.751
+sending all our test cases to the
+
+01:26:14.751 --> 01:26:17.023
+evaluate function. Basically, we are
+
+01:26:17.023 --> 01:26:19.100
+sending both LLM test cases. And on
+
+01:26:19.100 --> 01:26:21.509
+which metric are we testing? We are
+
+01:26:21.509 --> 01:26:23.649
+testing on this metric. So, this
+
+01:26:23.649 --> 01:26:25.332
+remains the general structure of the
+
+01:26:25.332 --> 01:26:27.553
+code. This is the general structure of
+
+01:26:27.553 --> 01:26:29.313
+a DeepEval code. You will always see
+
+01:26:29.313 --> 01:26:31.275
+three things. An LLM test case with
+
+01:26:31.275 --> 01:26:33.355
+which you represent the rows of your
+
+01:26:33.355 --> 01:26:35.546
+golden dataset. There can be one metric
+
+01:26:35.546 --> 01:26:38.195
+, or there can be more than one. And
+
+01:26:38.195 --> 01:26:40.537
+third, the evaluate function that
+
+01:26:40.537 --> 01:26:43.017
+evaluates that LLM test case on the
+
+01:26:43.017 --> 01:26:46.378
+basis of the metrics you provided. This
+
+01:26:46.378 --> 01:26:48.447
+is the general structure of a DeepEval
+
+01:26:48.447 --> 01:26:50.399
+code. Right? So now, what are we going
+
+01:26:50.399 --> 01:26:53.530
+to do? With the help of this structure,
+
+01:26:53.530 --> 01:26:56.007
+we will write code that will evaluate
+
+01:26:56.007 --> 01:26:58.289
+our application's retriever on the
+
+01:26:58.289 --> 01:27:01.732
+basis of two metrics. Which two metrics
+
+01:27:01.732 --> 01:27:04.281
+? Contextual Recall and Contextual
+
+01:27:04.281 --> 01:27:08.097
+Precision. Right? So, that code is here
+
+01:27:08.097 --> 01:27:13.720
+inside' evals '. And here is that code.
+
+01:27:13.720 --> 01:27:17.136
+I will simply first copy this. Or I can
+
+01:27:17.136 --> 01:27:19.207
+explain it to you right here. Look, try
+
+01:27:19.207 --> 01:27:21.576
+to understand here, it's a very simple
+
+01:27:21.576 --> 01:27:25.101
+code. Here are the imports. Here you
+
+01:27:25.101 --> 01:27:27.639
+have also imported your retriever.
+
+01:27:27.639 --> 01:27:29.982
+After that, you specified here what the
+
+01:27:29.982 --> 01:27:33.344
+path of your golden dataset is. Then
+
+01:27:33.344 --> 01:27:35.465
+you specified who your judge model (LLM
+
+01:27:35.465 --> 01:27:37.163
+as a judge) will be and set the
+
+01:27:37.163 --> 01:27:40.129
+threshold here. These are some of your
+
+01:27:40.129 --> 01:27:42.203
+important parameters. Now, what are you
+
+01:27:42.203 --> 01:27:44.484
+doing here? First, we are loading our
+
+01:27:44.484 --> 01:27:46.575
+golden dataset. Which is basically a
+
+01:27:46.575 --> 01:27:49.215
+JSON file. We are talking about this
+
+01:27:49.215 --> 01:27:52.114
+file we just created; we are loading
+
+01:27:52.114 --> 01:27:55.371
+this one. Then, what are we doing? We
+
+01:27:55.371 --> 01:27:58.160
+are running a loop over that JSON file.
+
+01:27:58.160 --> 01:28:00.260
+So, we have a total of 15 questions in
+
+01:28:00.260 --> 01:28:04.701
+this file. If you look, it goes from
+
+01:28:04.701 --> 01:28:08.098
+G01 to G15. There are 15 questions. So,
+
+01:28:08.098 --> 01:28:11.240
+in our case, this loop will run 15
+
+01:28:11.240 --> 01:28:14.088
+times. Okay? And what are we doing
+
+01:28:14.088 --> 01:28:17.068
+inside each of the 15 loops? We are
+
+01:28:17.068 --> 01:28:19.415
+calling the retriever, and for the
+
+01:28:19.415 --> 01:28:22.029
+question—the first time we enter the
+
+01:28:22.029 --> 01:28:25.397
+loop, here is the entry. We picked up
+
+01:28:25.397 --> 01:28:27.166
+its question and sent it to the
+
+01:28:27.166 --> 01:28:29.949
+retriever. What will the retriever
+
+01:28:29.949 --> 01:28:32.985
+bring back? The retriever will bring
+
+01:28:32.985 --> 01:28:35.968
+back the context. It will bring five
+
+01:28:35.968 --> 01:28:38.865
+contexts. We are extracting the text
+
+01:28:38.865 --> 01:28:41.435
+from all five contexts and putting it
+
+01:28:41.435 --> 01:28:45.496
+into this variable. Okay? And then,
+
+01:28:45.496 --> 01:28:49.047
+what are we doing? We are creating an
+
+01:28:49.047 --> 01:28:54.365
+LLM test case object for every row. In
+
+01:28:54.365 --> 01:28:57.160
+that LLM test case object, we are
+
+01:28:57.160 --> 01:29:00.283
+specifying the question as input, the
+
+01:29:00.283 --> 01:29:03.325
+ideal answer we fetched from here as
+
+01:29:03.325 --> 01:29:06.366
+the expected output, and what are we
+
+01:29:06.366 --> 01:29:10.079
+putting in the retrieved context?
+
+01:29:10.340 --> 01:29:13.019
+Whatever the retriever sent. So, we are
+
+01:29:13.019 --> 01:29:14.793
+sending these three things in this case
+
+01:29:14.793 --> 01:29:17.761
+. We are sending the question. We are
+
+01:29:17.761 --> 01:29:19.781
+sending the ideal answer, and we are
+
+01:29:19.781 --> 01:29:22.060
+sending the retrieved context. And you
+
+01:29:22.060 --> 01:29:23.951
+will also see this fourth thing: actual
+
+01:29:23.951 --> 01:29:25.464
+output. Meaning, what output did the
+
+01:29:25.464 --> 01:29:27.407
+generator produce? Since the generator
+
+01:29:27.407 --> 01:29:29.749
+is not in the picture right now, we are
+
+01:29:29.749 --> 01:29:32.020
+just putting a placeholder text here.
+
+01:29:32.020 --> 01:29:35.109
+Generator not evaluated in this run. So
+
+01:29:35.109 --> 01:29:37.650
+, you can ignore this. So basically,
+
+01:29:37.650 --> 01:29:39.899
+what we are doing is, we are looping
+
+01:29:39.899 --> 01:29:42.001
+over our golden dataset. We are
+
+01:29:42.001 --> 01:29:44.614
+converting every row into an LLM test
+
+01:29:44.614 --> 01:29:46.937
+case object. And we are sending three
+
+01:29:46.937 --> 01:29:49.640
+things into each LLM test case object.
+
+01:29:49.640 --> 01:29:52.200
+Question, ideal answer, and the
+
+01:29:52.200 --> 01:29:55.808
+retrieved context for that question. We
+
+01:29:55.808 --> 01:29:57.522
+are picking up and sending all three of
+
+01:29:57.522 --> 01:29:59.822
+these things. And here are our two
+
+01:29:59.822 --> 01:30:02.257
+metrics. One is the Contextual Recall
+
+01:30:02.257 --> 01:30:04.059
+metric, and one is the Contextual
+
+01:30:04.059 --> 01:30:05.839
+Precision metric. And look at the
+
+01:30:05.839 --> 01:30:07.246
+settings inside. Threshold for
+
+01:30:07.246 --> 01:30:08.817
+threshold, judge model for model,
+
+01:30:08.817 --> 01:30:10.854
+include reason is true. And here, we
+
+01:30:10.854 --> 01:30:13.207
+are calling the evaluate function. And
+
+01:30:13.207 --> 01:30:14.621
+look at the structure in the evaluate
+
+01:30:14.621 --> 01:30:16.918
+function again. In test cases, we are
+
+01:30:16.918 --> 01:30:19.425
+sending all these test cases, all 15 of
+
+01:30:19.425 --> 01:30:22.662
+them. And what are the metrics? The two
+
+01:30:22.662 --> 01:30:25.201
+metrics we selected. And the code that
+
+01:30:25.201 --> 01:30:27.984
+follows is very simple. Here we are
+
+01:30:27.984 --> 01:30:30.279
+defining our configuration parameters,
+
+01:30:30.279 --> 01:30:32.573
+stating that for this entire retriever
+
+01:30:32.573 --> 01:30:34.926
+running process, we used this embedding
+
+01:30:34.926 --> 01:30:37.647
+model. We used this chunk size. We used
+
+01:30:37.647 --> 01:30:39.928
+this chunk overlap. We used top five.
+
+01:30:39.928 --> 01:30:41.585
+The judge model was this. The golden
+
+01:30:41.585 --> 01:30:43.557
+dataset was this. Basically, we are
+
+01:30:43.557 --> 01:30:45.687
+logging the configuration. But the main
+
+01:30:45.687 --> 01:30:47.753
+code is just these two lines. So, look
+
+01:30:47.753 --> 01:30:49.569
+again. There are three things. First,
+
+01:30:49.569 --> 01:30:52.434
+we created 15 LLM test cases. Because
+
+01:30:52.434 --> 01:30:55.700
+there were 15 rows in our dataset. Then
+
+01:30:55.700 --> 01:30:57.735
+we worked on two metrics together, and
+
+01:30:57.735 --> 01:30:59.770
+third, we called the evaluate function
+
+01:30:59.770 --> 01:31:02.472
+and passed both of these things. So,
+
+01:31:02.472 --> 01:31:04.594
+basically, this is the structure of our
+
+01:31:04.594 --> 01:31:06.635
+code. This is what happens in DeepEval.
+
+01:31:06.635 --> 01:31:08.504
+I really hope you understood it. Now,
+
+01:31:08.504 --> 01:31:12.456
+what will we do? We will copy this and
+
+01:31:12.456 --> 01:31:17.288
+paste it inside the' evals 'folder, and
+
+01:31:17.288 --> 01:31:21.999
+the file name will be eval_retriever.py
+
+01:31:21.999 --> 01:31:26.777
+. And here, we will paste it and run it
+
+01:31:26.777 --> 01:31:29.137
+. Oh sorry, let's do a' word wrap '
+
+01:31:29.137 --> 01:31:34.932
+first. Okay, we saved it. Now look,
+
+01:31:34.932 --> 01:31:37.132
+nothing else to do, we have the code.
+
+01:31:37.132 --> 01:31:41.373
+We will run it. To run it, we will type
+
+01:31:41.373 --> 01:31:47.321
+' python3 '. It's inside the' evals '
+
+01:31:47.321 --> 01:31:50.623
+folder, and its name is
+
+01:31:50.623 --> 01:31:55.902
+eval_retriever.py. Hit enter, and
+
+01:31:55.902 --> 01:31:59.820
+something went wrong. Just one second
+
+01:31:59.820 --> 01:32:02.722
+guys,' ModuleNotFoundError: No module
+
+01:32:02.722 --> 01:32:06.255
+named src '. So, basically, the problem
+
+01:32:06.255 --> 01:32:09.665
+is in this line where we are importing
+
+01:32:09.665 --> 01:32:11.839
+our retriever. Because the retriever is
+
+01:32:11.839 --> 01:32:13.489
+a separate file, right? Where is the
+
+01:32:13.489 --> 01:32:15.879
+retriever? The retriever is inside' src
+
+01:32:15.879 --> 01:32:18.525
+'right here. This is the retriever. So,
+
+01:32:18.525 --> 01:32:21.939
+we are importing a function from here.
+
+01:32:21.939 --> 01:32:24.718
+Just one second. We are using the
+
+01:32:24.718 --> 01:32:26.647
+build_retriever function. Where is
+
+01:32:26.647 --> 01:32:29.048
+build_retriever, man? We are importing
+
+01:32:29.048 --> 01:32:32.490
+this function. But it says module not.
+
+01:32:32.490 --> 01:32:34.969
+Ah, okay, got it. So, basically, what
+
+01:32:34.969 --> 01:32:37.961
+do we do? We turn this into a module.
+
+01:32:37.961 --> 01:32:39.745
+So, what is happening is, where we are
+
+01:32:39.745 --> 01:32:41.484
+running the code from is the problem,
+
+01:32:41.484 --> 01:32:42.949
+do you understand why the error
+
+01:32:42.949 --> 01:32:45.716
+occurred? This error happened because
+
+01:32:45.716 --> 01:32:47.913
+we are running eval_retriever.py. Right
+
+01:32:47.913 --> 01:32:49.889
+, that's what this code means, isn't it
+
+01:32:49.889 --> 01:32:54.805
+? We are running eval_retriever.py. But
+
+01:32:54.805 --> 01:32:57.472
+from that perspective, the' src 'folder
+
+01:32:57.472 --> 01:32:59.627
+doesn't even exist. Because we are
+
+01:32:59.627 --> 01:33:01.413
+already inside the' evals 'folder. So
+
+01:33:01.413 --> 01:33:03.624
+we are wondering where the src folder
+
+01:33:03.624 --> 01:33:05.080
+is? That's why the error is occurring.
+
+01:33:05.080 --> 01:33:08.388
+Let's do one thing. Let's convert both
+
+01:33:08.388 --> 01:33:11.540
+into modules. So what are we doing?
+
+01:33:11.540 --> 01:33:18.365
+We'll create an init.py file inside src
+
+01:33:18.365 --> 01:33:23.471
+. And we'll create an init.py file
+
+01:33:23.471 --> 01:33:28.017
+inside evals as well. And instead,
+
+01:33:28.017 --> 01:33:34.184
+let's run this. We'll run Python 3 as
+
+01:33:34.184 --> 01:33:41.063
+module evals.eval_retriever and run
+
+01:33:41.063 --> 01:33:43.620
+this. Now there shouldn't be any error.
+
+01:33:43.620 --> 01:33:45.673
+No, there is no error. If there was one
+
+01:33:45.673 --> 01:33:47.935
+, it would have shown up by now. Look,
+
+01:33:47.935 --> 01:33:51.208
+it has started, guys. If I could expand
+
+01:33:51.208 --> 01:33:53.669
+this a little more. The eval has
+
+01:33:53.669 --> 01:33:56.414
+started its work. Look, it's running
+
+01:33:56.414 --> 01:33:59.060
+all the test cases. So let's resume.
+
+01:33:59.060 --> 01:34:01.019
+Sorry, there was a little disturbance.
+
+01:34:01.019 --> 01:34:03.879
+So yeah, in a nutshell, what did we do?
+
+01:34:03.879 --> 01:34:08.602
+We ran our code. So the overall numbers
+
+01:34:08.602 --> 01:34:13.227
+coming out are 80 for both. And five
+
+01:34:13.227 --> 01:34:16.869
+out of 15 test cases failed. So what
+
+01:34:16.869 --> 01:34:19.263
+did we do next? We went and looked at
+
+01:34:19.263 --> 01:34:21.523
+the individual test cases. Ideally, you
+
+01:34:21.523 --> 01:34:23.920
+should go and study them completely.
+
+01:34:23.920 --> 01:34:26.213
+The reasoning provided here, you should
+
+01:34:26.213 --> 01:34:28.538
+read that reasoning. Only then will you
+
+01:34:28.538 --> 01:34:30.082
+be able to understand what kind of
+
+01:34:30.082 --> 01:34:31.715
+mistakes are happening in these test
+
+01:34:31.715 --> 01:34:33.580
+cases. So that is what you need to do.
+
+01:34:33.580 --> 01:34:37.897
+Right? So congrats, you just ran your
+
+01:34:37.897 --> 01:34:41.731
+first eval. Now let's do one thing,
+
+01:34:41.731 --> 01:34:44.852
+let's take a little time to make some
+
+01:34:44.852 --> 01:34:48.112
+improvements. Right? It's coming out to
+
+01:34:48.112 --> 01:34:51.040
+80 and 80. Let's write that down there.
+
+01:34:52.119 --> 01:34:56.911
+So the first baseline eval we ran, our
+
+01:34:56.911 --> 01:35:01.089
+baseline has a recall of 80 and a
+
+01:35:01.089 --> 01:35:05.881
+precision of 80, and 10 out of 15 test
+
+01:35:05.881 --> 01:35:11.894
+cases passed. Five failed. This is the
+
+01:35:11.894 --> 01:35:14.100
+current scenario. Obviously, you
+
+01:35:14.100 --> 01:35:16.350
+shouldn't stop here. Now you need to
+
+01:35:16.350 --> 01:35:19.296
+improve your retriever. So can anyone
+
+01:35:19.296 --> 01:35:22.319
+suggest ways to improve this score?
+
+01:35:22.319 --> 01:35:24.643
+What things can we do to increase
+
+01:35:24.643 --> 01:35:26.914
+recall and precision? I'll give one
+
+01:35:26.914 --> 01:35:30.076
+suggestion. The simplest suggestion is
+
+01:35:30.076 --> 01:35:33.951
+your chunking parameters. There are two
+
+01:35:33.951 --> 01:35:36.929
+parameters. Right? One is what the
+
+01:35:36.929 --> 01:35:40.842
+chunking size will be. Chunk size. And
+
+01:35:40.842 --> 01:35:43.089
+the second is overlap. How many
+
+01:35:43.089 --> 01:35:44.798
+characters will there be? You can
+
+01:35:44.798 --> 01:35:47.770
+change these. Currently, what we are
+
+01:35:47.770 --> 01:35:51.418
+using is 750 and 100. So what will we
+
+01:35:51.418 --> 01:35:54.339
+do? First, we will try changing these.
+
+01:35:54.339 --> 01:35:56.142
+Right? So what we can do is try
+
+01:35:56.142 --> 01:35:57.521
+increasing them a bit. I have
+
+01:35:57.521 --> 01:36:00.280
+intentionally set it low. Let's make
+
+01:36:00.280 --> 01:36:05.980
+them 1000 and 150. So what I will do is
+
+01:36:05.980 --> 01:36:09.577
+I will go back and go to the code in
+
+01:36:09.577 --> 01:36:16.308
+our retriever. And this chunk size, I
+
+01:36:16.308 --> 01:36:19.522
+will make it 1000 and the chunk overlap
+
+01:36:19.522 --> 01:36:22.575
+size, I will make it, let's say, 150,
+
+01:36:22.575 --> 01:36:25.813
+and save it. Similarly, I will make
+
+01:36:25.813 --> 01:36:27.886
+changes here in the eval retriever as
+
+01:36:27.886 --> 01:36:29.619
+well. Actually, I had already written
+
+01:36:29.619 --> 01:36:31.129
+it incorrectly here, it is 1000 and 150
+
+01:36:31.129 --> 01:36:33.707
+, this is correct here. For now, and
+
+01:36:33.707 --> 01:36:36.632
+since I have made changes, I need to
+
+01:36:36.632 --> 01:36:40.223
+delete my existing vector database. If
+
+01:36:40.223 --> 01:36:42.199
+I don't delete it, then if I run it
+
+01:36:42.199 --> 01:36:44.959
+again, a new database won't be created.
+
+01:36:44.959 --> 01:36:47.949
+So I am deleting it and we will run
+
+01:36:47.949 --> 01:36:51.200
+this code again. So I am running the
+
+01:36:51.200 --> 01:36:54.479
+eval code one more time. I have run it.
+
+01:36:54.479 --> 01:36:56.646
+Let's see what happens. Oh look, this
+
+01:36:56.646 --> 01:36:58.678
+time it is printing. 697, can anyone
+
+01:36:58.678 --> 01:37:02.200
+tell what this 697 printed is? We tried
+
+01:37:02.200 --> 01:37:04.747
+to print this a little while ago. Do
+
+01:37:04.747 --> 01:37:06.625
+you remember what this is? Yeah, total
+
+01:37:06.625 --> 01:37:09.000
+chunk size. Total chunk count, actually
+
+01:37:09.000 --> 01:37:12.843
+. Wow, look guys, look, now our
+
+01:37:12.843 --> 01:37:17.327
+contextual recall after this change has
+
+01:37:17.327 --> 01:37:21.811
+gone to 97 and contextual precision has
+
+01:37:21.811 --> 01:37:25.735
+also moved up to 83 by making this
+
+01:37:25.735 --> 01:37:28.008
+change. As soon as we increased the
+
+01:37:28.008 --> 01:37:29.672
+chunk size, the contextual recall
+
+01:37:29.672 --> 01:37:31.531
+increased significantly and precision
+
+01:37:31.531 --> 01:37:33.635
+increased a bit more. And if you look
+
+01:37:33.635 --> 01:37:35.378
+here, now we are only making three
+
+01:37:35.378 --> 01:37:37.270
+mistakes out of five, meaning we were
+
+01:37:37.270 --> 01:37:39.112
+making five mistakes earlier, now we
+
+01:37:39.112 --> 01:37:41.691
+are making three. So this became our
+
+01:37:41.691 --> 01:37:44.893
+new baseline. What did our precision
+
+01:37:44.893 --> 01:37:48.496
+reach? Our precision reached 97
+
+01:37:48.496 --> 01:37:51.551
+straight away and this reached 83, and
+
+01:37:51.551 --> 01:37:54.449
+where five were failing earlier, now
+
+01:37:54.449 --> 01:37:57.164
+three are failing. Now suggest
+
+01:37:57.164 --> 01:37:59.594
+something else we can improve. The
+
+01:37:59.594 --> 01:38:01.086
+recall has become quite good. Man,
+
+01:38:01.086 --> 01:38:03.120
+don't worry too much about recall now.
+
+01:38:03.120 --> 01:38:07.673
+It has a 93%pass rate. But how to
+
+01:38:07.673 --> 01:38:10.653
+increase precision? We need to increase
+
+01:38:10.653 --> 01:38:13.883
+precision a little bit. We will change
+
+01:38:13.883 --> 01:38:16.187
+overlap. Yes, perfect. Rahul said
+
+01:38:16.187 --> 01:38:18.960
+exactly the right thing. What if we
+
+01:38:18.960 --> 01:38:23.259
+implement a reranker? Bringing a
+
+01:38:23.259 --> 01:38:25.301
+reranker into the picture always
+
+01:38:25.301 --> 01:38:27.343
+increases precision, and you can
+
+01:38:27.343 --> 01:38:29.757
+probably understand the reason yourself
+
+01:38:29.757 --> 01:38:32.844
+. We had a very detailed discussion
+
+01:38:32.844 --> 01:38:35.291
+that contextual precision not only
+
+01:38:35.291 --> 01:38:38.089
+tells how much noise has come but it is
+
+01:38:38.089 --> 01:38:40.742
+rank aware. We had a discussion. Right?
+
+01:38:40.742 --> 01:38:43.091
+So what does a reranker do? It takes
+
+01:38:43.091 --> 01:38:46.181
+the context of a retriever and reranks
+
+01:38:46.181 --> 01:38:48.507
+it. It moves the most meaningful chunks
+
+01:38:48.507 --> 01:38:50.478
+to the top. It moves the non-meaningful
+
+01:38:50.478 --> 01:38:52.972
+ones to the bottom. So, as soon as you
+
+01:38:52.972 --> 01:38:54.937
+move the meaningful ones to the top and
+
+01:38:54.937 --> 01:38:56.657
+the non-meaningful ones, i.e., the
+
+01:38:56.657 --> 01:38:58.573
+noise, to the bottom, then by default,
+
+01:38:58.573 --> 01:39:00.292
+by definition, the precision value
+
+01:39:00.292 --> 01:39:02.508
+should increase. So that is exactly
+
+01:39:02.508 --> 01:39:04.199
+what we are going to do. What are we
+
+01:39:04.199 --> 01:39:06.671
+going to do? We will bring a re-ranker
+
+01:39:06.671 --> 01:39:08.894
+into the picture. What is the job of a
+
+01:39:08.894 --> 01:39:11.126
+re-ranker? The retriever brought back
+
+01:39:11.126 --> 01:39:13.059
+five items. Out of those five contexts,
+
+01:39:13.059 --> 01:39:14.539
+it will bring the meaningful ones to
+
+01:39:14.539 --> 01:39:15.699
+the top. It will move the
+
+01:39:15.699 --> 01:39:17.614
+non-meaningful ones to the bottom. Now,
+
+01:39:17.614 --> 01:39:20.014
+my goal in this class is not to teach
+
+01:39:20.014 --> 01:39:22.444
+you about re-rankers. Himanshu has
+
+01:39:22.444 --> 01:39:24.776
+already taught that. You will find it
+
+01:39:24.776 --> 01:39:26.672
+in the advanced track course. I am
+
+01:39:26.672 --> 01:39:28.035
+showing you how to implement it
+
+01:39:28.035 --> 01:39:30.352
+directly. So that you can see that yes,
+
+01:39:30.352 --> 01:39:33.031
+adding a re-ranker is beneficial. Okay?
+
+01:39:33.031 --> 01:39:35.489
+So what I will do is, I will copy and
+
+01:39:35.489 --> 01:39:39.419
+paste the code. I will go to GitHub.
+
+01:39:39.419 --> 01:39:42.602
+Here, if you go into the src folder,
+
+01:39:42.602 --> 01:39:45.700
+you will see a re-ranker along with
+
+01:39:45.700 --> 01:39:48.643
+retriever.py. So we will use this
+
+01:39:48.643 --> 01:39:53.852
+re-ranker. So I will copy this and I
+
+01:39:53.852 --> 01:39:58.920
+will paste it inside src. Guys, if you
+
+01:39:58.920 --> 01:40:00.917
+haven't read about re-rankers, then
+
+01:40:00.917 --> 01:40:03.439
+definitely watch Himanshu's video once.
+
+01:40:03.439 --> 01:40:05.039
+For now, you just need to see if adding
+
+01:40:05.039 --> 01:40:06.639
+a re-ranker is providing any benefit or
+
+01:40:06.639 --> 01:40:10.665
+not. This is my re-ranker. And because
+
+01:40:10.665 --> 01:40:15.427
+of the re-ranker's arrival, our eval
+
+01:40:15.427 --> 01:40:18.673
+code will change a little bit. The
+
+01:40:18.673 --> 01:40:21.465
+change will be that previously, where
+
+01:40:21.465 --> 01:40:24.330
+we were using some load function while
+
+01:40:24.330 --> 01:40:27.528
+creating the retriever. Uh, let me show
+
+01:40:27.528 --> 01:40:30.793
+you. So earlier, what were we using in
+
+01:40:30.793 --> 01:40:34.560
+our eval retriever? We were using this
+
+01:40:34.560 --> 01:40:37.413
+line. Build retriever. Instead of that,
+
+01:40:37.413 --> 01:40:39.144
+we are just using what? Re-ranking
+
+01:40:39.144 --> 01:40:41.495
+retriever. So, basically what I will do
+
+01:40:41.495 --> 01:40:43.584
+is, I will copy this code and I will
+
+01:40:43.584 --> 01:40:46.872
+paste it over this code. So now, this
+
+01:40:46.872 --> 01:40:51.374
+is the re-ranker eval. Okay? Saved it,
+
+01:40:51.374 --> 01:40:53.763
+everything is fine. The logging here
+
+01:40:53.763 --> 01:40:56.500
+also seems fine, I guess. Here, instead
+
+01:40:56.500 --> 01:41:00.249
+of retriever base 25, it is re-ranker
+
+01:41:00.249 --> 01:41:03.880
+and 150. Everything else is fine. Saved
+
+01:41:03.880 --> 01:41:07.999
+it and let's run it once again. Let's
+
+01:41:07.999 --> 01:41:13.319
+see. This time there is a re-ranker.
+
+01:41:14.259 --> 01:41:15.980
+Look, it is downloading here. It is
+
+01:41:15.980 --> 01:41:18.457
+basically a sentence transformer model
+
+01:41:18.457 --> 01:41:20.943
+from Hugging Face. That is powering
+
+01:41:20.943 --> 01:41:23.325
+this re-ranker. Look at this guys,
+
+01:41:23.325 --> 01:41:26.082
+precision has increased a little bit.
+
+01:41:26.082 --> 01:41:28.732
+It was 83, right, it went up to 85, but
+
+01:41:28.732 --> 01:41:30.999
+recall has gone down a bit. Look at
+
+01:41:30.999 --> 01:41:32.604
+this, now only two test cases are
+
+01:41:32.604 --> 01:41:34.660
+failing. Earlier, three were failing.
+
+01:41:34.660 --> 01:41:37.039
+Now only two are failing. So, there is
+
+01:41:37.039 --> 01:41:40.436
+some benefit. Based on our threshold of
+
+01:41:40.436 --> 01:41:43.314
+7, only two are failing now. So, in
+
+01:41:43.314 --> 01:41:44.832
+that sense, there has been an
+
+01:41:44.832 --> 01:41:46.603
+improvement. You can see the precision
+
+01:41:46.603 --> 01:41:48.607
+has gone up a bit. I was expecting it
+
+01:41:48.607 --> 01:41:51.413
+to increase a bit more. Let's do one
+
+01:41:51.413 --> 01:41:54.107
+last thing. Can we make any other
+
+01:41:54.107 --> 01:41:56.814
+improvements, guys? Is there any other
+
+01:41:56.814 --> 01:41:59.087
+way to increase the scores? Think and
+
+01:41:59.087 --> 01:42:03.406
+tell me. What all have we tried? We
+
+01:42:03.406 --> 01:42:06.353
+increased the chunk parameters,
+
+01:42:06.353 --> 01:42:09.761
+implemented a reranker, and is there
+
+01:42:09.761 --> 01:42:13.968
+any other way? Think, you need to
+
+01:42:13.968 --> 01:42:18.617
+improve the retriever's quality. You
+
+01:42:18.617 --> 01:42:20.201
+could increase the K value, but
+
+01:42:20.201 --> 01:42:22.409
+increasing K is tricky. Recall might
+
+01:42:22.409 --> 01:42:24.879
+increase, but precision might decrease.
+
+01:42:24.879 --> 01:42:27.718
+Yes, Shivani gave a good idea. What
+
+01:42:27.718 --> 01:42:30.439
+about improving the embedding model?
+
+01:42:30.439 --> 01:42:32.031
+The embedding model is also a very
+
+01:42:32.031 --> 01:42:33.819
+important thing. Look at what I am
+
+01:42:33.819 --> 01:42:40.315
+doing. I am going to my retriever.py,
+
+01:42:40.315 --> 01:42:44.376
+where which model are we using? We are
+
+01:42:44.376 --> 01:42:46.999
+using text-embedding-3-small, right?
+
+01:42:46.999 --> 01:42:49.008
+Let's try using the large version. Okay
+
+01:42:49.008 --> 01:42:51.900
+? Obviously, the cost will increase.
+
+01:42:51.900 --> 01:42:53.681
+But let's see if there's any benefit or
+
+01:42:53.681 --> 01:42:56.965
+not. And before doing this, we need to
+
+01:42:56.965 --> 01:42:59.720
+make two changes. While logging, we
+
+01:42:59.720 --> 01:43:02.411
+will also have to use the large version
+
+01:43:02.411 --> 01:43:06.159
+. And here, since we made changes,
+
+01:43:06.159 --> 01:43:10.155
+let's delete our vector database. It
+
+01:43:10.155 --> 01:43:12.453
+will be created again, fresh, with the
+
+01:43:12.453 --> 01:43:14.516
+new retriever, sorry, with the new
+
+01:43:14.516 --> 01:43:18.116
+embedding model. So now, let's run this
+
+01:43:18.116 --> 01:43:21.072
+again. This time we have added the
+
+01:43:21.072 --> 01:43:24.173
+reranker and are using a new, larger
+
+01:43:24.173 --> 01:43:26.644
+embedding model. Let's see if it helps
+
+01:43:26.644 --> 01:43:30.160
+or not. The current baseline is 92 and
+
+01:43:30.160 --> 01:43:33.123
+85. This is the current baseline. This
+
+01:43:33.123 --> 01:43:38.600
+is 92.85. And two are still failing.
+
+01:43:38.600 --> 01:43:40.792
+Let's see, the reranker model is
+
+01:43:40.792 --> 01:43:43.318
+loading from Hugging Face. Test cases
+
+01:43:43.318 --> 01:43:45.754
+have started being evaluated. It helped
+
+01:43:45.754 --> 01:43:49.873
+a little. No, actually, three cases
+
+01:43:49.873 --> 01:43:52.419
+failed again. Recall increased a lot.
+
+01:43:52.419 --> 01:43:57.720
+It went up to 99. And this came to 85.
+
+01:43:57.720 --> 01:44:02.814
+This is our new score. It went to 99
+
+01:44:02.814 --> 01:44:08.279
+from 92, and this is still at 85. And
+
+01:44:08.279 --> 01:44:11.308
+three cases failed again. So yeah,
+
+01:44:11.308 --> 01:44:14.122
+after trying quite a lot, we are here;
+
+01:44:14.122 --> 01:44:16.360
+we aren't able to increase the
+
+01:44:16.360 --> 01:44:19.142
+precision further. Maybe you can think
+
+01:44:19.142 --> 01:44:21.587
+about decreasing K a little now. K is 5
+
+01:44:21.587 --> 01:44:24.627
+, right? Maybe you can make it K3. That
+
+01:44:24.627 --> 01:44:27.033
+will hit the recall a bit, but
+
+01:44:27.033 --> 01:44:31.343
+precision might go up a little. We can
+
+01:44:31.343 --> 01:44:35.830
+try it once. For that, we will go to
+
+01:44:35.830 --> 01:44:39.638
+Retriever and where did we set the
+
+01:44:39.638 --> 01:44:42.443
+value of K here? We are setting it to
+
+01:44:42.443 --> 01:44:45.431
+three. For this, we don't need to
+
+01:44:45.431 --> 01:44:49.287
+create the vector database again. Value
+
+01:44:49.287 --> 01:44:53.079
+of K is three. Let's see. Yes, Himanshu
+
+01:44:53.079 --> 01:44:55.393
+said it right. We have used a very
+
+01:44:55.393 --> 01:44:57.616
+basic reranker. But using a slightly
+
+01:44:57.616 --> 01:44:59.547
+better quality reranker will be more
+
+01:44:59.547 --> 01:45:01.320
+beneficial. The reranker was providing
+
+01:45:01.320 --> 01:45:03.803
+benefits. This is visible. We can use a
+
+01:45:03.803 --> 01:45:08.084
+better reranker. Reducing K further
+
+01:45:08.084 --> 01:45:10.578
+actually made it lower. It came down to
+
+01:45:10.578 --> 01:45:12.459
+84. See, some variation comes like this
+
+01:45:12.459 --> 01:45:14.297
+as well. If you run it again with the
+
+01:45:14.297 --> 01:45:15.844
+same settings, there will be some
+
+01:45:15.844 --> 01:45:17.979
+variation. The reason for that is that
+
+01:45:17.979 --> 01:45:20.568
+there are very few rows. Basically, you
+
+01:45:20.568 --> 01:45:23.659
+only have 15 rows in the golden dataset
+
+01:45:23.659 --> 01:45:25.476
+. So, some variation will come just
+
+01:45:25.476 --> 01:45:27.166
+like that. That variance will always be
+
+01:45:27.166 --> 01:45:29.180
+there. I don't think there was any
+
+01:45:29.180 --> 01:45:31.077
+benefit in reducing K. So it is
+
+01:45:31.077 --> 01:45:34.200
+fluctuating a little bit. So, roughly
+
+01:45:34.200 --> 01:45:36.539
+we can say that we have achieved a
+
+01:45:36.539 --> 01:45:39.939
+recall of 95 plus, which is very good.
+
+01:45:39.939 --> 01:45:42.101
+And a precision of around 85, which is
+
+01:45:42.101 --> 01:45:46.179
+also kind of good. And the ways we have
+
+01:45:46.179 --> 01:45:49.819
+left now are to use a better reranking
+
+01:45:49.819 --> 01:45:53.179
+model and maybe try a bit more with
+
+01:45:53.179 --> 01:45:56.833
+chunking. We have used a setting of 150
+
+01:45:56.833 --> 01:45:59.567
+. Maybe you can try using a setting of
+
+01:45:59.567 --> 01:46:03.728
+150 or 200. But in a nutshell, what I
+
+01:46:03.728 --> 01:46:07.442
+would say to summarize is that maybe
+
+01:46:07.442 --> 01:46:10.955
+for the first time you built a RAG
+
+01:46:10.955 --> 01:46:14.796
+project. You built its retriever, and
+
+01:46:14.796 --> 01:46:16.604
+along with building it, now you also
+
+01:46:16.604 --> 01:46:18.510
+have an important piece of information
+
+01:46:18.510 --> 01:46:21.734
+about how its retrieval quality is. You
+
+01:46:21.734 --> 01:46:23.494
+can actually say that the retrieval
+
+01:46:23.494 --> 01:46:25.254
+quality of my retriever is actually
+
+01:46:25.254 --> 01:46:29.570
+good. Recall is above 95 and precision
+
+01:46:29.570 --> 01:46:32.807
+is around 85. So you can move forward
+
+01:46:32.807 --> 01:46:34.920
+with some confidence and build the
+
+01:46:34.920 --> 01:46:37.335
+generator, which we will also do in the
+
+01:46:37.335 --> 01:46:40.708
+next class. But yeah, that was the main
+
+01:46:40.708 --> 01:46:43.172
+idea of today's class, to build a
+
+01:46:43.172 --> 01:46:45.563
+retriever and to evaluate it and
+
+01:46:45.563 --> 01:46:49.370
+improve it. According to the plan we
+
+01:46:49.370 --> 01:46:52.878
+made, we are here now; we went ahead
+
+01:46:52.878 --> 01:46:56.671
+with this plan of doing the components,
+
+01:46:56.671 --> 01:47:00.680
+right? So, the retriever part is done.
+
+01:47:00.680 --> 01:47:02.560
+Generator is left.

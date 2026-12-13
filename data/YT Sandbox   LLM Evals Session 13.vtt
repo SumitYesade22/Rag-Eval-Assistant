@@ -1,0 +1,5242 @@
+WEBVTT
+
+00:00:00.339 --> 00:00:02.232
+Before starting the session, a quick
+
+00:00:02.232 --> 00:00:03.989
+recap. I used to draw the same diagram
+
+00:00:03.989 --> 00:00:06.287
+repeatedly. That's why in this session,
+
+00:00:06.287 --> 00:00:08.697
+I made this flow diagram. So, this is
+
+00:00:08.697 --> 00:00:10.787
+what we have been doing for the last
+
+00:00:10.787 --> 00:00:13.117
+five sessions. I guess we are
+
+00:00:13.117 --> 00:00:17.279
+essentially building a RAG eval suite.
+
+00:00:17.279 --> 00:00:21.463
+The idea is to build and evaluate a RAG
+
+00:00:21.463 --> 00:00:26.630
+application. Our RAG application is a
+
+00:00:26.630 --> 00:00:30.111
+doubt-solving chatbot that will help
+
+00:00:30.111 --> 00:00:34.446
+students with our LLM course. So, the
+
+00:00:34.446 --> 00:00:37.048
+entire eval suite plan we created had
+
+00:00:37.048 --> 00:00:39.351
+three levels. First, we thought we
+
+00:00:39.351 --> 00:00:41.259
+would do component-level evals.
+
+00:00:41.259 --> 00:00:43.250
+Pipeline-level evals. And
+
+00:00:43.250 --> 00:00:46.549
+application-level evals. And so far, we
+
+00:00:46.549 --> 00:00:48.969
+have done component-level and
+
+00:00:48.969 --> 00:00:50.904
+pipeline-level. And in
+
+00:00:50.904 --> 00:00:53.154
+application-level, we have also done
+
+00:00:53.154 --> 00:00:55.854
+application quality and safety. So
+
+00:00:55.854 --> 00:00:58.129
+technically, in this entire flowchart,
+
+00:00:58.129 --> 00:00:59.997
+only one part is left, which is
+
+00:00:59.997 --> 00:01:03.470
+operations. We haven't covered
+
+00:01:03.470 --> 00:01:06.293
+operational evals yet, and in today's
+
+00:01:06.293 --> 00:01:08.967
+session, we are going to do exactly
+
+00:01:08.967 --> 00:01:11.864
+that: study operational evals in detail
+
+00:01:11.864 --> 00:01:16.184
+. Initially, I was also planning to
+
+00:01:16.184 --> 00:01:18.888
+cover regression testing in this
+
+00:01:18.888 --> 00:01:21.990
+lecture as well. But I am not feeling
+
+00:01:21.990 --> 00:01:24.585
+well. I'm not feeling quite right. So
+
+00:01:24.585 --> 00:01:26.247
+what we will do is cover just
+
+00:01:26.247 --> 00:01:28.298
+operational evals, and we will cover
+
+00:01:28.298 --> 00:01:31.099
+regression testing in the next session.
+
+00:01:31.099 --> 00:01:34.030
+Okay? So, the entire end-to-end focus
+
+00:01:34.030 --> 00:01:36.240
+of today's session is on operational
+
+00:01:36.240 --> 00:01:39.332
+evals. Okay? And with this, we will
+
+00:01:39.332 --> 00:01:41.659
+finish building our entire eval suite,
+
+00:01:41.659 --> 00:01:43.808
+and we will use this for regression
+
+00:01:43.808 --> 00:01:46.250
+testing in the next session. That is
+
+00:01:46.250 --> 00:01:49.099
+the goal. Okay? So now that you know
+
+00:01:49.099 --> 00:01:51.875
+what we are going to do today. Let's
+
+00:01:51.875 --> 00:01:56.059
+discuss our topic for today in detail.
+
+00:01:56.059 --> 00:01:59.342
+Okay? So, the first question that might
+
+00:01:59.342 --> 00:02:02.399
+arise is: what are operational evals?
+
+00:02:02.399 --> 00:02:04.289
+Look here, there is a definition
+
+00:02:04.289 --> 00:02:06.294
+written: operational evals for RAG
+
+00:02:06.294 --> 00:02:08.361
+applications. We are specifically
+
+00:02:08.361 --> 00:02:10.214
+talking about RAG applications right
+
+00:02:10.214 --> 00:02:11.717
+now and not any other type of
+
+00:02:11.717 --> 00:02:14.722
+application. So, operational evals for
+
+00:02:14.722 --> 00:02:16.603
+a RAG application answer a different
+
+00:02:16.603 --> 00:02:18.434
+question from quality evals such as
+
+00:02:18.434 --> 00:02:20.010
+correctness, faithfulness, and
+
+00:02:20.010 --> 00:02:24.413
+relevance. So, all the evals we have
+
+00:02:24.413 --> 00:02:26.744
+studied so far—at the component level
+
+00:02:26.744 --> 00:02:29.015
+, pipeline level, or application level
+
+00:02:29.015 --> 00:02:31.167
+—all those evals taught us how to
+
+00:02:31.167 --> 00:02:34.379
+judge the quality of the application.
+
+00:02:34.859 --> 00:02:37.213
+Such as faithfulness, correctness, or
+
+00:02:37.213 --> 00:02:40.075
+completeness. These all told us how
+
+00:02:40.075 --> 00:02:42.679
+good your application quality is. How
+
+00:02:42.679 --> 00:02:44.772
+good the quality of the output coming
+
+00:02:44.772 --> 00:02:47.826
+from it is. Operational evals do not
+
+00:02:47.826 --> 00:02:49.560
+answer this question. What do
+
+00:02:49.560 --> 00:02:53.149
+operational evals do? They tell you
+
+00:02:53.149 --> 00:02:56.778
+whether or not you are able to run your
+
+00:02:56.778 --> 00:02:59.953
+application reliably, quickly, and
+
+00:02:59.953 --> 00:03:04.335
+cheaply. See, it is written here: Even
+
+00:03:04.335 --> 00:03:07.092
+if the RAG system gives good answers,
+
+00:03:07.092 --> 00:03:09.559
+can it run reliably, quickly, and
+
+00:03:09.559 --> 00:03:12.768
+economically in production? Operational
+
+00:03:12.768 --> 00:03:16.499
+evals answer this very question. Right?
+
+00:03:17.519 --> 00:03:19.999
+Now, another interesting thing about
+
+00:03:19.999 --> 00:03:22.279
+operational evals is that all the
+
+00:03:22.279 --> 00:03:24.894
+metrics and evals we have discussed so
+
+00:03:24.894 --> 00:03:27.509
+far, you could essentially say we used
+
+00:03:27.509 --> 00:03:32.650
+LLMs as a judge in them. Most of them,
+
+00:03:32.650 --> 00:03:35.046
+I guess all of them, used LLMs as a
+
+00:03:35.046 --> 00:03:37.708
+judge internally, and for some, we even
+
+00:03:37.708 --> 00:03:41.828
+needed golden datasets. Operational
+
+00:03:41.828 --> 00:03:44.329
+evals are different in the sense that
+
+00:03:44.329 --> 00:03:46.829
+here, you do not need any LLM, nor do
+
+00:03:46.829 --> 00:03:50.160
+you need any kind of golden dataset.
+
+00:03:50.160 --> 00:03:53.210
+What do you simply do here? You measure
+
+00:03:53.210 --> 00:03:56.822
+a software system based on different
+
+00:03:56.822 --> 00:03:59.275
+qualities. This is exactly what is
+
+00:03:59.275 --> 00:04:02.155
+written here. Operational evals are
+
+00:04:02.155 --> 00:04:04.490
+primarily software and telemetry-driven
+
+00:04:04.490 --> 00:04:06.884
+; unlike quality evals, they usually do
+
+00:04:06.884 --> 00:04:08.979
+not require golden datasets or LLM
+
+00:04:08.979 --> 00:04:12.970
+judges. Right? So, based on the
+
+00:04:12.970 --> 00:04:15.451
+discussion so far, it should be clear
+
+00:04:15.451 --> 00:04:17.671
+to you that operational evals are
+
+00:04:17.671 --> 00:04:20.218
+basically a set of evals that tell you
+
+00:04:20.218 --> 00:04:22.177
+whether your application (RAG
+
+00:04:22.177 --> 00:04:24.723
+application), when deployed, will work
+
+00:04:24.723 --> 00:04:28.614
+reliably at scale. Will it work quickly
+
+00:04:28.614 --> 00:04:31.879
+? Will it work economically or not?
+
+00:04:31.879 --> 00:04:33.769
+Right, and to find all this out, we
+
+00:04:33.769 --> 00:04:35.869
+don't need any kind of "LLM as a judge"
+
+00:04:35.869 --> 00:04:39.022
+or "golden dataset." These are simply
+
+00:04:39.022 --> 00:04:40.816
+measurements that you perform against
+
+00:04:40.816 --> 00:04:44.526
+your application. Right? Now, another
+
+00:04:44.526 --> 00:04:46.471
+important thing is exactly which
+
+00:04:46.471 --> 00:04:48.829
+operational evals we are going to study
+
+00:04:48.829 --> 00:04:50.951
+in today's session and what are the
+
+00:04:50.951 --> 00:04:53.674
+most common operational evals. So,
+
+00:04:53.674 --> 00:04:55.709
+there are three main categories. There
+
+00:04:55.709 --> 00:04:58.693
+are three main operational evals. The
+
+00:04:58.693 --> 00:05:01.603
+first is latency, which tells us how
+
+00:05:01.603 --> 00:05:04.749
+long your users have to wait to see the
+
+00:05:04.749 --> 00:05:09.737
+answers. The second is cost, which
+
+00:05:09.737 --> 00:05:12.001
+tells us how much money you are
+
+00:05:12.001 --> 00:05:14.688
+spending to answer per query, and the
+
+00:05:14.688 --> 00:05:17.517
+third is reliability, which is how many
+
+00:05:17.517 --> 00:05:19.710
+times your entire pipeline ran
+
+00:05:19.710 --> 00:05:21.973
+correctly and how many times it
+
+00:05:21.973 --> 00:05:25.859
+encountered an error. Right? So, these
+
+00:05:25.859 --> 00:05:27.679
+are the three major things we will
+
+00:05:27.679 --> 00:05:30.213
+cover in today's lecture. There is one
+
+00:05:30.213 --> 00:05:33.059
+more thing, which we call throughput.
+
+00:05:33.059 --> 00:05:34.678
+But we will not cover that in today's
+
+00:05:34.678 --> 00:05:37.710
+lecture. Because it requires load
+
+00:05:37.710 --> 00:05:39.977
+testing, and load testing is kind of
+
+00:05:39.977 --> 00:05:43.284
+out of our scope. So, we will focus on
+
+00:05:43.284 --> 00:05:46.233
+these three main things. Latency, cost,
+
+00:05:46.233 --> 00:05:50.248
+and reliability. Okay? Now, based on
+
+00:05:50.248 --> 00:05:52.121
+this entire discussion, a question
+
+00:05:52.121 --> 00:05:56.171
+should come to your mind. The question
+
+00:05:56.171 --> 00:05:58.477
+is that operational evals are super
+
+00:05:58.477 --> 00:06:00.655
+important because they answer the
+
+00:06:00.655 --> 00:06:02.897
+critical question: is the deployed
+
+00:06:02.897 --> 00:06:06.177
+system actually behaving well? Would
+
+00:06:06.177 --> 00:06:08.261
+you agree with the point that why we
+
+00:06:08.261 --> 00:06:11.177
+are using operational evals? Because
+
+00:06:11.177 --> 00:06:13.262
+operational evals tell us whether our
+
+00:06:13.262 --> 00:06:15.402
+application is running correctly after
+
+00:06:15.402 --> 00:06:18.419
+it has been deployed or not. Right?
+
+00:06:18.419 --> 00:06:21.977
+This is what operational evals are. So,
+
+00:06:21.977 --> 00:06:25.664
+by definition, it sounds like they are
+
+00:06:25.664 --> 00:06:31.540
+useful post-deployment. Right? It seems
+
+00:06:31.540 --> 00:06:34.568
+like their use comes only after
+
+00:06:34.568 --> 00:06:38.500
+deployment. So, if that's the case,
+
+00:06:38.500 --> 00:06:41.352
+does it mean that operational evals
+
+00:06:41.352 --> 00:06:44.363
+shouldn't be part of our offline eval
+
+00:06:44.363 --> 00:06:49.371
+suite? Are you getting my question? In
+
+00:06:49.371 --> 00:06:51.232
+the definition, we said that
+
+00:06:51.232 --> 00:06:53.671
+operational evals tell us whether our
+
+00:06:53.671 --> 00:06:55.981
+application is working correctly in
+
+00:06:55.981 --> 00:07:00.403
+production after deployment. Right? So,
+
+00:07:00.403 --> 00:07:02.065
+that means operational evals should
+
+00:07:02.065 --> 00:07:03.588
+only come into the picture after
+
+00:07:03.588 --> 00:07:07.019
+deployment, right? So, should we even
+
+00:07:07.019 --> 00:07:08.616
+include operational evals in the
+
+00:07:08.616 --> 00:07:10.408
+offline suite we are building before
+
+00:07:10.408 --> 00:07:12.345
+deployment—the RAG eval suite we just
+
+00:07:12.345 --> 00:07:14.136
+created—or are we just wasting our
+
+00:07:14.136 --> 00:07:16.860
+time? This is my question to you. I
+
+00:07:16.860 --> 00:07:19.287
+want some answers from your side. What
+
+00:07:19.287 --> 00:07:22.602
+do you think? Should we keep offline
+
+00:07:22.602 --> 00:07:25.967
+operational evals or not? This is my
+
+00:07:25.967 --> 00:07:31.105
+question. And if we should, why? First,
+
+00:07:31.105 --> 00:07:34.237
+say yes or no. Do we need operational
+
+00:07:34.237 --> 00:07:37.296
+evals before deployment? Most people
+
+00:07:37.296 --> 00:07:39.980
+are saying yes. A couple of people
+
+00:07:39.980 --> 00:07:43.910
+aren't sure. Let me tell you. The
+
+00:07:43.910 --> 00:07:46.965
+answer is obviously yes. You need
+
+00:07:46.965 --> 00:07:49.053
+operational evals even before
+
+00:07:49.053 --> 00:07:52.448
+deployment. You need to find out your
+
+00:07:52.448 --> 00:07:54.623
+system's latency even before deployment
+
+00:07:54.623 --> 00:07:58.639
+. How much you are paying per query in
+
+00:07:58.639 --> 00:08:01.559
+cost and how reliable your system is.
+
+00:08:01.599 --> 00:08:03.553
+You have to find out all of this even
+
+00:08:03.553 --> 00:08:05.585
+before deployment. Let me give you a
+
+00:08:05.585 --> 00:08:09.355
+scenario. Suppose you just built a RAG
+
+00:08:09.355 --> 00:08:12.256
+application where you are fetching the
+
+00:08:12.256 --> 00:08:14.934
+top five chunks from the retriever,
+
+00:08:14.934 --> 00:08:17.835
+feeding them into an LLM, and your RAG
+
+00:08:17.835 --> 00:08:20.661
+application is generating answers for
+
+00:08:20.661 --> 00:08:23.345
+you. What did you do? You also
+
+00:08:23.345 --> 00:08:25.396
+calculated all these metrics and saw
+
+00:08:25.396 --> 00:08:27.603
+that correctness is coming out to 91%.
+
+00:08:27.603 --> 00:08:30.945
+Faithfulness is 94%. Answer relevance
+
+00:08:30.945 --> 00:08:33.900
+is 93%. And it occurred to you, so you
+
+00:08:33.900 --> 00:08:35.414
+thought, let's measure operational
+
+00:08:35.414 --> 00:08:39.061
+evals as well before deployment. So you
+
+00:08:39.061 --> 00:08:41.417
+found that the current average latency
+
+00:08:41.417 --> 00:08:43.834
+of your system, even on your laptop, is
+
+00:08:43.834 --> 00:08:47.623
+2.3 seconds. P95 latency is 4.8 seconds
+
+00:08:47.623 --> 00:08:49.667
+. What is P95 latency? I will explain
+
+00:08:49.667 --> 00:08:51.190
+that in a little while. But it is a
+
+00:08:51.190 --> 00:08:54.115
+type of latency. Your average cost per
+
+00:08:54.115 --> 00:08:57.769
+query is 72 paise. The time-out rate is
+
+00:08:57.769 --> 00:09:01.579
+2%and the success rate is 99.8%. Right?
+
+00:09:01.579 --> 00:09:03.953
+Now, what did you do? You made some
+
+00:09:03.953 --> 00:09:05.772
+changes to improve your system a little
+
+00:09:05.772 --> 00:09:08.130
+. The first change you made was
+
+00:09:08.130 --> 00:09:11.011
+bringing in a re-ranker. The second
+
+00:09:11.011 --> 00:09:12.829
+change you made was bringing in top 10
+
+00:09:12.829 --> 00:09:14.647
+chunks instead of five, and third, you
+
+00:09:14.647 --> 00:09:16.512
+replaced the existing LLM with a larger
+
+00:09:16.512 --> 00:09:19.858
+LLM. So obviously, you made big changes
+
+00:09:19.858 --> 00:09:22.993
+. As soon as you made those big changes
+
+00:09:22.993 --> 00:09:24.934
+, you noticed that your correctness
+
+00:09:24.934 --> 00:09:28.410
+went from 91 to 95. Faithfulness went
+
+00:09:28.410 --> 00:09:31.112
+from 94 to 96, and answer relevance
+
+00:09:31.112 --> 00:09:34.689
+went from 93 to 95. But at the same
+
+00:09:34.689 --> 00:09:37.227
+time, since you had also created
+
+00:09:37.227 --> 00:09:40.226
+operational evals for your system, you
+
+00:09:40.226 --> 00:09:42.918
+measured again and found that your
+
+00:09:42.918 --> 00:09:45.763
+average latency went from 2.3 to 4.1
+
+00:09:45.763 --> 00:09:49.337
+seconds. P95 latency went from 4.8 to
+
+00:09:49.337 --> 00:09:53.928
+6.2 seconds. Average cost went from 72
+
+00:09:53.928 --> 00:09:57.774
+to 1.08. And the time-out rate became 1
+
+00:09:57.774 --> 00:10:01.183
+%. It reduced, and the success rate
+
+00:10:01.183 --> 00:10:06.424
+became 99.9%. Now think for yourself,
+
+00:10:06.424 --> 00:10:11.200
+what if you hadn't done all this work?
+
+00:10:11.679 --> 00:10:13.655
+What if you hadn't measured the
+
+00:10:13.655 --> 00:10:16.749
+operational evals at all? Then this
+
+00:10:16.749 --> 00:10:19.601
+entire scenario, this whole scenario,
+
+00:10:19.601 --> 00:10:23.222
+you would have completely missed. Your
+
+00:10:23.222 --> 00:10:26.368
+latency suddenly went from 2.3 seconds
+
+00:10:26.368 --> 00:10:29.259
+to 4.1 seconds. And you wouldn't even
+
+00:10:29.259 --> 00:10:30.819
+know it, and you would have deployed it
+
+00:10:30.819 --> 00:10:32.339
+, and suddenly your users would say, "
+
+00:10:32.339 --> 00:10:33.739
+Hey, your application has suddenly
+
+00:10:33.739 --> 00:10:36.458
+become slow." You would start paying
+
+00:10:36.458 --> 00:10:38.501
+more money. You wouldn't even know how
+
+00:10:38.501 --> 00:10:41.029
+much more you were paying. So that is
+
+00:10:41.029 --> 00:10:44.459
+not a good thing. I guess you are able
+
+00:10:44.459 --> 00:10:46.319
+to understand that as a system
+
+00:10:46.319 --> 00:10:48.719
+developer, as a team that is building a
+
+00:10:48.719 --> 00:10:50.999
+RAG application for scale, you should
+
+00:10:50.999 --> 00:10:53.279
+have everything clear beforehand, and
+
+00:10:53.279 --> 00:10:55.679
+operational evals give you the complete
+
+00:10:55.679 --> 00:10:59.684
+picture. So that is what I am trying to
+
+00:10:59.684 --> 00:11:01.956
+say: measuring only the quality of the
+
+00:11:01.956 --> 00:11:04.170
+application is not the only important
+
+00:11:04.170 --> 00:11:08.263
+thing. Along with that, you should also
+
+00:11:08.263 --> 00:11:12.243
+measure operational evals. Because they
+
+00:11:12.243 --> 00:11:14.434
+tell you whether your system has
+
+00:11:14.434 --> 00:11:16.893
+regressed. Whether it has gotten worse
+
+00:11:16.893 --> 00:11:19.636
+than before. Now, obviously, this is
+
+00:11:19.636 --> 00:11:22.828
+not a proper value. Meaning, if this
+
+00:11:22.828 --> 00:11:25.005
+2.3 seconds is coming up on your laptop
+
+00:11:25.005 --> 00:11:27.015
+, it does not necessarily mean that
+
+00:11:27.015 --> 00:11:29.193
+when you deploy it, it will remain 2.3
+
+00:11:29.193 --> 00:11:32.669
+seconds. But at least this comparison,
+
+00:11:32.669 --> 00:11:35.003
+2.3 seconds versus 4.1, that difference
+
+00:11:35.003 --> 00:11:38.360
+is true, right? It is clear, right,
+
+00:11:38.360 --> 00:11:40.028
+that latency has increased due to
+
+00:11:40.028 --> 00:11:41.746
+introducing a new model and making
+
+00:11:41.746 --> 00:11:43.982
+changes. So, this fact, this
+
+00:11:43.982 --> 00:11:46.228
+differential, is very important to
+
+00:11:46.228 --> 00:11:48.666
+study, and that is the benefit we get
+
+00:11:48.666 --> 00:11:51.040
+when we keep operational evals in an
+
+00:11:51.040 --> 00:11:55.052
+offline setup. Operational evals are
+
+00:11:55.052 --> 00:11:57.768
+not potent in offline evaluation in the
+
+00:11:57.768 --> 00:12:00.281
+sense that their absolute values are
+
+00:12:00.281 --> 00:12:04.299
+not very dependable. But the
+
+00:12:04.299 --> 00:12:05.779
+differential, which tells us whether
+
+00:12:05.779 --> 00:12:07.379
+something increased or decreased, is an
+
+00:12:07.379 --> 00:12:10.451
+important thing. For that reason, you
+
+00:12:10.451 --> 00:12:12.912
+should always keep operational evals in
+
+00:12:12.912 --> 00:12:15.312
+your evaluation suite, in your offline
+
+00:12:15.312 --> 00:12:18.595
+evaluation suite. The absolute value of
+
+00:12:18.595 --> 00:12:20.741
+operational evals is not potent, but
+
+00:12:20.741 --> 00:12:22.713
+the differential that comes after
+
+00:12:22.713 --> 00:12:24.917
+making changes gives you an important
+
+00:12:24.917 --> 00:12:29.059
+direction on what has broken. Okay?
+
+00:12:29.499 --> 00:12:33.759
+Otherwise, operational evals are meant
+
+00:12:33.759 --> 00:12:38.624
+for a post-deployment setup. You will
+
+00:12:38.624 --> 00:12:40.884
+see greater usage after a couple of
+
+00:12:40.884 --> 00:12:43.396
+sessions when we study online evals, as
+
+00:12:43.396 --> 00:12:45.908
+most of these observability tools, like
+
+00:12:45.908 --> 00:12:48.357
+LangSmith or Confident AI, will be used
+
+00:12:48.357 --> 00:12:51.066
+. All these platforms give you these
+
+00:12:51.066 --> 00:12:53.474
+values logged by default. That is where
+
+00:12:53.474 --> 00:12:55.999
+it has high relevance. I was just
+
+00:12:55.999 --> 00:12:57.748
+proving the point that this does not
+
+00:12:57.748 --> 00:12:59.591
+mean it is not needed in offline setups
+
+00:12:59.591 --> 00:13:02.459
+. And that is why today's lecture is
+
+00:13:02.459 --> 00:13:05.288
+important. Okay? Yes, Tarun, the thing
+
+00:13:05.288 --> 00:13:07.252
+is that whenever you are running two
+
+00:13:07.252 --> 00:13:09.217
+experiments, you will keep the setup
+
+00:13:09.217 --> 00:13:11.579
+exactly the same. Obviously, this is an
+
+00:13:11.579 --> 00:13:14.519
+assumption. If you change the setup of
+
+00:13:14.519 --> 00:13:16.199
+your experiment, then obviously the
+
+00:13:16.199 --> 00:13:19.019
+direction you get will not be reliable.
+
+00:13:19.219 --> 00:13:21.486
+There is this assumption that whenever
+
+00:13:21.486 --> 00:13:23.812
+you are conducting offline experiments,
+
+00:13:23.812 --> 00:13:26.130
+you are using the same setup. I have
+
+00:13:26.130 --> 00:13:27.773
+written a line here. This is the
+
+00:13:27.773 --> 00:13:31.508
+summary of our discussion. Do not wait
+
+00:13:31.508 --> 00:13:34.007
+until production to discover that your
+
+00:13:34.007 --> 00:13:36.058
+RAG pipeline is too slow or too
+
+00:13:36.058 --> 00:13:39.539
+expensive. If operational evals are not
+
+00:13:39.539 --> 00:13:41.759
+in your offline setup, you will only
+
+00:13:41.759 --> 00:13:44.505
+find out after production. Only after
+
+00:13:44.505 --> 00:13:46.425
+deployment will you realize that my
+
+00:13:46.425 --> 00:13:48.452
+latency has increased and my cost has
+
+00:13:48.452 --> 00:13:51.071
+gone up. So that this doesn't happen,
+
+00:13:51.071 --> 00:13:53.263
+we will keep operational evals in our
+
+00:13:53.263 --> 00:13:55.465
+offline eval suite. Okay? So, is this
+
+00:13:55.465 --> 00:13:57.619
+discussion clear? We just discussed
+
+00:13:57.619 --> 00:14:00.324
+what operational evals are. What things
+
+00:14:00.324 --> 00:14:02.435
+we will study in them. And most
+
+00:14:02.435 --> 00:14:04.412
+importantly, why we should keep
+
+00:14:04.412 --> 00:14:07.759
+operational evals in an offline setup.
+
+00:14:08.079 --> 00:14:11.008
+If this discussion is clear, then we
+
+00:14:11.008 --> 00:14:13.937
+can start with our first operational
+
+00:14:13.937 --> 00:14:19.095
+eval, which is latency. Okay? Come on,
+
+00:14:19.095 --> 00:14:23.710
+latency is very important, guys. When
+
+00:14:23.710 --> 00:14:26.358
+you sit in an interview or when you are
+
+00:14:26.358 --> 00:14:28.941
+actually working in a company building
+
+00:14:28.941 --> 00:14:30.729
+a chatbot, latency-related
+
+00:14:30.729 --> 00:14:34.179
+considerations become very important.
+
+00:14:34.839 --> 00:14:36.417
+So, our next 15-minute discussion is
+
+00:14:36.417 --> 00:14:39.303
+kind of very important. We will focus a
+
+00:14:39.303 --> 00:14:43.419
+bit. So, first, let's define latency.
+
+00:14:43.499 --> 00:14:46.129
+In simple terms, latency is the amount
+
+00:14:46.129 --> 00:14:48.759
+of time a system takes to respond to a
+
+00:14:48.759 --> 00:14:52.801
+request. Your user sent a question to
+
+00:14:52.801 --> 00:14:55.786
+the chatbot. Now, after how many
+
+00:14:55.786 --> 00:14:58.375
+seconds of seeing that question can it
+
+00:14:58.375 --> 00:15:01.358
+show the full reply to the user? We
+
+00:15:01.358 --> 00:15:05.311
+call that time duration latency. In
+
+00:15:05.311 --> 00:15:09.335
+simple words. Okay? My user typed, "
+
+00:15:09.335 --> 00:15:13.441
+What is MMLU?" They hit enter. How long
+
+00:15:13.441 --> 00:15:15.259
+did it take for them to see the answer?
+
+00:15:15.259 --> 00:15:17.380
+That is what we call latency. It is a
+
+00:15:17.380 --> 00:15:20.078
+very simple definition. Okay? Now, what
+
+00:15:20.078 --> 00:15:24.119
+do we need to do? We need to create an
+
+00:15:24.119 --> 00:15:27.436
+eval that will measure our
+
+00:15:27.436 --> 00:15:33.084
+application's latency. Now, in simple
+
+00:15:33.084 --> 00:15:36.210
+words, you don't have to do much. You
+
+00:15:36.210 --> 00:15:39.317
+just need to create a counter that will
+
+00:15:39.317 --> 00:15:42.883
+do what? It will see that you took the
+
+00:15:42.883 --> 00:15:46.283
+question from the user and sent it to
+
+00:15:46.283 --> 00:15:49.690
+the LLM. So, something like, what would
+
+00:15:49.690 --> 00:15:52.785
+the pseudo-code for your basic code be?
+
+00:15:53.705 --> 00:15:56.150
+You took the question from the user,
+
+00:15:56.150 --> 00:15:58.793
+then provided that question to your RAG
+
+00:15:58.793 --> 00:16:01.040
+pipeline, and the RAG pipeline is
+
+00:16:01.040 --> 00:16:04.177
+giving you the answer back. Now, as
+
+00:16:04.177 --> 00:16:05.702
+soon as you call this RAG pipeline,
+
+00:16:05.702 --> 00:16:06.973
+multiple things are happening
+
+00:16:06.973 --> 00:16:08.967
+internally. First, we are calling the
+
+00:16:08.967 --> 00:16:10.871
+retriever. It is bringing in the
+
+00:16:10.871 --> 00:16:13.123
+context. Then we are sending that
+
+00:16:13.123 --> 00:16:15.273
+context and question to the generator.
+
+00:16:15.273 --> 00:16:17.246
+The generator is going to the LLM and
+
+00:16:17.246 --> 00:16:19.115
+generating the answer and giving it
+
+00:16:19.115 --> 00:16:21.413
+back to us. Right? You all know this.
+
+00:16:21.413 --> 00:16:24.173
+So, technically, what do we need to do?
+
+00:16:24.359 --> 00:16:27.338
+We need to start a counter here, and as
+
+00:16:27.338 --> 00:16:30.243
+soon as this operation is carried out,
+
+00:16:30.243 --> 00:16:33.222
+close it here, and simply calculate the
+
+00:16:33.222 --> 00:16:37.411
+time as close minus start. Essentially,
+
+00:16:37.411 --> 00:16:39.570
+this is what you are doing. You are
+
+00:16:39.570 --> 00:16:41.841
+basically measuring how much time it
+
+00:16:41.841 --> 00:16:44.113
+takes for an operation to be carried
+
+00:16:44.113 --> 00:16:46.972
+out. But it is not that straightforward
+
+00:16:46.972 --> 00:16:49.281
+. There are some considerations in it
+
+00:16:49.281 --> 00:16:51.789
+that you should know. We will discuss
+
+00:16:51.789 --> 00:16:54.339
+all those considerations one by one.
+
+00:16:54.339 --> 00:16:57.607
+Okay? So, let me erase this once, and
+
+00:16:57.607 --> 00:17:00.774
+let's discuss what things you need to
+
+00:17:00.774 --> 00:17:03.980
+keep in mind while measuring latency.
+
+00:17:03.980 --> 00:17:08.303
+Okay? So, first, you need to keep in
+
+00:17:08.303 --> 00:17:10.601
+mind that you have to prefer latency
+
+00:17:10.601 --> 00:17:14.279
+distributions over averages. What does
+
+00:17:14.279 --> 00:17:17.164
+that mean? Look, how is latency
+
+00:17:17.164 --> 00:17:20.592
+measured in a production setup? You
+
+00:17:20.592 --> 00:17:23.847
+have a dashboard, and on that dashboard
+
+00:17:23.847 --> 00:17:27.819
+, your latency is shown inside a card.
+
+00:17:27.819 --> 00:17:29.627
+Now, latency is always shown within a
+
+00:17:29.627 --> 00:17:32.140
+certain time window. So it basically
+
+00:17:32.140 --> 00:17:35.039
+means it will be something like this.
+
+00:17:35.419 --> 00:17:39.047
+Latency in the last one hour, latency
+
+00:17:39.047 --> 00:17:42.581
+in the last 24 hours, latency in the
+
+00:17:42.581 --> 00:17:46.305
+last one week, latency in the last one
+
+00:17:46.305 --> 00:17:49.839
+month; so latency is always measured
+
+00:17:49.839 --> 00:17:54.340
+within a given window. Now suppose we
+
+00:17:54.340 --> 00:17:57.618
+are talking about this in the last one
+
+00:17:57.618 --> 00:17:59.525
+hour. Now how was this latency
+
+00:17:59.525 --> 00:18:02.466
+calculated? Suppose in this one hour,
+
+00:18:02.466 --> 00:18:07.544
+2000 students arrived and they asked
+
+00:18:07.544 --> 00:18:10.135
+2000 questions, one question per
+
+00:18:10.135 --> 00:18:13.207
+student, to our chatbot. So after
+
+00:18:13.207 --> 00:18:15.379
+asking every question, they will get an
+
+00:18:15.379 --> 00:18:18.226
+answer. So against every question, we
+
+00:18:18.226 --> 00:18:22.064
+will have a latency value. Right? So
+
+00:18:22.064 --> 00:18:24.378
+what do you basically do? You take
+
+00:18:24.378 --> 00:18:29.992
+these 2000 latency values and create a
+
+00:18:29.992 --> 00:18:35.317
+distribution. Distribution basically
+
+00:18:35.317 --> 00:18:38.507
+means something like this, that for
+
+00:18:38.507 --> 00:18:42.052
+most of the students, the latency value
+
+00:18:42.052 --> 00:18:47.620
+was somewhere around 2 seconds. There
+
+00:18:47.620 --> 00:18:49.851
+were very few students whose latency
+
+00:18:49.851 --> 00:18:53.561
+value was around one second. There were
+
+00:18:53.561 --> 00:18:55.711
+very few students whose latency value
+
+00:18:55.711 --> 00:18:58.791
+was around 4 seconds. Basically, it's a
+
+00:18:58.791 --> 00:19:00.522
+PDF. This is what we are calling a
+
+00:19:00.522 --> 00:19:04.615
+distribution. Right? Now, it is said
+
+00:19:04.615 --> 00:19:08.384
+here that when you measure latency,
+
+00:19:08.384 --> 00:19:13.199
+don't simply report the mean latency.
+
+00:19:13.199 --> 00:19:15.019
+If I only had to report the mean
+
+00:19:15.019 --> 00:19:17.794
+latency, what would I do? I have these
+
+00:19:17.794 --> 00:19:21.227
+2000 latency values. I would calculate
+
+00:19:21.227 --> 00:19:23.856
+their mean. That would be my mean
+
+00:19:23.856 --> 00:19:26.693
+latency value. But it is said that
+
+00:19:26.693 --> 00:19:29.829
+instead of mean latency value, it is
+
+00:19:29.829 --> 00:19:32.964
+more useful if you measure P50, P95,
+
+00:19:32.964 --> 00:19:36.269
+and actually here it would be P99, the
+
+00:19:36.269 --> 00:19:39.582
+P99 latency values. Now, what are P50,
+
+00:19:39.582 --> 00:19:42.264
+P95, and P99 latency values? Look, it
+
+00:19:42.264 --> 00:19:45.714
+is written here. For example, if I tell
+
+00:19:45.714 --> 00:19:48.386
+you what P95 latency is: It simply
+
+00:19:48.386 --> 00:19:51.363
+means that 95%of all your requests are
+
+00:19:51.363 --> 00:19:55.582
+completed within this time period. What
+
+00:19:55.582 --> 00:19:59.709
+does P50 mean? That 50%of all your
+
+00:19:59.709 --> 00:20:02.946
+requests were completed in this time
+
+00:20:02.946 --> 00:20:06.279
+period. Basically, this is the median
+
+00:20:06.279 --> 00:20:09.056
+value. This is the 95th percentile
+
+00:20:09.056 --> 00:20:12.254
+value. What is P99? It is the 99th
+
+00:20:12.254 --> 00:20:15.593
+percentile value. So what is always
+
+00:20:15.593 --> 00:20:19.343
+done? These later values, the P95 and
+
+00:20:19.343 --> 00:20:21.786
+P99 values, are looked at, because okay
+
+00:20:21.786 --> 00:20:24.228
+, the average case scenario is fine at
+
+00:20:24.228 --> 00:20:28.933
+two seconds. But we need to see those
+
+00:20:28.933 --> 00:20:31.705
+few users who took a lot of time to get
+
+00:20:31.705 --> 00:20:34.754
+an answer. How much is this time period
+
+00:20:34.754 --> 00:20:37.032
+? Because the user experience is very
+
+00:20:37.032 --> 00:20:39.430
+poor here. So that is what is being
+
+00:20:39.430 --> 00:20:41.900
+said, don't just focus on the mean.
+
+00:20:42.580 --> 00:20:45.667
+When measuring latency, also find out
+
+00:20:45.667 --> 00:20:48.835
+the P50, which is the median, P95, and
+
+00:20:48.835 --> 00:20:52.776
+P99 latency values. So all these
+
+00:20:52.776 --> 00:20:54.867
+observability tools like LangSmith
+
+00:20:54.867 --> 00:20:57.833
+calculate all these values for you. And
+
+00:20:57.833 --> 00:20:59.532
+how do all these values come about? As
+
+00:20:59.532 --> 00:21:01.856
+I told you, suppose you have 2,000
+
+00:21:01.856 --> 00:21:04.177
+latency values. Let's say over the last
+
+00:21:04.177 --> 00:21:06.749
+hour. You have created a PDF from those
+
+00:21:06.749 --> 00:21:10.036
+2,000 values. And now, from this PDF,
+
+00:21:10.036 --> 00:21:12.070
+you can very easily figure out what
+
+00:21:12.070 --> 00:21:14.331
+your 95th percentile or 99th percentile
+
+00:21:14.331 --> 00:21:17.752
+value is. Okay? So, this is the first
+
+00:21:17.752 --> 00:21:20.152
+consideration you have to keep in your
+
+00:21:20.152 --> 00:21:22.368
+mind while measuring latency; don't
+
+00:21:22.368 --> 00:21:24.706
+just give the mean latency value, try
+
+00:21:24.706 --> 00:21:27.106
+to find out P95 and P99 latency values
+
+00:21:27.106 --> 00:21:30.578
+as well. Because those tail latencies
+
+00:21:30.578 --> 00:21:33.280
+tell you how bad the poor experience is
+
+00:21:33.280 --> 00:21:35.645
+for some users who are getting bad
+
+00:21:35.645 --> 00:21:39.166
+latency values. Okay? So, I hope you
+
+00:21:39.166 --> 00:21:42.068
+have understood this first point. Or
+
+00:21:42.068 --> 00:21:43.766
+basically, we are finding the
+
+00:21:43.766 --> 00:21:46.288
+worst-case scenario. After that, the
+
+00:21:46.288 --> 00:21:49.789
+second important consideration. Don't
+
+00:21:49.789 --> 00:21:51.946
+just provide the end-to-end latency,
+
+00:21:51.946 --> 00:21:54.220
+like how much time it took from seeing
+
+00:21:54.220 --> 00:21:57.319
+your question to getting the answer.
+
+00:21:57.679 --> 00:21:59.665
+That is called end-to-end latency—
+
+00:21:59.665 --> 00:22:01.817
+what is the end-to-end latency of your
+
+00:22:01.817 --> 00:22:03.999
+application? That is definitely needed.
+
+00:22:03.999 --> 00:22:06.019
+But besides that, what should you do?
+
+00:22:06.019 --> 00:22:08.310
+You should also report component-level
+
+00:22:08.310 --> 00:22:10.407
+latency. Which is basically the
+
+00:22:10.407 --> 00:22:13.259
+breakdown of the end-to-end latency.
+
+00:22:13.259 --> 00:22:16.076
+This means, suppose your overall
+
+00:22:16.076 --> 00:22:20.661
+end-to-end latency is 4.5 seconds. Now
+
+00:22:20.661 --> 00:22:23.379
+you tell them that out of that, 1.5
+
+00:22:23.379 --> 00:22:26.400
+seconds were taken by the retriever and
+
+00:22:26.400 --> 00:22:29.352
+3 seconds by the generator. So, this
+
+00:22:29.352 --> 00:22:31.568
+will help you understand where more
+
+00:22:31.568 --> 00:22:33.777
+time is being spent. I hope you are
+
+00:22:33.777 --> 00:22:35.420
+getting my point. There is no benefit
+
+00:22:35.420 --> 00:22:36.806
+in just giving the end-to-end value.
+
+00:22:36.806 --> 00:22:38.641
+Always break it down. How much time is
+
+00:22:38.641 --> 00:22:40.271
+taken in embedding? How much time is
+
+00:22:40.271 --> 00:22:42.057
+taken in retrieval? How much time is
+
+00:22:42.057 --> 00:22:43.821
+taken in re-ranking? How much time is
+
+00:22:43.821 --> 00:22:46.013
+taken in the generator? If you report
+
+00:22:46.013 --> 00:22:48.222
+all of this, you will understand where
+
+00:22:48.222 --> 00:22:50.443
+there is scope for improvement. Where
+
+00:22:50.443 --> 00:22:52.845
+can we reduce the time further? So,
+
+00:22:52.845 --> 00:22:55.240
+this is the second consideration. The
+
+00:22:55.240 --> 00:22:57.913
+third is that you should also measure
+
+00:22:57.913 --> 00:23:02.385
+TTFT separately. What is TTFT? Total
+
+00:23:02.385 --> 00:23:06.604
+Time to First Token. TTFT means Time To
+
+00:23:06.604 --> 00:23:11.044
+First Token. So, you must have noticed
+
+00:23:11.044 --> 00:23:15.273
+that all LLM apps stream. As soon as
+
+00:23:15.273 --> 00:23:17.379
+they get the first token from the LLM,
+
+00:23:17.379 --> 00:23:19.485
+they start showing that first token on
+
+00:23:19.485 --> 00:23:22.336
+the screen at that very moment. That is
+
+00:23:22.336 --> 00:23:24.179
+why you see the answer on a chatbot or
+
+00:23:24.179 --> 00:23:25.785
+Claude, it looks like it is being
+
+00:23:25.785 --> 00:23:28.534
+printed in front of you. It's not that
+
+00:23:28.534 --> 00:23:30.519
+the entire answer appears all at once.
+
+00:23:30.519 --> 00:23:33.829
+It is streamed. Right? So, it streams
+
+00:23:33.829 --> 00:23:36.273
+because streaming improves your user
+
+00:23:36.273 --> 00:23:39.424
+experience. Right? If we display the
+
+00:23:39.424 --> 00:23:41.040
+entire answer on the screen only after
+
+00:23:41.040 --> 00:23:42.531
+it's fully generated, there are two
+
+00:23:42.531 --> 00:23:45.227
+problems with that. The first problem
+
+00:23:45.227 --> 00:23:46.963
+is that if so much text suddenly
+
+00:23:46.963 --> 00:23:48.647
+appears all at once, it will be
+
+00:23:48.647 --> 00:23:51.016
+difficult for the user to read. Whereas
+
+00:23:51.016 --> 00:23:52.559
+, if the words appear in front of them
+
+00:23:52.559 --> 00:23:54.063
+one by one, they can read along as it
+
+00:23:54.063 --> 00:23:55.723
+generates. So, that is the first
+
+00:23:55.723 --> 00:23:59.350
+benefit. The second benefit is that if,
+
+00:23:59.350 --> 00:24:01.756
+say, an answer takes a long time to
+
+00:24:01.756 --> 00:24:04.161
+generate, obviously waiting for the
+
+00:24:04.161 --> 00:24:06.834
+whole answer to be ready before showing
+
+00:24:06.834 --> 00:24:10.083
+it will take a lot of time. For quite a
+
+00:24:10.083 --> 00:24:11.363
+while, nothing will be visible on the
+
+00:24:11.363 --> 00:24:12.783
+screen. The user will start to get
+
+00:24:12.783 --> 00:24:14.091
+frustrated, thinking, "Man, I can't see
+
+00:24:14.091 --> 00:24:15.669
+anything." Versus if you start
+
+00:24:15.669 --> 00:24:17.464
+streaming, they immediately see that
+
+00:24:17.464 --> 00:24:19.259
+there is some movement, so they will
+
+00:24:19.259 --> 00:24:21.331
+sit patiently. Their user experience
+
+00:24:21.331 --> 00:24:23.687
+will improve. So, streaming is a good
+
+00:24:23.687 --> 00:24:26.062
+thing. That is why it is said that you
+
+00:24:26.062 --> 00:24:28.084
+shouldn't just measure end-to-end
+
+00:24:28.084 --> 00:24:30.073
+latency. You should also consider this
+
+00:24:30.073 --> 00:24:32.333
+metric as well. Also state what your
+
+00:24:32.333 --> 00:24:35.196
+time to first token is. Your question
+
+00:24:35.196 --> 00:24:38.416
+went to the LLM, and how much time did
+
+00:24:38.416 --> 00:24:41.637
+the LLM take to produce the first token
+
+00:24:41.637 --> 00:24:44.732
+? We call that TTFT. You should measure
+
+00:24:44.732 --> 00:24:47.076
+that as well. I hope you are
+
+00:24:47.076 --> 00:24:50.525
+understanding. The fourth consideration
+
+00:24:50.525 --> 00:24:53.482
+is to watch for cold starts. I hope
+
+00:24:53.482 --> 00:24:55.046
+that if you are from a software
+
+00:24:55.046 --> 00:24:56.903
+background, you know what cold starts
+
+00:24:56.903 --> 00:25:00.380
+are. To explain the simple meaning of a
+
+00:25:00.380 --> 00:25:02.587
+cold start, when you start your machine
+
+00:25:02.587 --> 00:25:05.879
+, it takes a little bit of time. Right?
+
+00:25:05.879 --> 00:25:07.521
+5 seconds, 10 seconds for the machine
+
+00:25:07.521 --> 00:25:09.394
+to start up. That is what we call a
+
+00:25:09.394 --> 00:25:11.977
+cold start. Now, the same thing happens
+
+00:25:11.977 --> 00:25:14.718
+at the server level, where suppose your
+
+00:25:14.718 --> 00:25:17.458
+server was running and suddenly it shut
+
+00:25:17.458 --> 00:25:20.199
+down and restarted, or you connected to
+
+00:25:20.199 --> 00:25:22.940
+a vector database that just started up,
+
+00:25:22.940 --> 00:25:25.680
+or you were interacting with an LLM API
+
+00:25:25.680 --> 00:25:28.215
+and the server hosting that API just
+
+00:25:28.215 --> 00:25:30.956
+started up, so it takes a little bit of
+
+00:25:30.956 --> 00:25:34.457
+time. We call that a "cold start." Look
+
+00:25:34.457 --> 00:25:36.161
+here, it is written what causes a cold
+
+00:25:36.161 --> 00:25:37.822
+start; whenever a connection is being
+
+00:25:37.822 --> 00:25:40.439
+initialized, a cold start will occur.
+
+00:25:40.460 --> 00:25:42.233
+Sometimes a model is loading, sometimes
+
+00:25:42.233 --> 00:25:43.829
+a connection is being set up with a
+
+00:25:43.829 --> 00:25:45.470
+vector database, sometimes a network
+
+00:25:45.470 --> 00:25:47.066
+handshake is happening, sometimes a
+
+00:25:47.066 --> 00:25:48.751
+cache is initializing, or a container
+
+00:25:48.751 --> 00:25:52.015
+or serverless code is starting up. So,
+
+00:25:52.015 --> 00:25:55.124
+in all these scenarios, it takes a
+
+00:25:55.124 --> 00:25:57.967
+little extra time for the first
+
+00:25:57.967 --> 00:26:03.578
+question to be answered. So, if you
+
+00:26:03.578 --> 00:26:05.929
+also consider these first and second
+
+00:26:05.929 --> 00:26:08.472
+questions while measuring latency, what
+
+00:26:08.472 --> 00:26:10.697
+happens is that your latency value
+
+00:26:10.697 --> 00:26:14.855
+comes out to be higher. That is why it
+
+00:26:14.855 --> 00:26:16.570
+is said that if you are measuring
+
+00:26:16.570 --> 00:26:18.537
+latency, generally do not measure your
+
+00:26:18.537 --> 00:26:22.219
+first one or two questions. Skip them.
+
+00:26:22.219 --> 00:26:24.266
+Start measuring latency from the third
+
+00:26:24.266 --> 00:26:26.270
+question. So that the cold start
+
+00:26:26.270 --> 00:26:29.701
+problem goes away. You must have seen
+
+00:26:29.701 --> 00:26:31.574
+many times when we run our code, you
+
+00:26:31.574 --> 00:26:33.498
+have also seen in this course that it
+
+00:26:33.498 --> 00:26:35.068
+shows for the first time it is
+
+00:26:35.068 --> 00:26:36.840
+downloading a reranking model from
+
+00:26:36.840 --> 00:26:39.927
+Hugging Face. That is also a cold start
+
+00:26:39.927 --> 00:26:41.744
+thing. It doesn't happen in subsequent
+
+00:26:41.744 --> 00:26:43.532
+questions. In subsequent questions, we
+
+00:26:43.532 --> 00:26:45.475
+already have the model. So, we don't
+
+00:26:45.475 --> 00:26:47.512
+bring it again and again from Hugging
+
+00:26:47.512 --> 00:26:49.476
+Face. So, additional time is being
+
+00:26:49.476 --> 00:26:51.918
+added in the first time. That is why it
+
+00:26:51.918 --> 00:26:53.409
+is always said whenever you are
+
+00:26:53.409 --> 00:26:55.180
+creating a latency eval, make sure to
+
+00:26:55.180 --> 00:26:57.519
+skip the first and second questions.
+
+00:26:57.519 --> 00:26:59.185
+Measure latency from the third question
+
+00:26:59.185 --> 00:27:01.334
+onwards. I hope I was able to explain
+
+00:27:01.334 --> 00:27:05.424
+what this means. Fifth consideration:
+
+00:27:05.424 --> 00:27:08.788
+while measuring latency, always specify
+
+00:27:08.788 --> 00:27:12.151
+the token count and context size of the
+
+00:27:12.151 --> 00:27:15.263
+answer generated for that particular
+
+00:27:15.263 --> 00:27:19.558
+question. Because the latency also
+
+00:27:19.558 --> 00:27:22.222
+depends on that. If an answer is very
+
+00:27:22.222 --> 00:27:24.309
+long, then obviously it will take more
+
+00:27:24.309 --> 00:27:26.399
+time to generate it. If an answer is
+
+00:27:26.399 --> 00:27:28.129
+short, it will take less time to
+
+00:27:28.129 --> 00:27:30.955
+generate it. Similarly, if the context
+
+00:27:30.955 --> 00:27:33.010
+size is large, meaning we are sending a
+
+00:27:33.010 --> 00:27:35.065
+lot of context to the LLM, it will take
+
+00:27:35.065 --> 00:27:37.460
+more time to process it. If we send
+
+00:27:37.460 --> 00:27:39.059
+less context, it will take less time.
+
+00:27:39.059 --> 00:27:41.401
+So, you always have to report what your
+
+00:27:41.401 --> 00:27:43.627
+token count is along with the latency
+
+00:27:43.627 --> 00:27:47.239
+value. Okay? After that, distinguish
+
+00:27:47.239 --> 00:27:50.197
+latency from throughput. We discussed
+
+00:27:50.197 --> 00:27:52.364
+this term a little while ago. Let's
+
+00:27:52.364 --> 00:27:54.577
+discuss it once again. You should
+
+00:27:54.577 --> 00:27:57.166
+always keep it clear what your latency
+
+00:27:57.166 --> 00:27:59.562
+value and throughput value are. What is
+
+00:27:59.562 --> 00:28:00.763
+the difference between both? Let me
+
+00:28:00.763 --> 00:28:03.295
+explain it to you. Look here, latency
+
+00:28:03.295 --> 00:28:06.272
+tells you how much time it took to
+
+00:28:06.272 --> 00:28:09.847
+process a single request. Whereas
+
+00:28:09.847 --> 00:28:12.329
+throughput tells you how many parallel
+
+00:28:12.329 --> 00:28:14.683
+requests you can handle at once in a
+
+00:28:14.683 --> 00:28:17.969
+given amount of time. Throughput is
+
+00:28:17.969 --> 00:28:20.148
+basically how many requests the system
+
+00:28:20.148 --> 00:28:22.316
+can handle in a given amount of time.
+
+00:28:22.316 --> 00:28:24.419
+These two things are different. Okay?
+
+00:28:24.419 --> 00:28:27.210
+If we understand through an analogy,
+
+00:28:27.210 --> 00:28:30.076
+latency is how long a customer has to
+
+00:28:30.076 --> 00:28:33.499
+wait in a restaurant to eat their food.
+
+00:28:33.499 --> 00:28:34.786
+How long it takes for the food to
+
+00:28:34.786 --> 00:28:37.251
+arrive at their table. Versus
+
+00:28:37.251 --> 00:28:39.379
+throughput is how many customers your
+
+00:28:39.379 --> 00:28:41.563
+restaurant kitchen can serve in an hour
+
+00:28:41.563 --> 00:28:45.427
+. I hope you are understanding this. So
+
+00:28:45.427 --> 00:28:48.844
+, generally, there is a limit, a
+
+00:28:48.844 --> 00:28:52.882
+threshold, that we can only serve this
+
+00:28:52.882 --> 00:28:57.294
+many customers in a given second. So,
+
+00:28:57.294 --> 00:28:59.287
+as long as you operate below that
+
+00:28:59.287 --> 00:29:02.590
+threshold, your latency works fine. But
+
+00:29:02.590 --> 00:29:04.545
+if you cross that threshold, your
+
+00:29:04.545 --> 00:29:07.156
+latency increases as well. Let me
+
+00:29:07.156 --> 00:29:09.818
+explain this with an example. Suppose a
+
+00:29:09.818 --> 00:29:12.247
+RAG application is hosted on a server
+
+00:29:12.247 --> 00:29:14.804
+with a throughput of, let's say, 10,000
+
+00:29:14.804 --> 00:29:18.910
+users in a given second. It can handle
+
+00:29:18.910 --> 00:29:22.706
+10,000 concurrent users. But one day,
+
+00:29:22.706 --> 00:29:25.549
+there is high demand, and 20,000 users
+
+00:29:25.549 --> 00:29:28.900
+suddenly arrive on the server at once.
+
+00:29:28.900 --> 00:29:30.853
+Obviously, we will serve the first
+
+00:29:30.853 --> 00:29:32.973
+10,000, but the next 10,000 will have
+
+00:29:32.973 --> 00:29:36.319
+to wait. There will be a queue, and you
+
+00:29:36.319 --> 00:29:40.007
+will process that queue slowly. So, the
+
+00:29:40.007 --> 00:29:42.552
+latency for the latter 10,000 customers
+
+00:29:42.552 --> 00:29:46.790
+will be high. Okay? So, whenever you
+
+00:29:46.790 --> 00:29:48.958
+measure latency, always measure
+
+00:29:48.958 --> 00:29:51.058
+throughput alongside it so you
+
+00:29:51.058 --> 00:29:53.632
+understand why the latency is the way
+
+00:29:53.632 --> 00:29:56.892
+it is. Okay? Like right now, we are
+
+00:29:56.892 --> 00:29:58.886
+just testing on our machine where a
+
+00:29:58.886 --> 00:30:01.059
+single user will send a request. So,
+
+00:30:01.059 --> 00:30:03.019
+there is no scene of throughput here.
+
+00:30:03.019 --> 00:30:05.119
+So, you must clearly state that this
+
+00:30:05.119 --> 00:30:07.105
+latency value is when one user was
+
+00:30:07.105 --> 00:30:09.799
+interacting with the application.
+
+00:30:09.799 --> 00:30:11.574
+Whereas when you are on a server, you
+
+00:30:11.574 --> 00:30:13.443
+need to state that this was the latency
+
+00:30:13.443 --> 00:30:14.844
+value when there were so many
+
+00:30:14.844 --> 00:30:17.910
+concurrent users. Okay? So, latency and
+
+00:30:17.910 --> 00:30:20.920
+throughput are discussed together.
+
+00:30:20.920 --> 00:30:23.503
+After that, you have to repeat runs
+
+00:30:23.503 --> 00:30:26.592
+because external APIs are noisy. This
+
+00:30:26.592 --> 00:30:29.259
+is also a very important consideration.
+
+00:30:30.239 --> 00:30:33.983
+Now, when we build a script to measure
+
+00:30:33.983 --> 00:30:37.439
+latency, suppose you keep 10 sample
+
+00:30:37.439 --> 00:30:41.279
+questions and send each question to the
+
+00:30:41.279 --> 00:30:44.543
+LLM once, you will get 10 latency
+
+00:30:44.543 --> 00:30:49.612
+values in total. One latency value per
+
+00:30:49.612 --> 00:30:52.878
+question per user. Right? But this is
+
+00:30:52.878 --> 00:30:56.346
+not reliable. Why? Because your LLM is
+
+00:30:56.346 --> 00:30:58.193
+an external API, and it is possible
+
+00:30:58.193 --> 00:31:00.194
+that there is some issue going on with
+
+00:31:00.194 --> 00:31:03.563
+its server. That is why it is
+
+00:31:03.563 --> 00:31:05.606
+recommended to run the same experiment
+
+00:31:05.606 --> 00:31:07.335
+multiple times and then take the
+
+00:31:07.335 --> 00:31:10.379
+average of the latency values obtained.
+
+00:31:10.519 --> 00:31:13.586
+So, what will we do? We will send every
+
+00:31:13.586 --> 00:31:16.995
+question to the server five times. Okay
+
+00:31:16.995 --> 00:31:19.307
+? This way, we will have 50 latency
+
+00:31:19.307 --> 00:31:21.415
+values, and then we will calculate
+
+00:31:21.415 --> 00:31:24.565
+their average. So, essentially, you
+
+00:31:24.565 --> 00:31:27.096
+don't just send a question once. You
+
+00:31:27.096 --> 00:31:29.139
+will send the same question five times.
+
+00:31:29.139 --> 00:31:30.499
+Why are you sending it five times?
+
+00:31:30.499 --> 00:31:34.260
+Because the external API can be noisy.
+
+00:31:34.260 --> 00:31:36.656
+We cannot rely on it. That's why we
+
+00:31:36.656 --> 00:31:38.756
+send it five times and consider the
+
+00:31:38.756 --> 00:31:41.090
+average per question just to reduce the
+
+00:31:41.090 --> 00:31:43.904
+noise. Okay? I hope you understood this
+
+00:31:43.904 --> 00:31:46.760
+as well. Track failures separately from
+
+00:31:46.760 --> 00:31:50.493
+latency. What does this mean? Suppose
+
+00:31:50.493 --> 00:31:53.801
+you sent 10 questions to the server
+
+00:31:53.801 --> 00:31:58.079
+five times each to calculate latency.
+
+00:31:58.079 --> 00:32:02.253
+Basically, you ran a trial of 50
+
+00:32:02.253 --> 00:32:06.572
+questions. Now, your P95 latency came
+
+00:32:06.572 --> 00:32:11.210
+out to be 3 seconds. But one more
+
+00:32:11.210 --> 00:32:14.481
+important thing is that out of 50
+
+00:32:14.481 --> 00:32:20.325
+requests, 1%timed out. Basically, 1%of
+
+00:32:20.325 --> 00:32:26.501
+the requests, how much is that? Well,
+
+00:32:26.501 --> 00:32:30.720
+one doesn't matter. Let's assume it's
+
+00:32:30.720 --> 00:32:35.608
+one. 1%It won't even be one. Let's
+
+00:32:35.608 --> 00:32:39.009
+assume it's two. Suppose your timeout
+
+00:32:39.009 --> 00:32:42.059
+rate is 2%, so how much is 2%of 50?
+
+00:32:42.059 --> 00:32:44.996
+It's one. Right? It is one, right? 1%
+
+00:32:44.996 --> 00:32:50.934
+would be 0.5 and 2%of it is one. So
+
+00:32:50.934 --> 00:32:53.958
+basically, one of your questions
+
+00:32:53.958 --> 00:32:57.622
+couldn't be answered because the server
+
+00:32:57.622 --> 00:33:02.459
+timed out. So you must always consider
+
+00:33:02.459 --> 00:33:05.265
+what your timeout rate is. Suppose
+
+00:33:05.265 --> 00:33:07.976
+during a second experiment, when you
+
+00:33:07.976 --> 00:33:10.833
+sent 50 questions again, this time the
+
+00:33:10.833 --> 00:33:14.017
+timeout rate became 8%. Basically, four
+
+00:33:14.017 --> 00:33:16.810
+questions were not answered. But the
+
+00:33:16.810 --> 00:33:19.505
+P95 came out to be 2 seconds. Now you
+
+00:33:19.505 --> 00:33:21.235
+might think that in the second
+
+00:33:21.235 --> 00:33:23.132
+experiment, we are getting better
+
+00:33:23.132 --> 00:33:25.327
+latency. But look at the fact that your
+
+00:33:25.327 --> 00:33:27.377
+timeouts have also increased. So
+
+00:33:27.377 --> 00:33:30.823
+whenever you are measuring latency, you
+
+00:33:30.823 --> 00:33:33.839
+must also measure the timeout rate
+
+00:33:33.839 --> 00:33:36.794
+alongside it. Otherwise, measuring
+
+00:33:36.794 --> 00:33:39.275
+latency in isolation can cause problems
+
+00:33:39.275 --> 00:33:42.105
+. You might get a false sense that the
+
+00:33:42.105 --> 00:33:44.684
+latency has improved. But in reality,
+
+00:33:44.684 --> 00:33:46.360
+many questions are not being answered
+
+00:33:46.360 --> 00:33:47.904
+at all, and only the ones that are
+
+00:33:47.904 --> 00:33:49.655
+answered have lower latency. So the
+
+00:33:49.655 --> 00:33:51.527
+overall latency appears lower, and you
+
+00:33:51.527 --> 00:33:54.898
+are happy about it. To see the overall
+
+00:33:54.898 --> 00:33:57.080
+picture, you also need to measure
+
+00:33:57.080 --> 00:34:01.174
+timeouts and reliability metrics. After
+
+00:34:01.174 --> 00:34:04.105
+that, you must always define latency
+
+00:34:04.105 --> 00:34:06.356
+budgets. Both at the system level and
+
+00:34:06.356 --> 00:34:08.809
+the component level. This simply means
+
+00:34:08.809 --> 00:34:10.547
+you have to decide on a budget
+
+00:34:10.547 --> 00:34:12.734
+according to your application and your
+
+00:34:12.734 --> 00:34:16.334
+business. For example, you could say
+
+00:34:16.334 --> 00:34:18.494
+that it should never happen that our
+
+00:34:18.494 --> 00:34:23.701
+RAG application's P95 latency should be
+
+00:34:23.701 --> 00:34:26.215
+greater than 3 seconds. If it is taking
+
+00:34:26.215 --> 00:34:27.989
+more than 3 seconds, then it is a bad
+
+00:34:27.989 --> 00:34:30.801
+thing. We will have to improve it. So,
+
+00:34:30.801 --> 00:34:32.434
+you have created a constitution for
+
+00:34:32.434 --> 00:34:34.112
+yourself that it shouldn't go beyond
+
+00:34:34.112 --> 00:34:37.099
+this. Latency should not be greater
+
+00:34:37.099 --> 00:34:39.062
+than 3 seconds. So, that is what is
+
+00:34:39.062 --> 00:34:41.150
+being said here: create a budget at the
+
+00:34:41.150 --> 00:34:43.185
+system level and also at the component
+
+00:34:43.185 --> 00:34:46.021
+level. You could say here that the
+
+00:34:46.021 --> 00:34:48.683
+retriever should never take more than 1
+
+00:34:48.683 --> 00:34:51.735
+second to retrieve the documents. Now,
+
+00:34:51.735 --> 00:34:54.616
+where will this number come from? This
+
+00:34:54.616 --> 00:34:56.469
+number is a mixture of your application
+
+00:34:56.469 --> 00:34:59.179
+, your user, and industry standards.
+
+00:34:59.319 --> 00:35:01.674
+But you have to have one number. You
+
+00:35:01.674 --> 00:35:03.756
+keep that in your script. That is the
+
+00:35:03.756 --> 00:35:05.899
+threshold that you don't have to cross.
+
+00:35:05.899 --> 00:35:08.986
+Okay? And last is use representative
+
+00:35:08.986 --> 00:35:12.484
+and segmented workloads. This means
+
+00:35:12.484 --> 00:35:14.781
+that when you are writing a script to
+
+00:35:14.781 --> 00:35:17.139
+calculate latency and you are creating
+
+00:35:17.139 --> 00:35:19.496
+a kind of dataset of 10 questions that
+
+00:35:19.496 --> 00:35:21.612
+I will send to the LLM and measure
+
+00:35:21.612 --> 00:35:24.779
+latency on them. Then you have to
+
+00:35:24.779 --> 00:35:26.302
+create representative and segmented
+
+00:35:26.302 --> 00:35:28.863
+workloads there. Which basically means
+
+00:35:28.863 --> 00:35:30.997
+that out of 10 questions, three should
+
+00:35:30.997 --> 00:35:33.295
+be simple, easy questions. Four
+
+00:35:33.295 --> 00:35:34.726
+questions should be medium-level
+
+00:35:34.726 --> 00:35:36.559
+questions. Three questions should be
+
+00:35:36.559 --> 00:35:38.356
+complex questions. So, every type of
+
+00:35:38.356 --> 00:35:40.336
+question that a user might ask should
+
+00:35:40.336 --> 00:35:42.772
+have representation. Because only then
+
+00:35:42.772 --> 00:35:45.222
+will you get to see the real latency
+
+00:35:45.222 --> 00:35:48.230
+value. Otherwise, if you send simple
+
+00:35:48.230 --> 00:35:50.608
+questions. Your latency value will come
+
+00:35:50.608 --> 00:35:52.584
+out low, and you will deploy it on the
+
+00:35:52.584 --> 00:35:54.110
+server. People will ask all sorts of
+
+00:35:54.110 --> 00:35:55.674
+questions. On the server, you will be
+
+00:35:55.674 --> 00:35:57.255
+getting a completely different latency
+
+00:35:57.255 --> 00:35:59.421
+value. So basically, the representation
+
+00:35:59.421 --> 00:36:02.877
+should be correct. So, you have to
+
+00:36:02.877 --> 00:36:05.507
+consider all these things to prepare a
+
+00:36:05.507 --> 00:36:08.639
+latency script. An evaluation script
+
+00:36:08.639 --> 00:36:11.277
+needs to be prepared. It's not as
+
+00:36:11.277 --> 00:36:13.873
+simple as what I told you a while ago,
+
+00:36:13.873 --> 00:36:16.335
+that you started a counter or timer,
+
+00:36:16.335 --> 00:36:20.326
+you called the RAG application. As soon
+
+00:36:20.326 --> 00:36:22.118
+as you got the answer, you stopped the
+
+00:36:22.118 --> 00:36:23.772
+timer and subtracted the start time
+
+00:36:23.772 --> 00:36:26.028
+from the end time. Whatever seconds
+
+00:36:26.028 --> 00:36:28.399
+those were, that became your latency.
+
+00:36:28.399 --> 00:36:31.297
+No, you create a script considering all
+
+00:36:31.297 --> 00:36:34.761
+these things. All these considerations
+
+00:36:34.761 --> 00:36:37.097
+should be in your code. Okay? So, I
+
+00:36:37.097 --> 00:36:39.165
+have done exactly this. I have created
+
+00:36:39.165 --> 00:36:42.291
+a script with the help of Claude. I
+
+00:36:42.291 --> 00:36:44.199
+gave it exact instructions there,
+
+00:36:44.199 --> 00:36:46.332
+saying look, you have to consider all
+
+00:36:46.332 --> 00:36:48.185
+these things and measure latency
+
+00:36:48.185 --> 00:36:51.656
+accordingly. Okay? So, I will show you
+
+00:36:51.656 --> 00:36:53.927
+the code. The code. Although we won't
+
+00:36:53.927 --> 00:36:55.799
+discuss it now, nor will I be able to
+
+00:36:55.799 --> 00:36:57.672
+explain it because it is 100 lines of
+
+00:36:57.672 --> 00:37:01.125
+code. So, looking at it, you won't
+
+00:37:01.125 --> 00:37:04.540
+understand. But the idea is the same.
+
+00:37:04.540 --> 00:37:06.108
+Here, I've created this thing called
+
+00:37:06.108 --> 00:37:08.030
+eval latency. You should read this
+
+00:37:08.030 --> 00:37:10.523
+docstring a little bit. But here, we
+
+00:37:10.523 --> 00:37:12.866
+have basically created a set of five
+
+00:37:12.866 --> 00:37:15.816
+questions. And we will repeat every
+
+00:37:15.816 --> 00:37:19.312
+question five times. As I said, 5*5, so
+
+00:37:19.312 --> 00:37:22.685
+we will make 25 calls to our LLM. We
+
+00:37:22.685 --> 00:37:24.719
+have set the warm-up runs to two. Which
+
+00:37:24.719 --> 00:37:26.544
+basically means that we won't consider
+
+00:37:26.544 --> 00:37:30.026
+the first two times. After that, this
+
+00:37:30.026 --> 00:37:33.079
+is our budget, which I told you, that
+
+00:37:33.079 --> 00:37:36.133
+our P95 latency should not be greater
+
+00:37:36.133 --> 00:37:40.448
+than 3 seconds. And the time to first
+
+00:37:40.448 --> 00:37:43.894
+token should not be greater than 1.2
+
+00:37:43.894 --> 00:37:46.497
+seconds. We have defined our budget as
+
+00:37:46.497 --> 00:37:50.107
+well. And apart from that, the rest is
+
+00:37:50.107 --> 00:37:53.005
+all code. Let's run this once to see
+
+00:37:53.005 --> 00:37:55.635
+the output; it's more interesting. We
+
+00:37:55.635 --> 00:37:57.541
+will discuss that in more detail. But
+
+00:37:57.541 --> 00:38:00.892
+this is the script. Okay? I am copying
+
+00:38:00.892 --> 00:38:05.069
+this. And what I will do is I will go
+
+00:38:05.069 --> 00:38:08.469
+to VS Code and I will open this folder
+
+00:38:08.469 --> 00:38:12.360
+we are working in. And we don't have to
+
+00:38:12.360 --> 00:38:14.878
+do anything else. Nothing special. We
+
+00:38:14.878 --> 00:38:19.943
+have to simply go to evals and create a
+
+00:38:19.943 --> 00:38:24.881
+new file called eval_latency.py—this
+
+00:38:24.881 --> 00:38:30.519
+is the file—and I am pasting it here.
+
+00:38:30.519 --> 00:38:33.233
+This is the file. Nothing to do. Now
+
+00:38:33.233 --> 00:38:37.580
+you just have to go to the terminal and
+
+00:38:37.580 --> 00:38:44.296
+run this. So we will write Python 3—
+
+00:38:45.840 --> 00:38:49.811
+evals.eval_latency, and it will give us
+
+00:38:49.811 --> 00:38:53.818
+a detailed report. It will take some
+
+00:38:53.818 --> 00:38:57.962
+time. We are making, oh, I guess there
+
+00:38:57.962 --> 00:39:02.660
+are some changes in the generator too.
+
+00:39:02.660 --> 00:39:04.378
+Let's see if I have pushed those
+
+00:39:04.378 --> 00:39:09.117
+changes here or not. Actually, I made a
+
+00:39:09.117 --> 00:39:14.779
+change in the src generator. I don't
+
+00:39:14.779 --> 00:39:17.539
+remember if I have done it here or not.
+
+00:39:17.819 --> 00:39:20.550
+The change is basically that we added a
+
+00:39:20.550 --> 00:39:22.561
+streaming feature. There was no
+
+00:39:22.561 --> 00:39:24.592
+streaming feature before. And we added
+
+00:39:24.592 --> 00:39:26.796
+the streaming feature because we want
+
+00:39:26.796 --> 00:39:29.807
+to calculate TTFT. So maybe I haven't
+
+00:39:29.807 --> 00:39:33.229
+pushed that to GitHub here. I'll push
+
+00:39:33.229 --> 00:39:37.932
+it. So what I will do is, just one
+
+00:39:37.932 --> 00:39:42.400
+second, in this folder, I will add the
+
+00:39:42.400 --> 00:39:49.778
+src file, upload the file. Sorry for
+
+00:39:49.778 --> 00:39:54.752
+this, let's do it properly once. RAG
+
+00:39:54.752 --> 00:39:58.866
+eval project, src, generator.py, src,
+
+00:39:58.866 --> 00:40:03.198
+generator.py—here, I guess, yes, this
+
+00:40:03.198 --> 00:40:07.858
+function is here. The simple purpose of
+
+00:40:07.858 --> 00:40:09.606
+this function is that with its help,
+
+00:40:09.606 --> 00:40:11.306
+you can provide streaming output in
+
+00:40:11.306 --> 00:40:13.599
+your RAG application. This was not
+
+00:40:13.599 --> 00:40:16.385
+there before. I added it so that we can
+
+00:40:16.385 --> 00:40:21.227
+measure TTFT. So what I will do is, I
+
+00:40:21.227 --> 00:40:25.958
+will simply copy this code and go to
+
+00:40:25.958 --> 00:40:30.816
+our src folder, replace the code, and
+
+00:40:30.816 --> 00:40:34.255
+run it again. Okay? I was talking about
+
+00:40:34.255 --> 00:40:36.384
+this. We keep loading that model from
+
+00:40:36.384 --> 00:40:39.098
+Hugging Face repeatedly. Look at the
+
+00:40:39.098 --> 00:40:40.913
+reranker, it says warming up, two runs
+
+00:40:40.913 --> 00:40:43.226
+discarded. I think I said something
+
+00:40:43.226 --> 00:40:44.775
+wrong, that we discard the first two
+
+00:40:44.775 --> 00:40:46.244
+runs of every question. That is not the
+
+00:40:46.244 --> 00:40:48.179
+case. We discard only the first two
+
+00:40:48.179 --> 00:40:50.827
+runs. Out of 50 or out of 25, whatever
+
+00:40:50.827 --> 00:40:54.148
+our number was. It is taking time
+
+00:40:54.148 --> 00:40:56.248
+because think of it as running our RAG
+
+00:40:56.248 --> 00:40:59.033
+application 25 times. That's it. That
+
+00:40:59.033 --> 00:41:00.992
+is why it is taking time. And this is
+
+00:41:00.992 --> 00:41:03.084
+low. Actually, you run it many more
+
+00:41:03.084 --> 00:41:06.079
+times than this. This is like too less.
+
+00:41:06.079 --> 00:41:08.151
+The latency values you get from this
+
+00:41:08.151 --> 00:41:11.101
+won't be that reliable. You would
+
+00:41:11.101 --> 00:41:13.391
+probably do this 500 or 1000 times to
+
+00:41:13.391 --> 00:41:16.354
+get a good reliable number. But again,
+
+00:41:16.354 --> 00:41:19.489
+this is all we can do for now. So guys,
+
+00:41:19.489 --> 00:41:23.259
+look, this is our complete report.
+
+00:41:23.259 --> 00:41:27.235
+Complete output. So let's understand
+
+00:41:27.235 --> 00:41:32.140
+what is written here. This table is
+
+00:41:32.140 --> 00:41:37.445
+your main output. Each row in this
+
+00:41:37.445 --> 00:41:42.947
+refers to a metric. Like the first row
+
+00:41:42.947 --> 00:41:46.443
+tells you what the end-to-end latency
+
+00:41:46.443 --> 00:41:50.327
+is. Okay? So you can see, if we talk
+
+00:41:50.327 --> 00:41:52.360
+about end-to-end latency, the mean
+
+00:41:52.360 --> 00:41:56.959
+latency is coming out. To 3.6 seconds.
+
+00:41:57.380 --> 00:42:00.795
+This simply means that when we sent all
+
+00:42:00.795 --> 00:42:04.211
+our 20 questions, and responded to them
+
+00:42:04.211 --> 00:42:07.456
+20 times, the average latency was 3.6
+
+00:42:07.456 --> 00:42:13.673
+seconds. Okay? If you talk about median
+
+00:42:13.673 --> 00:42:18.053
+latency, it is 3.8 seconds. If you talk
+
+00:42:18.053 --> 00:42:21.611
+about P95 latency, meaning 95%of
+
+00:42:21.611 --> 00:42:25.817
+requests were served in this much time
+
+00:42:25.817 --> 00:42:29.791
+or less. So 5.3 is that number. P99 is
+
+00:42:29.791 --> 00:42:33.540
+again very close. It is 5.3 as well.
+
+00:42:33.540 --> 00:42:37.475
+The minimum was 1.3. For one particular
+
+00:42:37.475 --> 00:42:39.704
+question, we provided the answer in
+
+00:42:39.704 --> 00:42:41.995
+just 1.3 seconds and the maximum was
+
+00:42:41.995 --> 00:42:44.257
+5.3 seconds. So this is about
+
+00:42:44.257 --> 00:42:46.889
+end-to-end latency. Okay? Now we have
+
+00:42:46.889 --> 00:42:48.979
+also broken it down. Like, how much
+
+00:42:48.979 --> 00:42:51.362
+time did retrieval alone take? So look
+
+00:42:51.362 --> 00:42:54.706
+at the retrieval. It took around 700
+
+00:42:54.706 --> 00:42:57.981
+milliseconds. .7 seconds and if you
+
+00:42:57.981 --> 00:43:00.181
+talk about generation, generation took
+
+00:43:00.181 --> 00:43:03.551
+2.9 seconds. So when you add these two
+
+00:43:03.551 --> 00:43:06.419
+numbers, you will get the number above.
+
+00:43:06.419 --> 00:43:08.190
+So essentially, we broke down the
+
+00:43:08.190 --> 00:43:10.066
+entire application latency into two
+
+00:43:10.066 --> 00:43:12.203
+parts. One is how much time retrieval
+
+00:43:12.203 --> 00:43:13.927
+is taking. How much time generation is
+
+00:43:13.927 --> 00:43:16.261
+taking. So clearly you can see that the
+
+00:43:16.261 --> 00:43:18.235
+generator is taking almost four times
+
+00:43:18.235 --> 00:43:20.567
+longer. And that is fine, it will
+
+00:43:20.567 --> 00:43:22.685
+happen because in the generator you
+
+00:43:22.685 --> 00:43:25.292
+have to call the LLM. The retriever was
+
+00:43:25.292 --> 00:43:27.852
+on your own machine, so you retrieved
+
+00:43:27.852 --> 00:43:32.131
+the context quickly. Here too, you can
+
+00:43:32.131 --> 00:43:35.458
+see that if you look at retrieval,
+
+00:43:35.458 --> 00:43:39.165
+these values are very close, like 756,
+
+00:43:39.165 --> 00:43:42.873
+762, P95 is 983, and P99 is crossing 1
+
+00:43:42.873 --> 00:43:46.994
+second maximum. Okay? The main time is
+
+00:43:46.994 --> 00:43:48.824
+going into generation, and that is
+
+00:43:48.824 --> 00:43:50.806
+where we are spending the most time.
+
+00:43:50.806 --> 00:43:53.063
+Okay? So this is how you read the
+
+00:43:53.063 --> 00:43:55.880
+latency output. After that, this second
+
+00:43:55.880 --> 00:43:58.115
+row is significant because it tells you
+
+00:43:58.115 --> 00:44:00.071
+the Time To First Token, TTFT, for
+
+00:44:00.071 --> 00:44:02.139
+which we coded that entire streaming
+
+00:44:02.139 --> 00:44:05.906
+part. So here you see your mean time is
+
+00:44:05.906 --> 00:44:09.429
+1.6 seconds. Basically, that means your
+
+00:44:09.429 --> 00:44:11.724
+user starts seeing the first token on
+
+00:44:11.724 --> 00:44:14.659
+the screen in 1.6 seconds on average.
+
+00:44:14.659 --> 00:44:16.986
+So which is good, not bad. I mean,
+
+00:44:16.986 --> 00:44:19.026
+understand it like this: they typed the
+
+00:44:19.026 --> 00:44:20.964
+question, 1.6 seconds passed, and the
+
+00:44:20.964 --> 00:44:22.902
+first token starts streaming on their
+
+00:44:22.902 --> 00:44:25.702
+screen. So it's a good thing. P50 is
+
+00:44:25.702 --> 00:44:29.287
+also around that. P95 is 2 seconds.
+
+00:44:29.287 --> 00:44:31.371
+Which is again kind of fine. It's
+
+00:44:31.371 --> 00:44:33.750
+showing up after 2 seconds. P99 is 2.1
+
+00:44:33.750 --> 00:44:38.185
+seconds. The minimum is 1.3. And the
+
+00:44:38.185 --> 00:44:42.238
+maximum is this. Okay? This is also an
+
+00:44:42.238 --> 00:44:44.589
+important metric; if we take the
+
+00:44:44.589 --> 00:44:47.225
+average length of all the answers we
+
+00:44:47.225 --> 00:44:49.933
+got back from these five questions we
+
+00:44:49.933 --> 00:44:52.355
+sent, it is somewhere around 1158
+
+00:44:52.355 --> 00:44:56.619
+characters. We discussed this as well.
+
+00:44:56.619 --> 00:44:58.528
+It is written here that latency scales
+
+00:44:58.528 --> 00:45:00.375
+with output length. If this length
+
+00:45:00.375 --> 00:45:02.134
+increases, the latency value will also
+
+00:45:02.134 --> 00:45:04.267
+increase. If this reduces, the latency
+
+00:45:04.267 --> 00:45:07.303
+value will also decrease. After that,
+
+00:45:07.303 --> 00:45:10.141
+your SLO, meaning Service Level
+
+00:45:10.141 --> 00:45:13.689
+Objective, the threshold you defined, I
+
+00:45:13.689 --> 00:45:16.882
+had defined 3000 for end-to-end P95
+
+00:45:16.882 --> 00:45:20.164
+latency, and for first token TTFT, I
+
+00:45:20.164 --> 00:45:23.768
+had decided on 1.2 seconds. So
+
+00:45:23.768 --> 00:45:26.027
+currently, in our setup, we are failing
+
+00:45:26.027 --> 00:45:29.400
+both of these objectives. Our
+
+00:45:29.400 --> 00:45:33.319
+end-to-end P95 latency is 5.3 seconds,
+
+00:45:33.319 --> 00:45:37.238
+while we needed 3000, and our TTFT P95
+
+00:45:37.238 --> 00:45:40.252
+is 2081, while we needed 1200
+
+00:45:40.252 --> 00:45:44.921
+milliseconds. So we are failing on both
+
+00:45:44.921 --> 00:45:46.858
+of these objectives, which basically
+
+00:45:46.858 --> 00:45:48.900
+means we have to go back and make some
+
+00:45:48.900 --> 00:45:52.439
+improvements to this RAG pipeline. So
+
+00:45:52.439 --> 00:45:54.646
+that we can meet our SLOs, as in
+
+00:45:54.646 --> 00:45:58.050
+Service Level Objectives. So now your
+
+00:45:58.050 --> 00:46:01.191
+entire team will sit down and discuss
+
+00:46:01.191 --> 00:46:04.820
+how we can reduce latency. Let's also
+
+00:46:04.820 --> 00:46:07.447
+have that discussion on what are the
+
+00:46:07.447 --> 00:46:10.433
+ways to reduce latency. Uh, here you
+
+00:46:10.433 --> 00:46:12.819
+can see some ways I have written down.
+
+00:46:12.819 --> 00:46:16.661
+Take a look once. First of all, if you
+
+00:46:16.661 --> 00:46:18.511
+want to reduce the generator time
+
+00:46:18.511 --> 00:46:20.469
+because the generator is taking too
+
+00:46:20.469 --> 00:46:23.319
+long, there are two or three ways.
+
+00:46:23.339 --> 00:46:26.378
+First, you can use a faster model. For
+
+00:46:26.378 --> 00:46:28.714
+example, if you are currently using
+
+00:46:28.714 --> 00:46:30.920
+Gemini 3.1, you can use its flash
+
+00:46:30.920 --> 00:46:33.425
+variant instead. There might be a
+
+00:46:33.425 --> 00:46:36.025
+slight hit to quality, but your latency
+
+00:46:36.025 --> 00:46:38.829
+values might come down. Again, it
+
+00:46:38.829 --> 00:46:40.548
+depends on whether quality matters more
+
+00:46:40.548 --> 00:46:42.224
+for your application or speed, and you
+
+00:46:42.224 --> 00:46:45.750
+can make a decision accordingly. What
+
+00:46:45.750 --> 00:46:50.526
+you can do is use a model router. This
+
+00:46:50.526 --> 00:46:52.609
+is also an interesting thing where you
+
+00:46:52.609 --> 00:46:54.746
+look at the quality of the question and
+
+00:46:54.746 --> 00:46:56.509
+understand whether it's a simple
+
+00:46:56.509 --> 00:46:59.174
+question or a complex one. If it is a
+
+00:46:59.174 --> 00:47:01.482
+simple question, we use a simple, small
+
+00:47:01.482 --> 00:47:04.421
+model to answer it. If it is a complex
+
+00:47:04.421 --> 00:47:07.190
+question, then we use a heavy, large
+
+00:47:07.190 --> 00:47:10.529
+model. So, this will lower the latency
+
+00:47:10.529 --> 00:47:13.459
+values for your simple questions.
+
+00:47:13.459 --> 00:47:15.773
+Consequently, your overall average P95
+
+00:47:15.773 --> 00:47:18.232
+could also come down. Right? So this
+
+00:47:18.232 --> 00:47:21.073
+can also be beneficial. Also, you can
+
+00:47:21.073 --> 00:47:23.111
+prompt the generator model to give
+
+00:47:23.111 --> 00:47:25.323
+concise answers, and if you want, you
+
+00:47:25.323 --> 00:47:28.219
+can even set an answer length limit.
+
+00:47:28.219 --> 00:47:31.024
+That could be beneficial too. You can
+
+00:47:31.024 --> 00:47:33.235
+literally write in your system prompt
+
+00:47:33.235 --> 00:47:35.329
+that make sure your answer does not
+
+00:47:35.329 --> 00:47:39.062
+exceed 500 words. So you can put a hard
+
+00:47:39.062 --> 00:47:40.997
+cap. What will that do? It will try to
+
+00:47:40.997 --> 00:47:43.322
+produce an answer within that limit. So
+
+00:47:43.322 --> 00:47:45.386
+these are two or three hacks by which
+
+00:47:45.386 --> 00:47:47.504
+you can improve the generator's latency
+
+00:47:47.504 --> 00:47:51.402
+. After that, if you want, you can
+
+00:47:51.402 --> 00:47:55.489
+reduce the context size. You can reduce
+
+00:47:55.489 --> 00:47:57.755
+the size of the context you are sending
+
+00:47:57.755 --> 00:48:00.415
+to the generator. For that, if you want
+
+00:48:00.415 --> 00:48:04.299
+, you can do two or three things.
+
+00:48:04.299 --> 00:48:06.599
+Reduce the value of k. Suppose you had
+
+00:48:06.599 --> 00:48:08.939
+kept k = 10, then you can make it k = 5
+
+00:48:08.939 --> 00:48:11.314
+. Or there is a technique called
+
+00:48:11.314 --> 00:48:13.853
+contextual compression. You can use
+
+00:48:13.853 --> 00:48:16.131
+that. Basically, rather than sending
+
+00:48:16.131 --> 00:48:18.124
+the entire context, you send its
+
+00:48:18.124 --> 00:48:20.419
+compressed version to the generator.
+
+00:48:20.419 --> 00:48:21.686
+You can do this too. But again,
+
+00:48:21.686 --> 00:48:23.580
+compression will also take some time.
+
+00:48:23.580 --> 00:48:25.802
+So again, you have to see the trade-off
+
+00:48:25.802 --> 00:48:28.082
+. After that, you can break down the
+
+00:48:28.082 --> 00:48:29.904
+retriever a bit more to see how much
+
+00:48:29.904 --> 00:48:31.775
+time its working and other things are
+
+00:48:31.775 --> 00:48:34.299
+taking. Like, how much time it takes to
+
+00:48:34.299 --> 00:48:36.591
+embed the query. How much time it takes
+
+00:48:36.591 --> 00:48:38.839
+to retrieve from the vector database.
+
+00:48:38.839 --> 00:48:40.599
+How much time the reranker is taking.
+
+00:48:40.599 --> 00:48:42.284
+You can analyze these three things
+
+00:48:42.284 --> 00:48:44.066
+separately and then understand where
+
+00:48:44.066 --> 00:48:45.999
+there is scope for improvement.
+
+00:48:45.999 --> 00:48:48.620
+Currently, you are at 700 milliseconds.
+
+00:48:48.620 --> 00:48:50.314
+It is possible that you can bring it
+
+00:48:50.314 --> 00:48:52.745
+down to 500 milliseconds. You can work
+
+00:48:52.745 --> 00:48:55.788
+something like that. Okay? After that,
+
+00:48:55.788 --> 00:48:58.304
+cache, what can be cached? It's a
+
+00:48:58.304 --> 00:49:01.019
+simple matter. Caching increases speed.
+
+00:49:01.019 --> 00:49:02.837
+Caching simply means that if something
+
+00:49:02.837 --> 00:49:04.609
+is repeating again and again, instead
+
+00:49:04.609 --> 00:49:06.334
+of processing it all over again, you
+
+00:49:06.334 --> 00:49:08.953
+store it somewhere. So caching can be
+
+00:49:08.953 --> 00:49:10.971
+done at many levels. Look here, I have
+
+00:49:10.971 --> 00:49:13.034
+written where caching can be done. If
+
+00:49:13.034 --> 00:49:15.320
+you want, you can cache your embeddings
+
+00:49:15.320 --> 00:49:17.901
+. Suppose the same type of question is
+
+00:49:17.901 --> 00:49:20.095
+being asked repeatedly, then store the
+
+00:49:20.095 --> 00:49:21.896
+embedding of that same question
+
+00:49:21.896 --> 00:49:24.090
+somewhere so you won't need to turn it
+
+00:49:24.090 --> 00:49:26.698
+into a vector again and again. You can
+
+00:49:26.698 --> 00:49:30.126
+simply send the stored thing. You can
+
+00:49:30.126 --> 00:49:31.936
+cache the retrieval. If the same
+
+00:49:31.936 --> 00:49:33.468
+question is being asked repeatedly,
+
+00:49:33.468 --> 00:49:35.128
+then the context retrieved for it will
+
+00:49:35.128 --> 00:49:36.933
+also be the same every time. So we can
+
+00:49:36.933 --> 00:49:39.083
+store that too somewhere. You can also
+
+00:49:39.083 --> 00:49:41.052
+cache the reranking. Same question,
+
+00:49:41.052 --> 00:49:42.759
+same context; its reranking will also
+
+00:49:42.759 --> 00:49:45.537
+be the same. So we can also cache that
+
+00:49:45.537 --> 00:49:48.330
+reranking. And lastly, we can also
+
+00:49:48.330 --> 00:49:50.795
+cache your system prompt. We also
+
+00:49:50.795 --> 00:49:52.719
+discussed in a session that only two
+
+00:49:52.719 --> 00:49:54.648
+things will vary for you. One is the
+
+00:49:54.648 --> 00:49:56.575
+question and the other is your context,
+
+00:49:56.575 --> 00:49:58.165
+which will vary from question to
+
+00:49:58.165 --> 00:50:00.760
+question. So, all the many rules you
+
+00:50:00.760 --> 00:50:04.840
+keep creating. Look here, if you go to
+
+00:50:04.840 --> 00:50:07.269
+the generator, if you go to the
+
+00:50:07.269 --> 00:50:10.002
+generator, you would see that these
+
+00:50:10.002 --> 00:50:12.886
+large rules you have created, you are
+
+00:50:12.886 --> 00:50:16.619
+sending these same rules repeatedly.
+
+00:50:16.860 --> 00:50:18.991
+Right? So, instead of sending them
+
+00:50:18.991 --> 00:50:21.159
+repeatedly, you can use caching. That
+
+00:50:21.159 --> 00:50:24.493
+can also save you time. So these are
+
+00:50:24.493 --> 00:50:26.446
+some of the ways based on which you can
+
+00:50:26.446 --> 00:50:28.755
+reduce latency. So, there is one more
+
+00:50:28.755 --> 00:50:31.187
+way written as well. This is actually
+
+00:50:31.187 --> 00:50:32.996
+interesting, that you can optimize the
+
+00:50:32.996 --> 00:50:36.471
+distance of your infrastructure. Which
+
+00:50:36.471 --> 00:50:39.155
+basically means, suppose your setup is
+
+00:50:39.155 --> 00:50:41.495
+such that your vector database is
+
+00:50:41.495 --> 00:50:45.179
+hosted on a server, and it's in Mumbai.
+
+00:50:45.479 --> 00:50:48.887
+And for your reranker, you are also
+
+00:50:48.887 --> 00:50:51.965
+using an API. Suppose you are using the
+
+00:50:51.965 --> 00:50:54.666
+Cohere API. Cohere is a company that
+
+00:50:54.666 --> 00:50:57.454
+provides you with a reranking API. You
+
+00:50:57.454 --> 00:50:59.919
+give it a question and your context. It
+
+00:50:59.919 --> 00:51:02.532
+will return the reranked context to you
+
+00:51:02.532 --> 00:51:06.758
+. So, suppose that is hosted in the US,
+
+00:51:06.758 --> 00:51:10.451
+and your actual LLM API is, let's say,
+
+00:51:10.451 --> 00:51:14.032
+in Europe. Now, obviously, these three
+
+00:51:14.032 --> 00:51:15.896
+systems are communicating to generate
+
+00:51:15.896 --> 00:51:18.513
+an answer for you. But since there is
+
+00:51:18.513 --> 00:51:20.587
+so much distance between them, a
+
+00:51:20.587 --> 00:51:22.976
+half-second or a fraction of a second
+
+00:51:22.976 --> 00:51:25.887
+of latency gets added. So, what you
+
+00:51:25.887 --> 00:51:28.311
+should do is plan your infrastructure
+
+00:51:28.311 --> 00:51:30.797
+in such a way that if I am serving the
+
+00:51:30.797 --> 00:51:32.965
+India region, my reranker, vector
+
+00:51:32.965 --> 00:51:35.452
+database, and LLM are all in the India
+
+00:51:35.452 --> 00:51:37.754
+region. If I am serving the US region,
+
+00:51:37.754 --> 00:51:39.797
+all three things are right there. So,
+
+00:51:39.797 --> 00:51:41.578
+you can save fractions of a second with
+
+00:51:41.578 --> 00:51:44.721
+this too. These are some of the ways
+
+00:51:44.721 --> 00:51:46.512
+using which you can actually reduce
+
+00:51:46.512 --> 00:51:48.452
+latency, which is critical for certain
+
+00:51:48.452 --> 00:51:52.349
+applications. Latency matters a lot. So
+
+00:51:52.349 --> 00:51:54.954
+, latency is something that you need to
+
+00:51:54.954 --> 00:51:57.499
+understand very well and then solve.
+
+00:51:57.499 --> 00:52:01.227
+Now, let's talk about cost. Cost is
+
+00:52:01.227 --> 00:52:05.061
+basically how much money your system
+
+00:52:05.061 --> 00:52:09.719
+has to spend to answer one query. Right
+
+00:52:09.719 --> 00:52:12.831
+? Now tell me, you have seen the entire
+
+00:52:12.831 --> 00:52:15.910
+RAG pipeline. Can you tell me where
+
+00:52:15.910 --> 00:52:17.813
+there is scope for spending money in
+
+00:52:17.813 --> 00:52:19.562
+the process of running our entire
+
+00:52:19.562 --> 00:52:22.421
+application? Where all might we have to
+
+00:52:22.421 --> 00:52:24.935
+pay money? I want you to think and
+
+00:52:24.935 --> 00:52:27.899
+write. Where all do you spend money?
+
+00:52:27.899 --> 00:52:31.262
+The biggest expense for any LLM-based
+
+00:52:31.262 --> 00:52:35.137
+application is the LLM. Generally, you
+
+00:52:35.137 --> 00:52:37.490
+use someone's API, like OpenAI or
+
+00:52:37.490 --> 00:52:39.774
+Anthropic, and you pay them on a
+
+00:52:39.774 --> 00:52:42.658
+per-request basis. It is calculated
+
+00:52:42.658 --> 00:52:44.387
+based on tokens. Obviously, how many
+
+00:52:44.387 --> 00:52:46.133
+tokens are going into the input and how
+
+00:52:46.133 --> 00:52:47.718
+many are coming out in the output.
+
+00:52:47.718 --> 00:52:50.241
+Based on that, a rate is decided. We
+
+00:52:50.241 --> 00:52:52.720
+pay those charges. Besides that, tell
+
+00:52:52.720 --> 00:52:54.368
+me, where else is there scope for
+
+00:52:54.368 --> 00:52:56.162
+spending money, where could costs be
+
+00:52:56.162 --> 00:53:02.345
+incurred? There is another scope: if
+
+00:53:02.345 --> 00:53:05.939
+you are using a vector database that is
+
+00:53:05.939 --> 00:53:09.353
+a kind of commercial vector database,
+
+00:53:09.353 --> 00:53:13.319
+let's say you are using Pinecone.
+
+00:53:17.500 --> 00:53:19.547
+Because you need better service and
+
+00:53:19.547 --> 00:53:21.537
+better performance; so if a vector
+
+00:53:21.537 --> 00:53:24.699
+database is paid, it might cost money.
+
+00:53:25.359 --> 00:53:27.977
+If you are using a paid reranker, like
+
+00:53:27.977 --> 00:53:30.663
+I just showed you, this Cohere one, you
+
+00:53:30.663 --> 00:53:35.322
+might be spending money here too. Your
+
+00:53:35.322 --> 00:53:37.131
+embedding model that repeatedly
+
+00:53:37.131 --> 00:53:39.222
+converts your questions into vectors
+
+00:53:39.222 --> 00:53:42.120
+also has a cost associated with it.
+
+00:53:42.120 --> 00:53:43.889
+Although this cost isn't that high, it
+
+00:53:43.889 --> 00:53:46.783
+is still a cost nonetheless. And apart
+
+00:53:46.783 --> 00:53:48.777
+from that, your entire infrastructure
+
+00:53:48.777 --> 00:53:50.824
+where you have hosted your application
+
+00:53:50.824 --> 00:53:54.808
+will also have a cost. Right? So these
+
+00:53:54.808 --> 00:53:57.362
+are the main avenues where you have to
+
+00:53:57.362 --> 00:53:59.393
+pay costs in order to run your
+
+00:53:59.393 --> 00:54:03.198
+application. Right? Now, in our
+
+00:54:03.198 --> 00:54:07.273
+discussion, we will focus mostly on
+
+00:54:07.273 --> 00:54:09.727
+LLMs. Because that is where most of the
+
+00:54:09.727 --> 00:54:12.397
+cost goes for any application. Go to
+
+00:54:12.397 --> 00:54:15.715
+any company or application developer
+
+00:54:15.715 --> 00:54:18.854
+and ask them where they have spent
+
+00:54:18.854 --> 00:54:22.637
+money like water. They will always tell
+
+00:54:22.637 --> 00:54:25.467
+you that the token burn from our LLMs
+
+00:54:25.467 --> 00:54:28.525
+is the biggest cost factor. So that is
+
+00:54:28.525 --> 00:54:31.066
+the most dominant factor in cost
+
+00:54:31.066 --> 00:54:33.298
+analysis. Therefore, we are going to
+
+00:54:33.298 --> 00:54:36.163
+focus on that the most. Although, when
+
+00:54:36.163 --> 00:54:38.724
+you create operational evals, you will
+
+00:54:38.724 --> 00:54:41.940
+measure the cost of the entire system.
+
+00:54:41.940 --> 00:54:44.085
+But we are operating on the assumption
+
+00:54:44.085 --> 00:54:46.290
+that our vector database is free. Our
+
+00:54:46.290 --> 00:54:48.424
+reranker is free. Our embedding is a
+
+00:54:48.424 --> 00:54:50.715
+very small or local model and nothing
+
+00:54:50.715 --> 00:54:52.992
+is deployed yet. So infrastructure is
+
+00:54:52.992 --> 00:54:55.021
+not in the picture right now. So
+
+00:54:55.021 --> 00:54:56.966
+currently, our entire discussion is
+
+00:54:56.966 --> 00:54:59.783
+based on LLM cost. Right? So let's
+
+00:54:59.783 --> 00:55:03.500
+start the discussion. It is written
+
+00:55:03.500 --> 00:55:05.678
+here that cost is the monetary expense
+
+00:55:05.678 --> 00:55:07.576
+incurred to process a user query,
+
+00:55:07.576 --> 00:55:09.531
+driven primarily by the LLM tokens
+
+00:55:09.531 --> 00:55:13.953
+consumed during generation. Right? So
+
+00:55:13.953 --> 00:55:16.151
+in simple words, we first have to
+
+00:55:16.151 --> 00:55:18.285
+measure the tokens, and when you
+
+00:55:18.285 --> 00:55:20.678
+multiply the tokens by the rate, you
+
+00:55:20.678 --> 00:55:23.934
+get the cost. I told you about the rate
+
+00:55:23.934 --> 00:55:26.107
+, right? Every LLM provider has a rate
+
+00:55:26.107 --> 00:55:28.503
+based on the model. Where will you find
+
+00:55:28.503 --> 00:55:31.639
+that? Suppose you go to OpenRouter,
+
+00:55:31.639 --> 00:55:36.599
+then for any model, the pricing, which
+
+00:55:36.599 --> 00:55:39.260
+we are calling the rate, can be found.
+
+00:55:39.260 --> 00:55:43.919
+So let's say you go to OpenAI models.
+
+00:55:43.919 --> 00:55:46.641
+Suppose this is the model. So what you
+
+00:55:46.641 --> 00:55:49.183
+see here is exactly what your pricing
+
+00:55:49.183 --> 00:55:53.244
+or rate is. This is generally measured
+
+00:55:53.244 --> 00:55:55.947
+per 1 million tokens, and the input and
+
+00:55:55.947 --> 00:55:58.110
+output costs are different, and
+
+00:55:58.110 --> 00:56:00.544
+generally, assume that output is 4x
+
+00:56:00.544 --> 00:56:04.509
+more costly than input. Right? So this
+
+00:56:04.509 --> 00:56:06.161
+is the most important thing you need to
+
+00:56:06.161 --> 00:56:09.712
+keep in mind. Now again, what do we
+
+00:56:09.712 --> 00:56:12.106
+need to do? Conceptually, it's very
+
+00:56:12.106 --> 00:56:15.152
+simple. You just need to measure the
+
+00:56:15.152 --> 00:56:18.433
+token count for two things. The system
+
+00:56:18.433 --> 00:56:21.776
+prompt you are sending is your input
+
+00:56:21.776 --> 00:56:26.004
+token. So you need to measure how many
+
+00:56:26.004 --> 00:56:29.523
+total tokens are in your input, I’m
+
+00:56:29.523 --> 00:56:32.673
+sorry, in your system prompt, and
+
+00:56:32.673 --> 00:56:36.192
+multiply that by the input rate; that
+
+00:56:36.192 --> 00:56:41.271
+will give you the input cost. And then,
+
+00:56:41.271 --> 00:56:43.584
+for the output you receive from the LLM
+
+00:56:43.584 --> 00:56:45.896
+, you need to find out how many tokens
+
+00:56:45.896 --> 00:56:48.268
+were generated and multiply that by its
+
+00:56:48.268 --> 00:56:50.462
+rate; that will give you your output
+
+00:56:50.462 --> 00:56:53.604
+cost. And when you add these two
+
+00:56:53.604 --> 00:56:56.079
+together, you get your total LLM cost.
+
+00:56:56.079 --> 00:56:57.948
+So essentially, that is what you are
+
+00:56:57.948 --> 00:56:59.464
+doing, but there are multiple
+
+00:56:59.464 --> 00:57:02.299
+considerations here as well. Okay? So,
+
+00:57:02.299 --> 00:57:05.531
+what are the considerations? First and
+
+00:57:05.531 --> 00:57:07.860
+foremost, the most relevant number is
+
+00:57:07.860 --> 00:57:10.312
+that you need to calculate the cost per
+
+00:57:10.312 --> 00:57:12.739
+query. You don’t just need to
+
+00:57:12.739 --> 00:57:14.161
+calculate how much money we spent in
+
+00:57:14.161 --> 00:57:16.058
+the last hour. How much we spent in the
+
+00:57:16.058 --> 00:57:17.808
+last day, or the last month. I mean, we
+
+00:57:17.808 --> 00:57:20.036
+calculate those too. But the most
+
+00:57:20.036 --> 00:57:22.419
+important metric is how much you are
+
+00:57:22.419 --> 00:57:26.179
+spending on a single query. Okay?
+
+00:57:26.179 --> 00:57:28.514
+Second, while you do need the overall
+
+00:57:28.514 --> 00:57:30.665
+cost, break it down into input and
+
+00:57:30.665 --> 00:57:33.609
+output costs separately. This will help
+
+00:57:33.609 --> 00:57:35.171
+you see where there is scope for
+
+00:57:35.171 --> 00:57:37.826
+improvement. Can I reduce my input cost
+
+00:57:37.826 --> 00:57:41.084
+? Can I reduce my output cost? After
+
+00:57:41.084 --> 00:57:42.968
+that, again, measure cost as a
+
+00:57:42.968 --> 00:57:45.244
+distribution. Don't just take a single
+
+00:57:45.244 --> 00:57:48.321
+number here either. Instead of just
+
+00:57:48.321 --> 00:57:51.128
+calculating the total, you could also
+
+00:57:51.128 --> 00:57:55.339
+calculate what the P95 cost is. Right?
+
+00:57:55.339 --> 00:57:58.762
+Suppose your cost, say you processed
+
+00:57:58.762 --> 00:58:03.697
+2000 queries in the last hour. So you
+
+00:58:03.697 --> 00:58:07.605
+have 2000 cost numbers. Every query has
+
+00:58:07.605 --> 00:58:11.328
+some cost. So you can also plot that in
+
+00:58:11.328 --> 00:58:13.944
+terms of a distribution and see your
+
+00:58:13.944 --> 00:58:16.700
+long-tail queries that are costing more
+
+00:58:16.700 --> 00:58:19.033
+, and see how much more they are
+
+00:58:19.033 --> 00:58:22.650
+costing. It's possible that generally,
+
+00:58:22.650 --> 00:58:24.391
+it costs you two paise to answer a
+
+00:58:24.391 --> 00:58:28.057
+question. But there are some questions
+
+00:58:28.057 --> 00:58:30.975
+that are costing you 1.5 rupees to
+
+00:58:30.975 --> 00:58:33.924
+answer. Some are even costing 3 rupees
+
+00:58:33.924 --> 00:58:36.749
+to answer. So you would also want to
+
+00:58:36.749 --> 00:58:38.470
+analyze these tails to see why there
+
+00:58:38.470 --> 00:58:40.146
+were some questions that cost me so
+
+00:58:40.146 --> 00:58:42.399
+much. That is also important. That
+
+00:58:42.399 --> 00:58:44.086
+analysis is also important. That is the
+
+00:58:44.086 --> 00:58:46.395
+same thing written here. Next is the
+
+00:58:46.395 --> 00:58:48.004
+segment cost by query type, which I
+
+00:58:48.004 --> 00:58:49.614
+also mentioned during latency—you
+
+00:58:49.614 --> 00:58:52.376
+should have all types of questions. How
+
+00:58:52.376 --> 00:58:54.246
+much does a simple question cost, how
+
+00:58:54.246 --> 00:58:56.115
+much for a medium-level question, and
+
+00:58:56.115 --> 00:58:58.281
+how much for difficult questions? You
+
+00:58:58.281 --> 00:59:01.571
+must know this. And lastly, as always,
+
+00:59:01.571 --> 00:59:05.668
+set a cost budget. Your business team
+
+00:59:05.668 --> 00:59:08.510
+will tell you that we cannot spend more
+
+00:59:08.510 --> 00:59:10.854
+than this many rupees running an
+
+00:59:10.854 --> 00:59:15.138
+application for a month. You can
+
+00:59:15.138 --> 00:59:17.864
+roughly translate that per query, like
+
+00:59:17.864 --> 00:59:20.520
+we can't spend more than 50 paise per
+
+00:59:20.520 --> 00:59:23.894
+complex query. This way, you always
+
+00:59:23.894 --> 00:59:27.767
+have a budget in place. Okay? So, based
+
+00:59:27.767 --> 00:59:30.922
+on all these considerations, we have a
+
+00:59:30.922 --> 00:59:33.833
+script again that I generated using
+
+00:59:33.833 --> 00:59:39.354
+Claude. I basically told them...What's
+
+00:59:39.354 --> 00:59:46.031
+happening? Just one second. I gave
+
+00:59:46.031 --> 00:59:48.770
+Claude all these considerations and
+
+00:59:48.770 --> 00:59:51.660
+asked it to create an eval script for
+
+00:59:51.660 --> 00:59:55.751
+my application to measure cost. So, it
+
+00:59:55.751 --> 00:59:57.809
+includes everything. It's just that the
+
+00:59:57.809 --> 00:59:59.137
+distribution part, I haven't
+
+00:59:59.137 --> 01:00:01.471
+implemented that yet. You can do it,
+
+01:00:01.471 --> 01:00:05.821
+though. So what we will do is we will
+
+01:00:05.821 --> 01:00:10.324
+go to evals. And here is an eval called
+
+01:00:10.324 --> 01:00:13.030
+eval_cost. It mentions exactly
+
+01:00:13.030 --> 01:00:17.170
+everything we just discussed. Again, we
+
+01:00:17.170 --> 01:00:20.335
+have four questions, and we are sending
+
+01:00:20.335 --> 01:00:23.422
+each question three times, and we have
+
+01:00:23.422 --> 01:00:26.271
+set the pricing because we know our
+
+01:00:26.271 --> 01:00:30.832
+model's name. Okay? After that, we have
+
+01:00:30.832 --> 01:00:32.980
+also decided on the budgets. And the
+
+01:00:32.980 --> 01:00:35.297
+USD to INR conversion is wrong here. It
+
+01:00:35.297 --> 01:00:37.692
+shouldn't be 88. Maybe it's 95 or 96
+
+01:00:37.692 --> 01:00:41.687
+now. We will change that. And yeah, the
+
+01:00:41.687 --> 01:00:44.932
+rest of the code is there for you to
+
+01:00:44.932 --> 01:00:49.147
+study. Again, it's up to you. You just
+
+01:00:49.147 --> 01:00:52.529
+need to know the main logic. What we
+
+01:00:52.529 --> 01:00:56.465
+will do is go to evals, create a new
+
+01:00:56.465 --> 01:01:00.507
+file named eval_cost.py, and paste it
+
+01:01:00.507 --> 01:01:04.618
+here. Let's make a small change. The
+
+01:01:04.618 --> 01:01:06.326
+conversion factor should be—I don't
+
+01:01:06.326 --> 01:01:08.215
+know the exact value right now. But I'm
+
+01:01:08.215 --> 01:01:12.308
+expecting something around 95. And yeah
+
+01:01:12.308 --> 01:01:16.419
+, let's try running it once. So...
+
+01:01:17.079 --> 01:01:23.119
+Clearly, our file name is eval_cost.
+
+01:01:23.868 --> 01:01:26.605
+Unlike latency, when you measure cost,
+
+01:01:26.605 --> 01:01:29.412
+you can do it after deployment or in an
+
+01:01:29.412 --> 01:01:31.938
+offline setup on your laptop; costs
+
+01:01:31.938 --> 01:01:34.675
+don't fluctuate much because the rates
+
+01:01:34.675 --> 01:01:38.580
+are the same. Latency has a lot of
+
+01:01:38.580 --> 01:01:41.572
+variance, but cost will work just fine
+
+01:01:41.572 --> 01:01:43.900
+even offline. So this is a slightly
+
+01:01:43.900 --> 01:01:46.082
+more reliable metric. And here is our
+
+01:01:46.082 --> 01:01:49.559
+output, guys. Let's take a look. So we
+
+01:01:49.559 --> 01:01:52.898
+are using the GPT-4o mini model for our
+
+01:01:52.898 --> 01:01:54.927
+RAG chatbot. We are using the same
+
+01:01:54.927 --> 01:01:56.379
+model for our evaluations as well.
+
+01:01:56.379 --> 01:01:59.131
+Don't get confused. And here is its
+
+01:01:59.131 --> 01:02:03.715
+cost. 15 cents for input and 60 cents,
+
+01:02:03.715 --> 01:02:07.754
+four times, for output. We ran 12
+
+01:02:07.754 --> 01:02:10.280
+samples. There were four questions.
+
+01:02:10.280 --> 01:02:14.613
+Sent each question three times. The
+
+01:02:14.613 --> 01:02:17.559
+average input token was 1700 something,
+
+01:02:17.559 --> 01:02:19.768
+out of which 1109 were cached
+
+01:02:19.768 --> 01:02:23.494
+automatically. Basically, OpenAI
+
+01:02:23.494 --> 01:02:25.204
+understood that the question system
+
+01:02:25.204 --> 01:02:26.724
+prompt is the same in all these
+
+01:02:26.724 --> 01:02:29.819
+questions. So it kind of internally
+
+01:02:29.819 --> 01:02:32.455
+cached 1109 of them, and the average
+
+01:02:32.455 --> 01:02:37.102
+output token is 209. Right? Now here
+
+01:02:37.102 --> 01:02:39.418
+come the important numbers, that our
+
+01:02:39.418 --> 01:02:41.671
+average cost per query is coming to
+
+01:02:41.671 --> 01:02:43.987
+this much dollar, or roughly you can
+
+01:02:43.987 --> 01:02:47.397
+say 2 paise. So, on average, we are
+
+01:02:47.397 --> 01:02:50.469
+spending two paise to answer every
+
+01:02:50.469 --> 01:02:54.479
+question. This is our math. Minimum is
+
+01:02:54.479 --> 01:02:57.788
+this much. Maximum is this much. You
+
+01:02:57.788 --> 01:02:59.673
+can see this is a very tight range,
+
+01:02:59.673 --> 01:03:01.454
+which basically means the cost is
+
+01:03:01.454 --> 01:03:04.168
+stable, unlike latency. There was a lot
+
+01:03:04.168 --> 01:03:06.281
+of fluctuation in latency. There isn't
+
+01:03:06.281 --> 01:03:09.349
+much fluctuation here. In input versus
+
+01:03:09.349 --> 01:03:11.263
+output, you can see we are spending
+
+01:03:11.263 --> 01:03:14.032
+more on input tokens. We are spending
+
+01:03:14.032 --> 01:03:16.104
+less on output tokens. Generally, in
+
+01:03:16.104 --> 01:03:17.948
+applications, it's the opposite. Less
+
+01:03:17.948 --> 01:03:19.852
+money is spent on input. More is spent
+
+01:03:19.852 --> 01:03:21.778
+on output. One example is a coding
+
+01:03:21.778 --> 01:03:23.966
+agent where you are just sending one
+
+01:03:23.966 --> 01:03:26.153
+instruction in the input to generate
+
+01:03:26.153 --> 01:03:28.711
+this file for me. The entire work is
+
+01:03:28.711 --> 01:03:30.255
+done in the output, so it costs a lot
+
+01:03:30.255 --> 01:03:32.324
+more. But in our application, it's the
+
+01:03:32.324 --> 01:03:35.081
+opposite. We have also added
+
+01:03:35.081 --> 01:03:38.406
+projections here that if we assume we
+
+01:03:38.406 --> 01:03:41.819
+have to answer 2000 questions every day
+
+01:03:41.819 --> 01:03:45.319
+, then on that basis, our daily cost is
+
+01:03:45.319 --> 01:03:48.731
+₹ 57 and the monthly cost is ₹ 1700
+
+01:03:48.731 --> 01:03:51.560
+. Now just keep increasing this number.
+
+01:03:51.560 --> 01:03:53.242
+If there are 5000 requests instead of
+
+01:03:53.242 --> 01:03:54.792
+2000, then these numbers will keep
+
+01:03:54.792 --> 01:03:58.355
+increasing. Talking about the budget,
+
+01:03:58.355 --> 01:04:01.119
+our current model and our current setup
+
+01:04:01.119 --> 01:04:05.281
+are within our budget. Which basically
+
+01:04:05.281 --> 01:04:07.155
+means we are passing our SLO, our
+
+01:04:07.155 --> 01:04:09.759
+Service Level Objective. Which is a
+
+01:04:09.759 --> 01:04:12.035
+good thing. If we were failing here,
+
+01:04:12.035 --> 01:04:15.514
+then we would go and make changes. And
+
+01:04:15.514 --> 01:04:17.503
+we can also discuss that, in case we
+
+01:04:17.503 --> 01:04:19.655
+ever fail our SLO and our cost is going
+
+01:04:19.655 --> 01:04:22.855
+too high. If we want to reduce it, what
+
+01:04:22.855 --> 01:04:24.952
+are the various ways with the help of
+
+01:04:24.952 --> 01:04:27.458
+which you can reduce your costs? So,
+
+01:04:27.458 --> 01:04:29.966
+these are some of the ways? Let's
+
+01:04:29.966 --> 01:04:32.952
+discuss them quickly. First of all, one
+
+01:04:32.952 --> 01:04:35.979
+way is that you reduce your context
+
+01:04:35.979 --> 01:04:38.673
+size. Right? What will that do? Your
+
+01:04:38.673 --> 01:04:41.319
+input tokens will decrease. And it's
+
+01:04:41.319 --> 01:04:42.970
+also possible that output tokens might
+
+01:04:42.970 --> 01:04:45.369
+decrease accordingly. Because you are
+
+01:04:45.369 --> 01:04:47.100
+providing less information to process,
+
+01:04:47.100 --> 01:04:49.699
+so the output might also be shorter.
+
+01:04:49.919 --> 01:04:52.116
+For this, you can use smaller chunks or
+
+01:04:52.116 --> 01:04:55.078
+use contextual compression. You can
+
+01:04:55.078 --> 01:04:57.349
+make your system prompt a bit more
+
+01:04:57.349 --> 01:05:00.544
+efficient. You can carefully tweak it
+
+01:05:00.544 --> 01:05:03.209
+so that if it's currently 1000 tokens,
+
+01:05:03.209 --> 01:05:05.601
+how can I reduce it to 800 without
+
+01:05:05.601 --> 01:05:08.836
+losing the essence. That can also be
+
+01:05:08.836 --> 01:05:12.791
+one way. Uh. After that, you can
+
+01:05:12.791 --> 01:05:15.078
+directly instruct your model to answer
+
+01:05:15.078 --> 01:05:17.538
+in a certain number of words. Give
+
+01:05:17.538 --> 01:05:20.317
+concise answers. You can also use a
+
+01:05:20.317 --> 01:05:22.187
+cheaper model. This option is always
+
+01:05:22.187 --> 01:05:24.964
+there. And lastly, use caching wherever
+
+01:05:24.964 --> 01:05:27.492
+possible. Whatever I told you, caching
+
+01:05:27.492 --> 01:05:29.101
+at every level. Well, it won't be
+
+01:05:29.101 --> 01:05:31.575
+beneficial at every level here. But at
+
+01:05:31.575 --> 01:05:33.100
+least with prompt caching, the more
+
+01:05:33.100 --> 01:05:34.709
+effectively you do it, the more money
+
+01:05:34.709 --> 01:05:37.319
+you can save on both input and output.
+
+01:05:37.399 --> 01:05:39.484
+So these are some of the ways; there
+
+01:05:39.484 --> 01:05:41.514
+aren't too many ways to save costs,
+
+01:05:41.514 --> 01:05:43.663
+unlike latency. In latency, you can
+
+01:05:43.663 --> 01:05:45.819
+improve at the entire system level. In
+
+01:05:45.819 --> 01:05:47.889
+cost, since most of the cost is coming
+
+01:05:47.889 --> 01:05:50.320
+from the LLM. So you can only optimize
+
+01:05:50.320 --> 01:05:53.351
+a little around that. The biggest lever
+
+01:05:53.351 --> 01:05:57.419
+you have is which model you are using.
+
+01:05:57.939 --> 01:05:59.742
+If you feel your costs are rising too
+
+01:05:59.742 --> 01:06:01.497
+much at scale, you can always switch
+
+01:06:01.497 --> 01:06:04.313
+back to open-source models. By hosting
+
+01:06:04.313 --> 01:06:06.209
+them on your own infra, you can figure
+
+01:06:06.209 --> 01:06:08.904
+out some setup. But if you change the
+
+01:06:08.904 --> 01:06:10.878
+model, that's where you see the biggest
+
+01:06:10.878 --> 01:06:13.362
+change in cost. Everything else is just
+
+01:06:13.362 --> 01:06:15.769
+minor optimizations. With which you can
+
+01:06:15.769 --> 01:06:18.499
+bring a plus or minus 5%differential.
+
+01:06:18.499 --> 01:06:21.573
+Okay? Latency discussed, cost discussed
+
+01:06:21.573 --> 01:06:23.982
+. Wrote an eval script for both. I
+
+01:06:23.982 --> 01:06:25.614
+guess you must be understanding this by
+
+01:06:25.614 --> 01:06:28.251
+now. We haven't created any golden
+
+01:06:28.251 --> 01:06:31.200
+dataset anywhere, and you won't see any
+
+01:06:31.200 --> 01:06:34.252
+LLM being used in these scripts. We are
+
+01:06:34.252 --> 01:06:36.180
+not using any LLM in these scripts.
+
+01:06:36.180 --> 01:06:38.036
+Which basically means that we don't
+
+01:06:38.036 --> 01:06:40.555
+have to pay to run these scripts. These
+
+01:06:40.555 --> 01:06:44.205
+scripts are free to run. I mean,
+
+01:06:44.205 --> 01:06:45.505
+obviously, you're sending questions to
+
+01:06:45.505 --> 01:06:47.816
+the LLM internally. But there is no
+
+01:06:47.816 --> 01:06:49.969
+judging involved. No LLM is involved as
+
+01:06:49.969 --> 01:06:52.057
+a judge. This test we need to do before
+
+01:06:52.057 --> 01:06:54.189
+applying caching. So look, your
+
+01:06:54.189 --> 01:06:56.739
+provider handles a bit of caching
+
+01:06:56.739 --> 01:06:59.319
+already. If you send the same question
+
+01:06:59.319 --> 01:07:00.974
+four times in a row—I forgot to
+
+01:07:00.974 --> 01:07:03.929
+mention this point. Caching is
+
+01:07:03.929 --> 01:07:07.381
+happening very aggressively here. The
+
+01:07:07.381 --> 01:07:09.268
+caching taking place here is very
+
+01:07:09.268 --> 01:07:14.551
+aggressive. 119 out of 1753. Your
+
+01:07:14.551 --> 01:07:17.959
+tokens are cached. This is happening
+
+01:07:17.959 --> 01:07:19.781
+because what are we doing? We are
+
+01:07:19.781 --> 01:07:22.196
+sending the same question three or four
+
+01:07:22.196 --> 01:07:24.661
+times. So, I sent a question, then I
+
+01:07:24.661 --> 01:07:27.005
+sent the same question. Then I sent the
+
+01:07:27.005 --> 01:07:29.744
+same question again. So, the API there
+
+01:07:29.744 --> 01:07:32.543
+understands this, and that's why it's
+
+01:07:32.543 --> 01:07:35.770
+caching more aggressively. In a real
+
+01:07:35.770 --> 01:07:38.095
+production setup, this caching factor
+
+01:07:38.095 --> 01:07:40.611
+will be a bit lower. Because your model
+
+01:07:40.611 --> 01:07:43.329
+will receive different questions. So,
+
+01:07:43.329 --> 01:07:45.871
+the provider handles caching
+
+01:07:45.871 --> 01:07:48.560
+automatically. That is exactly what is
+
+01:07:48.560 --> 01:07:50.507
+happening here. Which is why the input
+
+01:07:50.507 --> 01:07:52.531
+rates are slightly lower. Kritika, that
+
+01:07:52.531 --> 01:07:54.143
+is happening automatically. We haven't
+
+01:07:54.143 --> 01:07:55.919
+written any code for caching. The
+
+01:07:55.919 --> 01:07:58.844
+provider, OpenAI, is doing the caching
+
+01:07:58.844 --> 01:08:02.338
+on their end. We aren't doing it. The
+
+01:08:02.338 --> 01:08:04.475
+third thing that we are going to
+
+01:08:04.475 --> 01:08:06.741
+discuss under operational evals is
+
+01:08:06.741 --> 01:08:09.399
+reliability. Okay? This is the third
+
+01:08:09.399 --> 01:08:11.113
+thing. It is also important.
+
+01:08:11.113 --> 01:08:13.707
+Reliability is also defined here. Let's
+
+01:08:13.707 --> 01:08:15.332
+read it once. Reliability is the
+
+01:08:15.332 --> 01:08:17.451
+ability of a RAG system. Since we are
+
+01:08:17.451 --> 01:08:20.236
+talking about a RAG system. Reliability
+
+01:08:20.236 --> 01:08:22.492
+is the ability of a RAG system to
+
+01:08:22.492 --> 01:08:24.881
+successfully serve requests without
+
+01:08:24.881 --> 01:08:27.337
+errors, timeouts, crashes, or broken
+
+01:08:27.337 --> 01:08:30.840
+pipeline stages. Basically, 10 users
+
+01:08:30.840 --> 01:08:34.397
+arrived. They each gave a question to
+
+01:08:34.397 --> 01:08:37.359
+your chatbot. Out of those, only eight
+
+01:08:37.359 --> 01:08:40.658
+people got an answer. The other two
+
+01:08:40.658 --> 01:08:44.680
+people saw "try again after some time."
+
+01:08:44.680 --> 01:08:46.116
+The reason behind this could be
+
+01:08:46.116 --> 01:08:48.444
+anything. The API failed, the
+
+01:08:48.444 --> 01:08:49.947
+re-ranking API failed, the vector
+
+01:08:49.947 --> 01:08:51.671
+database couldn't generate context, or
+
+01:08:51.671 --> 01:08:54.570
+your server was down. It could be any
+
+01:08:54.570 --> 01:08:57.423
+reason. But this situation where you
+
+01:08:57.423 --> 01:08:59.195
+could successfully serve only eight out
+
+01:08:59.195 --> 01:09:02.199
+of 10 requests. And couldn't serve two.
+
+01:09:02.199 --> 01:09:04.373
+That is what reliability is. So you can
+
+01:09:04.373 --> 01:09:06.872
+actually say that your system is
+
+01:09:06.872 --> 01:09:09.802
+currently 80%reliable. Okay? What do
+
+01:09:09.802 --> 01:09:12.223
+you measure within reliability? You
+
+01:09:12.223 --> 01:09:14.559
+measure error rate and success rate.
+
+01:09:14.559 --> 01:09:16.410
+Error rate is basically one minus
+
+01:09:16.410 --> 01:09:18.103
+success rate. And the success rate is
+
+01:09:18.103 --> 01:09:19.390
+basically one minus the error rate.
+
+01:09:19.390 --> 01:09:21.752
+Both are complementary. The error rate
+
+01:09:21.752 --> 01:09:24.022
+simply tells us what percentage of
+
+01:09:24.022 --> 01:09:26.725
+requests failed. Besides that, there is
+
+01:09:26.725 --> 01:09:30.586
+a timeout rate. Basically, there is a
+
+01:09:30.586 --> 01:09:34.784
+certain period of time. If it takes
+
+01:09:34.784 --> 01:09:37.004
+longer than that to serve a request, it
+
+01:09:37.004 --> 01:09:39.749
+times out. That is different from an
+
+01:09:39.749 --> 01:09:41.872
+error. Okay? So, what is the timeout
+
+01:09:41.872 --> 01:09:44.719
+rate? Then we also have a retry rate.
+
+01:09:44.719 --> 01:09:47.573
+If it timed out, how many times was it
+
+01:09:47.573 --> 01:09:50.499
+retried? We call that the retry rate.
+
+01:09:50.499 --> 01:09:52.559
+Okay? The percentage of requests that
+
+01:09:52.559 --> 01:09:55.125
+require at least one retry. The timeout
+
+01:09:55.125 --> 01:09:57.208
+rate is the percentage of requests that
+
+01:09:57.208 --> 01:09:59.454
+exceed the allowed time. So, these are
+
+01:09:59.454 --> 01:10:03.205
+the two or three metrics. These are
+
+01:10:03.205 --> 01:10:05.153
+exactly what you measure to test the
+
+01:10:05.153 --> 01:10:08.819
+reliability of your application. Okay?
+
+01:10:09.019 --> 01:10:11.280
+There are some considerations here too,
+
+01:10:11.280 --> 01:10:13.485
+let's discuss them; first, you have to
+
+01:10:13.485 --> 01:10:15.520
+measure overall success and failure
+
+01:10:15.520 --> 01:10:19.645
+rates. Obviously. Uh, next, you have to
+
+01:10:19.645 --> 01:10:22.515
+categorize failures instead of using
+
+01:10:22.515 --> 01:10:25.179
+one generic error rate. Meaning,
+
+01:10:25.179 --> 01:10:27.896
+ideally you should do this: if, say,
+
+01:10:27.896 --> 01:10:32.165
+you have a 20%failure rate, then you
+
+01:10:32.165 --> 01:10:34.270
+need to break it down to see why it
+
+01:10:34.270 --> 01:10:36.737
+failed. So you will look at the
+
+01:10:36.737 --> 01:10:38.794
+different reasons why a failure might
+
+01:10:38.794 --> 01:10:41.632
+occur. The LLM API failed, the
+
+01:10:41.632 --> 01:10:43.702
+retriever failed, the reranker failed,
+
+01:10:43.702 --> 01:10:46.719
+or an error occurred due to a timeout.
+
+01:10:47.459 --> 01:10:49.713
+An error occurred due to a rate limit,
+
+01:10:49.713 --> 01:10:51.737
+meaning you can't make more than a
+
+01:10:51.737 --> 01:10:53.819
+certain number of API requests in a
+
+01:10:53.819 --> 01:10:56.471
+given time period. So there is a rate
+
+01:10:56.471 --> 01:10:58.214
+limit error due to which you couldn't
+
+01:10:58.214 --> 01:10:59.903
+serve the request. There could be
+
+01:10:59.903 --> 01:11:01.852
+parser or formatting errors. There
+
+01:11:01.852 --> 01:11:03.492
+could also be some internal exceptions
+
+01:11:03.492 --> 01:11:04.922
+that were triggered in your code,
+
+01:11:04.922 --> 01:11:08.213
+causing the error. So basically, the
+
+01:11:08.213 --> 01:11:10.672
+idea is that instead of just a generic
+
+01:11:10.672 --> 01:11:13.005
+error rate, it is better to break it
+
+01:11:13.005 --> 01:11:15.337
+down and specify that out of that 20%
+
+01:11:15.337 --> 01:11:17.733
+error rate, what percentage is due to
+
+01:11:17.733 --> 01:11:20.066
+API failure, what is due to reranker
+
+01:11:20.066 --> 01:11:22.398
+failure, and what is due to internal
+
+01:11:22.398 --> 01:11:25.263
+errors. This will give you a better
+
+01:11:25.263 --> 01:11:27.084
+idea. But again, you have to write
+
+01:11:27.084 --> 01:11:28.794
+extra code for that, which we haven't
+
+01:11:28.794 --> 01:11:31.063
+done. When you write a proper
+
+01:11:31.063 --> 01:11:32.869
+evaluation, or when it is done in a
+
+01:11:32.869 --> 01:11:34.575
+company, extra code is written to
+
+01:11:34.575 --> 01:11:37.866
+measure all of this. You simply write
+
+01:11:37.866 --> 01:11:40.471
+many try-except blocks in your code. If
+
+01:11:40.471 --> 01:11:41.964
+you are calling an API, you put it in a
+
+01:11:41.964 --> 01:11:43.879
+try-except block. That part of the code
+
+01:11:43.879 --> 01:11:45.553
+is understood. If you are doing
+
+01:11:45.553 --> 01:11:47.371
+reranking, you put a try-except block
+
+01:11:47.371 --> 01:11:49.134
+there. So, it broke there, and we found
+
+01:11:49.134 --> 01:11:51.464
+out. So, this is how you write a lot of
+
+01:11:51.464 --> 01:11:55.174
+code. After that, measure reliability
+
+01:11:55.174 --> 01:11:58.574
+under load separately. A pipeline may
+
+01:11:58.574 --> 01:12:00.530
+be highly reliable in a single-user
+
+01:12:00.530 --> 01:12:02.541
+offline test but starts failing when
+
+01:12:02.541 --> 01:12:04.531
+concurrency rises. This is also an
+
+01:12:04.531 --> 01:12:06.933
+important consideration. Right now,
+
+01:12:06.933 --> 01:12:08.830
+when we run our test, we are basically
+
+01:12:08.830 --> 01:12:10.678
+testing our application's reliability
+
+01:12:10.678 --> 01:12:13.743
+on our laptop. We sent 20 questions to
+
+01:12:13.743 --> 01:12:15.983
+see how many were answered and how many
+
+01:12:15.983 --> 01:12:18.335
+times it failed. There is a good chance
+
+01:12:18.335 --> 01:12:21.239
+that we will see a 100%success rate.
+
+01:12:21.580 --> 01:12:23.808
+But in the real world, when thousands
+
+01:12:23.808 --> 01:12:25.978
+of users come at once from different
+
+01:12:25.978 --> 01:12:28.266
+machines, connect to the internet, and
+
+01:12:28.266 --> 01:12:30.553
+hit your application, the failure rate
+
+01:12:30.553 --> 01:12:33.764
+is higher. So, the failure rate always
+
+01:12:33.764 --> 01:12:35.805
+increases with concurrent users, and
+
+01:12:35.805 --> 01:12:38.064
+you must always consider that. Use
+
+01:12:38.064 --> 01:12:40.753
+enough samples. Basically, how many
+
+01:12:40.753 --> 01:12:42.443
+questions are you running to test
+
+01:12:42.443 --> 01:12:45.533
+reliability? We have been running 25 or
+
+01:12:45.533 --> 01:12:47.774
+50 questions so far. This is too little
+
+01:12:47.774 --> 01:12:50.118
+. There is a good chance that all 25
+
+01:12:50.118 --> 01:12:52.639
+questions will be answered. All 50 will
+
+01:12:52.639 --> 01:12:55.129
+be answered. But when you send 1000
+
+01:12:55.129 --> 01:12:57.651
+questions, you will see that, okay, one
+
+01:12:57.651 --> 01:13:00.602
+question had an error. That is why you
+
+01:13:00.602 --> 01:13:02.688
+should try out a larger number of
+
+01:13:02.688 --> 01:13:05.433
+samples. And lastly, use representative
+
+01:13:05.433 --> 01:13:07.722
+requests and include different kinds of
+
+01:13:07.722 --> 01:13:10.117
+queries. As I said, you should keep
+
+01:13:10.117 --> 01:13:11.584
+simple, difficult, and moderate
+
+01:13:11.584 --> 01:13:15.069
+questions in your test. So that you get
+
+01:13:15.069 --> 01:13:17.473
+a proper overall segmentation and
+
+01:13:17.473 --> 01:13:20.475
+overall representation. Because it is
+
+01:13:20.475 --> 01:13:22.365
+possible that you have a higher error
+
+01:13:22.365 --> 01:13:24.270
+rate with complex queries. And a good
+
+01:13:24.270 --> 01:13:26.187
+error rate with simple queries. So, you
+
+01:13:26.187 --> 01:13:28.560
+should always have that segmentation.
+
+01:13:28.560 --> 01:13:30.823
+Okay? It is written here: simple
+
+01:13:30.823 --> 01:13:33.052
+queries, long-context queries where the
+
+01:13:33.052 --> 01:13:34.995
+context is very large. Complex
+
+01:13:34.995 --> 01:13:37.016
+questions, queries producing long
+
+01:13:37.016 --> 01:13:40.619
+answers, and certain edge cases. Okay?
+
+01:13:40.720 --> 01:13:42.442
+So, I have prepared a small piece of
+
+01:13:42.442 --> 01:13:45.134
+code for this too. This code is not
+
+01:13:45.134 --> 01:13:47.279
+quite production-grade. I am saying
+
+01:13:47.279 --> 01:13:50.219
+this myself. But it will do the work.
+
+01:13:50.219 --> 01:13:53.050
+This is our reliability code. Here we
+
+01:13:53.050 --> 01:13:55.079
+are simply measuring three things.
+
+01:13:55.079 --> 01:13:58.243
+Error rate, success rate, and I guess
+
+01:13:58.243 --> 01:14:00.655
+retry rate. We are measuring three
+
+01:14:00.655 --> 01:14:03.449
+things. And again, I am copying this
+
+01:14:03.449 --> 01:14:10.871
+code. And I will go to Evals. And I
+
+01:14:10.871 --> 01:14:13.557
+will paste it here in
+
+01:14:13.557 --> 01:14:17.951
+eval_reliability.py, pasted it, and
+
+01:14:17.951 --> 01:14:21.535
+let's run it. I will show you what we
+
+01:14:21.535 --> 01:14:22.976
+are doing in this and how many
+
+01:14:22.976 --> 01:14:25.137
+questions we are sending. So we have
+
+01:14:25.137 --> 01:14:27.319
+four questions. We are sending each
+
+01:14:27.319 --> 01:14:30.832
+question five times. So basically, we
+
+01:14:30.832 --> 01:14:35.444
+are hitting the API 20 times. The max
+
+01:14:35.444 --> 01:14:37.489
+retries is two. So even if a retry
+
+01:14:37.489 --> 01:14:39.573
+comes into the picture, we are allowing
+
+01:14:39.573 --> 01:14:42.573
+a maximum of two. So let's try running
+
+01:14:42.573 --> 01:14:45.469
+this once. Let's see, most likely the
+
+01:14:45.469 --> 01:14:48.069
+success rate will be 100%. The error
+
+01:14:48.069 --> 01:14:50.541
+rate will be zero, and the retry rate
+
+01:14:50.541 --> 01:14:53.819
+will probably be extremely minimal.
+
+01:14:54.080 --> 01:14:57.229
+Consider it almost negligible. If you
+
+01:14:57.229 --> 01:15:00.029
+were to use Ollama models instead of
+
+01:15:00.029 --> 01:15:04.150
+OpenAI, for instance. Ollama has cloud
+
+01:15:04.150 --> 01:15:06.924
+models too. Then you would see your
+
+01:15:06.924 --> 01:15:09.574
+reliability score come down a bit. Look
+
+01:15:09.574 --> 01:15:13.027
+, this is the output: success rate 100%
+
+01:15:13.027 --> 01:15:16.568
+, error rate 0%, and for retries, there
+
+01:15:16.568 --> 01:15:19.914
+was no need to retry any question. We
+
+01:15:19.914 --> 01:15:21.381
+got the answer from everywhere on the
+
+01:15:21.381 --> 01:15:24.624
+very first try. So yeah, as I said,
+
+01:15:24.624 --> 01:15:27.154
+since we are hitting 20 requests from a
+
+01:15:27.154 --> 01:15:29.621
+laptop and that too on a very reliable
+
+01:15:29.621 --> 01:15:31.834
+API, there aren't many reliability
+
+01:15:31.834 --> 01:15:35.594
+concerns here. But if you look at
+
+01:15:35.594 --> 01:15:38.222
+proper post-deployments, it becomes a
+
+01:15:38.222 --> 01:15:40.989
+very important metric when thousands of
+
+01:15:40.989 --> 01:15:44.339
+users arrive in a given time period.
+
+01:15:44.339 --> 01:15:46.784
+How many requests were we able to serve
+
+01:15:46.784 --> 01:15:49.203
+successfully? What was the error rate,
+
+01:15:49.203 --> 01:15:50.747
+how many people needed retries, and how
+
+01:15:50.747 --> 01:15:52.944
+many faced timeouts? All these numbers
+
+01:15:52.944 --> 01:15:55.593
+become very meaningful there. On a
+
+01:15:55.593 --> 01:15:58.816
+laptop setup, this is not very relevant
+
+01:15:58.816 --> 01:16:01.630
+. These numbers don't matter much here.
+
+01:16:01.630 --> 01:16:04.921
+Right? But again, you should know that
+
+01:16:04.921 --> 01:16:08.382
+your evaluation...I'm sorry. The
+
+01:16:08.382 --> 01:16:10.171
+evaluation suite you are building must
+
+01:16:10.171 --> 01:16:13.216
+include all these things. Himanshu is
+
+01:16:13.216 --> 01:16:15.741
+saying deep eval has five metrics per
+
+01:16:15.741 --> 01:16:18.332
+100 golden...yes, yes right, or if you
+
+01:16:18.332 --> 01:16:20.724
+use some other expensive model, you
+
+01:16:20.724 --> 01:16:23.382
+start getting rate-limiting errors from
+
+01:16:23.382 --> 01:16:25.303
+that too. That's exactly what I'm
+
+01:16:25.303 --> 01:16:27.189
+saying, it depends on the setup; our
+
+01:16:27.189 --> 01:16:29.447
+setup currently is very ideal. Nothing
+
+01:16:29.447 --> 01:16:31.881
+will go wrong here. Increase the number
+
+01:16:31.881 --> 01:16:33.576
+of requests, increase the number of
+
+01:16:33.576 --> 01:16:35.411
+users, use a slightly less reliable API
+
+01:16:35.411 --> 01:16:37.654
+. There, you will see all these numbers
+
+01:16:37.654 --> 01:16:40.495
+spike. The current setup is too ideal
+
+01:16:40.495 --> 01:16:43.065
+to give us any bad numbers. So anyway,
+
+01:16:43.065 --> 01:16:44.524
+it needed to be discussed, so we
+
+01:16:44.524 --> 01:16:46.827
+discussed it. Tushar is asking, do we
+
+01:16:46.827 --> 01:16:49.116
+set a budget separately for testing in
+
+01:16:49.116 --> 01:16:51.463
+dev mode versus prod mode because if we
+
+01:16:51.463 --> 01:16:53.693
+test by passing 1000 questions in dev
+
+01:16:53.693 --> 01:16:56.598
+mode that will cost money? No, look,
+
+01:16:56.598 --> 01:16:58.047
+generally you don't set separate
+
+01:16:58.047 --> 01:17:00.321
+budgets. At least you don't set
+
+01:17:00.321 --> 01:17:02.024
+separate budgets for cost. You can do
+
+01:17:02.024 --> 01:17:03.725
+it for latency. Because latency,
+
+01:17:03.725 --> 01:17:05.847
+generally, will be higher during
+
+01:17:05.847 --> 01:17:08.355
+production than what you are seeing on
+
+01:17:08.355 --> 01:17:11.124
+your machine. Because your system has
+
+01:17:11.124 --> 01:17:13.042
+gone online, with one server located
+
+01:17:13.042 --> 01:17:15.012
+somewhere and another somewhere else,
+
+01:17:15.012 --> 01:17:16.930
+latency might increase, tokens could
+
+01:17:16.930 --> 01:17:18.952
+spike, and the budget might go up in a
+
+01:17:18.952 --> 01:17:20.974
+production setup; but the cost, I guess
+
+01:17:20.974 --> 01:17:24.704
+, remains the same. So yeah guys, we
+
+01:17:24.704 --> 01:17:27.104
+discussed three important things under
+
+01:17:27.104 --> 01:17:29.564
+operational evals: we discussed latency
+
+01:17:29.564 --> 01:17:33.138
+in detail. We discussed cost slash
+
+01:17:33.138 --> 01:17:35.931
+tokens in detail. And lastly, we also
+
+01:17:35.931 --> 01:17:38.347
+discussed reliability. Throughput is a
+
+01:17:38.347 --> 01:17:40.286
+fourth one. Throughput is basically, as
+
+01:17:40.286 --> 01:17:41.709
+I told you a while ago, how many
+
+01:17:41.709 --> 01:17:43.262
+requests you are able to serve in a
+
+01:17:43.262 --> 01:17:45.519
+given time period. That is also tested.
+
+01:17:45.519 --> 01:17:47.439
+But for that, there is load testing.
+
+01:17:47.439 --> 01:17:49.199
+There is stress testing. There are
+
+01:17:49.199 --> 01:17:51.154
+dedicated softwares for that. In that,
+
+01:17:51.154 --> 01:17:53.244
+it is emulated that many requests are
+
+01:17:53.244 --> 01:17:55.599
+hitting your application. But we cannot
+
+01:17:55.599 --> 01:17:57.419
+do that right now. It's out of scope.
+
+01:17:57.419 --> 01:17:59.158
+That is why we are not doing it. But in
+
+01:17:59.158 --> 01:18:01.713
+a proper company setup, in production,
+
+01:18:01.713 --> 01:18:04.138
+when you build software, you perform
+
+01:18:04.138 --> 01:18:06.496
+this stress testing for throughput;
+
+01:18:06.496 --> 01:18:09.042
+that is also an important aspect. But
+
+01:18:09.042 --> 01:18:11.400
+we have covered three things. So yeah,
+
+01:18:11.400 --> 01:18:14.600
+with that, we have built our entire RAG
+
+01:18:14.600 --> 01:18:17.360
+eval suite. If we look back, this
+
+01:18:17.360 --> 01:18:19.976
+entire thing is done. It took five
+
+01:18:19.976 --> 01:18:22.006
+sessions, but this entire thing is done
+
+01:18:22.006 --> 01:18:24.466
+. Now, what do we just have to do? We
+
+01:18:24.466 --> 01:18:27.678
+have to create a regression testing
+
+01:18:27.678 --> 01:18:30.801
+flow, and using that flow and this
+
+01:18:30.801 --> 01:18:34.191
+suite, we will always be able to tell
+
+01:18:34.191 --> 01:18:37.671
+if, after any given change, our system
+
+01:18:37.671 --> 01:18:41.150
+improved, stayed the same, or got worse
+
+01:18:41.150 --> 01:18:44.626
+. And then, based on that, you answer
+
+01:18:44.626 --> 01:18:46.351
+the question of whether or not to
+
+01:18:46.351 --> 01:18:49.509
+deploy the new version. So next, we
+
+01:18:49.509 --> 01:18:52.130
+will discuss regression testing, and
+
+01:18:52.130 --> 01:18:54.821
+after that, there is one session left
+
+01:18:54.821 --> 01:18:57.584
+called online eval, so yeah, there are
+
+01:18:57.584 --> 01:18:59.976
+two more sessions. I know we took a lot
+
+01:18:59.976 --> 01:19:02.335
+of time on this whole thing. But you
+
+01:19:02.335 --> 01:19:04.408
+might agree that we didn't waste time
+
+01:19:04.408 --> 01:19:07.369
+anywhere. This entire RAG evaluation we
+
+01:19:07.369 --> 01:19:09.364
+studied, we consciously decided to
+
+01:19:09.364 --> 01:19:11.644
+study it very well, and we are studying
+
+01:19:11.644 --> 01:19:13.494
+it well. There is no time wastage
+
+01:19:13.494 --> 01:19:17.483
+anywhere. I hope you agree. So yeah,
+
+01:19:17.483 --> 01:19:20.131
+after that, we will start with agent
+
+01:19:20.131 --> 01:19:23.151
+evaluation. We can do that a bit faster
+
+01:19:23.151 --> 01:19:25.695
+. Because now your fundamentals are
+
+01:19:25.695 --> 01:19:28.171
+clear, right, so we might be able to
+
+01:19:28.171 --> 01:19:31.580
+cover agent evals in fewer sessions.

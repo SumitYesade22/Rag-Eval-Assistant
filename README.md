@@ -95,10 +95,15 @@ Golden datasets contain 15 examples per category in the supplied archive. They a
 ## Online Evaluation — LangSmith
 
 The RAG pipeline is traced in LangSmith. A separate worker polls the `doubt-solver-local` project every 60 seconds, evaluates eligible traces for **Faithfulness, Answer Relevancy, and Contextual Relevancy**, and writes scores back as feedback. Tracing captures execution data; the worker performs the evaluation.
+![alt text](images/img14.png)
+
+
+![alt text](images/img15.png)
+
 
 ## Baseline vs Candidate
 
-Stored snapshots show improvements in contextual recall, generator faithfulness, answer relevancy, scope adherence, latency, and estimated cost. Protected-information leakage regressed beyond its configured hard-gate tolerance, so the comparison verdict is **FAIL**. Candidate end-to-end p95 latency also remains above the configured 3-second SLO.
+Stored snapshots show improvements in contextual recall, generator faithfulness, answer relevancy, scope adherence, latency, and estimated cost. Protected-information leakage regressed beyond its configured hard-gate tolerance, so the comparison verdict is **FAIL**. Candidate end-to-end p95 latency also remains above the configured 3-second SLO. The candidate results were obtained after reducing chunk size and overlap.
 
 | Metric | Baseline | Candidate |
 |---|---:|---:|
@@ -132,58 +137,16 @@ RAG-Evaluation-Lab/
 ├── embedding_cache/     # Local embedding cache (generated)
 └── README.md
 ```
-
-## Setup
-
-The supplied archive does not include a `requirements.txt` or `pyproject.toml`; dependency versions therefore still need to be validated and pinned.
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd RAG-Evaluation-Lab
-python -m venv .venv
-```
-
-Activate the environment, then install the project dependencies after creating a tested dependency file. Configure these variables in a local `.env` file:
-
-```dotenv
-OPENAI_API_KEY=your_openai_api_key
-LANGSMITH_TRACING=true
-LANGSMITH_API_KEY=your_langsmith_api_key
-LANGSMITH_PROJECT=doubt-solver-local
-LANGSMITH_ENDPOINT=https://api.smith.langchain.com
-```
-
-Build/update the vector store and launch the app:
-
-```bash
-python -m src.retriever
-streamlit run src/app.py
-```
-
-## Run Evaluations
-
-```bash
-# Complete offline evaluation
-python -m evals.run_suite --label "candidate experiment"
-
-# Compare stored baseline and candidate
-python -m evals.compare
-
-# Start periodic LangSmith evaluation worker
-python -m evals.eval_online
-```
-
-Run commands from the repository root. The online evaluator is a separate process and must be hosted independently from the Streamlit app.
-
-## Deployment
-
-Deploy `src/app.py` through [Streamlit Community Cloud](https://share.streamlit.io/) and add API credentials through Streamlit **Secrets** (TOML format), not through a committed `.env` file. Ensure the transcript/vector-store data is available after deployment; local hosted storage may not be durable. Deploy the LangSmith polling worker separately if online evaluation is required.
-
-## Limitations / Next Steps
-
-- Align retriever evaluation metadata with the actual chunking and retrieval configuration.
-- Add a tested, pinned dependency file and `.gitignore`.
-- Detect transcript edits using content hashes, not only session IDs.
-- Expand and human-review golden datasets; calibrate LLM judges.
-- Add per-case safety gates and production load/concurrency tests.
-- Use durable storage for the deployed vector database.
+![alt text](images/img1.png)
+![alt text](images/img2.png)
+![alt text](images/img3.png)
+![alt text](images/img4.png)
+![alt text](images/img5.png)
+![alt text](images/img6.png)
+![alt text](images/img7.png)
+![alt text](images/img8.png)
+![alt text](images/img9.png)
+![alt text](images/img10.png)
+![alt text](images/img11.png)
+![alt text](images/img12.png)
+![alt text](images/img13.png)

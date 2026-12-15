@@ -4,7 +4,7 @@ A course-grounded RAG chatbot with an evaluation framework to measure retrieval,
 
 ## Live Demo
 
-- **App:** [Add Streamlit deployment URL](https://rag-eval-assistant.streamlit.app/)
+- **App:** [CLICK HERE FOR LIVE DEMO](https://rag-eval-assistant.streamlit.app/)
 
 ## Overview
 
